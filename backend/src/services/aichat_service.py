@@ -29,7 +29,6 @@ class aichatservice:
         for chunk in completion:
             # print(chunk, end="\n\n")
             if chunk.choices[0].delta.content is not None:
-                print(chunk.choices[0].delta.content)
                 yield f"data: {chunk.choices[0].delta.content}/n"
 
     @staticmethod
