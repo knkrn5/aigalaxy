@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router";
-import { useState, useEffect, lazy, Suspense } from "react";
+import React, { useState, useEffect, lazy, Suspense } from "react";
 import HomeLayout from "./pages/home/homeLayout";
+import HomeContent from "./pages/home/homeContent";
 import AiDebatePage from "./pages/aidebate/aiDebatePage";
 // import AboutUs from "./pages/aboutUs/aboutus";
 const AboutUs = lazy(() => import("./pages/aboutUs/aboutus"));
@@ -11,6 +12,17 @@ import AppAccessLogin from "./pages/appAccess/appAccessLogin";
 import PageNotFound from "./pages/pageNotFound/pageNotFound";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
+
+//helper function for lazy loading routes
+const LazyRoute = ({
+  Component,
+}: {
+  Component: React.LazyExoticComponent<React.FC>;
+}) => (
+  <Suspense fallback={<Loading type="full-page" />}>
+    <Component />
+  </Suspense>
+);
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
@@ -85,16 +97,11 @@ function App() {
 
   return (
     <Routes>
-      <Route path="/" element={<HomeLayout />} />
-      <Route path="ai-debate" element={<AiDebatePage />} />
-      <Route
-        path="about-us"
-        element={
-          <Suspense fallback={<Loading type="full-page" />}>
-            <AboutUs />
-          </Suspense>
-        }
-      />
+      <Route path="/" element={<HomeLayout />}>
+        <Route index element={<HomeContent />} />
+        <Route path="ai-debate" element={<AiDebatePage />} />
+        <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
+      </Route>
 
       {/* Catch-all route for 404 pages */}
       <Route path="*" element={<PageNotFound />} />

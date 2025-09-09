@@ -1,0 +1,197 @@
+/* Home Content Styles */
+
+.home-content {
+  animation: fade-in-up 0.8s ease-out;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Cosmic glow effect */
+.cosmic-glow {
+  background: linear-gradient(45deg, #ffffff, #a855f7, #3b82f6, #06b6d4);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: cosmic-text 4s ease infinite;
+}
+
+@keyframes cosmic-text {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Feature cards */
+.feature-card {
+  animation: slide-in-up 0.6s ease-out forwards;
+  animation-delay: calc(var(--delay, 0) * 0.1s);
+  opacity: 0;
+  transform: translateY(30px);
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card:nth-child(1) { --delay: 0; }
+.feature-card:nth-child(2) { --delay: 1; }
+.feature-card:nth-child(3) { --delay: 2; }
+.feature-card:nth-child(4) { --delay: 3; }
+.feature-card:nth-child(5) { --delay: 4; }
+.feature-card:nth-child(6) { --delay: 5; }
+
+@keyframes slide-in-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.feature-card:hover::before {
+  left: 100%;
+}
+
+.feature-card:hover {
+  box-shadow: 0 20px 40px rgba(168, 85, 247, 0.3);
+}
+
+/* Stats cards */
+.stat-card {
+  animation: fade-in-scale 0.6s ease-out forwards;
+  animation-delay: calc(var(--delay, 0) * 0.2s);
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+.stat-card:nth-child(1) { --delay: 0; }
+.stat-card:nth-child(2) { --delay: 1; }
+.stat-card:nth-child(3) { --delay: 2; }
+.stat-card:nth-child(4) { --delay: 3; }
+
+@keyframes fade-in-scale {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.stat-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 30px rgba(99, 102, 241, 0.4);
+}
+
+/* Activity items */
+.activity-item {
+  animation: slide-in-left 0.5s ease-out forwards;
+  animation-delay: calc(var(--delay, 0) * 0.1s);
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+.activity-item:nth-child(1) { --delay: 0; }
+.activity-item:nth-child(2) { --delay: 1; }
+.activity-item:nth-child(3) { --delay: 2; }
+.activity-item:nth-child(4) { --delay: 3; }
+
+@keyframes slide-in-left {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.activity-item:hover {
+  transform: translateX(5px);
+  box-shadow: 0 10px 25px rgba(168, 85, 247, 0.2);
+}
+
+/* Button animations */
+button {
+  position: relative;
+  overflow: hidden;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+button:hover::before {
+  left: 100%;
+}
+
+/* Welcome section animation */
+.welcome-section {
+  animation: fade-in 1s ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .cosmic-glow {
+    font-size: 2.5rem !important;
+  }
+  
+  .feature-card {
+    margin-bottom: 1rem;
+  }
+  
+  .home-content {
+    padding: 1rem;
+  }
+}
+
+/* Gradient animations for feature cards */
+.features-grid .feature-card:hover {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(59, 130, 246, 0.15));
+}
+
+/* Pulse animation for stats */
+.stat-card .cosmic-glow {
+  animation: cosmic-text 4s ease infinite, pulse-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-glow {
+  0% {
+    text-shadow: 0 0 5px rgba(168, 85, 247, 0.5);
+  }
+  100% {
+    text-shadow: 0 0 20px rgba(168, 85, 247, 0.8), 0 0 30px rgba(168, 85, 247, 0.6);
+  }
+}
