@@ -1,6 +1,12 @@
-import React from "react";
+import { IoMdMenu } from "react-icons/io";
 
-export default function Header({toggleSidebar}: {toggleSidebar: () => void}) {
+export default function Header({
+  IsSidebarOpen,
+  toggleSidebar,
+}: {
+  IsSidebarOpen: boolean;
+  toggleSidebar: () => void;
+}) {
   return (
     <header className="relative z-30 bg-gradient-to-r from-purple-900/30 to-blue-900/30 backdrop-blur-xl border-b border-purple-500/20">
       <div className="px-6 py-4">
@@ -8,34 +14,19 @@ export default function Header({toggleSidebar}: {toggleSidebar: () => void}) {
           {/* Mobile menu button */}
           <button
             onClick={toggleSidebar}
-            className="lg:hidden text-white hover:text-purple-300 transition-colors"
+            className={`text-white hover:text-purple-300 transition-colors ${
+              IsSidebarOpen && window.innerWidth < 480 && "hidden"
+            } `}
             title="Toggle sidebar menu"
             aria-label="Toggle sidebar menu"
           >
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            </svg>
+            <IoMdMenu />
           </button>
 
           {/* Header title */}
-          <div className="flex-1 text-center lg:text-left">
-            <h2 className="text-2xl font-bold text-white cosmic-text">
-              Welcome to AI Galaxy
-            </h2>
-            <p className="text-sm text-gray-400">
-              Your journey through artificial intelligence begins here
-            </p>
-          </div>
+          <h2 className="text-2xl font-bold text-white cosmic-text">
+            AI Galaxy
+          </h2>
 
           {/* Header actions */}
           <div className="flex items-center gap-4">

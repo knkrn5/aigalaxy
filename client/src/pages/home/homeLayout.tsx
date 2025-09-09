@@ -2,9 +2,10 @@ import { useState } from "react";
 import { NavLink, Outlet } from "react-router";
 import "./homeLayout.css";
 import Header from "../../components/header/header";
+import { FiSidebar } from "react-icons/fi";
 
 export default function HomeLayout() {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [IsSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
 
   const navigationItems = [
     {
@@ -40,7 +41,7 @@ export default function HomeLayout() {
   ];
 
   const toggleSidebar = () => {
-    setSidebarOpen(!sidebarOpen);
+    setIsSidebarOpen(!IsSidebarOpen);
   };
 
   return (
@@ -58,17 +59,17 @@ export default function HomeLayout() {
       </div>
 
       {/* Mobile overlay */}
-      {sidebarOpen && (
+      {IsSidebarOpen && (
         <div
           className="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden"
-          onClick={() => setSidebarOpen(false)}
+          onClick={() => setIsSidebarOpen(false)}
         />
       )}
 
       {/* Sidebar */}
       <aside
         className={`fixed top-0 left-0 z-50 h-full w-80 bg-gradient-to-b from-purple-900/20 to-blue-900/20 backdrop-blur-xl border-r border-purple-500/20 transform transition-transform duration-300 ease-in-out ${
-          sidebarOpen ? "translate-x-0" : "-translate-x-full"
+          IsSidebarOpen ? "translate-x-0" : "-translate-x-full"
         } lg:translate-x-0`}
       >
         <div className="flex flex-col h-full">
@@ -77,18 +78,18 @@ export default function HomeLayout() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <span className="text-3xl">🌌</span>
-                <div>
-                  <h1 className="text-xl font-bold text-white cosmic-text">
-                    AI Galaxy
-                  </h1>
-                  <p className="text-sm text-gray-400">Explore the Universe</p>
-                </div>
+                <h1 className="text-xl font-bold text-white cosmic-text">
+                  AI Galaxy
+                </h1>
               </div>
               <button
+                title={IsSidebarOpen ? "Close sidebar" : "Open sidebar"}
                 onClick={toggleSidebar}
-                className="lg:hidden text-gray-400 hover:text-white transition-colors"
+                className={` text-gray-400 hover:text-white  ${
+                  IsSidebarOpen && "scale-x-[-1]"
+                } transition duration-300 `}
               >
-                ✕
+                <FiSidebar size={24} />
               </button>
             </div>
           </div>
@@ -107,7 +108,7 @@ export default function HomeLayout() {
                   }`
                 }
                 style={{ animationDelay: `${index * 0.1}s` }}
-                onClick={() => setSidebarOpen(false)}
+                onClick={() => setIsSidebarOpen(false)}
               >
                 <span className="text-2xl group-hover:scale-110 transition-transform duration-300">
                   {item.icon}
@@ -126,14 +127,11 @@ export default function HomeLayout() {
           </nav>
 
           {/* Sidebar Footer */}
-          <div className="p-4 border-t border-purple-500/20">
-            <div className="bg-gradient-to-r from-purple-600/20 to-blue-600/20 rounded-xl p-4 text-center">
-              <div className="text-2xl mb-2">🚀</div>
-              <div className="text-sm text-gray-300 mb-2">
-                Ready to explore?
-              </div>
-              <div className="text-xs text-gray-400">Powered by NVIDIA AI</div>
+          <div className="bg-gradient-to-r from-purple-600/20 to-blue-600/20 rounded-xl p-2 text-center">
+            <div className="text-sm text-gray-300 mb-2">
+              🚀 Ready to explore?
             </div>
+            <div className="text-xs text-gray-400">Free</div>
           </div>
         </div>
       </aside>
@@ -141,7 +139,7 @@ export default function HomeLayout() {
       {/* Main Content Area */}
       <div className="lg:ml-80 min-h-screen flex flex-col">
         {/* Header */}
-        <Header toggleSidebar={toggleSidebar} />
+        <Header toggleSidebar={toggleSidebar} IsSidebarOpen={IsSidebarOpen} />
         {/* Main Content */}
         <main className="flex-1 relative z-10">
           <div className="p-6">

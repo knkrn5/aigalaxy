@@ -96,7 +96,7 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<HomeLayout />}>
-        {/* <Route index element={<AiDebatePage />} /> */}
+        <Route index element={<AiDebatePage />} />
         {/* <Route path="ai-debate" element={<AiDebatePage />} /> */}
       </Route>
 
