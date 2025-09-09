@@ -1,27 +1,29 @@
-import { IoMdMenu } from "react-icons/io";
+import { FiSidebar } from "react-icons/fi";
 
 export default function Header({
   IsSidebarOpen,
   toggleSidebar,
-}: {
+  isSmallScreen,
+}: Readonly<{
   IsSidebarOpen: boolean;
   toggleSidebar: () => void;
-}) {
+  isSmallScreen: boolean;
+}>) {
   return (
-    <header className="relative z-30 bg-gradient-to-r from-purple-900/30 to-blue-900/30 backdrop-blur-xl border-b border-purple-500/20">
+    <header className="relative bg-gradient-to-r from-purple-900/30 to-blue-900/30 backdrop-blur-xl border-b border-purple-500/20">
       <div className="px-6 py-4">
         <div className="flex items-center justify-between">
           {/* Mobile menu button */}
-          <button
-            onClick={toggleSidebar}
-            className={`text-white hover:text-purple-300 transition-colors ${
-              IsSidebarOpen && window.innerWidth < 480 && "hidden"
-            } `}
-            title="Toggle sidebar menu"
-            aria-label="Toggle sidebar menu"
-          >
-            <IoMdMenu />
-          </button>
+          {isSmallScreen && !IsSidebarOpen && (
+            <button
+              onClick={toggleSidebar}
+              className={`text-white hover:text-purple-300 transition-colors  `}
+              title="Toggle sidebar menu"
+              aria-label="Toggle sidebar menu"
+            >
+              <FiSidebar size={28} />
+            </button>
+          )}
 
           {/* Header title */}
           <h2 className="text-2xl font-bold text-white cosmic-text">
