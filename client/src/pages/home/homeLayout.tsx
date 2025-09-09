@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { NavLink, Outlet } from "react-router";
+import { Outlet } from "react-router";
 import "./homeLayout.css";
 import Header from "../../components/header/header";
 import Sidebar from "./sidebar";

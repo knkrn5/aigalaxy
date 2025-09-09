@@ -1,4 +1,3 @@
-import React from "react";
 import { FiSidebar } from "react-icons/fi";
 import { NavLink } from "react-router";
 
@@ -43,16 +42,16 @@ export default function Sidebar({
   ];
 
   return (
-    <div>
+    <div className="flex flex-col h-full nebula-bg text-white">
       {/* sidebar header */}
-      <div className="flex items-center gap-3 p-4 border-b border-gray-400/20 relative">
+      <div className="flex items-center justify-between p-2 border-b border-gray-400/20 relative">
         {IsSidebarOpen && (
-          <h1 className="text-2xl p-2 font-extrabold text-white">AI Galaxy</h1>
+          <h1 className="text-2xl pl-2 font-extrabold text-white">AI Galaxy</h1>
         )}
         {/* menu bar */}
         <button
           title={IsSidebarOpen ? "Close sidebar" : "Open sidebar"}
-          className={` m-1 p-1 rounded-lg bg-gray-500 text-white hover:bg-gray-700 duration-300 cursor-pointer ${
+          className={`p-1 rounded-lg bg-gray-500 text-white hover:bg-gray-700 duration-300 cursor-pointer ${
             IsSidebarOpen && "scale-x-[-1]"
           } duration-300`}
           onClick={() => setIsSidebarOpen(!IsSidebarOpen)}
@@ -62,13 +61,13 @@ export default function Sidebar({
       </div>
 
       {/* navigation items */}
-      <nav className="flex-1 p-4 space-y-2">
+      <nav className="flex-1 p-2 space-y-2">
         {navigationItems.map((item, index) => (
           <NavLink
             key={item.path}
             to={item.path}
             className={({ isActive }) =>
-              `nav-item flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-300 group ${
+              `nav-item flex items-center gap-4 px-1 py-2 rounded-xl transition-all duration-300 group ${
                 isActive
                   ? "bg-gradient-to-r from-purple-600/30 to-blue-600/30 border border-purple-500/50 text-white"
                   : "text-gray-300 hover:bg-purple-600/10 hover:text-white"
@@ -80,14 +79,7 @@ export default function Sidebar({
             <span className="text-2xl group-hover:scale-110 transition-transform duration-300">
               {item.icon}
             </span>
-            {IsSidebarOpen && (
-              <div className="flex-1">
-                <div className="font-medium">{item.name}</div>
-                <div className="text-xs text-gray-400 group-hover:text-gray-300">
-                  {item.description}
-                </div>
-              </div>
-            )}
+            {IsSidebarOpen && <div className="font-medium">{item.name}</div>}
             <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
               →
             </div>
