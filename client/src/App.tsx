@@ -1,6 +1,6 @@
 import { Routes, Route } from "react-router";
 import { useState, useEffect, lazy, Suspense } from "react";
-import Home from "./pages/home/homePage";
+import HomeLayout from "./pages/home/homeLayout";
 import AiDebatePage from "./pages/aidebate/aiDebatePage";
 // import AboutUs from "./pages/aboutUs/aboutus";
 const AboutUs = lazy(() => import("./pages/aboutUs/aboutus"));
@@ -85,7 +85,7 @@ function App() {
 
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
+      <Route path="/" element={<HomeLayout />} />
       <Route path="ai-debate" element={<AiDebatePage />} />
       <Route
         path="about-us"
