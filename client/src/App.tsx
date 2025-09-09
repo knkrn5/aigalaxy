@@ -1,7 +1,9 @@
 import { Routes, Route } from "react-router";
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import Home from "./pages/home/homePage";
-import AiDebatePage from "./pages/main/aiDebatePage";
+import AiDebatePage from "./pages/aidebate/aiDebatePage";
+// import AboutUs from "./pages/aboutUs/aboutus";
+const AboutUs = lazy(() => import("./pages/aboutUs/aboutus"));
 import axios from "axios";
 import Loading from "./components/ui/loading";
 import AppAccessDenied from "./pages/appAccess/appAccessDenied";
@@ -85,6 +87,14 @@ function App() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="ai-debate" element={<AiDebatePage />} />
+      <Route
+        path="about-us"
+        element={
+          <Suspense fallback={<Loading type="full-page" />}>
+            <AboutUs />
+          </Suspense>
+        }
+      />
 
       {/* Catch-all route for 404 pages */}
       <Route path="*" element={<PageNotFound />} />

@@ -11,7 +11,6 @@ export default function AiDebatePage() {
   const [isFetching, setIsFetching] = useState<boolean>(false);
   const [inputvalue, setinputvalue] = useState<string>("");
   const [selectedModel, setSelectedModel] = useState<string>("qwen/qwq-32b");
-  // const [bufferedResponse, setBufferedResponse] = useState("");
 
   const handleGetAIResponse = (inputvalue: string) => {
     if (!inputvalue.trim()) {
@@ -21,20 +20,6 @@ export default function AiDebatePage() {
 
     setAIResponse("");
     setIsFetching(true);
-
-    /* fetch(`${BACKEND_URL}/aichats/aichat-res-direct`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ question: inputvalue, model: selectedModel }),
-    })
-      .then((response) => response.text())
-      .then((data) => {
-        setAIResponse(data);
-        console.log(data);
-      })
-      .finally(() => setIsFetching(false)); */
 
     fetch(`${BACKEND_URL}/aichats/aichat-res-manu`, {
       method: "POST",
@@ -71,30 +56,6 @@ export default function AiDebatePage() {
       }
       readStream();
     });
-
-    /* const evtSource = new EventSource(
-      `${BACKEND_URL}/aichats/aichat-res-auto?question=${inputvalue}&model=${selectedModel}`
-    );
-
-    evtSource.onmessage = (e) => {
-      if (e.data === "[DONE]") {
-        evtSource.close();
-        setIsFetching(false);
-        return;
-      }
-      setAIResponse((prev) => prev + e.data);
-
-    };
-
-    evtSource.onerror = (err) => {
-      setAIResponse(
-        `EventSource failed: ${
-          err instanceof Error ? err.message : JSON.stringify(err)
-        }`
-      );
-      evtSource.close();
-      setIsFetching(false);
-    }; */
   };
 
   useEffect(() => {
@@ -177,9 +138,6 @@ export default function AiDebatePage() {
                   <div className="max-w-none text-left prose prose-invert bg-gray-800/30 rounded-lg p-6">
                     <ReactMarkdown>{aiResponse}</ReactMarkdown>
                   </div>
-                  // <div className="text-left prose prose-invert max-w-none bg-gray-800/30 rounded-lg p-4 [&_li]:my-1 [&_p]:my-2">
-                  //   <ReactMarkdown>{aiResponse}</ReactMarkdown>
-                  // </div>
                 )}
               </div>
             ) : (
@@ -193,9 +151,6 @@ export default function AiDebatePage() {
                   <div className="max-w-none text-left prose prose-invert bg-gray-800/30 rounded-lg p-6">
                     <ReactMarkdown>{aiResponse}</ReactMarkdown>
                   </div>
-                  // <div className="text-left prose prose-invert max-w-none bg-gray-800/30 rounded-lg p-4 [&_li]:my-1 [&_p]:my-2">
-                  //   <ReactMarkdown>{aiResponse}</ReactMarkdown>
-                  // </div>
                 )}
               </div>
             )}
