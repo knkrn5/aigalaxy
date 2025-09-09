@@ -1,9 +1,7 @@
 import { Routes, Route } from "react-router";
 import React, { useState, useEffect, lazy, Suspense } from "react";
 import HomeLayout from "./pages/home/homeLayout";
-import HomeContent from "./pages/home/homeContent";
 import AiDebatePage from "./pages/aidebate/aiDebatePage";
-// import AboutUs from "./pages/aboutUs/aboutus";
 const AboutUs = lazy(() => import("./pages/aboutUs/aboutus"));
 import axios from "axios";
 import Loading from "./components/ui/loading";
@@ -98,10 +96,11 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<HomeLayout />}>
-        <Route index element={<HomeContent />} />
-        <Route path="ai-debate" element={<AiDebatePage />} />
-        <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
+        {/* <Route index element={<AiDebatePage />} /> */}
+        {/* <Route path="ai-debate" element={<AiDebatePage />} /> */}
       </Route>
+
+      <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
 
       {/* Catch-all route for 404 pages */}
       <Route path="*" element={<PageNotFound />} />
