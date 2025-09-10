@@ -52,7 +52,11 @@ export default function AiDebatePage() {
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ question: inputValue, model: selectedModel }),
+      body: JSON.stringify({
+        question: inputValue,
+        model: selectedModel,
+        history: messages,
+      }),
     })
       .then((response) => response.text())
       .then((data) => {

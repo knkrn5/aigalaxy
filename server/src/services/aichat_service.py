@@ -54,13 +54,23 @@ class aichatservice:
         yield "data: [DONE]\n\n"
 
     @staticmethod
-    def aichatDirect(question: str, model: str):
+    def aichatDirect(question: str, model: str, history: list[dict[str, str]]):
         if not question:
             raise ValueError("Question cannot be empty")
 
+        # messages = [
+        #     {"role": msg["role"], "content": msg["content"]} for msg in history
+        # ] + [{"role": "user", "content": question}]
+
+        # Other way of extraing role,content from history
+        messages = [
+            *[{"role": msg["role"], "content": msg["content"]} for msg in history],
+            {"role": "user", "content": question},
+        ]
+
         completion = client.chat.completions.create(
             model=model,
-            messages=[{"role": "user", "content": question}],
+            messages=messages,
             temperature=0.6,
             top_p=0.95,
             max_tokens=4096,
@@ -69,5 +79,4 @@ class aichatservice:
             stream=False,
         )
 
-        print(completion.choices[0].message.content)
         return completion.choices[0].message.content
