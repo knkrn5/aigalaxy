@@ -342,3 +342,16 @@
 
 @media (max-width: 480px) {
 }
+
+/* Thinking dots animation delays */
+.thinking-dot-1 {
+  animation-delay: 0.1s;
+}
+
+.thinking-dot-2 {
+  animation-delay: 0.2s;
+}
+
+.thinking-dot-3 {
+  animation-delay: 0.3s;
+}

@@ -167,36 +167,49 @@ export default function AiDebatePage() {
             {messages.map((message) => (
               <div
                 key={message.id}
-                className={`flex space-x-2 ${
-                  message.role === "user"
-                    ? " justify-end flex-row-reverse w-fit "
-                    : "justify-start w-fit"
-                }`}
+                className={`flex ${
+                  message.role === "user" ? "justify-end" : "justify-start"
+                } mb-4`}
               >
-                <div className="h-fit w-fit bg-blue-500 text-white p-2 rounded-full flex items-center justify-center">
-                  {message.role === "user" ? (
-                    <FaUser className="w-5 h-5" />
-                  ) : (
-                    <FaRobot className="w-5 h-5" />
-                  )}
-                </div>
-                {/* <div className=""> */}
                 <div
-                  className={` ${
-                    message.role === "user"
-                      ? " p-2 rounded-lg text-white bg-gradient-to-b from-blue-800 to-purple-900"
-                      : "p-2 rounded-lg bg-gradient-to-b from-green-800 to-yellow-900"
+                  className={`flex items-start gap-3 max-w-[80%] ${
+                    message.role === "user" ? "flex-row-reverse" : "flex-row"
                   }`}
                 >
-                  {message.role === "user" ? (
-                    <p>{message.content}</p>
-                  ) : (
-                    <div className="prose prose-invert max-w-none">
-                      <ReactMarkdown>{message.content}</ReactMarkdown>
-                    </div>
-                  )}
+                  {/* Avatar */}
+                  <div
+                    className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center ${
+                      message.role === "user"
+                        ? "bg-gradient-to-br from-blue-500 to-purple-600"
+                        : "bg-gradient-to-br from-purple-500 to-pink-600"
+                    }`}
+                  >
+                    {message.role === "user" ? (
+                      <FaUser className="w-5 h-5 text-white" />
+                    ) : (
+                      <FaRobot className="w-5 h-5 text-white" />
+                    )}
+                  </div>
+
+                  {/* Message Bubble */}
+                  <div
+                    className={`rounded-2xl px-4 py-3 ${
+                      message.role === "user"
+                        ? "bg-gradient-to-br from-blue-600 to-purple-700 text-white"
+                        : "bg-gradient-to-br from-gray-700 to-gray-800 text-gray-100"
+                    }`}
+                  >
+                    {message.role === "user" ? (
+                      <p className="text-sm leading-relaxed">
+                        {message.content}
+                      </p>
+                    ) : (
+                      <div className="prose prose-invert prose-sm max-w-none">
+                        <ReactMarkdown>{message.content}</ReactMarkdown>
+                      </div>
+                    )}
+                  </div>
                 </div>
-                {/* </div> */}
               </div>
             ))}
 
@@ -226,8 +239,8 @@ export default function AiDebatePage() {
             {/* Ai response Loading Animation */}
             {isFetching && !currentAssistantMessage && (
               <div className="w-fit h-fit flex item-center space-x-2">
-                <div className="bg-blue-500 text-white p-2 rounded-full flex items-center justify-center">
-                  <FaRobot className="w-5 h-5" />
+                <div className="bg-gradient-to-br from-purple-500 to-pink-600  p-2 rounded-full flex items-center justify-center">
+                  <FaRobot className="w-5 h-5 text-white" />
                 </div>
                 <div className="border border-purple-600 text-white p-2 rounded-full">
                   <div className="w-full h-4 flex items-center">
