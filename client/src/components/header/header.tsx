@@ -13,24 +13,25 @@ export default function Header({
     <header className="relative bg-slate-900 backdrop-blur-xl border-b border-purple-500/20">
       <div className="p-2">
         <div className="flex items-center justify-between">
-          {/* Mobile menu button */}
-          {isSmallScreen && !IsSidebarOpen && (
-            <button
-              onClick={toggleSidebar}
-              className={`text-white hover:text-purple-300 transition-colors  `}
-              title="Toggle sidebar menu"
-              aria-label="Toggle sidebar menu"
-            >
-              <FiSidebar size={28} />
-            </button>
-          )}
-
-          {/* Header brandLogo */}
-          <img
-            src="/favicon/brandLogo.svg"
-            alt="AI Galaxy Logo"
-            className="w-10 h-10 rounded-full"
-          />
+          <div className="flex items-center gap-2">
+            {/* Mobile menu button */}
+            {isSmallScreen && !IsSidebarOpen && (
+              <button
+                onClick={toggleSidebar}
+                className={`text-white hover:text-purple-300 transition-colors  `}
+                title="Toggle sidebar menu"
+                aria-label="Toggle sidebar menu"
+              >
+                <FiSidebar size={28} />
+              </button>
+            )}
+            {/* Header brandLogo */}
+            <img
+              src="/favicon/brandLogo.svg"
+              alt="AI Galaxy Logo"
+              className="w-10 h-10 rounded-full"
+            />
+          </div>
 
           {/* Header actions */}
           <div className="flex items-center gap-4">

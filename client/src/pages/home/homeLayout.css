@@ -95,28 +95,6 @@ button:hover {
   transition: all 0.3s ease;
 }
 
-/* Responsive design */
-@media (max-width: 1024px) {
-  .home-layout aside {
-    width: 280px;
-  }
-}
-
-@media (max-width: 768px) {
-  .home-layout aside {
-    width: 100%;
-    max-width: 320px;
-  }
-  
-  .nav-item {
-    padding: 12px 16px;
-  }
-  
-  .cosmic-text {
-    font-size: 1.5rem;
-  }
-}
-
 /* Scrollbar styling */
 .home-layout aside::-webkit-scrollbar {
   width: 6px;
