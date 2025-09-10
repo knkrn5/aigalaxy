@@ -1,6 +1,5 @@
 from openai import OpenAI
 import os
-import asyncio
 
 
 client = OpenAI(

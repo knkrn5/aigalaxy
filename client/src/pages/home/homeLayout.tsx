@@ -24,13 +24,13 @@ export default function HomeLayout() {
 
   return (
     <div
-      className={`grid ${
+      className={`home-layout grid ${
         IsSidebarOpen ? "md:grid-cols-[250px_1fr]" : "md:grid-cols-[55px_1fr]"
       } transition-all duration-500   h-screen bg-indigo-100`}
     >
       {/* sidebar */}
       <aside
-        className={` bg-gray-500 text-black h-screen overflow-y-auto ${
+        className={`aside bg-gray-500 text-black h-screen overflow-y-auto ${
           isSmallScreen &&
           `fixed h-full top-0  max-md:w-70  z-10 transform ${
             IsSidebarOpen ? "translate-x-0 " : "-translate-x-full "
@@ -53,7 +53,7 @@ export default function HomeLayout() {
           />
         </div>
         {/* Main Content */}
-        <div className="bg-yellow-500 h-screen  overflow-y-auto">
+        <div className=" h-screen  overflow-y-auto">
           <Outlet />
         </div>
       </div>

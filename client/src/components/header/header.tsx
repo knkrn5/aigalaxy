@@ -10,7 +10,7 @@ export default function Header({
   isSmallScreen: boolean;
 }>) {
   return (
-    <header className="relative bg-gradient-to-r from-purple-900/30 to-blue-900/30 backdrop-blur-xl border-b border-purple-500/20">
+    <header className="relative bg-slate-900 backdrop-blur-xl border-b border-purple-500/20">
       <div className="p-2">
         <div className="flex items-center justify-between">
           {/* Mobile menu button */}
