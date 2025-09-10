@@ -46,7 +46,16 @@ export default function Sidebar({
       {/* sidebar header */}
       <div className="flex items-center justify-between p-2 border-b border-gray-400/20 relative">
         {IsSidebarOpen && (
-          <h1 className="text-2xl pl-2 font-extrabold text-white">AI Galaxy</h1>
+          <div className="flex items-center">
+            <img
+              src="/favicon/brandLogo.svg"
+              alt="AI Galaxy Logo"
+              className="w-10 h-10 rounded-full"
+            />
+            <h1 className="text-2xl pl-2 font-extrabold text-white">
+              AI Galaxy
+            </h1>
+          </div>
         )}
         {/* menu bar */}
         <button

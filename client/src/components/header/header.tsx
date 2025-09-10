@@ -11,7 +11,7 @@ export default function Header({
 }>) {
   return (
     <header className="relative bg-gradient-to-r from-purple-900/30 to-blue-900/30 backdrop-blur-xl border-b border-purple-500/20">
-      <div className="px-6 py-4">
+      <div className="p-2">
         <div className="flex items-center justify-between">
           {/* Mobile menu button */}
           {isSmallScreen && !IsSidebarOpen && (
@@ -25,32 +25,15 @@ export default function Header({
             </button>
           )}
 
-          {/* Header title */}
-          <h2 className="text-2xl font-bold text-white cosmic-text">
-            AI Galaxy
-          </h2>
+          {/* Header brandLogo */}
+          <img
+            src="/favicon/brandLogo.svg"
+            alt="AI Galaxy Logo"
+            className="w-10 h-10 rounded-full"
+          />
 
           {/* Header actions */}
           <div className="flex items-center gap-4">
-            <button
-              className="p-2 text-gray-400 hover:text-white transition-colors rounded-lg hover:bg-purple-600/20"
-              title="Download"
-              aria-label="Download content"
-            >
-              <svg
-                className="w-5 h-5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M15 17h5l-5 5-5-5h5v-12"
-                />
-              </svg>
-            </button>
             <button
               className="p-2 text-gray-400 hover:text-white transition-colors rounded-lg hover:bg-purple-600/20"
               title="Toggle theme"
