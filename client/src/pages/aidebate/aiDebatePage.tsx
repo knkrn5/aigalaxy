@@ -6,18 +6,17 @@ import ReactMarkdown from "react-markdown";
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
 export default function AiDebatePage() {
-  const [aiResponse, setAIResponse] = useState<string>("");
+  const [messages, setMessages] = useState<{ role: string; content: string }[]>([]);
   const [isFetching, setIsFetching] = useState<boolean>(false);
   const [inputvalue, setinputvalue] = useState<string>("");
   const [selectedModel, setSelectedModel] = useState<string>("qwen/qwq-32b");
 
   const handleGetAIResponse = (inputvalue: string) => {
     if (!inputvalue.trim()) {
-      setAIResponse("Please enter a valid question.");
+      setMessages((prev) => [...prev, { role: "user", content: "Please enter a valid question." }]);
       return;
     }
 
-    setAIResponse("");
     setIsFetching(true);
 
     fetch(`${BACKEND_URL}/aichats/aichat-res-manu`, {
@@ -44,7 +43,7 @@ export default function AiDebatePage() {
             if (line.startsWith("data: ")) {
               // const message = line.slice(6);
               const message = line.replace(/^data: /, "");
-              setAIResponse((prev) => prev + message);
+              setMessages((prev) => [...prev, { role: "assistant", content: message }]);
             }
           }
 
@@ -58,8 +57,8 @@ export default function AiDebatePage() {
   };
 
   useEffect(() => {
-    console.log(aiResponse);
-  }, [aiResponse]);
+    console.log(messages);
+  }, [messages]);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 flex items-center justify-center p-6">
@@ -122,22 +121,22 @@ export default function AiDebatePage() {
                 <AiOutlineLoading3Quarters className="w-6 h-6 text-cyan-400 animate-spin" />
                 <span>AI is thinking...</span>
               </div>
-              {aiResponse && (
+              {messages.length > 0 && (
                 <div className="max-w-none text-left prose prose-invert bg-gray-800/30 rounded-lg p-6">
-                  <ReactMarkdown>{aiResponse}</ReactMarkdown>
+                  <ReactMarkdown>{messages.map(msg => msg.content).join("\n")}</ReactMarkdown>
                 </div>
               )}
             </div>
           ) : (
             <div className="text-lg md:text-xl text-gray-200 leading-relaxed max-w-3xl mx-auto">
-              {!aiResponse ? (
+              {!messages ? (
                 <p className="text-center">
                   Welcome to AI Galaxy where artificial intelligence meets human
                   curiosity in the ultimate debate arena.
                 </p>
               ) : (
                 <div className="max-w-none text-left prose prose-invert bg-gray-800/30 rounded-lg p-6">
-                  <ReactMarkdown>{aiResponse}</ReactMarkdown>
+                  <ReactMarkdown>{messages.map(msg => msg.content).join("\n")}</ReactMarkdown>
                 </div>
               )}
             </div>
