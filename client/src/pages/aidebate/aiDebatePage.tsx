@@ -1,59 +1,122 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { IoIosSend } from "react-icons/io";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
+import { FaUser, FaRobot } from "react-icons/fa";
 import ReactMarkdown from "react-markdown";
+// import "./aiDebatePage.css";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
+interface Message {
+  id: string;
+  role: "user" | "assistant";
+  content: string;
+  timestamp: Date;
+}
+
 export default function AiDebatePage() {
-  const [messages, setMessages] = useState<{ role: string; content: string }[]>([]);
+  const [messages, setMessages] = useState<Message[]>([]);
   const [isFetching, setIsFetching] = useState<boolean>(false);
-  const [inputvalue, setinputvalue] = useState<string>("");
+  const [inputValue, setInputValue] = useState<string>("");
   const [selectedModel, setSelectedModel] = useState<string>("qwen/qwq-32b");
+  const [currentAssistantMessage, setCurrentAssistantMessage] =
+    useState<string>("");
+  const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const handleGetAIResponse = (inputvalue: string) => {
-    if (!inputvalue.trim()) {
-      setMessages((prev) => [...prev, { role: "user", content: "Please enter a valid question." }]);
-      return;
-    }
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
 
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages, currentAssistantMessage]);
+
+  const handleGetAIResponse = (userInput: string) => {
+    if (!userInput.trim()) return;
+
+    // Add user message
+    const userMessage: Message = {
+      id: Date.now().toString(),
+      role: "user",
+      content: userInput.trim(),
+      timestamp: new Date(),
+    };
+
+    setMessages((prev) => [...prev, userMessage]);
+    setInputValue("");
     setIsFetching(true);
+    // setCurrentAssistantMessage("");
 
-    fetch(`${BACKEND_URL}/aichats/aichat-res-manu`, {
+    fetch(`${BACKEND_URL}/aichats/aichat-res-direct`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ question: inputvalue, model: selectedModel }),
-    }).then((response) => {
-      const reader = response.body?.getReader();
-      const decoder = new TextDecoder("utf-8");
+      body: JSON.stringify({ question: inputValue, model: selectedModel }),
+    })
+      .then((response) => response.text())
+      .then((data) => {
+        const assistantMessage: Message = {
+          id: (Date.now() + 1).toString(),
+          role: "assistant",
+          content: data.trim(),
+          timestamp: new Date(),
+        };
+        setMessages((prev) => [...prev, assistantMessage]);
 
-      function readStream() {
-        reader?.read().then(({ value, done }) => {
-          if (done) {
-            setIsFetching(false);
-            return;
-          }
-          const chunk = decoder.decode(value);
+        console.log(data);
+      })
+      .finally(() => setIsFetching(false));
 
-          const lines = chunk.split("/n");
+    /*     fetch(`${BACKEND_URL}/aichats/aichat-res-manu`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ question: userInput, model: selectedModel }),
+    })
+      .then((response) => {
+        const reader = response.body?.getReader();
+        const decoder = new TextDecoder("utf-8");
 
-          for (const line of lines) {
-            if (line.startsWith("data: ")) {
-              // const message = line.slice(6);
-              const message = line.replace(/^data: /, "");
-              setMessages((prev) => [...prev, { role: "assistant", content: message }]);
+        function readStream() {
+          reader?.read().then(({ value, done }) => {
+            if (done) {
+              // Finalize the assistant message
+              if (currentAssistantMessage.trim()) {
+                const assistantMessage: Message = {
+                  id: (Date.now() + 1).toString(),
+                  role: "assistant",
+                  content: currentAssistantMessage.trim(),
+                  timestamp: new Date(),
+                };
+                setMessages((prev) => [...prev, assistantMessage]);
+              }
+              setCurrentAssistantMessage("");
+              setIsFetching(false);
+              return;
             }
-          }
 
-          readStream();
-        });
+            const chunk = decoder.decode(value);
+            const lines = chunk.split("/n");
 
-        setinputvalue("");
-      }
-      readStream();
-    });
+            for (const line of lines) {
+              if (line.startsWith("data: ")) {
+                const message = line.replace(/^data: /, "");
+                setCurrentAssistantMessage((prev) => prev + message);
+              }
+            }
+
+            readStream();
+          });
+        }
+        readStream();
+      })
+      .catch((error) => {
+        console.error("Error fetching AI response:", error);
+        setIsFetching(false);
+        setCurrentAssistantMessage("");
+      }); */
   };
 
   useEffect(() => {
@@ -61,86 +124,170 @@ export default function AiDebatePage() {
   }, [messages]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 flex items-center justify-center p-6">
-      {/* Main Content Card */}
-      <div className="bg-white/10 backdrop-blur-xl rounded-3xl p-8 md:p-12 shadow-2xl border border-white/20 mb-8">
-        <div className="mb-8">
-          {/* model selection */}
-          {[
-            "qwen/qwq-32b",
-            "nvidia/llama-3.1-nemotron-70b-instruct",
-            "google/gemma-3-1b-it",
-            "openai/gpt-oss-20b",
-            "sarvamai/sarvam-m",
-          ].map((model, i) => {
-            return (
-              <label key={i} className="inline-flex items-center mr-4">
-                <input
-                  type="radio"
-                  name="model"
-                  value={model}
-                  className="mr-2"
-                  checked={selectedModel === model}
-                  onChange={() => setSelectedModel(model)}
-                />
-                {model}
-              </label>
-            );
-          })}
-          {/* input field */}
-          <textarea
-            placeholder="Ask a question"
-            className="w-full bg-transparent mb-5 border border-white/20 shadow-2xl shadow-amber-50 px-4 py-2 rounded-full text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-cyan-400/50 focus:border-cyan-400/50"
-            value={inputvalue}
-            onChange={(e) => setinputvalue(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && !isFetching && inputvalue.trim()) {
-                handleGetAIResponse(inputvalue);
-              }
-            }}
-            disabled={isFetching}
-          />
-
+    <div className=" flex flex-col h-full bg-gradient-to-r from-slate-900 via-slate-800 to-gray-900">
+      {/* Model Selection */}
+      <div className="flex gap-2">
+        {[
+          "qwen/qwq-32b",
+          "nvidia/llama-3.1-nemotron-70b-instruct",
+          "google/gemma-3-1b-it",
+          "openai/gpt-oss-20b",
+          "sarvamai/sarvam-m",
+        ].map((model) => (
           <button
-            title="get ai response"
-            type="button"
-            disabled={isFetching || !inputvalue.trim()}
-            className="w-20 h-20 mx-auto mb-6 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full flex items-center justify-center cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 transition-all duration-300 hover:scale-105 active:scale-95 disabled:hover:scale-100"
-            onClick={() => handleGetAIResponse(inputvalue)}
+            title={`Select Model ${model}`}
+            key={model}
+            onClick={() => setSelectedModel(model)}
+            className={`flex flex-col items-center justify-center bg-gradient-to-b from-blue-800 to-purple-900 rounded-lg p-2 cursor-pointer ${
+              selectedModel === model &&
+              "bg-gradient-to-b from-orange-800 to-yellow-500"
+            }`}
+          >
+            <span className={`model-label`}>{model}</span>
+          </button>
+        ))}
+      </div>
+
+      {/* Chat Messages Area */}
+      <div className="overflow-y-auto p-4 space-y-4">
+        {messages.length === 0 ? (
+          <div className="welcome-message text-center py-12">
+            <div className="text-6xl mb-4">🌌</div>
+            <h2 className="text-2xl font-bold text-white mb-4">
+              Welcome to AI Galaxy Chat
+            </h2>
+            <p className="text-gray-400 max-w-md mx-auto">
+              Start a conversation with advanced AI models. Ask questions,
+              explore ideas, or engage in thoughtful discussions across the
+              cosmos of artificial intelligence.
+            </p>
+          </div>
+        ) : (
+          <>
+            {messages.map((message) => (
+              <div
+                key={message.id}
+                className={`flex space-x-2 ${
+                  message.role === "user"
+                    ? " justify-end flex-row-reverse w-fit "
+                    : "justify-start w-fit"
+                }`}
+              >
+                <div className="h-fit w-fit bg-blue-500 text-white p-2 rounded-full flex items-center justify-center">
+                  {message.role === "user" ? (
+                    <FaUser className="w-5 h-5" />
+                  ) : (
+                    <FaRobot className="w-5 h-5" />
+                  )}
+                </div>
+                {/* <div className=""> */}
+                <div
+                  className={` ${
+                    message.role === "user"
+                      ? " p-2 rounded-lg text-white bg-gradient-to-b from-blue-800 to-purple-900"
+                      : "p-2 rounded-lg bg-gradient-to-b from-green-800 to-yellow-900"
+                  }`}
+                >
+                  {message.role === "user" ? (
+                    <p>{message.content}</p>
+                  ) : (
+                    <div className="prose prose-invert max-w-none">
+                      <ReactMarkdown>{message.content}</ReactMarkdown>
+                    </div>
+                  )}
+                </div>
+                {/* </div> */}
+              </div>
+            ))}
+
+            {/* Current streaming message */}
+            {/* {isFetching && currentAssistantMessage && (
+              <div className="message assistant streaming">
+                <div className="message-avatar">
+                  <FaRobot className="w-5 h-5" />
+                </div>
+                <div className="message-content">
+                  <div className="message-header">
+                    <span className="message-sender">AI Assistant</span>
+                    <span className="message-time">
+                      <AiOutlineLoading3Quarters className="w-4 h-4 animate-spin" />
+                    </span>
+                  </div>
+                  <div className="message-body">
+                    <div className="prose prose-invert max-w-none">
+                      <ReactMarkdown>{currentAssistantMessage}</ReactMarkdown>
+                    </div>
+                    <span className="typing-cursor">|</span>
+                  </div>
+                </div>
+              </div>
+            )} */}
+
+            {/* Ai response Loading Animation */}
+            {isFetching && !currentAssistantMessage && (
+              <div className="w-fit h-fit flex item-center space-x-2">
+                <div className="bg-blue-500 text-white p-2 rounded-full flex items-center justify-center">
+                  <FaRobot className="w-5 h-5" />
+                </div>
+                <div className="border border-purple-600 text-white p-2 rounded-full">
+                  <div className="w-full h-4 flex items-center">
+                    <span
+                      className="animate-bounce h-2 w-2 bg-purple-500 rounded-full"
+                      style={{ animationDelay: "0.1s" }}
+                    ></span>
+                    <span
+                      className="animate-bounce h-2 w-2 bg-purple-500 rounded-full  mx-2"
+                      style={{ animationDelay: "0.2s" }}
+                    ></span>
+                    <span
+                      className="animate-bounce h-2 w-2 bg-purple-500 rounded-full "
+                      style={{ animationDelay: "0.3s" }}
+                    ></span>
+                  </div>
+                </div>
+              </div>
+            )}
+          </>
+        )}
+        <div ref={messagesEndRef} />
+      </div>
+
+      {/* Input Area */}
+      <div className=" p-4 border-t border-purple-500/20 bg-gradient-to-r from-purple-900/20 to-blue-900/20 backdrop-blur-xl">
+        <div className="flex gap-3 items-end max-w-4xl mx-auto">
+          <div className="flex-1">
+            <textarea
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              onKeyDown={(e) => {
+                if (
+                  e.key === "Enter" &&
+                  !e.shiftKey &&
+                  !isFetching &&
+                  inputValue.trim()
+                ) {
+                  e.preventDefault();
+                  handleGetAIResponse(inputValue);
+                }
+              }}
+              placeholder="Type your message... (Press Enter to send, Shift+Enter for new line)"
+              className="w-full px-4 py-2 rounded-md bg-blue-800 text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+              disabled={isFetching}
+              rows={1}
+            />
+          </div>
+          <button
+            onClick={() => handleGetAIResponse(inputValue)}
+            disabled={isFetching || !inputValue.trim()}
+            className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed"
+            title="Send message"
           >
             {isFetching ? (
-              <AiOutlineLoading3Quarters className="w-10 h-10 text-white animate-spin" />
+              <AiOutlineLoading3Quarters className="w-5 h-5 animate-spin" />
             ) : (
-              <IoIosSend size={32} className="w-10 h-10 text-white" />
+              <IoIosSend className="w-5 h-5" />
             )}
           </button>
-
-          {isFetching ? (
-            <div className="text-lg md:text-xl text-gray-200 leading-relaxed max-w-3xl mx-auto">
-              <div className="flex items-center justify-center gap-3 mb-4">
-                <AiOutlineLoading3Quarters className="w-6 h-6 text-cyan-400 animate-spin" />
-                <span>AI is thinking...</span>
-              </div>
-              {messages.length > 0 && (
-                <div className="max-w-none text-left prose prose-invert bg-gray-800/30 rounded-lg p-6">
-                  <ReactMarkdown>{messages.map(msg => msg.content).join("\n")}</ReactMarkdown>
-                </div>
-              )}
-            </div>
-          ) : (
-            <div className="text-lg md:text-xl text-gray-200 leading-relaxed max-w-3xl mx-auto">
-              {!messages ? (
-                <p className="text-center">
-                  Welcome to AI Galaxy where artificial intelligence meets human
-                  curiosity in the ultimate debate arena.
-                </p>
-              ) : (
-                <div className="max-w-none text-left prose prose-invert bg-gray-800/30 rounded-lg p-6">
-                  <ReactMarkdown>{messages.map(msg => msg.content).join("\n")}</ReactMarkdown>
-                </div>
-              )}
-            </div>
-          )}
         </div>
       </div>
     </div>
