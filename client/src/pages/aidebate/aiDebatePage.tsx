@@ -29,6 +29,9 @@ export default function AiDebatePage() {
 
   useEffect(() => {
     scrollToBottom();
+
+    // added this line for filling only, remove later
+    setCurrentAssistantMessage("");
   }, [messages, currentAssistantMessage]);
 
   const handleGetAIResponse = (userInput: string) => {
@@ -68,7 +71,7 @@ export default function AiDebatePage() {
         };
         setMessages((prev) => [...prev, assistantMessage]);
 
-        console.log(data);
+        // console.log(data);
       })
       .finally(() => setIsFetching(false));
 
