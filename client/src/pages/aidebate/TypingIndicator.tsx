@@ -1,4 +1,3 @@
-import React from "react";
 import { FaRobot } from "react-icons/fa";
 
 export default function TypingIndicator() {
