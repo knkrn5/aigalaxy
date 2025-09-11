@@ -25,10 +25,16 @@ class aichatservice:
             stream=True,
         )
 
+        full_response = ""
+
         for chunk in completion:
             # print(chunk, end="\n\n")
             if chunk.choices[0].delta.content is not None:
+                full_response += chunk.choices[0].delta.content
                 yield f"data: {chunk.choices[0].delta.content}/n"
+
+        # yield "data: [DONE]/n"
+        print("\n\nFull Response:", full_response)
 
     @staticmethod
     def aichatAuto(question: str, model: str):

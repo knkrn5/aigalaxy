@@ -17,7 +17,9 @@ export default function AiDebatePage() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [isFetching, setIsFetching] = useState<boolean>(false);
   const [inputValue, setInputValue] = useState<string>("");
-  const [selectedModel, setSelectedModel] = useState<string>("qwen/qwq-32b");
+  const [selectedModel, setSelectedModel] = useState<string>(
+    "google/gemma-3-1b-it"
+  );
   const [currentAssistantMessage, setCurrentAssistantMessage] =
     useState<string>("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -28,9 +30,6 @@ export default function AiDebatePage() {
 
   useEffect(() => {
     scrollToBottom();
-
-    // added this line for filling only, remove later
-    setCurrentAssistantMessage("");
   }, [messages, currentAssistantMessage]);
 
   const handleGetAIResponse = (userInput: string) => {
@@ -49,7 +48,7 @@ export default function AiDebatePage() {
     setIsFetching(true);
     // setCurrentAssistantMessage("");
 
-    fetch(`${BACKEND_URL}/aichats/aichat-res-direct`, {
+    /* fetch(`${BACKEND_URL}/aichats/aichat-res-direct`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -72,9 +71,9 @@ export default function AiDebatePage() {
 
         // console.log(data);
       })
-      .finally(() => setIsFetching(false));
+      .finally(() => setIsFetching(false)); */
 
-    /*  fetch(`${BACKEND_URL}/aichats/aichat-res-manu`, {
+    fetch(`${BACKEND_URL}/aichats/aichat-res-manu`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -90,6 +89,7 @@ export default function AiDebatePage() {
             if (done) {
               // Finalize the assistant message
               if (currentAssistantMessage.trim()) {
+                console.log("every", currentAssistantMessage);
                 const assistantMessage: Message = {
                   id: (Date.now() + 1).toString(),
                   role: "assistant",
@@ -98,7 +98,7 @@ export default function AiDebatePage() {
                 };
                 setMessages((prev) => [...prev, assistantMessage]);
               }
-              setCurrentAssistantMessage("");
+              // setCurrentAssistantMessage("");
               setIsFetching(false);
               return;
             }
@@ -106,9 +106,21 @@ export default function AiDebatePage() {
             const chunk = decoder.decode(value);
             const lines = chunk.split("/n");
 
+            // setMessages((prev) => [
+            //   ...prev,
+            //   {
+            //     id: Date.now().toString(),
+            //     role: "assistant",
+            //     content: "",
+            //     timestamp: new Date(),
+            //   },
+            // ]);
+
             for (const line of lines) {
               if (line.startsWith("data: ")) {
                 const message = line.replace(/^data: /, "");
+
+                // messages[messages.length - 1].content += message;
                 setCurrentAssistantMessage((prev) => prev + message);
               }
             }
@@ -122,12 +134,16 @@ export default function AiDebatePage() {
         console.error("Error fetching AI response:", error);
         setIsFetching(false);
         setCurrentAssistantMessage("");
-      }); */
+      })
+      .finally(() => {
+        setCurrentAssistantMessage("");
+      });
   };
 
   useEffect(() => {
-    console.log(messages);
-  }, [messages]);
+    // console.log(messages);
+    console.log(currentAssistantMessage);
+  }, [currentAssistantMessage, messages]);
 
   return (
     <div className=" flex flex-col h-full bg-gradient-to-r from-slate-900 via-slate-800 to-gray-900">
@@ -220,27 +236,16 @@ export default function AiDebatePage() {
             ))}
 
             {/* Current streaming message */}
-            {/* {isFetching && currentAssistantMessage && (
-              <div className="message assistant streaming">
-                <div className="message-avatar">
+            {isFetching && currentAssistantMessage && (
+              <div className="space-x-2">
+                <div className="w-10 h-10 rounded-full flex items-center justify-center bg-gradient-to-br from-purple-500 to-pink-600">
                   <FaRobot className="w-5 h-5" />
                 </div>
-                <div className="message-content">
-                  <div className="message-header">
-                    <span className="message-sender">AI Assistant</span>
-                    <span className="message-time">
-                      <AiOutlineLoading3Quarters className="w-4 h-4 animate-spin" />
-                    </span>
-                  </div>
-                  <div className="message-body">
-                    <div className="prose prose-invert max-w-none">
-                      <ReactMarkdown>{currentAssistantMessage}</ReactMarkdown>
-                    </div>
-                    <span className="typing-cursor">|</span>
-                  </div>
+                <div className="prose prose-invert p-2 rounded-lg bg-gradient-to-br from-gray-700 to-gray-800 text-gray-100 max-w-[80%]">
+                  <ReactMarkdown>{currentAssistantMessage}</ReactMarkdown>
                 </div>
               </div>
-            )} */}
+            )}
 
             {/* Ai response Loading Animation */}
             {isFetching && !currentAssistantMessage && <TypingIndicator />}
