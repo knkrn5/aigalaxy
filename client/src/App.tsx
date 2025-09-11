@@ -1,7 +1,7 @@
 import { Routes, Route } from "react-router";
 import React, { useState, useEffect, lazy, Suspense } from "react";
 import HomeLayout from "./pages/home/homeLayout";
-import AiDebatePage from "./pages/aidebate/aiDebatePage";
+import AiDebatePage from "./pages/aidebate/AiDebatePage";
 const AboutUs = lazy(() => import("./pages/aboutUs/aboutus"));
 import axios from "axios";
 import Loading from "./components/ui/loading";

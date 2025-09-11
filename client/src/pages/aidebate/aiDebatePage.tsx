@@ -1,9 +1,8 @@
 import { useEffect, useState, useRef } from "react";
-import { IoIosSend } from "react-icons/io";
-import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import { FaUser, FaRobot } from "react-icons/fa";
 import ReactMarkdown from "react-markdown";
-// import "./aiDebatePage.css";
+import TypingIndicator from "./TypingIndicator";
+import ChatInput from "./ChatInput";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
@@ -75,7 +74,7 @@ export default function AiDebatePage() {
       })
       .finally(() => setIsFetching(false));
 
-    /*     fetch(`${BACKEND_URL}/aichats/aichat-res-manu`, {
+    /*  fetch(`${BACKEND_URL}/aichats/aichat-res-manu`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -244,29 +243,7 @@ export default function AiDebatePage() {
             )} */}
 
             {/* Ai response Loading Animation */}
-            {isFetching && !currentAssistantMessage && (
-              <div className="w-fit h-fit flex item-center space-x-2">
-                <div className="bg-gradient-to-br from-purple-500 to-pink-600  p-2 rounded-full flex items-center justify-center">
-                  <FaRobot className="w-5 h-5 text-white" />
-                </div>
-                <div className="border border-purple-600 text-white p-2 rounded-full">
-                  <div className="w-full h-4 flex items-center">
-                    <span
-                      className="animate-bounce h-2 w-2 bg-purple-500 rounded-full"
-                      style={{ animationDelay: "0.1s" }}
-                    ></span>
-                    <span
-                      className="animate-bounce h-2 w-2 bg-purple-500 rounded-full  mx-2"
-                      style={{ animationDelay: "0.2s" }}
-                    ></span>
-                    <span
-                      className="animate-bounce h-2 w-2 bg-purple-500 rounded-full "
-                      style={{ animationDelay: "0.3s" }}
-                    ></span>
-                  </div>
-                </div>
-              </div>
-            )}
+            {isFetching && !currentAssistantMessage && <TypingIndicator />}
           </>
         )}
         <div ref={messagesEndRef} />
@@ -274,41 +251,12 @@ export default function AiDebatePage() {
 
       {/* Input Area */}
       <div className=" p-4 border-t border-purple-500/20 bg-gradient-to-r from-purple-900/20 to-blue-900/20 backdrop-blur-xl">
-        <div className="flex gap-3 items-end max-w-4xl mx-auto">
-          <div className="flex-1">
-            <textarea
-              value={inputValue}
-              onChange={(e) => setInputValue(e.target.value)}
-              onKeyDown={(e) => {
-                if (
-                  e.key === "Enter" &&
-                  !e.shiftKey &&
-                  !isFetching &&
-                  inputValue.trim()
-                ) {
-                  e.preventDefault();
-                  handleGetAIResponse(inputValue);
-                }
-              }}
-              placeholder="Type your message... (Press Enter to send, Shift+Enter for new line)"
-              className="w-full px-4 py-2 rounded-md bg-blue-800 text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
-              disabled={isFetching}
-              rows={1}
-            />
-          </div>
-          <button
-            onClick={() => handleGetAIResponse(inputValue)}
-            disabled={isFetching || !inputValue.trim()}
-            className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed"
-            title="Send message"
-          >
-            {isFetching ? (
-              <AiOutlineLoading3Quarters className="w-5 h-5 animate-spin" />
-            ) : (
-              <IoIosSend className="w-5 h-5" />
-            )}
-          </button>
-        </div>
+        <ChatInput
+          inputValue={inputValue}
+          setInputValue={setInputValue}
+          isFetching={isFetching}
+          handleGetAIResponse={handleGetAIResponse}
+        />
       </div>
     </div>
   );
