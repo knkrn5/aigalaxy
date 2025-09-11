@@ -84,16 +84,18 @@ export default function AiDebatePage() {
         const reader = response.body?.getReader();
         const decoder = new TextDecoder("utf-8");
 
+        let fullResponse = "";
+
         function readStream() {
           reader?.read().then(({ value, done }) => {
             if (done) {
               // Finalize the assistant message
-              if (currentAssistantMessage.trim()) {
-                console.log("every", currentAssistantMessage);
+              if (fullResponse.trim()) {
+                console.log("checking if this is getting executed");
                 const assistantMessage: Message = {
                   id: (Date.now() + 1).toString(),
                   role: "assistant",
-                  content: currentAssistantMessage.trim(),
+                  content: fullResponse.trim(),
                   timestamp: new Date(),
                 };
                 setMessages((prev) => [...prev, assistantMessage]);
@@ -119,6 +121,7 @@ export default function AiDebatePage() {
             for (const line of lines) {
               if (line.startsWith("data: ")) {
                 const message = line.replace(/^data: /, "");
+                fullResponse += message;
 
                 // messages[messages.length - 1].content += message;
                 setCurrentAssistantMessage((prev) => prev + message);
@@ -140,10 +143,10 @@ export default function AiDebatePage() {
       });
   };
 
-  useEffect(() => {
-    // console.log(messages);
-    console.log(currentAssistantMessage);
-  }, [currentAssistantMessage, messages]);
+  // useEffect(() => {
+  //   console.log(messages);
+  //   console.log(currentAssistantMessage);
+  // }, [currentAssistantMessage, messages]);
 
   return (
     <div className=" flex flex-col h-full bg-gradient-to-r from-slate-900 via-slate-800 to-gray-900">
