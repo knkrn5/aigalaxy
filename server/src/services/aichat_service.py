@@ -10,13 +10,18 @@ client = OpenAI(
 
 class aichatservice:
     @staticmethod
-    def aichatManu(question: str, model: str):
+    def aichatManu(question: str, model: str, chat_history: list[dict[str, str]]):
         if not question:
             raise ValueError("Question cannot be empty")
 
+        messages = [
+            *[{"role": msg["role"], "content": msg["content"]} for msg in chat_history],
+            {"role": "user", "content": question},
+        ]
+
         completion = client.chat.completions.create(
             model=model,
-            messages=[{"role": "user", "content": question}],
+            messages=messages,
             temperature=0.6,
             top_p=0.95,
             max_tokens=4096,
@@ -25,16 +30,10 @@ class aichatservice:
             stream=True,
         )
 
-        full_response = ""
-
         for chunk in completion:
             # print(chunk, end="\n\n")
             if chunk.choices[0].delta.content is not None:
-                full_response += chunk.choices[0].delta.content
                 yield f"data: {chunk.choices[0].delta.content}/n"
-
-        # yield "data: [DONE]/n"
-        print("\n\nFull Response:", full_response)
 
     @staticmethod
     def aichatAuto(question: str, model: str):

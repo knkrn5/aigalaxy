@@ -11,8 +11,9 @@ router = APIRouter()
 def aichat(
     question: str = Body(embed=True, min_length=1),
     model: str = Body(embed=True, min_length=1),
+    chat_history: list[dict[str, str]] = Body(embed=True, default=[]),
 ):
-    res = aichatservice.aichatManu(question, model)
+    res = aichatservice.aichatManu(question, model, chat_history)
 
     return StreamingResponse(res, media_type="text/event-stream")
 

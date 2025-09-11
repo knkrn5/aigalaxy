@@ -48,37 +48,16 @@ export default function AiDebatePage() {
     setIsFetching(true);
     // setCurrentAssistantMessage("");
 
-    /* fetch(`${BACKEND_URL}/aichats/aichat-res-direct`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        question: inputValue,
-        model: selectedModel,
-        history: messages,
-      }),
-    })
-      .then((response) => response.text())
-      .then((data) => {
-        const assistantMessage: Message = {
-          id: (Date.now() + 1).toString(),
-          role: "assistant",
-          content: data.trim(),
-          timestamp: new Date(),
-        };
-        setMessages((prev) => [...prev, assistantMessage]);
-
-        // console.log(data);
-      })
-      .finally(() => setIsFetching(false)); */
-
     fetch(`${BACKEND_URL}/aichats/aichat-res-manu`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ question: userInput, model: selectedModel }),
+      body: JSON.stringify({
+        question: userInput,
+        model: selectedModel,
+        chat_history: messages,
+      }),
     })
       .then((response) => {
         const reader = response.body?.getReader();
@@ -108,23 +87,12 @@ export default function AiDebatePage() {
             const chunk = decoder.decode(value);
             const lines = chunk.split("/n");
 
-            // setMessages((prev) => [
-            //   ...prev,
-            //   {
-            //     id: Date.now().toString(),
-            //     role: "assistant",
-            //     content: "",
-            //     timestamp: new Date(),
-            //   },
-            // ]);
-
             for (const line of lines) {
               if (line.startsWith("data: ")) {
                 const message = line.replace(/^data: /, "");
                 fullResponse += message;
 
-                // messages[messages.length - 1].content += message;
-                setCurrentAssistantMessage((prev) => prev + message);
+                setCurrentAssistantMessage(fullResponse);
               }
             }
 
@@ -240,11 +208,11 @@ export default function AiDebatePage() {
 
             {/* Current streaming message */}
             {isFetching && currentAssistantMessage && (
-              <div className="space-x-2">
+              <div className="flex space-x-2">
                 <div className="w-10 h-10 rounded-full flex items-center justify-center bg-gradient-to-br from-purple-500 to-pink-600">
                   <FaRobot className="w-5 h-5" />
                 </div>
-                <div className="prose prose-invert p-2 rounded-lg bg-gradient-to-br from-gray-700 to-gray-800 text-gray-100 max-w-[80%]">
+                <div className="prose prose-invert text-sm leading-relaxed p-2 rounded-lg bg-gradient-to-br from-gray-700 to-gray-800 text-gray-100 max-w-[80%]">
                   <ReactMarkdown>{currentAssistantMessage}</ReactMarkdown>
                 </div>
               </div>
