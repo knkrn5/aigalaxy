@@ -5,7 +5,9 @@ import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
 
 import type { Message } from "./AiDebatePage";
 
-export default function MessageBubble({ messages }: { messages: Message[] }) {
+export default function MessageBubble({
+  messages,
+}: Readonly<{ messages: Message[] }>) {
   return (
     <>
       {messages.map((message) => (

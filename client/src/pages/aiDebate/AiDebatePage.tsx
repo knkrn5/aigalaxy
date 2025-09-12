@@ -111,11 +111,6 @@ export default function AiDebatePage() {
       });
   };
 
-  // useEffect(() => {
-  //   console.log(messages);
-  //   console.log(currentAssistantMessage);
-  // }, [currentAssistantMessage, messages]);
-
   return (
     <div className=" flex flex-col h-full bg-gradient-to-r from-slate-900 via-slate-800 to-gray-900">
       {/* Model Selection */}

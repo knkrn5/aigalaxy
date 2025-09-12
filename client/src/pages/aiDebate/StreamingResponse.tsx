@@ -5,9 +5,9 @@ import { FaRobot } from "react-icons/fa";
 
 export default function StreamingResponse({
   currentAssistantMessage,
-}: {
+}: Readonly<{
   currentAssistantMessage: string;
-}) {
+}>) {
   return (
     <div className="flex space-x-2">
       <div className="w-10 h-10 rounded-full flex items-center justify-center bg-gradient-to-br from-purple-500 to-pink-600">
