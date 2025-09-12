@@ -1,10 +1,7 @@
 import { FaRobot, FaUser } from "react-icons/fa";
 import ReactMarkdown from "react-markdown";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import {
-  oneLight,
-  oneDark,
-} from "react-syntax-highlighter/dist/esm/styles/prism";
+import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
 
 import type { Message } from "./AiDebatePage";
 
@@ -51,7 +48,7 @@ export default function MessageBubble({ messages }: { messages: Message[] }) {
                   {message.content}
                 </p>
               ) : (
-                <div className="prose prose-invert prose-sm max-w-none">
+                <div className="prose prose-invert prose-md prose-pre:p-0 max-w-none">
                   <ReactMarkdown
                     components={{
                       code(props: any) {
@@ -62,7 +59,7 @@ export default function MessageBubble({ messages }: { messages: Message[] }) {
                             style={oneDark}
                             language={match[1]}
                             PreTag="div"
-                            className="rounded-lg"
+                            className="rounded-lg p-10"
                             {...rest}
                           >
                             {String(children).replace(/\n$/, "")}
