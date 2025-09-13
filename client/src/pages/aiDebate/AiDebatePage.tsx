@@ -112,7 +112,7 @@ export default function AiDebatePage() {
   };
 
   return (
-    <div className=" flex flex-col h-full bg-gradient-to-r from-slate-900 via-slate-800 to-gray-900">
+    <div className=" flex flex-col w-200 h-full bg-gradient-to-r from-slate-900 via-slate-800 to-gray-900">
       {/* Model Selection */}
       <div className="flex gap-2">
         {[
