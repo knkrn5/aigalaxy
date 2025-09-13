@@ -11,7 +11,7 @@ export default function Header({
   isSmallScreen: boolean;
 }>) {
   return (
-    <header className="relative bg-slate-900 backdrop-blur-xl border-b border-purple-500/20">
+    <header className="relative bg-neutral-50 dark:bg-black backdrop-blur-xl border-b border-purple-500/20">
       <div className="p-2">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -37,12 +37,17 @@ export default function Header({
           {/* Header actions */}
           <div className="flex items-center gap-4">
             <ThemeToggle />
-            <div
+            <button
+              type="button"
               className="w-8 h-8 bg-gradient-to-br from-purple-500 to-blue-500 rounded-full flex items-center justify-center text-white font-medium text-sm cursor-pointer hover:scale-105 transition-transform"
-              title="User profile"
+              title="Login to your account"
+              onClick={() => {
+                // Handle login action
+                alert("coming soon");
+              }}
             >
-              U
-            </div>
+              Login
+            </button>
           </div>
         </div>
       </div>
