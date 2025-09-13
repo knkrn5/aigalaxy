@@ -68,7 +68,7 @@ export default function StreamingResponse({
       <div className="w-10 h-10 rounded-full flex items-center justify-center bg-gradient-to-br from-purple-500 to-pink-600">
         <FaRobot className="w-5 h-5" />
       </div>
-      <div className="prose prose-invert prose-pre:p-0 text-sm leading-relaxed p-2 rounded-lg bg-gradient-to-br from-gray-700 to-gray-800 text-gray-100 max-w-[80%]">
+      <div className="prose prose-invert prose-md prose-pre:p-0 text-sm leading-relaxed p-2 rounded-lg bg-gradient-to-br from-gray-700 to-gray-800 text-gray-100 max-w-[80%]">
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           components={CustomComponents}

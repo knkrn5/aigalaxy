@@ -1,16 +1,7 @@
 import { FaRobot, FaUser } from "react-icons/fa";
 import ReactMarkdown from "react-markdown";
-import type {
-  Components,
-  ExtraProps,
-  Options,
-  UrlTransform,
-  MarkdownAsync,
-  MarkdownHooks,
-  defaultUrlTransform,
-} from "react-markdown";
+import type { Components } from "react-markdown";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
-import type { SyntaxHighlighterProps } from "react-syntax-highlighter";
 import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
 import remarkGfm from "remark-gfm";
 
