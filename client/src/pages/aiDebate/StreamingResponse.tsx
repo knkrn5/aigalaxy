@@ -2,6 +2,7 @@ import ReactMarkdown from "react-markdown";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
 import { FaRobot } from "react-icons/fa";
+import remarkGfm from "remark-gfm";
 
 export default function StreamingResponse({
   currentAssistantMessage,
@@ -13,8 +14,9 @@ export default function StreamingResponse({
       <div className="w-10 h-10 rounded-full flex items-center justify-center bg-gradient-to-br from-purple-500 to-pink-600">
         <FaRobot className="w-5 h-5" />
       </div>
-      <div className="prose prose-invert text-sm leading-relaxed p-2 rounded-lg bg-gradient-to-br from-gray-700 to-gray-800 text-gray-100 max-w-[80%]">
+      <div className="prose prose-invert prose-pre:p-0 text-sm leading-relaxed p-2 rounded-lg bg-gradient-to-br from-gray-700 to-gray-800 text-gray-100 max-w-[80%]">
         <ReactMarkdown
+          remarkPlugins={[remarkGfm]}
           components={{
             code(props: any) {
               const { inline, className, children, ...rest } = props;
@@ -30,9 +32,6 @@ export default function StreamingResponse({
                   {String(children).replace(/\n$/, "")}
                 </SyntaxHighlighter>
               ) : (
-                // <pre className="bg-gray-900 text-gray-100 p-2 rounded-lg overflow-x-auto">
-                //   <code>{String(children).replace(/\n$/, "")}</code>
-                // </pre>
                 <code
                   className="bg-gray-100 px-1 py-0.5 rounded text-sm dark:bg-gray-700 dark:text-gray-200"
                   {...rest}

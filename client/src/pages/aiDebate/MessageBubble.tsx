@@ -2,6 +2,8 @@ import { FaRobot, FaUser } from "react-icons/fa";
 import ReactMarkdown from "react-markdown";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
+import remarkGfm from "remark-gfm";
+
 
 import type { Message } from "./AiDebatePage";
 
@@ -52,6 +54,7 @@ export default function MessageBubble({
               ) : (
                 <div className="prose prose-invert prose-md prose-pre:p-0 max-w-none">
                   <ReactMarkdown
+                    remarkPlugins={[remarkGfm]}
                     components={{
                       code(props: any) {
                         const { inline, className, children, ...rest } = props;
