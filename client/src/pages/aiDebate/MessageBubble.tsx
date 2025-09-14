@@ -30,7 +30,7 @@ const CustomComponents: Components = {
       </SyntaxHighlighter>
     ) : (
       <code
-        className="bg-gray-100 px-1 py-0.5 rounded text-sm dark:bg-gray-700 dark:text-gray-200"
+        className="bg-gray-700 px-1 py-0.5 rounded text-sm dark:bg-gray-700 dark:text-gray-200"
         {...rest}
       >
         {children}
@@ -112,7 +112,7 @@ export default function MessageBubble({
                   {message.content}
                 </p>
               ) : (
-                <div className="prose prose-invert prose-md prose-pre:p-0 max-w-none">
+                <div className="prose prose-invert prose-md prose-pre:p-0">
                   <ReactMarkdown
                     remarkPlugins={[remarkGfm]}
                     components={CustomComponents}

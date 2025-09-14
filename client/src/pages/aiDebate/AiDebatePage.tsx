@@ -112,30 +112,7 @@ export default function AiDebatePage() {
   };
 
   return (
-    <div className=" flex flex-col w-200 h-full mx-auto  bg-gradient-to-r from-slate-900 via-slate-800 to-gray-900">
-      {/* Model Selection */}
-      <div className="flex gap-2">
-        {[
-          "qwen/qwq-32b",
-          "nvidia/llama-3.1-nemotron-70b-instruct",
-          "google/gemma-3-1b-it",
-          "openai/gpt-oss-20b",
-          "sarvamai/sarvam-m",
-        ].map((model) => (
-          <button
-            title={`Select Model ${model}`}
-            key={model}
-            onClick={() => setSelectedModel(model)}
-            className={`flex flex-col items-center justify-center bg-gradient-to-b from-blue-800 to-purple-900 rounded-lg p-2 cursor-pointer ${
-              selectedModel === model &&
-              "bg-gradient-to-b from-orange-800 to-yellow-500"
-            }`}
-          >
-            <span className={`model-label`}>{model}</span>
-          </button>
-        ))}
-      </div>
-
+    <div className="relative flex flex-col w-200 max-sm:w-fit h-calc[screen-72px] mx-auto  to-gray-900">
       {/* Chat Messages Area */}
       <div className="overflow-y-auto p-4 space-y-4">
         {messages.length === 0 ? (
@@ -170,14 +147,14 @@ export default function AiDebatePage() {
       </div>
 
       {/* Input Area */}
-      <div className=" p-4 border-t border-purple-500/20 bg-gradient-to-r from-purple-900/20 to-blue-900/20 backdrop-blur-xl">
-        <ChatInput
-          inputValue={inputValue}
-          setInputValue={setInputValue}
-          isFetching={isFetching}
-          handleGetAIResponse={handleGetAIResponse}
-        />
-      </div>
+      {/* <div className="absolute bottom-0 p-4 border-t border-purple-500/20 bg-gradient-to-r from-purple-900/20 to-blue-900/20 backdrop-blur-xl"> */}
+      <ChatInput
+        inputValue={inputValue}
+        setInputValue={setInputValue}
+        isFetching={isFetching}
+        handleGetAIResponse={handleGetAIResponse}
+      />
     </div>
+    // </div>
   );
 }

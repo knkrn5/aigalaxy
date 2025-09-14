@@ -15,8 +15,8 @@ export default function ChatInput({
   handleGetAIResponse,
 }: Readonly<ChatInputProps>) {
   return (
-    <div className="flex gap-3 items-end max-w-4xl mx-auto">
-      <div className="flex-1">
+    <div className="flex sticky gap-2 p-2 w-full rounded-2xl bottom-0 bg-primary">
+      {/* <div className="flex-1"> */}
         <textarea
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
@@ -32,11 +32,11 @@ export default function ChatInput({
             }
           }}
           placeholder="Type your message... (Press Enter to send, Shift+Enter for new line)"
-          className="w-full px-4 py-2 rounded-md bg-blue-800 text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+          className="w-full px-4 py-2 rounded-md text-white placeholder:text-gray-400 focus:outline-none resize-none"
           disabled={isFetching}
           rows={1}
         />
-      </div>
+      {/* </div> */}
       <button
         onClick={() => handleGetAIResponse(inputValue)}
         disabled={isFetching || !inputValue.trim()}
