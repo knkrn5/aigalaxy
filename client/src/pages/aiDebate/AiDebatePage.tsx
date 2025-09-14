@@ -112,20 +112,15 @@ export default function AiDebatePage() {
   };
 
   return (
-    <div className="relative flex flex-col w-200 max-sm:w-fit h-calc[screen-72px] mx-auto  to-gray-900">
+    <div className="relative flex flex-col item-center justify-center w-200 max-sm:w-fit h-calc[screen-72px] mx-auto  to-gray-900">
       {/* Chat Messages Area */}
       <div className="overflow-y-auto p-4 space-y-4">
         {messages.length === 0 ? (
-          <div className="welcome-message text-center py-12">
-            <div className="text-6xl mb-4">🌌</div>
-            <h2 className="text-2xl font-bold text-white mb-4">
+          <div className=" text-center">
+            <div className="text-6xl ">🌌</div>
+            <h2 className="text-2xl text-center font-bold text-white">
               Welcome to AI Galaxy Chat
             </h2>
-            <p className="text-gray-400 max-w-md mx-auto">
-              Start a conversation with advanced AI models. Ask questions,
-              explore ideas, or engage in thoughtful discussions across the
-              cosmos of artificial intelligence.
-            </p>
           </div>
         ) : (
           <>
