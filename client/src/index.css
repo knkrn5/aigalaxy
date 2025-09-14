@@ -4,5 +4,44 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --breakpoint-sm: 30rem;
+  --breakpoint-xs: 30rem;
+
+  --color-bg: var(--color-red-500);
+  --color-text: #111827;
+  --color-primary: #3b82f6; /* Tailwind's blue-500 */
+  --color-accent: #10b981; /* Tailwind's emerald-500 */
+}
+
+/* :root {
+  --color-bg: var(--color-red-500);
+  --color-text: #111827;
+  --color-primary: #3b82f6;
+  --color-accent: #10b981; 
+} */
+
+.dark {
+  --color-bg: var(--color-blue-500);
+  --color-text: #f1f5f9; /* light text */
+  --color-primary: #60a5fa; /* lighter blue */
+  --color-accent: #34d399; /* lighter emerald */
+}
+
+/* Optional utility classes */
+.bg-theme {
+  background-color: var(--color-bg);
+}
+.text-theme {
+  color: var(--color-text);
+}
+.text-primary {
+  color: var(--color-primary);
+}
+.bg-primary {
+  background-color: var(--color-primary);
+}
+.text-accent {
+  color: var(--color-accent);
+}
+.bg-accent {
+  background-color: var(--color-accent);
 }

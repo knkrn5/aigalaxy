@@ -11,7 +11,7 @@ export default function Header({
   isSmallScreen: boolean;
 }>) {
   return (
-    <header className="relative bg-neutral-50 dark:bg-black backdrop-blur-xl border-b border-purple-500/20">
+    <header className="relative bg-primary backdrop-blur-xl border-b border-purple-500/20">
       <div className="p-2">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
