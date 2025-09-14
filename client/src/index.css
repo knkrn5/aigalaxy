@@ -3,13 +3,34 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --breakpoint-xs: 30rem;
+::-webkit-scrollbar {
+  /* display: none; */
+}
 
-  --color-bg: var(--color-red-500);
-  --color-text: #111827;
-  --color-primary: #3b82f6; /* Tailwind's blue-500 */
-  --color-accent: #10b981; /* Tailwind's emerald-500 */
+@utility tab-* {
+  tab-size: --value(--tab-size- *);
+}
+
+@layer components {
+  .my-element1 {
+    background-color: var(--color-white);
+    border-radius: var(--radius-lg);
+    padding: --spacing(6);
+    box-shadow: var(--shadow-xl);
+
+    @variant dark {
+      background: black;
+    }
+  }
+}
+
+.my-element {
+  background: white;
+  @variant dark {
+    @variant hover {
+      background: black;
+    }
+  }
 }
 
 /* :root {
@@ -19,6 +40,15 @@
   --color-accent: #10b981; 
 } */
 
+@theme {
+  --breakpoint-xs: 30rem;
+
+  --color-bg: var(--color-red-500);
+  --color-text: #111827;
+  --color-primary: #3b82f6; /* Tailwind's blue-500 */
+  --color-accent: #10b981; /* Tailwind's emerald-500 */
+}
+
 .dark {
   --color-bg: var(--color-blue-500);
   --color-text: #f1f5f9; /* light text */
@@ -27,9 +57,10 @@
 }
 
 /* Optional utility classes */
-.bg-theme {
+@utility bg-theme {
   background-color: var(--color-bg);
 }
+
 .text-theme {
   color: var(--color-text);
 }
