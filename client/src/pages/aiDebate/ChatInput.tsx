@@ -15,32 +15,33 @@ export default function ChatInput({
   handleGetAIResponse,
 }: Readonly<ChatInputProps>) {
   return (
-    <div className="flex sticky gap-2 p-2 w-full rounded-2xl bottom-0 bg-primary">
+    <div className="flex sticky gap-2 p-2 w-full rounded-full bottom-0 bg-primary">
       {/* <div className="flex-1"> */}
-        <textarea
-          value={inputValue}
-          onChange={(e) => setInputValue(e.target.value)}
-          onKeyDown={(e) => {
-            if (
-              e.key === "Enter" &&
-              !e.shiftKey &&
-              !isFetching &&
-              inputValue.trim()
-            ) {
-              e.preventDefault();
-              handleGetAIResponse(inputValue);
-            }
-          }}
-          placeholder="Type your message... (Press Enter to send, Shift+Enter for new line)"
-          className="w-full px-4 py-2 rounded-md text-white placeholder:text-gray-400 focus:outline-none resize-none"
-          disabled={isFetching}
-          rows={1}
-        />
+      <textarea
+        value={inputValue}
+        onChange={(e) => setInputValue(e.target.value)}
+        onKeyDown={(e) => {
+          if (
+            e.key === "Enter" &&
+            !e.shiftKey &&
+            !isFetching &&
+            inputValue.trim()
+          ) {
+            e.preventDefault();
+            handleGetAIResponse(inputValue);
+          }
+        }}
+        placeholder="Type your message... (Press Enter to send, Shift+Enter for new line)"
+        className="w-full px-4 py-2 rounded-md text-white placeholder:text-gray-400 focus:outline-none resize-none"
+        disabled={isFetching}
+        rows={1}
+      />
       {/* </div> */}
       <button
+        type="button"
         onClick={() => handleGetAIResponse(inputValue)}
         disabled={isFetching || !inputValue.trim()}
-        className="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="bg-blue-500 text-white p-2 rounded-full hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed"
         title="Send message"
       >
         {isFetching ? (

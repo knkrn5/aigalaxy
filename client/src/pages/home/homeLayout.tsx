@@ -30,7 +30,7 @@ export default function HomeLayout() {
     >
       {/* sidebar */}
       <aside
-        className={`aside bg-gray-500 text-black h-screen overflow-y-auto ${
+        className={`aside bg-gray-500 text-black overflow-y-auto ${
           isSmallScreen &&
           `fixed h-full top-0  max-md:w-70  z-10 transform ${
             IsSidebarOpen ? "translate-x-0 " : "-translate-x-full "

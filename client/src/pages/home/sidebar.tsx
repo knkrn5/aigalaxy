@@ -1,5 +1,6 @@
 import { FiSidebar } from "react-icons/fi";
 import { NavLink } from "react-router";
+import { FaRegUser } from "react-icons/fa";
 
 export default function Sidebar({
   IsSidebarOpen,
@@ -59,6 +60,7 @@ export default function Sidebar({
         )}
         {/* menu bar */}
         <button
+          type="button"
           title={IsSidebarOpen ? "Close sidebar" : "Open sidebar"}
           className={`p-1 rounded-lg bg-gray-500 text-white hover:bg-gray-700 duration-300 cursor-pointer ${
             IsSidebarOpen && "scale-x-[-1]"
@@ -95,6 +97,14 @@ export default function Sidebar({
           </NavLink>
         ))}
       </nav>
+
+      {/* sidebar footer */}
+      <div className="flex text-gray-400 items-center justify-center p-2 border-t border-gray-400/20">
+        <FaRegUser className="inline-block mr-1" />
+        {IsSidebarOpen && (
+          <p className="text-sm">{new Date().getFullYear()} User</p>
+        )}
+      </div>
     </div>
   );
 }
