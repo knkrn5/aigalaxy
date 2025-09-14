@@ -17,9 +17,9 @@ export default function AiDebatePage() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [isFetching, setIsFetching] = useState<boolean>(false);
   const [inputValue, setInputValue] = useState<string>("");
-  const [selectedModel, setSelectedModel] = useState<string>(
-    "google/gemma-3-1b-it"
-  );
+  // const [selectedModel, setSelectedModel] = useState<string>(
+  //   "google/gemma-3-1b-it"
+  // );
   const [currentAssistantMessage, setCurrentAssistantMessage] =
     useState<string>("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -55,7 +55,7 @@ export default function AiDebatePage() {
       },
       body: JSON.stringify({
         question: userInput,
-        model: selectedModel,
+        model: "google/gemma-3-1b-it",
         chat_history: messages,
       }),
     })
