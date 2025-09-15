@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Outlet } from "react-router";
-import "./homeLayout.css";
+// import "./homeLayout.css";
 import Header from "../../components/header/header";
 import Sidebar from "./sidebar";
 
@@ -30,11 +30,11 @@ export default function HomeLayout() {
     >
       {/* sidebar */}
       <aside
-        className={`aside bg-gray-500 text-black overflow-y-auto ${
+        className={` bg-gray-500 text-black ${
           isSmallScreen &&
           `fixed h-full top-0  max-md:w-70  z-10 transform ${
             IsSidebarOpen ? "translate-x-0 " : "-translate-x-full "
-          } duration-500 `
+          } `
         }  `}
       >
         <Sidebar
@@ -44,7 +44,7 @@ export default function HomeLayout() {
       </aside>
 
       {/* Main content area with header, content */}
-      <div className="grid grid-rows-[auto_1fr_auto] h-full  ">
+      <div className="grid grid-rows-[auto_1fr_auto] ">
         <div className=" bg-blue-500 text-white">
           <Header
             toggleSidebar={toggleSidebar}
@@ -53,7 +53,7 @@ export default function HomeLayout() {
           />
         </div>
         {/* Main Content */}
-        <div className=" h-[calc(100vh-50px)] overflow-y-auto">
+        <div className=" h-[calc(100vh-57px)] overflow-y-auto">
           <Outlet />
         </div>
       </div>

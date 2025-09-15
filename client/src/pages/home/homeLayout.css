@@ -1,12 +1,5 @@
 /* Home Layout Styles */
 
-/* Background gradient animation */
-.nebula-bg {
-  background: linear-gradient(-45deg, #0a0a0a, #1a1a2e, #16213e, #1a1a2e);
-  background-size: 400% 400%;
-  animation: nebula 15s ease infinite;
-}
-
 
 @keyframes nebula {
   0%, 100% {
@@ -48,34 +41,6 @@
   }
 }
 
-/* Sidebar transitions */
-.home-layout aside {
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-
-/* Main content animation */
-main {
-  animation: fade-in 0.8s ease-out 0.2s backwards;
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Glassmorphism effects */
-.home-layout aside,
-.home-layout header {
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-}
 
 /* Hover effects for interactive elements */
 .nav-item:hover {
@@ -95,24 +60,6 @@ button:hover {
   transition: all 0.3s ease;
 }
 
-/* Scrollbar styling */
-.home-layout aside::-webkit-scrollbar {
-  width: 6px;
-}
-
-.home-layout aside::-webkit-scrollbar-track {
-  background: rgba(30, 30, 30, 0.3);
-  border-radius: 3px;
-}
-
-.home-layout aside::-webkit-scrollbar-thumb {
-  background: rgba(168, 85, 247, 0.5);
-  border-radius: 3px;
-}
-
-.home-layout aside::-webkit-scrollbar-thumb:hover {
-  background: rgba(168, 85, 247, 0.7);
-}
 
 /* Focus states for accessibility */
 button:focus,

@@ -45,15 +45,15 @@
 
   --color-bg: var(--color-neutral-50);
   --color-text: #111827;
-  --color-primary: #3b82f6; /* Tailwind's blue-500 */
+  --color-primary: var(--color-white);
   --color-accent: #10b981; /* Tailwind's emerald-500 */
 }
 
 .dark {
   --color-bg: var(--color-neutral-800);
-  --color-text: #f1f5f9; /* light text */
-  --color-primary: #60a5fa; /* lighter blue */
-  --color-accent: #34d399; /* lighter emerald */
+  --color-text: #f1f5f9;
+  --color-primary: var(--color-black);
+  --color-accent: #34d399;
 }
 
 /* Optional utility classes */

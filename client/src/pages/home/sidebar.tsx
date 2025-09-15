@@ -43,7 +43,7 @@ export default function Sidebar({
   ];
 
   return (
-    <div className="flex flex-col h-full nebula-bg text-white">
+    <div className="flex flex-col h-full bg-primary text-white">
       {/* sidebar header */}
       <div className="flex items-center justify-between p-2 border-b border-gray-400/20 relative">
         {IsSidebarOpen && (
@@ -62,9 +62,9 @@ export default function Sidebar({
         <button
           type="button"
           title={IsSidebarOpen ? "Close sidebar" : "Open sidebar"}
-          className={`p-1 rounded-lg bg-gray-500 text-white hover:bg-gray-700 duration-300 cursor-pointer ${
+          className={`p-1 rounded-lg bg-gray-500 text-white hover:bg-gray-700 cursor-pointer ${
             IsSidebarOpen && "scale-x-[-1]"
-          } duration-300`}
+          }`}
           onClick={() => setIsSidebarOpen(!IsSidebarOpen)}
         >
           <FiSidebar size={28} />
@@ -78,7 +78,7 @@ export default function Sidebar({
             key={item.path}
             to={item.path}
             className={({ isActive }) =>
-              `nav-item flex items-center gap-4 px-1 py-2 rounded-xl transition-all duration-300 group ${
+              `flex items-center gap-4 px-1 py-2 rounded-xl hover:bg-theme transition-all overflow-hidden duration-300 group ${
                 isActive
                   ? "bg-gradient-to-r from-purple-600/30 to-blue-600/30 border border-purple-500/50 text-white"
                   : "text-gray-300 hover:bg-purple-600/10 hover:text-white"
@@ -87,13 +87,10 @@ export default function Sidebar({
             style={{ animationDelay: `${index * 0.1}s` }}
             onClick={() => setIsSidebarOpen(false)}
           >
-            <span className="text-2xl group-hover:scale-110 transition-transform duration-300">
+            <span className="text-2xl transition-transform duration-300">
               {item.icon}
             </span>
             {IsSidebarOpen && <div className="font-medium">{item.name}</div>}
-            <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              →
-            </div>
           </NavLink>
         ))}
       </nav>

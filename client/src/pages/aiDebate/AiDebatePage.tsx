@@ -116,7 +116,7 @@ export default function AiDebatePage() {
       {/* Chat Messages Area */}
       <div className="overflow-y-auto p-4 space-y-4">
         {messages.length === 0 ? (
-          <div className=" text-center">
+          <div className=" text-center pt-12">
             <div className="text-6xl ">🌌</div>
             <h2 className="text-2xl text-center font-bold text-white">
               Welcome to AI Galaxy Chat
