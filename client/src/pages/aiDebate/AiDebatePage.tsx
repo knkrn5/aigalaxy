@@ -118,8 +118,8 @@ export default function AiDebatePage() {
         {messages.length === 0 ? (
           <div className=" text-center pt-12">
             <div className="text-6xl ">🌌</div>
-            <h2 className="text-2xl text-center font-bold text-white">
-              Welcome to AI Galaxy Chat
+            <h2 className="text-2xl text-center font-bold text-theme">
+              Welcome to AI Galaxy
             </h2>
           </div>
         ) : (

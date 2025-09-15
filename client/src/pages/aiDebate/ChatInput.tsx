@@ -32,7 +32,7 @@ export default function ChatInput({
           }
         }}
         placeholder="Type your message... (Press Enter to send, Shift+Enter for new line)"
-        className="w-full px-4 py-2 rounded-md text-white placeholder:text-gray-400 focus:outline-none resize-none"
+        className="w-full px-4 py-2 rounded-md text-theme placeholder:text-gray-400 focus:outline-none resize-none"
         disabled={isFetching}
         rows={1}
       />

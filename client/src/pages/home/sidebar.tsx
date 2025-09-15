@@ -62,7 +62,7 @@ export default function Sidebar({
         <button
           type="button"
           title={IsSidebarOpen ? "Close sidebar" : "Open sidebar"}
-          className={`p-1 rounded-lg bg-gray-500 text-white hover:bg-gray-700 cursor-pointer ${
+          className={`p-1 rounded-lg text-theme  hover:bg-theme cursor-pointer ${
             IsSidebarOpen && "scale-x-[-1]"
           }`}
           onClick={() => setIsSidebarOpen(!IsSidebarOpen)}
@@ -81,7 +81,7 @@ export default function Sidebar({
               `flex items-center gap-4 px-1 py-2 rounded-xl hover:bg-theme transition-all overflow-hidden duration-300 group ${
                 isActive
                   ? "bg-gradient-to-r from-purple-600/30 to-blue-600/30 border border-purple-500/50 text-white"
-                  : "text-gray-300 hover:bg-purple-600/10 hover:text-white"
+                  : "text-theme hover:bg-purple-600/10 hover:text-white"
               }`
             }
             style={{ animationDelay: `${index * 0.1}s` }}
@@ -94,6 +94,11 @@ export default function Sidebar({
           </NavLink>
         ))}
       </nav>
+
+      {/* chat history placeholder */}
+      <div className="text-gray-400 items-center justify-center p-2 border-t border-gray-400/20">
+        chat history
+      </div>
 
       {/* sidebar footer */}
       <div className="flex text-gray-400 items-center justify-center p-2 border-t border-gray-400/20">
