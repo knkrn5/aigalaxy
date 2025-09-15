@@ -1,14 +1,4 @@
-/* Home Layout Styles */
 
-
-@keyframes nebula {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
 
 /* Navigation item animations */
 .nav-item {

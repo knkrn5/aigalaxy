@@ -43,7 +43,7 @@ export default function Sidebar({
   ];
 
   return (
-    <div className="flex flex-col h-full bg-primary text-white">
+    <div className="flex flex-col h-full bg-primary text-theme">
       {/* sidebar header */}
       <div className="flex items-center justify-between p-2 border-b border-gray-400/20 relative">
         {IsSidebarOpen && (
@@ -79,18 +79,22 @@ export default function Sidebar({
             to={item.path}
             className={({ isActive }) =>
               `flex items-center gap-4 px-1 py-2 rounded-xl hover:bg-theme transition-all overflow-hidden duration-300 group ${
-                isActive
-                  ? "bg-gradient-to-r from-purple-600/30 to-blue-600/30 border border-purple-500/50 text-white"
-                  : "text-theme hover:bg-purple-600/10 hover:text-white"
+                isActive &&
+                "bg-gradient-to-r from-purple-600/30 to-blue-600/30 border border-purple-500/50 text-white"
               }`
             }
             style={{ animationDelay: `${index * 0.1}s` }}
             onClick={() => setIsSidebarOpen(false)}
           >
-            <span className="text-2xl transition-transform duration-300">
-              {item.icon}
-            </span>
-            {IsSidebarOpen && <div className="font-medium">{item.name}</div>}
+            <span className="text-2xl ">{item.icon}</span>
+            {/* {IsSidebarOpen && <div className="font-medium">{item.name}</div>} */}
+            <div
+              className={`font-medium transition-all duration-300 whitespace-nowrap overflow-hidden ${
+                IsSidebarOpen ? "opacity-100 w-auto ml-2" : "opacity-0 w-0 ml-0"
+              }`}
+            >
+              {item.name}
+            </div>
           </NavLink>
         ))}
       </nav>
