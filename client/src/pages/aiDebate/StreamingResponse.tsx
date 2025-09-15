@@ -64,7 +64,7 @@ export default function StreamingResponse({
   currentAssistantMessage: string;
 }>) {
   return (
-    <div className="flex space-x-2">
+    <div className="flex space-x-2 mb-50">
       <div className="w-10 h-10 rounded-full flex items-center justify-center bg-gradient-to-br from-purple-500 to-pink-600">
         <FaRobot className="w-5 h-5" />
       </div>

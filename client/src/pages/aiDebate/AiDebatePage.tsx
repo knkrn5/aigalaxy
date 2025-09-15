@@ -24,17 +24,25 @@ export default function AiDebatePage() {
     useState<string>("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const scrollToBottom = () => {
-    // messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-    messagesEndRef.current?.scrollIntoView({
-      block: "end",
-      behavior: "instant",
-    });
+  // const scrollToBottom = () => {
+  //   messagesEndRef.current?.scrollIntoView({
+  //     block: "end",
+  //     behavior: "instant",
+  //   });
+  // };
+
+  const scrollToBottom = (smooth: boolean = true) => {
+    if (messagesEndRef.current) {
+      messagesEndRef.current.scrollIntoView({
+        behavior: smooth ? "smooth" : "auto",
+        block: "end",
+      });
+    }
   };
 
   useEffect(() => {
-    scrollToBottom();
-  }, [messages, currentAssistantMessage]);
+    scrollToBottom(!isFetching);
+  }, [messages, currentAssistantMessage, isFetching]);
 
   const handleGetAIResponse = (userInput: string) => {
     if (!userInput.trim()) return;
@@ -116,7 +124,7 @@ export default function AiDebatePage() {
   };
 
   return (
-    <div className="relative flex flex-col item-center justify-center w-200 max-sm:w-fit h-calc[screen-72px] mx-auto  to-gray-900">
+    <div className="relative flex flex-col item-center justify-center w-200 max-sm:w-fit h-calc[screen-72px] mx-auto">
       {/* Chat Messages Area */}
       <div className="overflow-y-auto p-4 space-y-4">
         {messages.length === 0 ? (
@@ -142,11 +150,7 @@ export default function AiDebatePage() {
             {isFetching && !currentAssistantMessage && <TypingIndicator />}
           </>
         )}
-        <div
-          className="bg-red-500 p-2 h-10"
-          ref={messagesEndRef}
-          style={{ marginBottom: "5rem" }}
-        />
+        <div className="p-2 h-10" ref={messagesEndRef} />
       </div>
 
       {/* Input Area */}
