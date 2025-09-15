@@ -45,25 +45,27 @@ export default function Sidebar({
   return (
     <div className="flex flex-col h-full bg-primary text-theme">
       {/* sidebar header */}
-      <div className="flex items-center justify-between p-2 border-b border-gray-400/20 relative">
-        {IsSidebarOpen && (
-          <div className="flex items-center">
-            <img
-              src="/favicon/brandLogo.svg"
-              alt="AI Galaxy Logo"
-              className="w-10 h-10 rounded-full"
-            />
-            <h1 className="text-2xl pl-2 font-extrabold text-white">
-              AI Galaxy
-            </h1>
-          </div>
-        )}
-        {/* menu bar */}
+      <div className="flex items-center justify-between p-2 border-b border-gray-400/20 relative min-w-0">
+        <div
+          className={`flex items-center transition-all duration-300 overflow-hidden ${
+            IsSidebarOpen ? "opacity-100 w-auto" : "opacity-0 w-0"
+          }`}
+        >
+          <img
+            src="/favicon/brandLogo.svg"
+            alt="AI Galaxy Logo"
+            className="w-10 h-10 rounded-full"
+          />
+          <h1 className="text-2xl pl-2 font-extrabold whitespace-nowrap">
+            AI Galaxy
+          </h1>
+        </div>
+
         <button
           type="button"
           title={IsSidebarOpen ? "Close sidebar" : "Open sidebar"}
-          className={`p-1 rounded-lg text-theme  hover:bg-theme cursor-pointer ${
-            IsSidebarOpen && "scale-x-[-1]"
+          className={`p-1 rounded-lg text-theme hover:bg-theme cursor-pointer transition-transform duration-300 ${
+            IsSidebarOpen ? "scale-x-[-1]" : ""
           }`}
           onClick={() => setIsSidebarOpen(!IsSidebarOpen)}
         >
@@ -87,14 +89,14 @@ export default function Sidebar({
             onClick={() => setIsSidebarOpen(false)}
           >
             <span className="text-2xl ">{item.icon}</span>
-            {/* {IsSidebarOpen && <div className="font-medium">{item.name}</div>} */}
-            <div
+            {IsSidebarOpen && <div className="font-medium whitespace-nowrap">{item.name}</div>}
+            {/* <div
               className={`font-medium transition-all duration-300 whitespace-nowrap overflow-hidden ${
                 IsSidebarOpen ? "opacity-100 w-auto ml-2" : "opacity-0 w-0 ml-0"
               }`}
             >
               {item.name}
-            </div>
+            </div> */}
           </NavLink>
         ))}
       </nav>

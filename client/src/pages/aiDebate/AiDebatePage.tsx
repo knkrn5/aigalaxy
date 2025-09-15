@@ -25,7 +25,11 @@ export default function AiDebatePage() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    // messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    messagesEndRef.current?.scrollIntoView({
+      block: "end",
+      behavior: "instant",
+    });
   };
 
   useEffect(() => {
@@ -138,11 +142,14 @@ export default function AiDebatePage() {
             {isFetching && !currentAssistantMessage && <TypingIndicator />}
           </>
         )}
-        <div ref={messagesEndRef} />
+        <div
+          className="bg-red-500 p-2 h-10"
+          ref={messagesEndRef}
+          style={{ marginBottom: "5rem" }}
+        />
       </div>
 
       {/* Input Area */}
-      {/* <div className="absolute bottom-0 p-4 border-t border-purple-500/20 bg-gradient-to-r from-purple-900/20 to-blue-900/20 backdrop-blur-xl"> */}
       <ChatInput
         inputValue={inputValue}
         setInputValue={setInputValue}
@@ -150,6 +157,5 @@ export default function AiDebatePage() {
         handleGetAIResponse={handleGetAIResponse}
       />
     </div>
-    // </div>
   );
 }
