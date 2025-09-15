@@ -12,7 +12,7 @@ export default function Header({
 }>) {
   return (
     <header className="relative bg-primary backdrop-blur-xl border-b border-purple-500/20">
-      <div className="p-2">
+      <div className="px-2 py-1">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             {/* Mobile menu button */}

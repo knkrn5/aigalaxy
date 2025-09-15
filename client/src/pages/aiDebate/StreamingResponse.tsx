@@ -64,11 +64,12 @@ export default function StreamingResponse({
   currentAssistantMessage: string;
 }>) {
   return (
-    <div className="flex space-x-2 mb-50">
-      <div className="w-10 h-10 rounded-full flex items-center justify-center bg-gradient-to-br from-purple-500 to-pink-600">
-        <FaRobot className="w-5 h-5" />
-      </div>
-      <div className="prose prose-invert prose-md prose-pre:p-0 text-sm leading-relaxed p-2 rounded-lg bg-gradient-to-br from-gray-700 to-gray-800 text-gray-100 max-w-[80%]">
+    <div className="relative flex  mb-40">
+      <div className="prose prose-invert prose-md prose-pre:p-0 px-4 rounded-lg bg-gray-800 text-gray-100 max-w-[80%]">
+        {/* Robot Avatar */}
+        <div className="absolute -top-5 -left-2 w-10 h-10 rounded-full flex items-center justify-center bg-gradient-to-br from-gray-900 to-gray-700 shadow-lg">
+          <FaRobot className="w-5 h-5 text-white" />
+        </div>
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           components={CustomComponents}

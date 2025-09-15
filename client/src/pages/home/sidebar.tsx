@@ -45,7 +45,7 @@ export default function Sidebar({
   return (
     <div className="flex flex-col h-full bg-primary text-theme">
       {/* sidebar header */}
-      <div className="flex items-center justify-between p-2 border-b border-gray-400/20 relative min-w-0">
+      <div className="flex items-center justify-between px-2 py-1 border-b border-gray-400/20 relative min-w-0">
         <div
           className={`flex items-center transition-all duration-300 overflow-hidden ${
             IsSidebarOpen ? "opacity-100 w-auto" : "opacity-0 w-0"
@@ -89,14 +89,9 @@ export default function Sidebar({
             onClick={() => setIsSidebarOpen(false)}
           >
             <span className="text-2xl ">{item.icon}</span>
-            {IsSidebarOpen && <div className="font-medium whitespace-nowrap">{item.name}</div>}
-            {/* <div
-              className={`font-medium transition-all duration-300 whitespace-nowrap overflow-hidden ${
-                IsSidebarOpen ? "opacity-100 w-auto ml-2" : "opacity-0 w-0 ml-0"
-              }`}
-            >
-              {item.name}
-            </div> */}
+            {IsSidebarOpen && (
+              <div className="font-medium whitespace-nowrap">{item.name}</div>
+            )}
           </NavLink>
         ))}
       </nav>

@@ -24,13 +24,6 @@ export default function AiDebatePage() {
     useState<string>("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  // const scrollToBottom = () => {
-  //   messagesEndRef.current?.scrollIntoView({
-  //     block: "end",
-  //     behavior: "instant",
-  //   });
-  // };
-
   const scrollToBottom = (smooth: boolean = true) => {
     if (messagesEndRef.current) {
       messagesEndRef.current.scrollIntoView({
@@ -42,6 +35,7 @@ export default function AiDebatePage() {
 
   useEffect(() => {
     scrollToBottom(!isFetching);
+    console.log(messagesEndRef.current?.scrollHeight, messagesEndRef.current?.scrollTop);
   }, [messages, currentAssistantMessage, isFetching]);
 
   const handleGetAIResponse = (userInput: string) => {
@@ -82,7 +76,6 @@ export default function AiDebatePage() {
             if (done) {
               // Finalize the assistant message
               if (fullResponse.trim()) {
-                console.log("checking if this is getting executed");
                 const assistantMessage: Message = {
                   id: (Date.now() + 1).toString(),
                   role: "assistant",
@@ -91,7 +84,6 @@ export default function AiDebatePage() {
                 };
                 setMessages((prev) => [...prev, assistantMessage]);
               }
-              // setCurrentAssistantMessage("");
               setIsFetching(false);
               return;
             }
@@ -124,9 +116,12 @@ export default function AiDebatePage() {
   };
 
   return (
-    <div className="relative flex flex-col item-center justify-center w-200 max-sm:w-fit h-calc[screen-72px] mx-auto">
+    <div className="bg-red-500 relative w-full md:w-200 h-calc[screen-72px] mx-auto">
       {/* Chat Messages Area */}
-      <div className="overflow-y-auto p-4 space-y-4">
+      <div
+        className=" overflow-y-auto p-2 sm:p-4 space-y-4"
+        // ref={messagesEndRef}
+      >
         {messages.length === 0 ? (
           <div className=" text-center pt-12">
             <div className="text-6xl ">🌌</div>
@@ -150,8 +145,11 @@ export default function AiDebatePage() {
             {isFetching && !currentAssistantMessage && <TypingIndicator />}
           </>
         )}
-        <div className="p-2 h-10" ref={messagesEndRef} />
+        {/* <div className="p-2 h-10" ref={messagesEndRef} /> */}
       </div>
+      {messages.length > 0 && (
+        <div className="mt-10" ref={messagesEndRef}></div>
+      )}
 
       {/* Input Area */}
       <ChatInput

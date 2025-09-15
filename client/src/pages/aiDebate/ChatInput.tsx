@@ -31,7 +31,7 @@ export default function ChatInput({
             handleGetAIResponse(inputValue);
           }
         }}
-        placeholder="Type your message... (Press Enter to send, Shift+Enter for new line)"
+        placeholder="Ask Anything..."
         className="w-full px-4 py-2 rounded-md text-theme placeholder:text-gray-400 focus:outline-none resize-none"
         disabled={isFetching}
         rows={1}

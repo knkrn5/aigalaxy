@@ -84,35 +84,35 @@ export default function MessageBubble({
               message.role === "user" ? "flex-row-reverse" : "flex-row"
             }`}
           >
-            {/* Avatar */}
-            <div
-              className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center ${
-                message.role === "user"
-                  ? "bg-gradient-to-br from-blue-500 to-purple-600"
-                  : "bg-gradient-to-br from-purple-500 to-pink-600"
-              }`}
-            >
-              {message.role === "user" ? (
-                <FaUser className="w-5 h-5 text-white" />
-              ) : (
-                <FaRobot className="w-5 h-5 text-white" />
-              )}
-            </div>
-
             {/* Message Bubble */}
             <div
-              className={`rounded-2xl px-4 py-3 ${
+              className={`relative rounded-2xl px-4 py-3 ${
                 message.role === "user"
                   ? "bg-gradient-to-br from-blue-600 to-purple-700 text-white"
                   : "bg-gray-800 border-gray-700 text-gray-100"
               }`}
             >
+              {/* Avatar */}
+              <div
+                className={`flex flex-shrink-0 w-10 h-10 rounded-full items-center justify-center ${
+                  message.role === "user"
+                    ? "absolute -top-5 -right-2 bg-gradient-to-br from-blue-500 to-purple-600 "
+                    : "absolute -top-5 -left-2 bg-gradient-to-br from-gray-900 to-gray-700 "
+                }`}
+              >
+                {message.role === "user" ? (
+                  <FaUser className="w-5 h-5 text-white shadow-lg" />
+                ) : (
+                  <FaRobot className="w-5 h-5 text-white shadow-lg" />
+                )}
+              </div>
+
               {message.role === "user" ? (
                 <p className="text-sm text-left leading-relaxed whitespace-pre-wrap">
                   {message.content}
                 </p>
               ) : (
-                <div className="prose prose-invert prose-md prose-pre:p-0">
+                <div className="prose prose-invert prose-md prose-pre:p-0 prose-hr:my-3 max-sm:w-70">
                   <ReactMarkdown
                     remarkPlugins={[remarkGfm]}
                     components={CustomComponents}

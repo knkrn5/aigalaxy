@@ -23,7 +23,7 @@ export default function HomeLayout() {
 
   return (
     <div
-      className={`grid ${
+      className={`grid grid-cols-1 ${
         IsSidebarOpen ? "md:grid-cols-[250px_1fr]" : "md:grid-cols-[55px_1fr]"
       } bg-theme transition-all duration-300`}
     >
@@ -42,8 +42,8 @@ export default function HomeLayout() {
         />
       </aside>
 
-      {/* Main content area with header, content */}
-      <div className="grid grid-rows-[auto_1fr_auto] ">
+      {/* Main content area with header, content, footer */}
+      <div className="grid grid-rows-[auto_1fr_auto] w-full min-w-0">
         <div className=" bg-blue-500 text-white">
           <Header
             toggleSidebar={toggleSidebar}
@@ -51,10 +51,22 @@ export default function HomeLayout() {
             isSmallScreen={isSmallScreen}
           />
         </div>
-        {/* Main Content */}
-        <div className=" h-[calc(100vh-57px)] overflow-y-auto">
+        {/* Middle Content */}
+        <div className=" bg-blue-500 h-[calc(100vh-65px)] overflow-y-auto">
           <Outlet />
         </div>
+
+        {/* Footer */}
+        <footer className="bg-theme text-theme">
+          <div className="mx-auto text-xs text-center font-mono ">
+            {
+              <p>
+                &copy; {new Date().getFullYear()} AI Galaxy. All rights
+                reserved.
+              </p>
+            }
+          </div>
+        </footer>
       </div>
     </div>
   );
