@@ -13,7 +13,7 @@ export default function Sidebar({
   const navigationItems = [
     {
       name: "AI Chat",
-      path: "/ai-debate",
+      path: "/",
       icon: FaRobot,
     },
     {
@@ -36,7 +36,7 @@ export default function Sidebar({
   return (
     <div className="flex flex-col h-full bg-primary text-primary border-r border-primary">
       {/* sidebar header */}
-      <div className="flex items-center justify-between px-2 py-1 border-b border-gray-400/20 relative min-w-0">
+      <div className="flex items-center justify-between px-2 py-1 border-b border-primary ">
         <div
           className={`flex items-center transition-all duration-300 overflow-hidden ${
             IsSidebarOpen ? "opacity-100 w-auto" : "opacity-0 w-0"
@@ -72,9 +72,8 @@ export default function Sidebar({
             to={item.path}
             title={item.name}
             className={({ isActive }) =>
-              `flex items-center gap-4 px-1 py-2 hover-bg-primary border-b border-primary rounded-xl transition-all overflow-hidden duration-300 group ${
-                isActive &&
-                "bg-gradient-to-r from-purple-600/30 to-blue-600/30 border border-purple-500/50 text-white"
+              `flex items-center gap-4 px-1 py-2 hover-bg-primary border-b border-primary rounded-xl overflow-hidden transition-transform duration-300  ${
+                isActive && "bg-neutral-300 dark:bg-neutral-700"
               }`
             }
             style={{ animationDelay: `${index * 0.1}s` }}

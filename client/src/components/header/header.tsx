@@ -37,7 +37,7 @@ export default function Header({
                 alert("coming soon");
               }}
             >
-              <HiMiniAdjustmentsHorizontal size={28} className="" />
+              <HiMiniAdjustmentsHorizontal size={28} className="p-1" />
             </button>
           </div>
 

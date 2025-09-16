@@ -51,6 +51,8 @@
   --border-light: #ffffff0d;
   --border-heavy: #fff3;
 
+  --shadow-primary: #00000029;
+
   --interactive-bg-primary-hover: #808080;
 }
 
@@ -64,6 +66,8 @@
   --border-primary: #3a3838;
   --border-light: #ffffff0d;
   --border-heavy: #fff3;
+
+  --shadow-primary: 0 4px 10px rgba(0, 0, 0, 0.2);
 
   --interactive-bg-primary-hover: #3a3838;
   --interactive-bg-primary-press: #fff0;
@@ -94,6 +98,10 @@
 
 .border-primary {
   border-color: var(--border-primary);
+}
+
+.shadow-primary {
+  box-shadow: var(--shadow-primary);
 }
 
 .hover-bg-primary:hover {
