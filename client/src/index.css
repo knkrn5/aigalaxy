@@ -41,25 +41,26 @@
   --breakpoint-xs: 30rem;
 
   --bg-primary: #fff;
-  --bg-secondary: var(--color-white);
+  --bg-secondary: #f3f4f6;
 
   --text-primary: #111827;
   --text-secondary: #6b7280;
   --text-placeholder: #9ca3af;
 
-  --border-default: #ffffff26;
-  --border-heavy: #fff3;
+  --border-primary: #a9a9a9;
   --border-light: #ffffff0d;
+  --border-heavy: #fff3;
 }
 
 .dark {
   --bg-primary: #212121;
-  --bg-secondary: var(--color-black);
+  --bg-secondary: #000;
 
   --text-primary: #f1f5f9;
   --text-secondary: #9ca3af;
 
-  --border-default: #095de4;
+  --border-primary: #3a3838;
+  --border-light: #ffffff0d;
   --border-heavy: #fff3;
 
   --interactive-bg-danger-secondary-default: #fff0;
@@ -88,6 +89,6 @@
   color: var(--text-placeholder);
 }
 
-.border-default {
-  border-color: var(--border-default);
+.border-primary {
+  border-color: var(--border-primary);
 }

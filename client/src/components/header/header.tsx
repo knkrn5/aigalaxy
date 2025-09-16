@@ -1,5 +1,6 @@
 import { FiSidebar } from "react-icons/fi";
 import ThemeToggle from "../themeToogle";
+import { HiMiniAdjustmentsHorizontal } from "react-icons/hi2";
 
 export default function Header({
   IsSidebarOpen,
@@ -11,7 +12,7 @@ export default function Header({
   isSmallScreen: boolean;
 }>) {
   return (
-    <header className="relative bg-primary backdrop-blur-xl border-b border-purple-500/20">
+    <header className="relative bg-primary backdrop-blur-xl border-b border-primary">
       <div className="px-2 py-1">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -26,12 +27,9 @@ export default function Header({
                 <FiSidebar size={28} />
               </button>
             )}
-            {/* Header brandLogo */}
-            <img
-              src="/favicon/brandLogo.svg"
-              alt="AI Galaxy Logo"
-              className="w-10 h-10 rounded-full"
-            />
+
+            {/* Customization */}
+            <HiMiniAdjustmentsHorizontal size={28} className="text-primary" />
           </div>
 
           {/* Header actions */}
