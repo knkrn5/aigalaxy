@@ -38,7 +38,7 @@ export default function Sidebar({
   ];
 
   return (
-    <div className="flex flex-col h-full bg-primary text-theme">
+    <div className="flex flex-col h-full bg-primary text-primary border-r border-primary">
       {/* sidebar header */}
       <div className="flex items-center justify-between px-2 py-1 border-b border-gray-400/20 relative min-w-0">
         <div
@@ -83,18 +83,13 @@ export default function Sidebar({
             style={{ animationDelay: `${index * 0.1}s` }}
             onClick={() => setIsSidebarOpen(false)}
           >
-            <span className="text-2xl ">{<item.icon />}</span>
+            <item.icon className="text-2xl" />{" "}
             {IsSidebarOpen && (
               <div className="font-medium whitespace-nowrap">{item.name}</div>
             )}
           </NavLink>
         ))}
       </nav>
-
-      {/* chat history placeholder */}
-      <div className="text-gray-400 items-center justify-center p-2 border-t border-gray-400/20">
-        chat history
-      </div>
 
       {/* sidebar footer */}
       <div className="flex text-gray-400 items-center justify-center p-2 border-t border-gray-400/20">

@@ -52,12 +52,12 @@ export default function HomeLayout() {
           />
         </div>
         {/* Middle Content */}
-        <div className=" bg-theme h-[calc(100vh-65px)] overflow-y-auto">
+        <div className=" bg-primary h-[calc(100vh-65px)] overflow-y-auto">
           <Outlet />
         </div>
 
         {/* Footer */}
-        <footer className="text-theme">
+        <footer className="bg-primary text-primary">
           <div className="mx-auto text-xs text-center font-mono ">
             {
               <p>
