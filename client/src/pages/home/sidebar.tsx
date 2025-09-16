@@ -92,7 +92,7 @@ export default function Sidebar({
       </nav>
 
       {/* sidebar footer */}
-      <div className="flex text-gray-400 items-center justify-center p-1 border-t border-gray-400/20">
+      <div className="flex text-primary items-center justify-center p-1 border-t border-primary">
         <div className="flex items-center gap-2 w-full px-2 py-1 rounded-xl hover-bg-primary  transition-transform duration-300 cursor-pointer">
           <FaUserCircle size={28} className="mr-1" />
           {IsSidebarOpen && (
