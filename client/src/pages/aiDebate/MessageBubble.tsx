@@ -69,7 +69,13 @@ const CustomComponents: Components = {
 
 export default function MessageBubble({
   messages,
-}: Readonly<{ messages: Message[] }>) {
+  isFetching,
+  currentAssistantMessage,
+}: Readonly<{
+  messages: Message[];
+  isFetching: boolean;
+  currentAssistantMessage: string;
+}>) {
   return (
     <>
       {messages.map((message) => (
@@ -79,14 +85,10 @@ export default function MessageBubble({
             message.role === "user" ? "justify-end" : "justify-start"
           } mb-4`}
         >
-          <div
-            className={`flex items-start gap-3 max-w-[80%] ${
-              message.role === "user" ? "flex-row-reverse" : "flex-row"
-            }`}
-          >
+          <div className={`flex gap-3 max-w-[90%]`}>
             {/* Message Bubble */}
             <div
-              className={`relative rounded-2xl px-3 py-3 ${
+              className={`relative rounded-2xl px-4 py-3 ${
                 message.role === "user"
                   ? "bg-gradient-to-br from-blue-600 to-purple-700 text-white"
                   : "bg-gray-800 border-gray-700 text-gray-100 w-full"

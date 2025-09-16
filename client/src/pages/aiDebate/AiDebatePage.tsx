@@ -135,7 +135,11 @@ export default function AiDebatePage() {
         ) : (
           <>
             {/* Message Bubbles */}
-            <MessageBubble messages={messages} />
+            <MessageBubble
+              messages={messages}
+              isFetching={isFetching}
+              currentAssistantMessage={currentAssistantMessage}
+            />
 
             {/* Current streaming message */}
             {isFetching && currentAssistantMessage && (
