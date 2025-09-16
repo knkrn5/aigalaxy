@@ -7,12 +7,6 @@ import remarkGfm from "remark-gfm";
 
 import type { Message } from "./AiDebatePage";
 
-// type CodeProps = React.HTMLAttributes<HTMLElement> & {
-//   inline?: boolean;
-//   className?: string;
-//   children?: React.ReactNode;
-// };
-
 const CustomComponents: Components = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   code: (props: any) => {
@@ -69,12 +63,8 @@ const CustomComponents: Components = {
 
 export default function MessageBubble({
   messages,
-  isFetching,
-  currentAssistantMessage,
 }: Readonly<{
   messages: Message[];
-  isFetching: boolean;
-  currentAssistantMessage: string;
 }>) {
   return (
     <>

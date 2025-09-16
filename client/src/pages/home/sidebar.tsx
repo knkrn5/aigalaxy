@@ -1,6 +1,7 @@
 import { FiSidebar } from "react-icons/fi";
 import { NavLink } from "react-router";
-import { FaRegUser } from "react-icons/fa";
+import { FaRegUser, FaUserCircle, FaRobot } from "react-icons/fa";
+import { IoSettings, IoLibraryOutline } from "react-icons/io5";
 
 export default function Sidebar({
   IsSidebarOpen,
@@ -11,33 +12,27 @@ export default function Sidebar({
 }>) {
   const navigationItems = [
     {
-      name: "Home",
-      path: "/",
-      icon: "🏠",
-      description: "Welcome to AI Galaxy",
-    },
-    {
       name: "AI Chat",
       path: "/ai-debate",
-      icon: "🤖",
+      icon: FaRobot,
       description: "Chat with AI",
     },
     {
       name: "About Us",
       path: "/about-us",
-      icon: "ℹ️",
+      icon: FaUserCircle,
       description: "Learn about our mission",
     },
     {
       name: "Gallery",
       path: "/gallery",
-      icon: "🖼️",
+      icon: IoLibraryOutline,
       description: "AI Generated Content",
     },
     {
       name: "Settings",
       path: "/settings",
-      icon: "⚙️",
+      icon: IoSettings,
       description: "Customize your experience",
     },
   ];
@@ -88,7 +83,7 @@ export default function Sidebar({
             style={{ animationDelay: `${index * 0.1}s` }}
             onClick={() => setIsSidebarOpen(false)}
           >
-            <span className="text-2xl ">{item.icon}</span>
+            <span className="text-2xl ">{<item.icon />}</span>
             {IsSidebarOpen && (
               <div className="font-medium whitespace-nowrap">{item.name}</div>
             )}
