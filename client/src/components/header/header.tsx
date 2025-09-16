@@ -46,7 +46,7 @@ export default function Header({
             <ThemeToggle />
             <button
               type="button"
-              className="w-8 h-8 bg-gradient-to-br from-purple-500 to-blue-500 rounded-full flex items-center justify-center text-white font-medium text-sm cursor-pointer hover:scale-105 transition-transform"
+              className="bg-neutral-700 text-primary px-4 py-1 rounded-full hover-bg-primary shadow-md shadow-black transition-colors"
               title="Login to your account"
               onClick={() => {
                 // Handle login action

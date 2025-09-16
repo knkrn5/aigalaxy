@@ -53,7 +53,7 @@
 
   --shadow-primary: #00000029;
 
-  --interactive-bg-primary-hover: #808080;
+  --interactive-bg-primary-hover: var(--color-neutral-300)
 }
 
 .dark {
@@ -69,7 +69,8 @@
 
   --shadow-primary: 0 4px 10px rgba(0, 0, 0, 0.2);
 
-  --interactive-bg-primary-hover: #3a3838;
+  --interactive-bg-primary-hover: var(--color-neutral-700);
+
   --interactive-bg-primary-press: #fff0;
   --interactive-bg-primary-inactive: #fff0;
   --interactive-label-accent-selected: #99ceff;

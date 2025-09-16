@@ -83,7 +83,7 @@ export default function Sidebar({
               <item.icon size={24} className=" " />{" "}
             </span>
             {IsSidebarOpen && (
-              <div className="font-medium whitespace-nowrap">{item.name}</div>
+              <div className="font-serif font-bold whitespace-nowrap">{item.name}</div>
             )}
           </NavLink>
         ))}
