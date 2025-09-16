@@ -15,25 +15,21 @@ export default function Sidebar({
       name: "AI Chat",
       path: "/ai-debate",
       icon: FaRobot,
-      description: "Chat with AI",
     },
     {
       name: "About Us",
       path: "/about-us",
       icon: FaUserCircle,
-      description: "Learn about our mission",
     },
     {
       name: "Gallery",
       path: "/gallery",
       icon: IoLibraryOutline,
-      description: "AI Generated Content",
     },
     {
       name: "Settings",
       path: "/settings",
       icon: IoSettings,
-      description: "Customize your experience",
     },
   ];
 
@@ -49,7 +45,7 @@ export default function Sidebar({
           <img
             src="/favicon/brandLogo.svg"
             alt="AI Galaxy Logo"
-            className="w-10 h-10 rounded-full"
+            className="w-8 h-8 rounded-full"
           />
           <h1 className="text-2xl pl-2 font-extrabold whitespace-nowrap">
             AI Galaxy
@@ -59,7 +55,7 @@ export default function Sidebar({
         <button
           type="button"
           title={IsSidebarOpen ? "Close sidebar" : "Open sidebar"}
-          className={`p-1 rounded-lg text-theme hover:bg-theme cursor-pointer transition-transform duration-300 ${
+          className={`p-1 rounded-lg text-theme hover-bg-primary cursor-pointer transition-transform duration-300 ${
             IsSidebarOpen ? "scale-x-[-1]" : ""
           }`}
           onClick={() => setIsSidebarOpen(!IsSidebarOpen)}
@@ -69,13 +65,14 @@ export default function Sidebar({
       </div>
 
       {/* navigation items */}
-      <nav className="flex-1 p-2 space-y-2">
+      <nav className="flex-1 p-2">
         {navigationItems.map((item, index) => (
           <NavLink
             key={item.path}
             to={item.path}
+            title={item.name}
             className={({ isActive }) =>
-              `flex items-center gap-4 px-1 py-2 rounded-xl hover:bg-theme transition-all overflow-hidden duration-300 group ${
+              `flex items-center gap-4 px-1 py-2 hover-bg-primary border-b border-primary rounded-xl transition-all overflow-hidden duration-300 group ${
                 isActive &&
                 "bg-gradient-to-r from-purple-600/30 to-blue-600/30 border border-purple-500/50 text-white"
               }`
@@ -83,7 +80,9 @@ export default function Sidebar({
             style={{ animationDelay: `${index * 0.1}s` }}
             onClick={() => setIsSidebarOpen(false)}
           >
-            <item.icon className="text-2xl" />{" "}
+            <span className="p-0.5 rounded-lg border-b border-primary shadow-md shadow-black">
+              <item.icon size={24} className=" " />{" "}
+            </span>
             {IsSidebarOpen && (
               <div className="font-medium whitespace-nowrap">{item.name}</div>
             )}

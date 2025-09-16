@@ -52,7 +52,7 @@ export default function HomeLayout() {
           />
         </div>
         {/* Middle Content */}
-        <div className=" bg-primary h-[calc(100vh-65px)] overflow-y-auto">
+        <div className=" bg-primary h-[calc(100vh-61px)] overflow-y-auto">
           <Outlet />
         </div>
 

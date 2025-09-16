@@ -29,7 +29,16 @@ export default function Header({
             )}
 
             {/* Customization */}
-            <HiMiniAdjustmentsHorizontal size={28} className="text-primary" />
+            <button
+              type="button"
+              title="Customize your Preferences"
+              className="p-0.5 text-primary rounded-lg hover-bg-primary border-b border-primary shadow-md shadow-black cursor-pointer "
+              onClick={() => {
+                alert("coming soon");
+              }}
+            >
+              <HiMiniAdjustmentsHorizontal size={28} className="" />
+            </button>
           </div>
 
           {/* Header actions */}
