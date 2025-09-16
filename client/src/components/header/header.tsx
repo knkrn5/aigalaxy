@@ -32,12 +32,12 @@ export default function Header({
             <button
               type="button"
               title="Customize your Preferences"
-              className="p-0.5 text-primary rounded-lg hover-bg-primary border-b border-primary shadow-md shadow-black cursor-pointer "
+              className="p-1 text-primary rounded-lg hover-bg-primary border-b border-primary shadow-md shadow-black cursor-pointer "
               onClick={() => {
                 alert("coming soon");
               }}
             >
-              <HiMiniAdjustmentsHorizontal size={28} className="p-1" />
+              <HiMiniAdjustmentsHorizontal size={27} className="p-1" />
             </button>
           </div>
 

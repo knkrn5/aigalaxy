@@ -25,7 +25,7 @@ export default function HomeLayout() {
     <div
       className={`grid grid-cols-1 ${
         IsSidebarOpen ? "md:grid-cols-[250px_1fr]" : "md:grid-cols-[55px_1fr]"
-      } bg-theme transition-all duration-300`}
+      } transition-all duration-300`}
     >
       {/* sidebar */}
       <aside
@@ -52,7 +52,7 @@ export default function HomeLayout() {
           />
         </div>
         {/* Middle Content */}
-        <div className=" bg-primary h-[calc(100vh-61px)] overflow-y-auto">
+        <div className="bg-primary h-[calc(100vh-61px)] overflow-y-auto">
           <Outlet />
         </div>
 

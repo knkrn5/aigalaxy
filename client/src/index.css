@@ -70,6 +70,7 @@
   --shadow-primary: 0 4px 10px rgba(0, 0, 0, 0.2);
 
   --interactive-bg-primary-hover: var(--color-neutral-700);
+  --interactive-shadow-primary-hover: var(--shadow-xl );
 
   --interactive-bg-primary-press: #fff0;
   --interactive-bg-primary-inactive: #fff0;
