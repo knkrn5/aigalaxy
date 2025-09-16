@@ -72,43 +72,47 @@ export default function Sidebar({
             to={item.path}
             title={item.name}
             className={({ isActive }) =>
-              `flex items-center gap-4 px-1 py-2 hover-bg-primary border-b border-primary rounded-xl overflow-hidden transition-transform duration-300  ${
+              `flex items-center gap-4 px-1 py-2 hover-bg-primary border-b border-primary rounded-xl overflow-hidden transition-all duration-300 ${
                 isActive && "bg-neutral-300 dark:bg-neutral-700"
               }`
             }
             style={{ animationDelay: `${index * 0.1}s` }}
             onClick={() => setIsSidebarOpen(false)}
           >
-            <span className="p-0.5 rounded-lg border-b border-primary shadow-md shadow-black">
-              <item.icon size={24} className=" " />{" "}
+            <span className="p-0.5 rounded-lg border-b border-primary shadow-md shadow-black flex-shrink-0">
+              <item.icon size={24} className="" />{" "}
             </span>
-            {IsSidebarOpen && (
-              <div className="font-serif font-bold whitespace-nowrap">
-                {item.name}
-              </div>
-            )}
+            <div
+              className={`font-serif font-bold whitespace-nowrap transition-opacity duration-300 ${
+                IsSidebarOpen ? "opacity-100" : "opacity-0"
+              }`}
+            >
+              {item.name}
+            </div>
           </NavLink>
         ))}
       </nav>
 
       {/* sidebar footer */}
       <div className="flex text-primary items-center justify-center p-1 border-t border-primary">
-        <div className="flex items-center gap-2 w-full px-2 py-1 rounded-xl hover-bg-primary  transition-transform duration-300 cursor-pointer">
-          <FaUserCircle size={28} className="mr-1" />
-          {IsSidebarOpen && (
-            <div className="flex items-center justify-between w-full">
-              <div>
-                <p className="text-sm font-extrabold">Guest</p>
-                <p className="text-xs text-gray-500"> Free Trial</p>
-              </div>
-              <button
-                type="button"
-                className="px-1 border-2 border-primary rounded-2xl text-sm text-blue-500 font-bold cursor-pointer"
-              >
-                Upgrade
-              </button>
+        <div className="flex items-center gap-2 w-full px-2 py-1 rounded-xl hover-bg-primary transition-all duration-300 cursor-pointer overflow-hidden min-h-[3rem]">
+          <FaUserCircle size={28} className="mr-1 flex-shrink-0" />
+          <div
+            className={`flex items-center justify-between w-full transition-opacity duration-300 ${
+              IsSidebarOpen ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            <div className="whitespace-nowrap">
+              <p className="text-sm font-extrabold">Guest</p>
+              <p className="text-xs text-gray-500"> Free Trial</p>
             </div>
-          )}
+            <button
+              type="button"
+              className="px-1 border-2 border-primary rounded-2xl text-sm text-blue-500 font-bold cursor-pointer"
+            >
+              Upgrade
+            </button>
+          </div>
         </div>
       </div>
     </div>
