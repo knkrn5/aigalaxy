@@ -43,7 +43,7 @@ export default function HomeLayout() {
       </aside>
 
       {/* Main content area with header, content, footer */}
-      <div className="grid grid-rows-[auto_1fr_auto] w-full min-w-0">
+      <div className="grid grid-rows-[auto_1fr_auto]">
         <div className=" bg-blue-500 text-white">
           <Header
             toggleSidebar={toggleSidebar}
@@ -52,12 +52,12 @@ export default function HomeLayout() {
           />
         </div>
         {/* Middle Content */}
-        <div className=" bg-blue-500 h-[calc(100vh-65px)] overflow-y-auto">
+        <div className=" bg-theme h-[calc(100vh-65px)] overflow-y-auto">
           <Outlet />
         </div>
 
         {/* Footer */}
-        <footer className="bg-theme text-theme">
+        <footer className="text-theme">
           <div className="mx-auto text-xs text-center font-mono ">
             {
               <p>

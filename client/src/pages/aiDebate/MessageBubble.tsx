@@ -86,10 +86,10 @@ export default function MessageBubble({
           >
             {/* Message Bubble */}
             <div
-              className={`relative rounded-2xl px-4 py-3 ${
+              className={`relative rounded-2xl px-3 py-3 ${
                 message.role === "user"
                   ? "bg-gradient-to-br from-blue-600 to-purple-700 text-white"
-                  : "bg-gray-800 border-gray-700 text-gray-100"
+                  : "bg-gray-800 border-gray-700 text-gray-100 w-full"
               }`}
             >
               {/* Avatar */}
@@ -97,7 +97,7 @@ export default function MessageBubble({
                 className={`flex flex-shrink-0 w-10 h-10 rounded-full items-center justify-center ${
                   message.role === "user"
                     ? "absolute -top-5 -right-2 bg-gradient-to-br from-blue-500 to-purple-600 "
-                    : "absolute -top-5 -left-2 bg-gradient-to-br from-gray-900 to-gray-700 "
+                    : "absolute -top-5 -left-2 bg-gradient-to-br from-gray-900 to-gray-700"
                 }`}
               >
                 {message.role === "user" ? (
@@ -112,7 +112,7 @@ export default function MessageBubble({
                   {message.content}
                 </p>
               ) : (
-                <div className="prose prose-invert prose-md prose-pre:p-0 prose-hr:my-3 max-sm:w-70">
+                <div className="prose prose-invert prose-md prose-pre:p-0 prose-hr:my-3">
                   <ReactMarkdown
                     remarkPlugins={[remarkGfm]}
                     components={CustomComponents}

@@ -35,7 +35,10 @@ export default function AiDebatePage() {
 
   useEffect(() => {
     scrollToBottom(!isFetching);
-    console.log(messagesEndRef.current?.scrollHeight, messagesEndRef.current?.scrollTop);
+    console.log(
+      messagesEndRef.current?.scrollHeight,
+      messagesEndRef.current?.scrollTop
+    );
   }, [messages, currentAssistantMessage, isFetching]);
 
   const handleGetAIResponse = (userInput: string) => {
@@ -116,7 +119,7 @@ export default function AiDebatePage() {
   };
 
   return (
-    <div className="bg-red-500 relative w-full md:w-200 h-calc[screen-72px] mx-auto">
+    <div className="relative w-full md:max-w-200 h-calc[screen-72px] mx-auto">
       {/* Chat Messages Area */}
       <div
         className=" overflow-y-auto p-2 sm:p-4 space-y-4"
