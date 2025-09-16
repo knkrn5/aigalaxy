@@ -24,7 +24,7 @@ export default function HomeLayout() {
   return (
     <div
       className={`grid grid-cols-1 ${
-        IsSidebarOpen ? "md:grid-cols-[250px_1fr]" : "md:grid-cols-[55px_1fr]"
+        IsSidebarOpen ? "md:grid-cols-[245px_1fr]" : "md:grid-cols-[50px_1fr]"
       } transition-all duration-300`}
     >
       {/* sidebar */}

@@ -1,6 +1,6 @@
 import { FiSidebar } from "react-icons/fi";
 import { NavLink } from "react-router";
-import { FaRegUser, FaUserCircle, FaRobot } from "react-icons/fa";
+import { FaUserCircle, FaRobot } from "react-icons/fa";
 import { IoSettings, IoLibraryOutline } from "react-icons/io5";
 
 export default function Sidebar({
@@ -65,7 +65,7 @@ export default function Sidebar({
       </div>
 
       {/* navigation items */}
-      <nav className="flex-1 p-2">
+      <nav className="flex-1 p-1">
         {navigationItems.map((item, index) => (
           <NavLink
             key={item.path}
@@ -83,18 +83,33 @@ export default function Sidebar({
               <item.icon size={24} className=" " />{" "}
             </span>
             {IsSidebarOpen && (
-              <div className="font-serif font-bold whitespace-nowrap">{item.name}</div>
+              <div className="font-serif font-bold whitespace-nowrap">
+                {item.name}
+              </div>
             )}
           </NavLink>
         ))}
       </nav>
 
       {/* sidebar footer */}
-      <div className="flex text-gray-400 items-center justify-center p-2 border-t border-gray-400/20">
-        <FaRegUser className="inline-block mr-1" />
-        {IsSidebarOpen && (
-          <p className="text-sm">{new Date().getFullYear()} User</p>
-        )}
+      <div className="flex text-gray-400 items-center justify-center p-1 border-t border-gray-400/20">
+        <div className="flex items-center gap-2 w-full px-2 py-1 rounded-xl hover-bg-primary  transition-transform duration-300 cursor-pointer">
+          <FaUserCircle size={28} className="mr-1" />
+          {IsSidebarOpen && (
+            <div className="flex items-center justify-between w-full">
+              <div>
+                <p className="text-sm font-extrabold">Guest</p>
+                <p className="text-xs text-gray-500"> Free Trial</p>
+              </div>
+              <button
+                type="button"
+                className="px-1 border-2 border-primary rounded-2xl text-sm text-blue-500 font-bold cursor-pointer"
+              >
+                Upgrade
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
