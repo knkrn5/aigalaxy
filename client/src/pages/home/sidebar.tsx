@@ -108,7 +108,7 @@ export default function Sidebar({
             </div>
             <button
               type="button"
-              className="px-1 border-2 border-primary rounded-2xl text-sm text-blue-500 font-bold cursor-pointer"
+              className="px-1 border-2 border-secondary rounded-2xl text-sm text-blue-500 font-bold cursor-pointer"
             >
               Upgrade
             </button>

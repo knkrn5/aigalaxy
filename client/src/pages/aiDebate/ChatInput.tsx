@@ -15,7 +15,7 @@ export default function ChatInput({
   handleGetAIResponse,
 }: Readonly<ChatInputProps>) {
   return (
-    <div className="flex sticky gap-2 w-[90%] mx-auto p-2  rounded-full bottom-0 bg-neutral-700 border border-neutral-600">
+    <div className="flex sticky gap-2 w-[90%] mx-auto p-2  rounded-full bottom-0 bg-secondary border border-secondary">
       {/* <div className="flex-1"> */}
       <textarea
         value={inputValue}
@@ -32,7 +32,7 @@ export default function ChatInput({
           }
         }}
         placeholder="Ask Anything..."
-        className="w-full px-4 py-2 rounded-md text-primary placeholder:text-gray-400 focus:outline-none resize-none"
+        className="w-full px-4 py-2 rounded-md text-primary text-placeholder focus:outline-none resize-none"
         disabled={isFetching}
         rows={1}
       />
