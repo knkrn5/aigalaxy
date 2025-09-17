@@ -15,7 +15,7 @@ export default function ChatInput({
   handleGetAIResponse,
 }: Readonly<ChatInputProps>) {
   return (
-    <div className="flex sticky gap-2 w-[90%] mx-auto p-2  rounded-full bottom-0 bg-secondary border border-secondary">
+    <div className="flex sticky gap-2 w-[90%] mx-auto p-2  rounded-full bottom-0 bg-tertiary border border-secondary">
       {/* <div className="flex-1"> */}
       <textarea
         value={inputValue}

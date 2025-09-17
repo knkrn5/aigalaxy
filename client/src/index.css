@@ -4,34 +4,8 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-::-webkit-scrollbar {
-  /* display: none; */
-}
-
 @utility tab-* {
   tab-size: --value(--tab-size- *);
-}
-
-@layer components {
-  .my-element1 {
-    background-color: var(--color-white);
-    border-radius: var(--radius-lg);
-    padding: --spacing(6);
-    box-shadow: var(--shadow-xl);
-
-    @variant dark {
-      background: black;
-    }
-  }
-}
-
-.my-element {
-  background: white;
-  @variant dark {
-    @variant hover {
-      background: black;
-    }
-  }
 }
 
 @theme {
@@ -42,11 +16,20 @@
   --font-Archivo-Black: "Archivo Black", sans-serif;
 }
 
+::-webkit-scrollbar {
+  /* display: none; */
+}
+
+/* html {
+  background-color: var(--bg-primary);
+} */
+
 :root {
   --breakpoint-xs: 30rem;
 
   --bg-primary: var(--color-neutral-100);
-  --bg-secondary: var(--color-neutral-300);
+  --bg-secondary: #fff;
+  --bg-tertiary: var(--color-neutral-300);
 
   --text-primary: #111827;
   --text-secondary: #6b7280;
@@ -63,7 +46,8 @@
 
 .dark {
   --bg-primary: #212121;
-  --bg-secondary: var(--color-neutral-700);
+  --bg-secondary: var(--color-neutral-900);
+  --bg-tertiary: var(--color-neutral-700);
 
   --text-primary: #f1f5f9;
   --text-secondary: #9ca3af;
@@ -89,6 +73,9 @@
 }
 .bg-secondary {
   background-color: var(--bg-secondary);
+}
+.bg-tertiary {
+  background-color: var(--bg-tertiary);
 }
 
 .text-primary {

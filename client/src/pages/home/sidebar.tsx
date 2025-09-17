@@ -38,7 +38,7 @@ export default function Sidebar({
   return (
     <div
       className={`flex flex-col h-full text-primary ${
-        IsSidebarOpen ? "bg-white dark:bg-neutral-900" : "bg-primary"
+        IsSidebarOpen ? "bg-secondary" : "bg-primary"
       } border-r border-primary`}
     >
       {/* sidebar header */}
@@ -102,7 +102,7 @@ export default function Sidebar({
       {/* sidebar footer */}
       <div className="flex text-primary items-center justify-center p-1 border-t border-primary">
         <div
-          className={`flex items-center gap-2 w-full px-2 rounded-xl transition-all duration-300 cursor-pointer overflow-hidden min-h-[3rem] ${
+          className={`flex items-center gap-2 w-full px-2 rounded-2xl transition-all duration-300 cursor-pointer overflow-hidden min-h-[3rem] ${
             isUpgradeHover ? "" : "hover-bg-primary"
           }`}
         >
