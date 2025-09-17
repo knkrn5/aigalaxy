@@ -44,7 +44,7 @@ export default function HomeLayout() {
 
       {/* Main content area with header, content, footer */}
       <div className="grid grid-rows-[auto_1fr_auto]">
-        <div className=" bg-blue-500 text-white">
+        <div>
           <Header
             toggleSidebar={toggleSidebar}
             IsSidebarOpen={IsSidebarOpen}

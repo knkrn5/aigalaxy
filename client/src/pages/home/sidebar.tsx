@@ -61,7 +61,7 @@ export default function Sidebar({
         <button
           type="button"
           title={IsSidebarOpen ? "Close sidebar" : "Open sidebar"}
-          className={`p-1 rounded-lg text-theme hover-bg-primary cursor-pointer transition-transform duration-300 ${
+          className={`p-1 rounded-lg text-theme hover-bg-primary transition-transform duration-300 cursor-ew-resize  ${
             IsSidebarOpen ? "scale-x-[-1]" : ""
           }`}
           onClick={() => setIsSidebarOpen(!IsSidebarOpen)}
@@ -118,7 +118,7 @@ export default function Sidebar({
             </div>
             <button
               type="button"
-              className={`px-1 text-sm text-blue-500 font-bold border-2 border-primary rounded-2xl cursor-pointer transition-colors hover:bg-blue-600 hover:text-white`}
+              className={`px-1 text-sm text-blue-500 font-bold border-2 border-blue-400 dark:border-blue-950 rounded-2xl cursor-pointer transition-colors hover:bg-blue-600 hover:text-white`}
               onMouseEnter={() => setIsUpgradeHover(true)}
               onMouseLeave={() => setIsUpgradeHover(false)}
               onClick={() => {

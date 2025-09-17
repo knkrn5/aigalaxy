@@ -16,13 +16,13 @@
   --font-Archivo-Black: "Archivo Black", sans-serif;
 }
 
+html {
+  background-color: var(--bg-primary);
+}
+
 ::-webkit-scrollbar {
   /* display: none; */
 }
-
-/* html {
-  background-color: var(--bg-primary);
-} */
 
 :root {
   --breakpoint-xs: 30rem;
