@@ -119,12 +119,12 @@ export default function AiDebatePage() {
   };
 
   return (
-    <div className="relative w-full md:max-w-200 h-calc[screen-72px] mx-auto">
+    <div className="relative flex flex-col w-full md:max-w-200 h-[calc(100vh-58px)] mx-auto">
       {/* Chat Messages Area */}
-      <div className=" overflow-y-auto p-2 sm:p-4 space-y-4">
+      <div className=" flex-1  p-2 sm:p-4 space-y-4">
         {messages.length === 0 ? (
-          <div className=" text-center pt-12">
-            <h2 className="text-2xl font-Bitcount-Grid-Double text-center text-primary font-bold text-theme">
+          <div className="flex items-end justify-center h-1/2">
+            <h2 className="text-2xl font-Bitcount-Grid-Double text-primary font-bold text-theme">
               Welcome to AI Galaxy
             </h2>
           </div>
@@ -151,12 +151,14 @@ export default function AiDebatePage() {
       )}
 
       {/* Input Area */}
+      {/* <div className=" bg-primary pb-2 pt-1"> */}
       <ChatInput
         inputValue={inputValue}
         setInputValue={setInputValue}
         isFetching={isFetching}
         handleGetAIResponse={handleGetAIResponse}
       />
+      {/* </div> */}
     </div>
   );
 }

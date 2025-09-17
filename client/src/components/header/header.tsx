@@ -12,7 +12,7 @@ export default function Header({
   isSmallScreen: boolean;
 }>) {
   return (
-    <header className="relative bg-primary backdrop-blur-xl border-b border-primary">
+    <header className="relative bg-primary backdrop-blur-xl border-b-2 border-primary">
       <div className="px-2 py-1">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -33,7 +33,7 @@ export default function Header({
             <button
               type="button"
               title="Customize your Preferences"
-              className="p-1 text-primary rounded-lg bg-tertiary border-b border-secondary shadow shadow-black hover-bg-primary cursor-pointer "
+              className="p-0.5 text-primary rounded-lg bg-tertiary border-b border-secondary shadow shadow-black hover-bg-primary cursor-pointer "
               onClick={() => {
                 alert("Preference Customization coming soon");
               }}

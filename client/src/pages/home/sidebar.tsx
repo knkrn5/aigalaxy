@@ -39,7 +39,7 @@ export default function Sidebar({
     <div
       className={`flex flex-col h-full text-primary ${
         IsSidebarOpen ? "bg-secondary" : "bg-primary"
-      } border-r border-primary`}
+      } border-r-2 border-primary`}
     >
       {/* sidebar header */}
       <div className="flex items-center justify-between px-2 py-1 border-b border-primary ">
