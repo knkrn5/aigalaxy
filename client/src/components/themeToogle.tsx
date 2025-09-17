@@ -28,13 +28,9 @@ export default function ThemeToggle() {
       type="button"
       title={`Switch to ${isDarkTheme ? "light" : "dark"} theme`}
       onClick={handleThemeToggle}
-      className="p-1 text-primary rounded-lg bg-tertiary border-b border-secondary shadow-md shadow-black hover:scale-105 transition-transform cursor-pointer"
+      className="p-1 text-primary rounded-lg bg-tertiary border-b border-secondary shadow-md shadow-black hover-bg-secondary hover:scale-105 transition-transform cursor-pointer"
     >
-      {isDarkTheme ? (
-        <LiaLightbulb size={24} />
-      ) : (
-        <LiaMoon size={24} />
-      )}
+      {isDarkTheme ? <LiaLightbulb size={24} /> : <LiaMoon size={24} />}
     </button>
   );
 }

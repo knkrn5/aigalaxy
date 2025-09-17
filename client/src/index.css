@@ -42,6 +42,7 @@ html {
   --shadow-primary: #00000029;
 
   --interactive-bg-primary-hover: var(--color-neutral-300);
+  --interactive-bg-secondary-hover: var(--color-neutral-50);
 }
 
 .dark {
@@ -57,9 +58,10 @@ html {
   --border-primary: #3a3838;
   --border-secondary: var(--color-neutral-600);
 
-  --shadow-primary: 0 4px 10px rgba(0, 0, 0, 0.2);
+  /* --shadow-primary: 0 4px 10px rgba(0, 0, 0, 0.2); */
 
   --interactive-bg-primary-hover: var(--color-neutral-700);
+  --interactive-bg-secondary-hover: var(--color-neutral-950);
 
   --interactive-bg-primary-press: #fff0;
   --interactive-bg-primary-inactive: #fff0;
@@ -67,39 +69,46 @@ html {
   --interactive-shadow-primary-hover: #000000;
 }
 
-/* Optional utility classes */
-.bg-primary {
-  background-color: var(--bg-primary);
-}
-.bg-secondary {
-  background-color: var(--bg-secondary);
-}
-.bg-tertiary {
-  background-color: var(--bg-tertiary);
-}
+@layer base {
+  .bg-primary {
+    background-color: var(--bg-primary);
+  }
+  .bg-secondary {
+    background-color: var(--bg-secondary);
+  }
+  .bg-tertiary {
+    background-color: var(--bg-tertiary);
+  }
 
-.text-primary {
-  color: var(--text-primary);
-}
-.text-secondary {
-  color: var(--text-secondary);
-}
+  .text-primary {
+    color: var(--text-primary);
+  }
+  .text-secondary {
+    color: var(--text-secondary);
+  }
 
-.text-placeholder::placeholder {
-  color: var(--text-placeholder-primary);
-}
+  .text-placeholder::placeholder {
+    color: var(--text-placeholder-primary);
+  }
 
-.border-primary {
-  border-color: var(--border-primary);
-}
-.border-secondary {
-  border-color: var(--border-secondary);
-}
+  .border-primary {
+    border-color: var(--border-primary);
+  }
+  .border-secondary {
+    border-color: var(--border-secondary);
+  }
 
-.shadow-primary {
-  box-shadow: var(--shadow-primary);
-}
+  .shadow-primary {
+    box-shadow: var(--shadow-primary);
+  }
 
-.hover-bg-primary:hover {
-  background-color: var(--interactive-bg-primary-hover);
+  .hover-bg-primary:hover {
+    background-color: var(--interactive-bg-primary-hover);
+  }
+  /* .hover-bg-primary:active {
+    background-color: var(--interactive-bg-primary-press);
+  } */
+  .hover-bg-secondary:hover {
+    background-color: var(--interactive-bg-secondary-hover);
+  }
 }

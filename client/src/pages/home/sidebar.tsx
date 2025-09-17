@@ -61,12 +61,12 @@ export default function Sidebar({
         <button
           type="button"
           title={IsSidebarOpen ? "Close sidebar" : "Open sidebar"}
-          className={`p-1 rounded-lg text-theme hover-bg-primary transition-transform duration-300 cursor-ew-resize  ${
+          className={`p-1 text-primary rounded-lg hover-bg-primary border-b border-secondary shadow-md shadow-black transition-transform duration-300 cursor-ew-resize  ${
             IsSidebarOpen ? "scale-x-[-1]" : ""
           }`}
           onClick={() => setIsSidebarOpen(!IsSidebarOpen)}
         >
-          <FiSidebar size={28} />
+          <FiSidebar size={24} />
         </button>
       </div>
 
