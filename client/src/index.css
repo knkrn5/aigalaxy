@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bitcount+Grid+Double:wght@100..900&family=Oswald:wght@200..700&display=swap");
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
@@ -35,6 +36,10 @@
 
 @theme {
   --breakpoint-xs: 30rem;
+
+  --font-Oswald: "Oswald", sans-serif;
+  --font-Bitcount-Grid-Double: "Bitcount Grid Double", "system-ui";
+  --font-Archivo-Black: "Archivo Black", sans-serif;
 }
 
 :root {

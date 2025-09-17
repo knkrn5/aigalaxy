@@ -49,7 +49,7 @@ export default function Sidebar({
             alt="AI Galaxy Logo"
             className="w-8 h-8 rounded-full"
           />
-          <h1 className="text-2xl pl-2 font-extrabold whitespace-nowrap">
+          <h1 className="text-2xl pl-2 font-extrabold  font-Archivo-Black whitespace-nowrap">
             AI Galaxy
           </h1>
         </div>
@@ -110,11 +110,11 @@ export default function Sidebar({
           >
             <div className="whitespace-nowrap">
               <p className="text-sm font-extrabold">Guest</p>
-              <p className="text-xs text-gray-500"> Free Trial</p>
+              <p className="text-xs font-Oswald text-gray-500"> Free Trial</p>
             </div>
             <button
               type="button"
-              className={`px-1 border-2 border-primary rounded-2xl text-sm text-blue-500 font-bold cursor-pointer transition-colors hover:bg-blue-600 hover:text-white`}
+              className={`px-1 text-sm text-blue-500 font-bold border-2 border-primary rounded-2xl cursor-pointer transition-colors hover:bg-blue-600 hover:text-white`}
               onMouseEnter={() => setIsUpgradeHover(true)}
               onMouseLeave={() => setIsUpgradeHover(false)}
               onClick={() => {
