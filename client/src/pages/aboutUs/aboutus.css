@@ -245,7 +245,7 @@ html {
 }
 
 /* Custom scrollbar for webkit browsers */
-::-webkit-scrollbar {
+/* ::-webkit-scrollbar {
   width: 8px;
 }
 
@@ -260,4 +260,4 @@ html {
 
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(168, 85, 247, 0.8);
-}
+} */
