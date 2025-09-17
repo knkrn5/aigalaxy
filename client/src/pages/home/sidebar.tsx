@@ -2,6 +2,7 @@ import { FiSidebar } from "react-icons/fi";
 import { NavLink } from "react-router";
 import { FaUserCircle, FaRobot } from "react-icons/fa";
 import { IoSettings, IoLibraryOutline } from "react-icons/io5";
+import { useState } from "react";
 
 export default function Sidebar({
   IsSidebarOpen,
@@ -10,6 +11,7 @@ export default function Sidebar({
   IsSidebarOpen: boolean;
   setIsSidebarOpen: (value: boolean) => void;
 }>) {
+  const [isUpgradeHover, setIsUpgradeHover] = useState(false);
   const navigationItems = [
     {
       name: "AI Chat",
@@ -95,7 +97,11 @@ export default function Sidebar({
 
       {/* sidebar footer */}
       <div className="flex text-primary items-center justify-center p-1 border-t border-primary">
-        <div className="flex items-center gap-2 w-full px-2 py-1 rounded-xl hover-bg-primary transition-all duration-300 cursor-pointer overflow-hidden min-h-[3rem]">
+        <div
+          className={`flex items-center gap-2 w-full px-2 rounded-xl transition-all duration-300 cursor-pointer overflow-hidden min-h-[3rem] ${
+            isUpgradeHover ? "" : "hover-bg-primary"
+          }`}
+        >
           <FaUserCircle size={28} className="mr-1 flex-shrink-0" />
           <div
             className={`flex items-center justify-between w-full transition-opacity duration-300 ${
@@ -108,7 +114,12 @@ export default function Sidebar({
             </div>
             <button
               type="button"
-              className="px-1 border-2 border-secondary rounded-2xl text-sm text-blue-500 font-bold cursor-pointer"
+              className={`px-1 border-2 border-primary rounded-2xl text-sm text-blue-500 font-bold cursor-pointer transition-colors hover:bg-blue-600 hover:text-white`}
+              onMouseEnter={() => setIsUpgradeHover(true)}
+              onMouseLeave={() => setIsUpgradeHover(false)}
+              onClick={() => {
+                alert("Upgrade feature coming soon!");
+              }}
             >
               Upgrade
             </button>
