@@ -19,8 +19,9 @@ export default function Header({
             {/* Mobile menu button */}
             {isSmallScreen && !IsSidebarOpen && (
               <button
+                type="button"
                 onClick={toggleSidebar}
-                className={`text-white hover:text-purple-300 transition-colors  `}
+                className={` p-0.5 text-primary rounded-lg hover-bg-primary border-b border-primary shadow-md shadow-black cursor-pointer `}
                 title="Toggle sidebar menu"
                 aria-label="Toggle sidebar menu"
               >

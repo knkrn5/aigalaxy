@@ -45,7 +45,7 @@
 :root {
   --breakpoint-xs: 30rem;
 
-  --bg-primary: #fff;
+  --bg-primary: var(--color-neutral-100);
   --bg-secondary: var(--color-neutral-300);
 
   --text-primary: #111827;
