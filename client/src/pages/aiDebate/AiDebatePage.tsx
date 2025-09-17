@@ -124,7 +124,7 @@ export default function AiDebatePage() {
       <div className=" overflow-y-auto p-2 sm:p-4 space-y-4">
         {messages.length === 0 ? (
           <div className=" text-center pt-12">
-            <h2 className="text-2xl text-center text-primary font-bold text-theme">
+            <h2 className="text-2xl font-Bitcount-Grid-Double text-center text-primary font-bold text-theme">
               Welcome to AI Galaxy
             </h2>
           </div>

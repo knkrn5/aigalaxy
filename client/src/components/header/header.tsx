@@ -33,7 +33,7 @@ export default function Header({
             <button
               type="button"
               title="Customize your Preferences"
-              className="p-0.5 text-primary rounded-lg hover-bg-primary border-b border-primary shadow-md shadow-black cursor-pointer "
+              className="p-1 text-primary rounded-lg bg-tertiary border-b border-secondary shadow shadow-black hover-bg-primary cursor-pointer "
               onClick={() => {
                 alert("Preference Customization coming soon");
               }}
@@ -47,14 +47,14 @@ export default function Header({
             <ThemeToggle />
             <button
               type="button"
-              className="bg-neutral-700 text-primary px-4 py-1 rounded-full hover-bg-primary shadow-md shadow-black transition-colors"
+              className="px-4 py-1 font-Oswald rounded-xl bg-tertiary border-b border-secondary text-primary hover-bg-primary shadow-md shadow-black transition-colors"
               title="Login to your account"
               onClick={() => {
                 // Handle login action
                 alert("coming soon");
               }}
             >
-              Login
+              Sign Up
             </button>
           </div>
         </div>
