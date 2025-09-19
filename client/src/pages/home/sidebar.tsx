@@ -2,7 +2,7 @@ import { FiSidebar } from "react-icons/fi";
 import { NavLink } from "react-router";
 import { FaUserCircle, FaRobot } from "react-icons/fa";
 import { IoSettings, IoLibraryOutline } from "react-icons/io5";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 export default function Sidebar({
   IsSidebarOpen,
@@ -12,6 +12,9 @@ export default function Sidebar({
   setIsSidebarOpen: (value: boolean) => void;
 }>) {
   const [isUpgradeHover, setIsUpgradeHover] = useState(false);
+
+  const sideBarHeaderRef = useRef<HTMLDivElement>(null);
+
   const navigationItems = [
     {
       name: "AI Chat",
@@ -37,12 +40,26 @@ export default function Sidebar({
 
   return (
     <div
+      role="button"
+      tabIndex={0}
       className={`flex flex-col h-full text-primary ${
         IsSidebarOpen ? "bg-secondary" : "bg-primary"
-      } border-r-2 border-primary`}
+      } border-r-2 border-primary cursor-ew-resize`}
+      onClick={(e) => {
+        e.stopPropagation();
+        if (
+          !IsSidebarOpen &&
+          !sideBarHeaderRef.current?.contains(e.target as Node)
+        ) {
+          setIsSidebarOpen(true);
+        }
+      }}
     >
       {/* sidebar header */}
-      <div className="flex items-center justify-between px-2 py-1 border-b border-primary ">
+      <div
+        className="flex items-center justify-between px-2 py-1 border-b border-primary "
+        // ref={sideBarHeaderRef}
+      >
         <div
           className={`flex items-center transition-all duration-300 overflow-hidden ${
             IsSidebarOpen ? "opacity-100 w-auto" : "opacity-0 w-0"
@@ -71,7 +88,7 @@ export default function Sidebar({
       </div>
 
       {/* navigation items */}
-      <nav className="flex-1 p-1">
+      <nav className=" p-1" ref={sideBarHeaderRef}>
         {navigationItems.map((item, index) => (
           <NavLink
             key={item.path}
@@ -98,6 +115,15 @@ export default function Sidebar({
           </NavLink>
         ))}
       </nav>
+
+      {/* Other content in sidebar middle */}
+      <div
+        className={`flex-1 overflow-y-auto ${
+          IsSidebarOpen ? "opacity-100" : "opacity-0"
+        }`}
+      >
+        {/* <span className="">chat_history</span> */}
+      </div>
 
       {/* sidebar footer */}
       <div className="flex text-primary items-center justify-center p-1 border-t border-primary">

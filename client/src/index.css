@@ -16,18 +16,11 @@
   --font-Archivo-Black: "Archivo Black", sans-serif;
 }
 
-html {
-  background-color: var(--bg-primary);
-}
-
-::-webkit-scrollbar {
-  /* display: none; */
-}
-
 :root {
   --breakpoint-xs: 30rem;
 
   --bg-primary: var(--color-neutral-100);
+  --bg-primary-inverted: #212121;
   --bg-secondary: #fff;
   --bg-tertiary: var(--color-neutral-300);
 
@@ -47,6 +40,7 @@ html {
 
 .dark {
   --bg-primary: #212121;
+  --bg-primary-inverted: #f5f5f5;
   --bg-secondary: var(--color-neutral-900);
   --bg-tertiary: var(--color-neutral-700);
 
@@ -67,6 +61,27 @@ html {
   --interactive-bg-primary-inactive: #fff0;
   --interactive-label-accent-selected: #99ceff;
   --interactive-shadow-primary-hover: #000000;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+  }
+
+  ::-webkit-scrollbar {
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: var(--bg-secondary);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--bg-tertiary);
+    border-radius: 0.25rem;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--border-primary);
+  }
 }
 
 @layer utilities {
