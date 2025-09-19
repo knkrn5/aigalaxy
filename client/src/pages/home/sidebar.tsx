@@ -43,8 +43,8 @@ export default function Sidebar({
       role="button"
       tabIndex={0}
       className={`flex flex-col h-full text-primary ${
-        IsSidebarOpen ? "bg-secondary" : "bg-primary"
-      } border-r-2 border-primary cursor-ew-resize`}
+        IsSidebarOpen ? "bg-secondary" : "bg-primary cursor-ew-resize"
+      } border-r-2 border-primary `}
       onClick={(e) => {
         e.stopPropagation();
         if (
@@ -116,7 +116,7 @@ export default function Sidebar({
         ))}
       </nav>
 
-      {/* Other content in sidebar middle */}
+      {/* Other sidebar middle Contents*/}
       <div
         className={`flex-1 overflow-y-auto ${
           IsSidebarOpen ? "opacity-100" : "opacity-0"
