@@ -1,6 +1,6 @@
-import { FiSidebar } from "react-icons/fi";
 import ThemeToggle from "../themeToogle";
 import { HiMiniAdjustmentsHorizontal } from "react-icons/hi2";
+import { TbLayoutSidebarLeftExpandFilled } from "react-icons/tb";
 
 export default function Header({
   IsSidebarOpen,
@@ -25,7 +25,7 @@ export default function Header({
                 title="Toggle sidebar menu"
                 aria-label="Toggle sidebar menu"
               >
-                <FiSidebar size={28} />
+                <TbLayoutSidebarLeftExpandFilled size={28} />
               </button>
             )}
 

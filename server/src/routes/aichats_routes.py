@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Body, Query, Response
+from fastapi import APIRouter, Body, Query, Request, Response
 from fastapi.responses import StreamingResponse
 
 from ..services.aichat_service import aichatservice
@@ -8,14 +8,19 @@ router = APIRouter()
 
 
 @router.post("/aichat-res-manu")
-def aichat(
+async def aichat(
+    request: Request,  # Add this parameter
     question: str = Body(embed=True, min_length=1),
     model: str = Body(embed=True, min_length=1),
     chat_history: list[dict[str, str]] = Body(embed=True, default=[]),
 ):
-    res = aichatservice.aichatManu(question, model, chat_history)
+    async def response_generator():
+        async for chunk in aichatservice.aichatManu(
+            question, model, chat_history, request
+        ):
+            yield chunk
 
-    return StreamingResponse(res, media_type="text/event-stream")
+    return StreamingResponse(response_generator(), media_type="text/event-stream")
 
 
 @router.get("/aichat-res-auto")

@@ -1,5 +1,7 @@
 from openai import OpenAI
 import os
+import asyncio
+from fastapi import Request
 
 
 client = OpenAI(
@@ -10,7 +12,7 @@ client = OpenAI(
 
 class aichatservice:
     @staticmethod
-    def aichatManu(question: str, model: str, chat_history: list[dict[str, str]]):
+    async def aichatManu(question: str, model: str, chat_history: list[dict[str, str]], request: Request):
         if not question:
             raise ValueError("Question cannot be empty")
 
@@ -19,21 +21,30 @@ class aichatservice:
             {"role": "user", "content": question},
         ]
 
-        completion = client.chat.completions.create(
-            model=model,
-            messages=messages,
-            temperature=0.6,
-            top_p=0.95,
-            max_tokens=4096,
-            frequency_penalty=0,
-            presence_penalty=0,
-            stream=True,
-        )
+        try:
+            completion = client.chat.completions.create(
+                model=model,
+                messages=messages,
+                temperature=0.6,
+                top_p=0.95,
+                max_tokens=4096,
+                frequency_penalty=0,
+                presence_penalty=0,
+                stream=True,
+            )
 
-        for chunk in completion:
-            # print(chunk, end="\n\n")
-            if chunk.choices[0].delta.content is not None:
-                yield f"data: {chunk.choices[0].delta.content}/n"
+            for chunk in completion:
+                # Check if client disconnected
+                if await request.is_disconnected():
+                    break
+                    
+                if chunk.choices[0].delta.content is not None:
+                    yield f"data: {chunk.choices[0].delta.content}/n"
+                    
+        except asyncio.CancelledError:
+            yield "data: [STREAM_CANCELLED]\n\n"
+        except Exception as e:
+            yield f"data: [ERROR: {str(e)}]\n\n"
 
     @staticmethod
     def aichatAuto(question: str, model: str):
