@@ -1,7 +1,7 @@
-import { FiSidebar } from "react-icons/fi";
 import { NavLink } from "react-router";
 import { FaUserCircle, FaRobot } from "react-icons/fa";
 import { IoSettings, IoLibraryOutline } from "react-icons/io5";
+import { TbLayoutSidebarLeftExpandFilled } from "react-icons/tb";
 import { useRef, useState } from "react";
 
 export default function Sidebar({
@@ -78,12 +78,13 @@ export default function Sidebar({
         <button
           type="button"
           title={IsSidebarOpen ? "Close sidebar" : "Open sidebar"}
-          className={`p-1 text-primary rounded-lg hover-bg-primary border-b border-secondary shadow-md shadow-black transition-transform duration-300 cursor-ew-resize  ${
-            IsSidebarOpen ? "scale-x-[-1]" : ""
-          }`}
+          className={`p-1 text-primary rounded-lg hover-bg-primary border-b border-secondary shadow-md shadow-black transition-transform duration-300 cursor-ew-resize  `}
           onClick={() => setIsSidebarOpen(!IsSidebarOpen)}
         >
-          <FiSidebar size={24} />
+          <TbLayoutSidebarLeftExpandFilled
+            size={24}
+            className={`${IsSidebarOpen ? "scale-x-[-1]" : ""}`}
+          />
         </button>
       </div>
 

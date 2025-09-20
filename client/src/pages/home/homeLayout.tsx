@@ -2,10 +2,15 @@ import { useEffect, useState } from "react";
 import { Outlet } from "react-router";
 import Header from "../../components/header/header";
 import Sidebar from "./sidebar";
+import { GoSidebarExpand } from "react-icons/go";
+import { GoSidebarCollapse } from "react-icons/go";
+import { RiSidebarFoldFill } from "react-icons/ri";
 
 export default function HomeLayout() {
   const [IsSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
   const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth < 768);
+  const [IsCustomizationOpen, setIsCustomizationOpen] =
+    useState<boolean>(false);
 
   const toggleSidebar = () => {
     setIsSidebarOpen(!IsSidebarOpen);
@@ -43,7 +48,7 @@ export default function HomeLayout() {
       </aside>
 
       {/* Main content area with header, content, footer */}
-      <div className="grid grid-rows-[auto_1fr_auto]">
+      <div className="grid-1 grid grid-rows-[auto_1fr_auto]">
         <div>
           <Header
             toggleSidebar={toggleSidebar}
@@ -67,6 +72,28 @@ export default function HomeLayout() {
             }
           </div>
         </footer>
+      </div>
+
+      {/* Customization Sidebar */}
+      <div
+        className={`fixed bg-secondary ${
+          !IsCustomizationOpen ? "w-0" : "w-60"
+        } h-[calc(100vh-42px)] z-10 bottom-0 right-0 border-l-2 border-primary transition-[width]  duration-300 `}
+      >
+        Customization
+        <button
+          type="button"
+          onClick={() => setIsCustomizationOpen(!IsCustomizationOpen)}
+          className={`absolute right-full top-0 z-20 p-0.5 text-primary bg-secondary rounded-l-md border-l-2 border-b-2 border-primary hover-bg-primary cursor-ew-resize `}
+          title="Toggle sidebar menu"
+          aria-label="Toggle sidebar menu"
+        >
+          <RiSidebarFoldFill
+            strokeWidth={0.3}
+            size={28}
+            className={`p-0.5  ${IsCustomizationOpen ? "rotate-180" : ""}`}
+          />
+        </button>
       </div>
     </div>
   );
