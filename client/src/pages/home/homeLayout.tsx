@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 import { Outlet } from "react-router";
 import Header from "../../components/header/header";
 import Sidebar from "./sidebar";
-import { GoSidebarExpand } from "react-icons/go";
-import { GoSidebarCollapse } from "react-icons/go";
 import { RiSidebarFoldFill } from "react-icons/ri";
 
 export default function HomeLayout() {
@@ -80,7 +78,7 @@ export default function HomeLayout() {
           !IsCustomizationOpen ? "w-0" : "w-60"
         } h-[calc(100vh-42px)] z-10 bottom-0 right-0 border-l-2 border-primary transition-[width]  duration-300 `}
       >
-        Customization
+        {/* Customization Menu Button */}
         <button
           type="button"
           onClick={() => setIsCustomizationOpen(!IsCustomizationOpen)}
@@ -94,6 +92,11 @@ export default function HomeLayout() {
             className={`p-0.5  ${IsCustomizationOpen ? "rotate-180" : ""}`}
           />
         </button>
+
+        {/* Customization sidebar Header */}
+        <div className="text-primary font-Bitcount-Grid-Double font-bold text-lg text-center px-2 py-1 border-b border-primary">
+          Customization
+        </div>
       </div>
     </div>
   );
