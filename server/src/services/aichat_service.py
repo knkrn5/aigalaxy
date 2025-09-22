@@ -1,7 +1,11 @@
+import logging
 from openai import OpenAI
 import os
 import asyncio
 from fastapi import Request
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 
 client = OpenAI(
@@ -12,7 +16,9 @@ client = OpenAI(
 
 class aichatservice:
     @staticmethod
-    async def aichatManu(question: str, model: str, chat_history: list[dict[str, str]], request: Request):
+    async def aichatManu(
+        question: str, model: str, chat_history: list[dict[str, str]], request: Request
+    ):
         if not question:
             raise ValueError("Question cannot be empty")
 
@@ -36,14 +42,18 @@ class aichatservice:
             for chunk in completion:
                 # Check if client disconnected
                 if await request.is_disconnected():
+                    print("Client disconnected")
                     break
-                    
+
                 if chunk.choices[0].delta.content is not None:
+                    # print(chunk.choices[0].delta.content, end="")
                     yield f"data: {chunk.choices[0].delta.content}/n"
-                    
+
         except asyncio.CancelledError:
+            logger.error("Stream cancelled by client")
             yield "data: [STREAM_CANCELLED]\n\n"
         except Exception as e:
+            logger.error(f"Error occurred: {str(e)}")
             yield f"data: [ERROR: {str(e)}]\n\n"
 
     @staticmethod
@@ -73,10 +83,6 @@ class aichatservice:
     def aichatDirect(question: str, model: str, history: list[dict[str, str]]):
         if not question:
             raise ValueError("Question cannot be empty")
-
-        # messages = [
-        #     {"role": msg["role"], "content": msg["content"]} for msg in history
-        # ] + [{"role": "user", "content": question}]
 
         # Other way of extraing role,content from history
         messages = [

@@ -1,6 +1,5 @@
 from fastapi import APIRouter, Body, Query, Request, Response
 from fastapi.responses import StreamingResponse
-
 from ..services.aichat_service import aichatservice
 
 
