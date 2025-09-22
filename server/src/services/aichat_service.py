@@ -1,11 +1,7 @@
-import logging
 from openai import OpenAI
 import os
 import asyncio
 from fastapi import Request
-
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
 
 
 client = OpenAI(
@@ -50,10 +46,10 @@ class aichatservice:
                     yield f"data: {chunk.choices[0].delta.content}/n"
 
         except asyncio.CancelledError:
-            logger.error("Stream cancelled by client")
+            print("Stream cancelled by client")
             yield "data: [STREAM_CANCELLED]\n\n"
         except Exception as e:
-            logger.error(f"Error occurred: {str(e)}")
+            print(f"Error occurred: {str(e)}")
             yield f"data: [ERROR: {str(e)}]\n\n"
 
     @staticmethod

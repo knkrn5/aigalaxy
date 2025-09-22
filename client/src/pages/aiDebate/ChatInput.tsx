@@ -1,11 +1,12 @@
-import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import { IoIosSend } from "react-icons/io";
+import { FaStop } from "react-icons/fa";
 
 interface ChatInputProps {
   inputValue: string;
   setInputValue: (value: string) => void;
   isFetching: boolean;
   handleGetAIResponse: (message: string) => void;
+  stopStreaming: () => void;
 }
 
 export default function ChatInput({
@@ -13,6 +14,7 @@ export default function ChatInput({
   setInputValue,
   isFetching,
   handleGetAIResponse,
+  stopStreaming,
 }: Readonly<ChatInputProps>) {
   return (
     <div className="flex sticky bottom-0 gap-2 w-[90%] mx-auto p-2  rounded-full bg-tertiary border border-secondary">
@@ -39,15 +41,23 @@ export default function ChatInput({
       {/* </div> */}
       <button
         type="button"
-        onClick={() => handleGetAIResponse(inputValue)}
-        disabled={isFetching || !inputValue.trim()}
-        className="bg-blue-500 text-white p-2 rounded-full hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed"
-        title="Send message"
+        onClick={() => {
+          if (!isFetching) {
+            handleGetAIResponse(inputValue);
+          } else {
+            stopStreaming();
+          }
+        }}
+        disabled={!isFetching && !inputValue.trim()}
+        className={`${
+          isFetching ? "bg-red-600" : "bg-blue-500"
+        } text-white p-2 rounded-full  cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed`}
+        title={isFetching ? "Stop streaming" : "Send message"}
       >
         {isFetching ? (
-          <AiOutlineLoading3Quarters className="w-5 h-5 animate-spin" />
+          <FaStop className="p-1 w-5 h-5 text-white hover:scale-105" />
         ) : (
-          <IoIosSend className="w-5 h-5" />
+          <IoIosSend className="w-5 h-5 hover:scale-105" />
         )}
       </button>
     </div>

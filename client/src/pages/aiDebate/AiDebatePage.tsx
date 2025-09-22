@@ -200,32 +200,13 @@ export default function AiDebatePage() {
         <div className="mt-10" ref={messagesEndRef}></div>
       )}
 
-      {/* Stop Button - Show only when fetching */}
-      {isFetching && (
-        <div className="fixed top-0 justify-center pb-2">
-          <button
-            onClick={stopStreaming}
-            className="px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg font-medium transition-colors duration-200 flex items-center gap-2"
-          >
-            <svg
-              className="w-4 h-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <rect x="6" y="6" width="12" height="12" rx="2" />
-            </svg>
-            Stop Generation
-          </button>
-        </div>
-      )}
-
       {/* Input Area */}
       <ChatInput
         inputValue={inputValue}
         setInputValue={setInputValue}
         isFetching={isFetching}
         handleGetAIResponse={handleGetAIResponse}
+        stopStreaming={stopStreaming}
       />
     </div>
   );
