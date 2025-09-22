@@ -129,7 +129,7 @@ export default function Sidebar({
       {/* sidebar footer */}
       <div className="flex text-primary items-center justify-center p-1 border-t border-primary">
         <div
-          className={`flex items-center gap-2 w-full px-2 rounded-2xl transition-all duration-300 cursor-pointer overflow-hidden min-h-[3rem] ${
+          className={`flex items-center gap-2 w-full px-2 py-2 rounded-2xl transition-all duration-300 cursor-pointer overflow-hidden ${
             isUpgradeHover ? "" : "hover-bg-primary"
           }`}
         >

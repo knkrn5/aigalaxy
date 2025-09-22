@@ -129,7 +129,11 @@
 }
 
 @layer components {
-  .btn {
-    @apply px-4 py-2 rounded-lg bg-blue-500 text-white hover:bg-blue-600;
+  .btn-upgrade {
+    @apply px-1 text-sm text-blue-500 font-bold border-2 border-blue-400 dark:border-blue-950 rounded-2xl cursor-pointer transition-colors;
+  }
+
+  .group:hover .btn-upgrade {
+    background-color: var(--bg-primary);
   }
 }
