@@ -29,7 +29,7 @@ export default function HomeLayout() {
     <div
       className={`grid grid-cols-1 ${
         IsSidebarOpen ? "md:grid-cols-[245px_1fr]" : "md:grid-cols-[50px_1fr]"
-      } transition-all duration-300 h-screen `}
+      } transition-all duration-300 `}
     >
       {/* sidebar */}
       <aside
@@ -47,7 +47,7 @@ export default function HomeLayout() {
       </aside>
 
       {/* Main content area with header, content, footer */}
-      <div className="border-5 border-blue-600 grid-1 grid grid-rows-[auto_1fr_auto] ">
+      <div className="border-5 border-blue-600 grid-1 grid grid-rows-[auto_1fr_auto] h-screen">
         <div>
           <Header
             toggleSidebar={toggleSidebar}
@@ -55,8 +55,9 @@ export default function HomeLayout() {
             isSmallScreen={isSmallScreen}
           />
         </div>
+
         {/* Middle Content */}
-        <div className="bg-primary overflow-y-auto">
+        <div className="bg-primary overflow-y-auto overflow-hidden">
           <Outlet />
         </div>
 

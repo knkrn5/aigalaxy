@@ -10,9 +10,7 @@ is_production = os.getenv("ENV") == "PRODUCTION"
 
 
 origins = (
-    [
-        "http://localhost:5173",
-    ]
+    ["http://localhost:5173", "http://10.142.107.138:5173"]
     if not is_production
     else [
         "https://aigalaxy.tech",

@@ -190,7 +190,7 @@ export default function AiDebatePage() {
 
   return (
     <AiDebateContext.Provider value={contextValue}>
-      <div className="border-5 border-red-600 relative flex flex-col w-full md:max-w-200  mx-auto">
+      <div className="border-5 border-red-600 h-full relative flex flex-col w-full md:max-w-200  mx-auto">
         {/* Chat Messages Area */}
         <div className="flex-1 p-2 sm:p-4 space-y-4">
           <Outlet />

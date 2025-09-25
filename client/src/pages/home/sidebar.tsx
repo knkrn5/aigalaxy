@@ -133,7 +133,7 @@ export default function Sidebar({
 
       {/* Other sidebar middle Contents*/}
       <div
-        className={` h-50 overflow-y-scroll ${
+        className={` h-[calc(100vh-294px)]  overflow-y-auto ${
           IsSidebarOpen ? "opacity-100" : "opacity-0"
         }`}
       >
@@ -147,9 +147,7 @@ export default function Sidebar({
               navigate(`/ai-debate/${item}`);
             }}
           >
-            {/* <span className="w-full p-2 rounded-lg hover:bg-tertiary"> */}{" "}
             {item}
-            {/* </span> */}
           </button>
         ))}
       </div>
