@@ -1,36 +1,50 @@
 import { IoIosSend } from "react-icons/io";
 import { FaStop } from "react-icons/fa";
+import { useState } from "react";
+import { useLocation, useNavigate, useParams } from "react-router";
 
 interface ChatInputProps {
-  inputValue: string;
-  setInputValue: (value: string) => void;
-  isFetching: boolean;
+  isFetching?: boolean;
   handleGetAIResponse: (message: string) => void;
   stopStreaming: () => void;
 }
 
 export default function ChatInput({
-  inputValue,
-  setInputValue,
   isFetching,
   handleGetAIResponse,
   stopStreaming,
 }: Readonly<ChatInputProps>) {
+  const [InputValue, setInputValue] = useState<string>("");
+  const navigate = useNavigate();
+  const { debateId } = useParams();
+
+  console.log(debateId);
+
+  const handleSend = () => {
+    const randomId = Math.random().toString(36).substring(2, 10);
+    if (!debateId) {
+      navigate(`/ai-debate/${randomId}`);
+    }
+    // e.preventDefault();
+    handleGetAIResponse(InputValue);
+    setInputValue("");
+  };
+
   return (
     <div className="flex sticky bottom-0 gap-2 w-[90%] mx-auto p-2  rounded-full bg-tertiary border border-secondary">
       {/* <div className="flex-1"> */}
       <textarea
-        value={inputValue}
+        value={InputValue}
         onChange={(e) => setInputValue(e.target.value)}
         onKeyDown={(e) => {
           if (
             e.key === "Enter" &&
             !e.shiftKey &&
             !isFetching &&
-            inputValue.trim()
+            InputValue.trim()
           ) {
             e.preventDefault();
-            handleGetAIResponse(inputValue);
+            handleSend();
           }
         }}
         placeholder="Ask Anything..."
@@ -43,12 +57,12 @@ export default function ChatInput({
         type="button"
         onClick={() => {
           if (!isFetching) {
-            handleGetAIResponse(inputValue);
+            handleSend();
           } else {
             stopStreaming();
           }
         }}
-        disabled={!isFetching && !inputValue.trim()}
+        disabled={!isFetching && !InputValue.trim()}
         className={`${
           isFetching ? "bg-red-600" : "bg-blue-500"
         } text-white p-2 rounded-full  cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed`}

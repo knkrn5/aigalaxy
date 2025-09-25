@@ -23,5 +23,5 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["src", "../tests/getHardwareInfo.ts"]
+  "include": ["src"]
 }

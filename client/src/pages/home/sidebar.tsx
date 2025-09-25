@@ -1,4 +1,4 @@
-import { NavLink } from "react-router";
+import { NavLink, useNavigate } from "react-router";
 import { FaUserCircle, FaRobot } from "react-icons/fa";
 import { IoSettings, IoLibraryOutline } from "react-icons/io5";
 import { TbLayoutSidebarLeftExpandFilled } from "react-icons/tb";
@@ -15,9 +15,11 @@ export default function Sidebar({
 
   const sideBarHeaderRef = useRef<HTMLDivElement>(null);
 
+  const navigate = useNavigate();
+
   const navigationItems = [
     {
-      name: "AI Chat",
+      name: "New Chat",
       path: "/",
       icon: FaRobot,
     },
@@ -27,8 +29,8 @@ export default function Sidebar({
       icon: FaUserCircle,
     },
     {
-      name: "Gallery",
-      path: "/gallery",
+      name: "AI Debate",
+      path: "/ai-debate/12345",
       icon: IoLibraryOutline,
     },
     {
@@ -37,6 +39,19 @@ export default function Sidebar({
       icon: IoSettings,
     },
   ];
+
+  const allItems = [];
+
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (key) {
+      console.log(key);
+      allItems.push(key);
+      // allItems.push(localStorage.getItem(key));
+    }
+  }
+
+  console.log(allItems);
 
   return (
     <div
@@ -101,7 +116,6 @@ export default function Sidebar({
               }`
             }
             style={{ animationDelay: `${index * 0.1}s` }}
-            onClick={() => setIsSidebarOpen(false)}
           >
             <span className="p-0.5 rounded-lg border-b border-primary shadow-md shadow-black flex-shrink-0">
               <item.icon size={24} className="" />{" "}
@@ -119,15 +133,29 @@ export default function Sidebar({
 
       {/* Other sidebar middle Contents*/}
       <div
-        className={`flex-1 overflow-y-auto ${
+        className={` h-50 overflow-y-scroll ${
           IsSidebarOpen ? "opacity-100" : "opacity-0"
         }`}
       >
-        {/* <span className="">chat_history</span> */}
+        {/* Debate Chat History */}
+        {allItems.map((item, index) => (
+          <button
+            type="button"
+            key={index}
+            className="flex flex-col w-full text-left px-2 py-2 rounded-lg border-b border-primary hover-bg-primary cursor-pointer transition-all duration-300 overflow-hidden"
+            onClick={() => {
+              navigate(`/ai-debate/${item}`);
+            }}
+          >
+            {/* <span className="w-full p-2 rounded-lg hover:bg-tertiary"> */}{" "}
+            {item}
+            {/* </span> */}
+          </button>
+        ))}
       </div>
 
       {/* sidebar footer */}
-      <div className="flex text-primary items-center justify-center p-1 border-t border-primary">
+      <div className="flex text-primary justify-center p-1 border-t border-primary">
         <div
           className={`flex items-center gap-2 w-full px-2 py-2 rounded-2xl transition-all duration-300 cursor-pointer overflow-hidden ${
             isUpgradeHover ? "" : "hover-bg-primary"

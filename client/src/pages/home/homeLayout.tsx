@@ -3,6 +3,7 @@ import { Outlet } from "react-router";
 import Header from "../../components/header/header";
 import Sidebar from "./sidebar";
 import { RiSidebarFoldFill } from "react-icons/ri";
+import AiDebatePage from "../aiDebate/AiDebatePage";
 
 export default function HomeLayout() {
   const [IsSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
@@ -28,7 +29,7 @@ export default function HomeLayout() {
     <div
       className={`grid grid-cols-1 ${
         IsSidebarOpen ? "md:grid-cols-[245px_1fr]" : "md:grid-cols-[50px_1fr]"
-      } transition-all duration-300`}
+      } transition-all duration-300 h-screen `}
     >
       {/* sidebar */}
       <aside
@@ -46,7 +47,7 @@ export default function HomeLayout() {
       </aside>
 
       {/* Main content area with header, content, footer */}
-      <div className="grid-1 grid grid-rows-[auto_1fr_auto]">
+      <div className="border-5 border-blue-600 grid-1 grid grid-rows-[auto_1fr_auto] ">
         <div>
           <Header
             toggleSidebar={toggleSidebar}

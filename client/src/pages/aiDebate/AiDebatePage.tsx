@@ -1,8 +1,14 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useMemo } from "react";
 import TypingIndicator from "./TypingIndicator";
 import ChatInput from "./ChatInput";
 import MessageBubble from "./MessageBubble";
 import StreamingResponse from "./StreamingResponse";
+import { Outlet, useNavigate, useParams, useLocation } from "react-router";
+import NewChat from "./newChat";
+import DebatePage from "./DebatePage";
+// import { useAiDebateStore } from "./aiDebateStore";
+
+import { AiDebateContext } from "./AiDebateContext";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
@@ -14,28 +20,34 @@ export interface Message {
 }
 
 export default function AiDebatePage() {
-  const [messages, setMessages] = useState<Message[]>([]);
+  const navigate = useNavigate();
+
+  // const handleSend = async (text: string) => {
+  //   // const res = await axios.post("/api/v1/chats", { message: text });
+  //   // const { chatId, response } = res.data;
+
+  //   const randomId = Math.random().toString(36).substring(2, 10);
+
+  //   navigate(`/ai-debate/${randomId}`);
+  // };
+
+  const { debateId } = useParams<{ debateId: string }>();
+  // console.log(debateId);
+
+  const [messages, setMessages] = useState<Message[]>(
+    localStorage.getItem(debateId || "")
+      ? JSON.parse(localStorage.getItem(debateId || "") || "")
+      : []
+  );
+
+  // const { messages, setMessages } = useAiDebateStore();
+
   const [isFetching, setIsFetching] = useState<boolean>(false);
-  const [inputValue, setInputValue] = useState<string>("");
+  //   const [inputValue, setInputValue] = useState<string>("");
   const [currentAssistantMessage, setCurrentAssistantMessage] =
     useState<string>("");
-  const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  // Add these for cancellation
   const abortControllerRef = useRef<AbortController | null>(null);
-
-  const scrollToBottom = (smooth: boolean = true) => {
-    if (messagesEndRef.current) {
-      messagesEndRef.current.scrollIntoView({
-        behavior: smooth ? "smooth" : "auto",
-        block: "end",
-      });
-    }
-  };
-
-  useEffect(() => {
-    scrollToBottom(!isFetching);
-  }, [messages, currentAssistantMessage, isFetching]);
 
   // Function to stop streaming
   const stopStreaming = () => {
@@ -75,7 +87,7 @@ export default function AiDebatePage() {
     };
 
     setMessages((prev) => [...prev, userMessage]);
-    setInputValue("");
+    // setInputValue("");
     setIsFetching(true);
     setCurrentAssistantMessage("");
 
@@ -165,49 +177,32 @@ export default function AiDebatePage() {
         setIsFetching(false);
         setCurrentAssistantMessage("");
         abortControllerRef.current = null;
+        if (debateId) {
+          localStorage.setItem(debateId, JSON.stringify(messages));
+        }
       });
   };
 
+  const contextValue = useMemo(
+    () => ({ messages, isFetching, currentAssistantMessage, setMessages }),
+    [messages, isFetching, currentAssistantMessage]
+  );
+
   return (
-    <div className="relative flex flex-col w-full md:max-w-200 h-[calc(100vh-58px)] mx-auto">
-      {/* Chat Messages Area */}
-      <div className="flex-1 p-2 sm:p-4 space-y-4">
-        {messages.length === 0 ? (
-          <div className="flex items-end justify-center h-1/2">
-            <h2 className="text-2xl font-Bitcount-Grid-Double text-primary font-bold text-theme">
-              Welcome to AI Galaxy
-            </h2>
-          </div>
-        ) : (
-          <>
-            {/* Message Bubbles */}
-            <MessageBubble messages={messages} />
+    <AiDebateContext.Provider value={contextValue}>
+      <div className="border-5 border-red-600 relative flex flex-col w-full md:max-w-200  mx-auto">
+        {/* Chat Messages Area */}
+        <div className="flex-1 p-2 sm:p-4 space-y-4">
+          <Outlet />
+        </div>
 
-            {/* Current streaming message */}
-            {isFetching && currentAssistantMessage && (
-              <StreamingResponse
-                currentAssistantMessage={currentAssistantMessage}
-              />
-            )}
-
-            {/* AI response Loading Animation */}
-            {isFetching && !currentAssistantMessage && <TypingIndicator />}
-          </>
-        )}
+        {/* Input Area */}
+        <ChatInput
+          isFetching={isFetching}
+          handleGetAIResponse={handleGetAIResponse}
+          stopStreaming={stopStreaming}
+        />
       </div>
-
-      {messages.length > 0 && (
-        <div className="mt-10" ref={messagesEndRef}></div>
-      )}
-
-      {/* Input Area */}
-      <ChatInput
-        inputValue={inputValue}
-        setInputValue={setInputValue}
-        isFetching={isFetching}
-        handleGetAIResponse={handleGetAIResponse}
-        stopStreaming={stopStreaming}
-      />
-    </div>
+    </AiDebateContext.Provider>
   );
 }

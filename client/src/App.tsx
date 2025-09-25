@@ -8,6 +8,8 @@ import Loading from "./components/ui/loading";
 import AppAccessDenied from "./pages/appAccess/appAccessDenied";
 import AppAccessLogin from "./pages/appAccess/appAccessLogin";
 import PageNotFound from "./pages/pageNotFound/pageNotFound";
+import DebatePage from "./pages/aiDebate/DebatePage";
+import NewChat from "./pages/aiDebate/newChat";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
@@ -96,12 +98,24 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<HomeLayout />}>
-        <Route index element={<AiDebatePage />} />
-        {/* <Route path="ai-debate" element={<AiDebatePage />} /> */}
+        {/* Level 2: The debate page, rendered inside HomeLayout's Outlet */}
+        {/* This route itself has children, so its element must have an Outlet */}
+        <Route element={<AiDebatePage />}>
+          {/* Level 3: Content rendered inside AiDebatePage's Outlet */}
+
+          {/* The index route shows by default at "/ai-debate" */}
+          <Route index element={<NewChat />} />
+
+          {/* This route shows at "/ai-debate/details" */}
+          <Route path="ai-debate/:debateId" element={<DebatePage />} />
+        </Route>
+
+        <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
       </Route>
 
-      <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
+      {/* <Route path="ai-debate/:debateId" element={<DebatePage />} /> */}
 
+      <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
       {/* Catch-all route for 404 pages */}
       <Route path="*" element={<PageNotFound />} />
     </Routes>
