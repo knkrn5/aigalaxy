@@ -57,7 +57,7 @@ export default function Sidebar({
   //   });
   // });
 
-  console.log(allItems.length);
+  // console.log(allItems.length);
 
   return (
     <div

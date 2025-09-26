@@ -24,7 +24,7 @@ export default function ChatInput({
 
   const handleSend = () => {
     // if (!debateId) {
-      navigate(`/ai-debate/${debateId}`);
+    navigate(`/ai-debate/${debateId}`);
     // }
     // e.preventDefault();
     setTimeout(() => {
@@ -34,7 +34,7 @@ export default function ChatInput({
   };
 
   return (
-    <div className="flex sticky bottom-0 gap-2 w-[90%] mx-auto p-2  rounded-full bg-tertiary border border-secondary">
+    <div className="flex absolute bottom-5 left-1/2 -translate-x-1/2 w-full md:max-w-200  gap-2 p-2  rounded-full bg-tertiary border border-secondary">
       {/* <div className="flex-1"> */}
       <textarea
         value={InputValue}

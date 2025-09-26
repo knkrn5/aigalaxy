@@ -1,6 +1,8 @@
 import ThemeToggle from "../themeToogle";
-import { HiMiniAdjustmentsHorizontal } from "react-icons/hi2";
 import { TbLayoutSidebarLeftExpandFilled } from "react-icons/tb";
+import { LuGhost } from "react-icons/lu";
+import { FaGhost } from "react-icons/fa6";
+import { useState } from "react";
 
 export default function Header({
   IsSidebarOpen,
@@ -11,6 +13,9 @@ export default function Header({
   toggleSidebar: () => void;
   isSmallScreen: boolean;
 }>) {
+  const [IsPrivateModeEnable, setIsPrivateModeEnable] =
+    useState<boolean>(false);
+
   return (
     <header className="relative bg-primary backdrop-blur-xl border-b-2 border-primary">
       <div className="px-2 py-1">
@@ -32,13 +37,17 @@ export default function Header({
             {/* Customization */}
             <button
               type="button"
-              title="Customize your Preferences"
+              title="Private Mode"
               className="p-0.5 text-primary rounded-lg bg-tertiary border-b border-secondary shadow shadow-black hover-bg-secondary hover:scale-105 cursor-pointer"
               onClick={() => {
-                alert("Preference Customization coming soon");
+                setIsPrivateModeEnable(!IsPrivateModeEnable);
               }}
             >
-              <HiMiniAdjustmentsHorizontal size={28} className="p-1" />
+              {IsPrivateModeEnable ? (
+                <FaGhost size={28} className="p-1" />
+              ) : (
+                <LuGhost size={28} className="p-1" />
+              )}
             </button>
           </div>
 

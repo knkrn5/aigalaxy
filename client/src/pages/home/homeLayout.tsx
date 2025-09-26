@@ -47,7 +47,7 @@ export default function HomeLayout() {
       </aside>
 
       {/* Main content area with header, content, footer */}
-      <div className="border-5 border-blue-600 grid-1 grid grid-rows-[auto_1fr_auto] h-screen">
+      <div className="border-5 border-blue-600 relative grid-1 grid grid-rows-[auto_1fr_auto] h-screen">
         <div>
           <Header
             toggleSidebar={toggleSidebar}

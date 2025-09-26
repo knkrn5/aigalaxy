@@ -83,10 +83,10 @@ export default function AiDebatePage() {
       timestamp: new Date(),
     };
 
-  console.log("add user message ind database", userMessage);
-  const baseHistory = [...messages, userMessage];
-  await saveMessages(debateId, baseHistory);
-  setMessages((prev) => [...prev, userMessage]);
+    console.log("add user message ind database", userMessage);
+    const baseHistory = [...messages, userMessage];
+    await saveMessages(debateId, baseHistory);
+    setMessages((prev) => [...prev, userMessage]);
     setIsFetching(true);
     setCurrentAssistantMessage("");
 
@@ -191,20 +191,20 @@ export default function AiDebatePage() {
 
   return (
     <AiDebateContext.Provider value={contextValue}>
-      <div className="border-5 border-red-600 h-full relative flex flex-col w-full md:max-w-200  mx-auto">
+      <div className="border-5 border-red-600 h-full flex flex-col w-full md:max-w-200  mx-auto">
         {/* Chat Messages Area */}
         <div className="flex-1 p-2 sm:p-4 space-y-4">
           <Outlet />
         </div>
-
-        {/* Input Area */}
-        <ChatInput
-          debateId={debateId}
-          isFetching={isFetching}
-          handleGetAIResponse={handleGetAIResponse}
-          stopStreaming={stopStreaming}
-        />
       </div>
+      {/* Input Area */}
+
+      <ChatInput
+        debateId={debateId}
+        isFetching={isFetching}
+        handleGetAIResponse={handleGetAIResponse}
+        stopStreaming={stopStreaming}
+      />
     </AiDebateContext.Provider>
   );
 }
