@@ -7,6 +7,8 @@ import { Outlet, useNavigate, useParams, useLocation } from "react-router";
 import NewChat from "./newChat";
 import DebatePage from "./DebatePage";
 // import { useAiDebateStore } from "./aiDebateStore";
+import { saveMessages, getMessages } from "../../utils/indexedDb";
+// import type { MessageSchemaProps } from "../../utils/indexedDb";
 
 import { AiDebateContext } from "./AiDebateContext";
 
@@ -22,35 +24,25 @@ export interface Message {
 export default function AiDebatePage() {
   const navigate = useNavigate();
 
-  // const handleSend = async (text: string) => {
-  //   // const res = await axios.post("/api/v1/chats", { message: text });
-  //   // const { chatId, response } = res.data;
+  let { debateId } = useParams<{ debateId: string }>();
+  if (!debateId) {
+    debateId = Math.random().toString(36).substring(2, 10);
+  }
 
-  //   const randomId = Math.random().toString(36).substring(2, 10);
+  console.log(debateId);
 
-  //   navigate(`/ai-debate/${randomId}`);
-  // };
-
-  const { debateId } = useParams<{ debateId: string }>();
-  // console.log(debateId);
-
-  const [messages, setMessages] = useState<Message[]>(
-    localStorage.getItem(debateId || "")
-      ? JSON.parse(localStorage.getItem(debateId || "") || "")
-      : []
-  );
+  const [messages, setMessages] = useState<Message[]>([]);
 
   // const { messages, setMessages } = useAiDebateStore();
 
   const [isFetching, setIsFetching] = useState<boolean>(false);
-  //   const [inputValue, setInputValue] = useState<string>("");
   const [currentAssistantMessage, setCurrentAssistantMessage] =
     useState<string>("");
 
   const abortControllerRef = useRef<AbortController | null>(null);
 
   // Function to stop streaming
-  const stopStreaming = () => {
+  const stopStreaming = async () => {
     console.log("Stopping stream...");
 
     // Cancel the fetch request
@@ -66,6 +58,8 @@ export default function AiDebatePage() {
         content: currentAssistantMessage.trim(),
         timestamp: new Date(),
       };
+
+      await saveMessages(debateId, [...messages, assistantMessage]);
       setMessages((prev) => [...prev, assistantMessage]);
     }
 
@@ -75,7 +69,7 @@ export default function AiDebatePage() {
     abortControllerRef.current = null;
   };
 
-  const handleGetAIResponse = (userInput: string) => {
+  const handleGetAIResponse = async (userInput: string) => {
     if (!userInput.trim()) return;
 
     // Add user message
@@ -86,8 +80,9 @@ export default function AiDebatePage() {
       timestamp: new Date(),
     };
 
+    console.log("add user message ind database", userMessage);
+    await saveMessages(debateId, [...messages, userMessage]);
     setMessages((prev) => [...prev, userMessage]);
-    // setInputValue("");
     setIsFetching(true);
     setCurrentAssistantMessage("");
 
@@ -119,7 +114,7 @@ export default function AiDebatePage() {
 
         function readStream(): Promise<void> {
           return (
-            reader?.read().then(({ value, done }) => {
+            reader?.read().then(async ({ value, done }) => {
               if (done || controller.signal.aborted) {
                 // Finalize the assistant message if not cancelled
                 if (fullResponse.trim() && !controller.signal.aborted) {
@@ -129,6 +124,12 @@ export default function AiDebatePage() {
                     content: fullResponse.trim(),
                     timestamp: new Date(),
                   };
+
+                  await saveMessages(debateId || "guest", [
+                    ...messages,
+                    assistantMessage,
+                  ]);
+
                   setMessages((prev) => [...prev, assistantMessage]);
                 }
                 setIsFetching(false);
@@ -177,9 +178,6 @@ export default function AiDebatePage() {
         setIsFetching(false);
         setCurrentAssistantMessage("");
         abortControllerRef.current = null;
-        if (debateId) {
-          localStorage.setItem(debateId, JSON.stringify(messages));
-        }
       });
   };
 
@@ -198,6 +196,7 @@ export default function AiDebatePage() {
 
         {/* Input Area */}
         <ChatInput
+          debateId={debateId}
           isFetching={isFetching}
           handleGetAIResponse={handleGetAIResponse}
           stopStreaming={stopStreaming}

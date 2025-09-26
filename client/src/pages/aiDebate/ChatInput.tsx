@@ -1,32 +1,35 @@
 import { IoIosSend } from "react-icons/io";
 import { FaStop } from "react-icons/fa";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router";
 
 interface ChatInputProps {
   isFetching?: boolean;
   handleGetAIResponse: (message: string) => void;
   stopStreaming: () => void;
+  debateId: string;
 }
 
 export default function ChatInput({
   isFetching,
   handleGetAIResponse,
   stopStreaming,
+  debateId,
 }: Readonly<ChatInputProps>) {
   const [InputValue, setInputValue] = useState<string>("");
   const navigate = useNavigate();
-  const { debateId } = useParams();
+  // const { debateId } = useParams();
 
-  console.log(debateId);
+  // console.log("randomId", debateId);
 
   const handleSend = () => {
-    const randomId = Math.random().toString(36).substring(2, 10);
-    if (!debateId) {
-      navigate(`/ai-debate/${randomId}`);
-    }
+    // if (!debateId) {
+      navigate(`/ai-debate/${debateId}`);
+    // }
     // e.preventDefault();
-    handleGetAIResponse(InputValue);
+    setTimeout(() => {
+      handleGetAIResponse(InputValue);
+    }, 100);
     setInputValue("");
   };
 

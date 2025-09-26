@@ -30,7 +30,7 @@ export default function Sidebar({
     },
     {
       name: "AI Debate",
-      path: "/ai-debate/12345",
+      path: "/ai-debate/399fzzha",
       icon: IoLibraryOutline,
     },
     {

@@ -7,6 +7,8 @@ import { useParams } from "react-router";
 import type { Message } from "./AiDebatePage";
 // import { useAiDebateStore } from "./aiDebateStore";
 import { useAiDebateContext } from "./AiDebateContext";
+// import { getMessages } from "../../utils/indexedDb";
+import { saveMessages, getMessages } from "../../utils/indexedDb";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
@@ -26,7 +28,11 @@ export default function DebatePage() {
   // }, [debateId]);
 
   // const { messages } = useAiDebateStore();
-  const { messages, isFetching, currentAssistantMessage } =
+
+  const { debateId } = useParams<{ debateId: string }>();
+  console.log("debateId", debateId);
+
+  const { messages, isFetching, currentAssistantMessage, setMessages } =
     useAiDebateContext();
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -43,6 +49,13 @@ export default function DebatePage() {
   useEffect(() => {
     scrollToBottom(!isFetching);
   }, [messages, currentAssistantMessage, isFetching]);
+
+  useEffect(() => {
+    getMessages(debateId || "guest").then((msgs) => {
+      console.log(msgs);
+      setMessages(msgs);
+    });
+  }, [debateId, setMessages]);
 
   return (
     <div className="border-5 border-green-600 relative flex flex-col w-full md:max-w-200  mx-auto">
