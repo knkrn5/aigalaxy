@@ -30,7 +30,7 @@ export default function DebatePage() {
   // const { messages } = useAiDebateStore();
 
   const { debateId } = useParams<{ debateId: string }>();
-  console.log("debateId", debateId);
+  // console.log("debateId", debateId);
 
   const { messages, isFetching, currentAssistantMessage, setMessages } =
     useAiDebateContext();
@@ -52,7 +52,7 @@ export default function DebatePage() {
 
   useEffect(() => {
     getMessages(debateId || "guest").then((msgs) => {
-      console.log(msgs);
+      // console.log(msgs);
       setMessages(msgs);
     });
   }, [debateId, setMessages]);

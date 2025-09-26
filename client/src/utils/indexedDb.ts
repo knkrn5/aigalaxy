@@ -12,6 +12,8 @@ export interface Message {
 export function openDB(): Promise<IDBDatabase> {
     return new Promise((resolve, reject) => {
         const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+        // Defining the object store Schema
         request.onupgradeneeded = () => {
             const db = request.result;
             if (!db.objectStoreNames.contains(STORE_NAME)) {
@@ -29,7 +31,7 @@ export async function saveMessages(chatId: string, messages: Message[]) {
     const tx = db.transaction(STORE_NAME, "readwrite");
     const store = tx.objectStore(STORE_NAME);
     store.put(messages, chatId);
-    await tx.done;
+    // await tx.done;
     db.close();
 }
 
@@ -50,6 +52,92 @@ export async function deleteChat(chatId: string) {
     const tx = db.transaction(STORE_NAME, "readwrite");
     const store = tx.objectStore(STORE_NAME);
     store.delete(chatId);
-    await tx.done;
+    // await tx.done;
     db.close();
+}
+
+
+export function getAllChats(): Promise<Map<string, Message[]>> {
+    return new Promise((resolve, reject) => {
+        openDB().then(db => {
+            // 1. Start a transaction in "readonly" mode
+            const tx = db.transaction(STORE_NAME, "readonly");
+            const store = tx.objectStore(STORE_NAME);
+
+            // 2. Create requests to get all keys and all values
+            const getKeysRequest = store.getAllKeys();
+            const getValuesRequest = store.getAll();
+
+            // This will hold our final result
+            const chatMap = new Map<string, Message[]>();
+
+            // 3. When the transaction completes, resolve the promise
+            tx.oncomplete = () => {
+                // The requests below will have already succeeded by this point
+                const keys = getKeysRequest.result as string[];
+                const values = getValuesRequest.result as Message[][];
+
+                // 4. Combine keys and values into a Map
+                for (let i = 0; i < keys.length; i++) {
+                    chatMap.set(keys[i], values[i]);
+                }
+
+                resolve(chatMap);
+            };
+
+            // 5. Handle any errors on the transaction
+            tx.onerror = () => {
+                reject(tx.error);
+            };
+
+        }).catch(reject); // Handle errors from openDB()
+    });
+}
+
+export function getAllChatsWithCursor(): Promise<Map<string, Message[]>> {
+    return new Promise((resolve, reject) => {
+        openDB().then(db => {
+            const tx = db.transaction(STORE_NAME, "readonly");
+            const store = tx.objectStore(STORE_NAME);
+            const chatMap = new Map<string, Message[]>();
+
+            // Create a cursor request
+            const request = store.openCursor();
+
+            request.onsuccess = () => {
+                const cursor = request.result;
+                if (cursor) {
+                    // A record was found
+                    const chatId = cursor.key as string;
+                    const messages = cursor.value as Message[];
+                    chatMap.set(chatId, messages);
+
+                    // Move to the next record
+                    cursor.continue();
+                } else {
+                    // No more records, we are done iterating
+                    resolve(chatMap);
+                }
+            };
+
+            request.onerror = () => {
+                reject(request.error);
+            };
+        }).catch(reject);
+    });
+}
+
+
+export async function getAllChatKeys(): Promise<string[]> {
+    const db = await openDB();
+
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const store = tx.objectStore(STORE_NAME);
+
+        const request = store.getAllKeys();
+
+        request.onsuccess = () => resolve(request.result as string[]);
+        request.onerror = () => reject(request.error);
+    });
 }

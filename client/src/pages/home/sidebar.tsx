@@ -2,7 +2,8 @@ import { NavLink, useNavigate } from "react-router";
 import { FaUserCircle, FaRobot } from "react-icons/fa";
 import { IoSettings, IoLibraryOutline } from "react-icons/io5";
 import { TbLayoutSidebarLeftExpandFilled } from "react-icons/tb";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
+import { getAllChatKeys } from "../../utils/indexedDb";
 
 export default function Sidebar({
   IsSidebarOpen,
@@ -40,18 +41,23 @@ export default function Sidebar({
     },
   ];
 
-  const allItems = [];
+  const allItems = useMemo(() => [] as string[], []);
 
-  for (let i = 0; i < localStorage.length; i++) {
-    const key = localStorage.key(i);
-    if (key) {
-      console.log(key);
-      allItems.push(key);
-      // allItems.push(localStorage.getItem(key));
-    }
-  }
+  useEffect(() => {
+    getAllChatKeys().then((keys) => {
+      keys.forEach((key) => {
+        allItems.push(key);
+      });
+    });
+  }, [allItems]);
 
-  console.log(allItems);
+  // getAllChatKeys().then((keys) => {
+  //   keys.forEach((key) => {
+  //     allItems.push(key);
+  //   });
+  // });
+
+  console.log(allItems.length);
 
   return (
     <div
@@ -142,7 +148,7 @@ export default function Sidebar({
           <button
             type="button"
             key={index}
-            className="flex flex-col w-full text-left px-2 py-2 rounded-lg border-b border-primary hover-bg-primary cursor-pointer transition-all duration-300 overflow-hidden"
+            className="flex flex-col w-full text-left px-2 py-2 rounded-lg border-b hover-bg-primary cursor-pointer transition-all duration-300 "
             onClick={() => {
               navigate(`/ai-debate/${item}`);
             }}
