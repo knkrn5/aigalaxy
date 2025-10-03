@@ -34,7 +34,7 @@ export default function ChatInput({
   };
 
   return (
-    <div className="flex absolute bottom-5 left-1/2 -translate-x-1/2 w-full md:max-w-200  gap-2 p-2  rounded-full bg-tertiary border border-secondary">
+    <div className="flex absolute bottom-5 left-1/2 -translate-x-1/2 w-[95%] md:max-w-180  gap-2 p-2  rounded-full bg-tertiary border border-secondary">
       {/* <div className="flex-1"> */}
       <textarea
         value={InputValue}

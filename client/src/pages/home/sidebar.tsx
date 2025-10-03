@@ -14,9 +14,30 @@ export default function Sidebar({
 }>) {
   const [isUpgradeHover, setIsUpgradeHover] = useState(false);
 
+  const sideBarRef = useRef<HTMLDivElement>(null);
   const sideBarHeaderRef = useRef<HTMLDivElement>(null);
 
   const navigate = useNavigate();
+
+  // sideBarRef.current.onclick = (e) => {
+  //   e.stopPropagation();
+  //   if (
+  //     !IsSidebarOpen &&
+  //     !sideBarHeaderRef.current?.contains(e.target as Node)
+  //   ) {
+  //     setIsSidebarOpen(true);
+  //   }
+  // };
+
+  // sideBarRef.current?.addEventListener("click", (e) => {
+  //   e.stopPropagation();
+  //   if (
+  //     !IsSidebarOpen &&
+  //     !sideBarHeaderRef.current?.contains(e.target as Node)
+  //   ) {
+  //     setIsSidebarOpen(true);
+  //   }
+  // });
 
   const navigationItems = [
     {
@@ -61,8 +82,8 @@ export default function Sidebar({
 
   return (
     <div
-      role="button"
-      tabIndex={0}
+      // role="button"
+      // tabIndex={0}
       className={`flex flex-col h-full text-primary ${
         IsSidebarOpen ? "bg-secondary" : "bg-primary cursor-ew-resize"
       } border-r-2 border-primary `}
@@ -110,7 +131,7 @@ export default function Sidebar({
       </div>
 
       {/* navigation items */}
-      <nav className=" p-1" ref={sideBarHeaderRef}>
+      <nav className="p-1 flex-shrink-0" ref={sideBarHeaderRef}>
         {navigationItems.map((item, index) => (
           <NavLink
             key={item.path}
@@ -139,27 +160,28 @@ export default function Sidebar({
 
       {/* Other sidebar middle Contents*/}
       <div
-        className={` h-[calc(100vh-294px)]  overflow-y-auto ${
+        className={`flex-1 overflow-y-auto ${
           IsSidebarOpen ? "opacity-100" : "opacity-0"
         }`}
       >
         {/* Debate Chat History */}
-        {allItems.map((item, index) => (
-          <button
-            type="button"
-            key={index}
-            className="flex flex-col w-full text-left px-2 py-2 rounded-lg border-b hover-bg-primary cursor-pointer transition-all duration-300 "
-            onClick={() => {
-              navigate(`/ai-debate/${item}`);
-            }}
-          >
-            {item}
-          </button>
-        ))}
+        {IsSidebarOpen &&
+          allItems.map((item, index) => (
+            <button
+              type="button"
+              key={index}
+              className="flex flex-col w-full text-left px-2 py-2 rounded-lg border-b hover-bg-primary cursor-pointer transition-all duration-300 "
+              onClick={() => {
+                navigate(`/ai-debate/${item}`);
+              }}
+            >
+              {item}
+            </button>
+          ))}
       </div>
 
       {/* sidebar footer */}
-      <div className="flex text-primary justify-center p-1 border-t border-primary">
+      <div className="flex text-primary justify-center p-1 border-t border-primary flex-shrink-0">
         <div
           className={`flex items-center gap-2 w-full px-2 py-2 rounded-2xl transition-all duration-300 cursor-pointer overflow-hidden ${
             isUpgradeHover ? "" : "hover-bg-primary"

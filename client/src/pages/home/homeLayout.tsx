@@ -33,9 +33,9 @@ export default function HomeLayout() {
     >
       {/* sidebar */}
       <aside
-        className={` ${
+        className={`h-screen ${
           isSmallScreen &&
-          `fixed h-full top-0  max-md:w-70  z-10 ${
+          `fixed top-0  max-md:w-70  z-10 ${
             IsSidebarOpen ? "translate-x-0 " : "-translate-x-full "
           }`
         } transition-transform duration-300 ease-in-out`}
