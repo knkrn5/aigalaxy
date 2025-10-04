@@ -1,4 +1,4 @@
-import { NavLink, useNavigate } from "react-router";
+import { NavLink, useNavigate, useParams } from "react-router";
 import { FaUserCircle, FaRobot } from "react-icons/fa";
 import { IoSettings, IoLibraryOutline } from "react-icons/io5";
 import { TbLayoutSidebarLeftExpandFilled } from "react-icons/tb";
@@ -14,30 +14,12 @@ export default function Sidebar({
 }>) {
   const [isUpgradeHover, setIsUpgradeHover] = useState(false);
 
-  const sideBarRef = useRef<HTMLDivElement>(null);
   const sideBarHeaderRef = useRef<HTMLDivElement>(null);
 
   const navigate = useNavigate();
 
-  // sideBarRef.current.onclick = (e) => {
-  //   e.stopPropagation();
-  //   if (
-  //     !IsSidebarOpen &&
-  //     !sideBarHeaderRef.current?.contains(e.target as Node)
-  //   ) {
-  //     setIsSidebarOpen(true);
-  //   }
-  // };
+  const { debateId } = useParams();
 
-  // sideBarRef.current?.addEventListener("click", (e) => {
-  //   e.stopPropagation();
-  //   if (
-  //     !IsSidebarOpen &&
-  //     !sideBarHeaderRef.current?.contains(e.target as Node)
-  //   ) {
-  //     setIsSidebarOpen(true);
-  //   }
-  // });
 
   const navigationItems = [
     {
@@ -51,8 +33,8 @@ export default function Sidebar({
       icon: FaUserCircle,
     },
     {
-      name: "AI Debate",
-      path: "/ai-debate/399fzzha",
+      name: "Contact Us",
+      path: "/contact-us",
       icon: IoLibraryOutline,
     },
     {
@@ -159,7 +141,7 @@ export default function Sidebar({
       </nav>
 
       {/* Other sidebar middle Contents*/}
-      <div
+      <section
         className={`flex-1 overflow-y-auto ${
           IsSidebarOpen ? "opacity-100" : "opacity-0"
         }`}
@@ -170,7 +152,9 @@ export default function Sidebar({
             <button
               type="button"
               key={index}
-              className="flex flex-col w-full text-left px-2 py-2 rounded-lg border-b hover-bg-primary cursor-pointer transition-all duration-300 "
+              className={`flex flex-col w-full text-left px-2 py-2 rounded-lg border-b hover-bg-primary cursor-pointer transition-all duration-300 ${
+                debateId === item ? "bg-tertiary" : ""
+              } `}
               onClick={() => {
                 navigate(`/ai-debate/${item}`);
               }}
@@ -178,7 +162,7 @@ export default function Sidebar({
               {item}
             </button>
           ))}
-      </div>
+      </section>
 
       {/* sidebar footer */}
       <div className="flex text-primary justify-center p-1 border-t border-primary flex-shrink-0">

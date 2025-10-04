@@ -12,21 +12,7 @@ import { saveMessages, getMessages } from "../../utils/indexedDb";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
-interface DebatePageProps {
-  isFetching: boolean;
-  currentAssistantMessage: string;
-}
-
 export default function DebatePage() {
-  // useEffect(() => {
-  //   // Reset everything when debateId changes
-  //   const storedMessages = localStorage.getItem(debateId || "");
-  //   setMessages(storedMessages ? JSON.parse(storedMessages) : []);
-  //   setIsFetching(false);
-  //   setCurrentAssistantMessage("");
-  //   abortControllerRef.current = null;
-  // }, [debateId]);
-
   // const { messages } = useAiDebateStore();
 
   const { debateId } = useParams<{ debateId: string }>();
@@ -56,6 +42,15 @@ export default function DebatePage() {
       setMessages(msgs);
     });
   }, [debateId, setMessages]);
+
+  // Chat Skeleton Loading
+  if (messages.length === 0 && isFetching === false)
+    return (
+      <div className="text-center text-primary  h-full">
+        {" "}
+        Loading previous chats...
+      </div>
+    );
 
   return (
     <div className="border-5 border-green-600 relative flex flex-col w-full md:max-w-200  mx-auto">
