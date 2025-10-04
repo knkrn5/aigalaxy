@@ -11,8 +11,9 @@ import { saveMessages, getMessages } from "../../utils/indexedDb";
 // import type { MessageSchemaProps } from "../../utils/indexedDb";
 
 import { AiDebateContext } from "./AiDebateContext";
+import { chatDirectRes } from "../../utils/chatDirectRes";
 
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
+const API_URL = import.meta.env.VITE_BACKEND_URL;
 
 export interface Message {
   id: string;
@@ -75,6 +76,8 @@ export default function AiDebatePage() {
   const handleGetAIResponse = async (userInput: string) => {
     if (!userInput.trim()) return;
 
+    await chatDirectRes(userInput);
+
     // Add user message
     const userMessage: Message = {
       id: Date.now().toString(),
@@ -94,7 +97,7 @@ export default function AiDebatePage() {
     const controller = new AbortController();
     abortControllerRef.current = controller;
 
-    fetch(`${BACKEND_URL}/aichats/aichat-res-manu`, {
+    fetch(`${API_URL}/aichats/aichat-res-manu`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -131,7 +134,7 @@ export default function AiDebatePage() {
 
                   setMessages((prev) => {
                     const updated = [...prev, assistantMessage];
-                    void saveMessages(debateId || "guest", updated);
+                    void saveMessages(debateId!, updated);
                     return updated;
                   });
                 }
