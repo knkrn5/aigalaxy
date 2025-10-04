@@ -33,7 +33,7 @@ export default function HomeLayout() {
     >
       {/* sidebar */}
       <aside
-        className={`h-screen ${
+        className={`h-dvh ${
           isSmallScreen &&
           `fixed top-0  max-md:w-70  z-10 ${
             IsSidebarOpen ? "translate-x-0 " : "-translate-x-full "
@@ -47,7 +47,7 @@ export default function HomeLayout() {
       </aside>
 
       {/* Main content area with header, content, footer */}
-      <div className="border-5 border-blue-600 relative grid-1 grid grid-rows-[auto_1fr_auto] h-screen">
+      <div className="border-5 border-blue-600 relative grid-1 grid grid-rows-[auto_1fr_auto] h-dvh">
         <div>
           <Header
             toggleSidebar={toggleSidebar}

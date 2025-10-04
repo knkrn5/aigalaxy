@@ -8,16 +8,10 @@ import os
 
 is_production = os.getenv("ENV") == "PRODUCTION"
 
+allowed_origins = os.getenv("ALLOWED_ORIGINS", "").split(",")
 
-origins = (
-    ["http://localhost:5173", "http://10.142.107.138:5173"]
-    if not is_production
-    else [
-        "https://aigalaxy.tech",
-        "https://www.aigalaxy.tech",
-        "https://aigalaxy-3cwr.onrender.com",
-    ]
-)
+
+origins = allowed_origins
 
 
 @asynccontextmanager
