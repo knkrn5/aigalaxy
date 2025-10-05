@@ -27,9 +27,9 @@ export default function ChatInput({
     navigate(`/ai-debate/${debateId}`);
     // }
     // e.preventDefault();
-    setTimeout(() => {
+    // setTimeout(() => {
       handleGetAIResponse(InputValue);
-    }, 100);
+    // }, 100);
     setInputValue("");
   };
 

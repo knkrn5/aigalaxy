@@ -76,7 +76,11 @@ export default function AiDebatePage() {
   const handleGetAIResponse = async (userInput: string) => {
     if (!userInput.trim()) return;
 
-    await chatDirectRes(userInput);
+    // Check if the input is debatable
+    const isDebateAble = await chatDirectRes(userInput);
+    if (!isDebateAble) {
+      return;
+    }
 
     // Add user message
     const userMessage: Message = {
