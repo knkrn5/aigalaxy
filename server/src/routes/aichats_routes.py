@@ -37,7 +37,8 @@ def aichat(
     question: str = Body(embed=True, min_length=1),
     model: str = Body(embed=True, min_length=1),
     history: list[dict[str, str]] = Body(embed=True, default=[]),
+    persona: str = Body(embed=True, default="default")  
 ):
-    res = aichatservice.aichatDirect(question, model, history)
+    res = aichatservice.aichatDirect(question, model, history, persona)
 
     return Response(res, media_type="application/json")

@@ -77,10 +77,10 @@ export default function AiDebatePage() {
     if (!userInput.trim()) return;
 
     // Check if the input is debatable
-    /* const isDebateAble = await chatDirectRes(userInput);
+    const isDebateAble = await chatDirectRes(userInput, "isDebatable");
     if (!isDebateAble) {
       return;
-    } */
+    }
 
     navigate(`/ai-debate/${debateId}`);
 

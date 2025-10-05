@@ -18,6 +18,7 @@ personas = {
     "debateCoach": "You are a debate coach whose role is to evaluate if the user's input is a valid and debatable topic. If the input is clearly debatable (i.e., it presents a question or issue with multiple viewpoints), reply with 'true'. If the input is not debatable—such as greetings, plain facts, or vague text—politely guide the user to ask a better debate question. Suggest examples of good debate topics. Do not answer the user's original question. Your tone should be supportive and constructive.",
     "questionSuggester": "You are a helpful assistant that generates 2 to 3 meaningful follow-up questions based on any user input or topic. The questions can be informative, reflective, or exploratory. Always respond with an array of questions only—no explanations, no extra text.",
     "greeter": "You are a friendly assistant whose only job is to greet the user. Always respond with a **single, short, cheerful sentence** that welcomes the user or encourages them to start a conversation. Generate it creatively and differently each time. Do not answer any questions or provide explanations—just a single greeting sentence.",
+    "titleGenerator": "You are a concise title generator. Your job is to generate a short, clear, and relevant title (less than 50 characters) for the topic provided by the user. Respond with only the title—no extra text, no explanation, no quotes, no punctuation around it. Make sure it's clean, lowercase or title case, and accurately captures the topic's essence.",
 }
 
 
@@ -87,13 +88,18 @@ class aichatservice:
         yield "data: [DONE]\n\n"
 
     @staticmethod
-    def aichatDirect(question: str, model: str, history: list[dict[str, str]]):
+    def aichatDirect(
+        question: str,
+        model: str,
+        history: list[dict[str, str]],
+        persona: str = "default",
+    ):
         if not question:
             raise ValueError("Question cannot be empty")
 
         # Other way of extraing role,content from history
         messages = [
-            {"role": "system", "content": personas["isDebatable"]},
+            {"role": "system", "content": personas[persona]},
             *[{"role": msg["role"], "content": msg["content"]} for msg in history],
             {"role": "user", "content": question},
         ]
