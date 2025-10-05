@@ -9,6 +9,12 @@ export interface Message {
     timestamp: Date;
 }
 
+interface DBChat {
+    chatId: string;
+    title: string;
+    messages: Message[];
+}
+
 export function openDB(): Promise<IDBDatabase> {
     return new Promise((resolve, reject) => {
         const request = indexedDB.open(DB_NAME, DB_VERSION);
@@ -26,12 +32,11 @@ export function openDB(): Promise<IDBDatabase> {
 }
 
 
-export async function saveMessages(chatId: string, messages: Message[]) {
+export async function saveMessages(chatId: string, messagesInDb: Message[]) {
     const db = await openDB();
     const tx = db.transaction(STORE_NAME, "readwrite");
     const store = tx.objectStore(STORE_NAME);
-    store.put(messages, chatId);
-    // await tx.done;
+    store.put(messagesInDb, chatId);
     db.close();
 }
 
@@ -52,7 +57,6 @@ export async function deleteChat(chatId: string) {
     const tx = db.transaction(STORE_NAME, "readwrite");
     const store = tx.objectStore(STORE_NAME);
     store.delete(chatId);
-    // await tx.done;
     db.close();
 }
 

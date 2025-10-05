@@ -18,6 +18,7 @@ const API_URL = import.meta.env.VITE_BACKEND_URL;
 export interface Message {
   id: string;
   role: "user" | "assistant";
+  name?: string;
   content: string;
   timestamp: Date;
 }
@@ -39,6 +40,7 @@ export default function AiDebatePage() {
   const [isFetching, setIsFetching] = useState<boolean>(false);
   const [currentAssistantMessage, setCurrentAssistantMessage] =
     useState<string>("");
+  const [debateTitle, setDebateTitle] = useState<string>("");
 
   const abortControllerRef = useRef<AbortController | null>(null);
 
@@ -78,7 +80,10 @@ export default function AiDebatePage() {
 
     // Check if the input is debatable
     const isDebateAble = await chatDirectRes(userInput, "isDebatable");
-    if (!isDebateAble) {
+    if (isDebateAble) {
+      const res = await chatDirectRes(userInput, "titleGenerator");
+      setDebateTitle(res);
+    } else {
       return;
     }
 
@@ -213,6 +218,7 @@ export default function AiDebatePage() {
         isFetching={isFetching}
         handleGetAIResponse={handleGetAIResponse}
         stopStreaming={stopStreaming}
+        debateTitle={debateTitle}
       />
     </AiDebateContext.Provider>
   );
