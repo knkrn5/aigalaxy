@@ -77,10 +77,12 @@ export default function AiDebatePage() {
     if (!userInput.trim()) return;
 
     // Check if the input is debatable
-    const isDebateAble = await chatDirectRes(userInput);
+    /* const isDebateAble = await chatDirectRes(userInput);
     if (!isDebateAble) {
       return;
-    }
+    } */
+
+    navigate(`/ai-debate/${debateId}`);
 
     // Add user message
     const userMessage: Message = {

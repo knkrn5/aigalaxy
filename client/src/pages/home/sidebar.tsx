@@ -113,7 +113,7 @@ export default function Sidebar({
       </div>
 
       {/* navigation items */}
-      <nav className="p-1 flex-shrink-0" ref={sideBarHeaderRef}>
+      <nav className="p-1 mb-5 flex-shrink-0" ref={sideBarHeaderRef}>
         {navigationItems.map((item, index) => (
           <NavLink
             key={item.path}
@@ -146,13 +146,13 @@ export default function Sidebar({
           IsSidebarOpen ? "opacity-100" : "opacity-0"
         }`}
       >
-        {/* Debate Chat History */}
+        {/*Chat History */}
         {IsSidebarOpen &&
           allItems.map((item, index) => (
             <button
               type="button"
               key={index}
-              className={`flex flex-col w-full text-left px-2 py-2 rounded-lg border-b hover-bg-primary cursor-pointer transition-all duration-300 ${
+              className={`flex flex-col w-full text-left px-2 py-2 rounded-lg hover-bg-primary cursor-pointer transition-all duration-300 ${
                 debateId === item ? "bg-tertiary" : ""
               } `}
               onClick={() => {
