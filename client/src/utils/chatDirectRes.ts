@@ -1,14 +1,15 @@
 import axios from "axios";
 
 type Persona = "isDebatable" | "titleGenerator";
+type Model = "qwen/qwen3-coder-480b-a35b-instruct" | "google/gemma-3-1b-it" | "google/gemma-3-27b-it" | "meta/llama-3.3-70b-instruct";
 
 const API_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:4000";
 
-export async function chatDirectRes(userInput: string, persona: Persona): Promise<string> {
+export async function chatDirectRes(userInput: string, persona: Persona, lllmModel: Model): Promise<string> {
     try {
         const response = await axios.post(`${API_URL}/aichats/aichat-res-direct`, {
             question: userInput,
-            model: "qwen/qwen3-coder-480b-a35b-instruct",
+            model: lllmModel,
             history: [],
             persona
         });

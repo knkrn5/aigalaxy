@@ -144,25 +144,30 @@ export default function Sidebar({
 
       {/* Other sidebar middle Contents*/}
       <section
-        className={`flex-1 overflow-y-auto ${
+        className={`flex-1 px-1 overflow-y-auto ${
           IsSidebarOpen ? "opacity-100" : "opacity-0"
         }`}
       >
         {/*Chat History */}
         {IsSidebarOpen &&
           allItems.map((item, index) => (
-            <button
-              type="button"
+            <div
               key={index}
-              className={`flex flex-col w-full text-left px-2 py-2 rounded-lg hover-bg-primary cursor-pointer transition-all duration-300 ${
-                debateId === item ? "bg-tertiary" : ""
-              } `}
-              onClick={() => {
-                navigate(`/ai-debate/${item.chatId}`);
-              }}
+              className={`flex px-2 py-1 rounded-md hover-bg-primary transition-all duration-300 ${
+                debateId === item.chatId ? "bg-tertiary" : ""
+              }  cursor-pointer `}
             >
-              {item.debateTitle}
-            </button>
+              <button
+                type="button"
+                className={`flex flex-col w-full text-left  `}
+                onClick={() => {
+                  navigate(`/ai-debate/${item.chatId}`);
+                }}
+              >
+                {item.debateTitle}
+              </button>
+              <button type="button">...</button>
+            </div>
           ))}
       </section>
 

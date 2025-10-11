@@ -12,6 +12,7 @@ import { saveMessages, getMessages } from "../../utils/indexedDb";
 
 import { AiDebateContext } from "./AiDebateContext";
 import { chatDirectRes } from "../../utils/chatDirectRes";
+import axios from "axios";
 
 const API_URL = import.meta.env.VITE_BACKEND_URL;
 
@@ -83,9 +84,17 @@ export default function AiDebatePage() {
     if (!userInput.trim()) return;
 
     // Check if the input is debatable
-    const isDebateAble = await chatDirectRes(userInput, "isDebatable");
+    const isDebateAble = await chatDirectRes(
+      userInput,
+      "isDebatable",
+      "qwen/qwen3-coder-480b-a35b-instruct"
+    );
     if (isDebateAble) {
-      const res = await chatDirectRes(userInput, "titleGenerator");
+      const res = await chatDirectRes(
+        userInput,
+        "titleGenerator",
+        "meta/llama-3.3-70b-instruct"
+      );
       setDebateTitle(res);
     } else {
       return;
@@ -196,8 +205,11 @@ export default function AiDebatePage() {
         return readStream();
       })
       .catch((error) => {
+        console.log(error.name);
         if (error.name === "AbortError") {
           console.log("Fetch aborted by user");
+        } else if (axios.isAxiosError(error)) {
+          console.error("Axios error fetching AI response:", error.message);
         } else {
           console.error("Error fetching AI response:", error);
         }
