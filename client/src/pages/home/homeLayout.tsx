@@ -31,7 +31,7 @@ export default function HomeLayout() {
         IsSidebarOpen ? "md:grid-cols-[245px_1fr]" : "md:grid-cols-[50px_1fr]"
       } transition-all duration-300 `}
     >
-      {/* sidebar */}
+      {/* left-sidebar */}
       <aside
         className={`h-dvh ${
           isSmallScreen &&
@@ -74,7 +74,7 @@ export default function HomeLayout() {
         </footer>
       </div>
 
-      {/* Customization Sidebar */}
+      {/* Customization right-Sidebar */}
       <div
         className={`fixed bg-secondary ${
           !IsCustomizationOpen ? "w-0" : "w-60"
@@ -95,7 +95,7 @@ export default function HomeLayout() {
           />
         </button>
 
-        {/* Customization sidebar Header */}
+        {/* Customization right-sidebar Header */}
         <div className="text-primary font-Bitcount-Grid-Double font-bold text-lg text-center px-2 py-1 border-b border-primary">
           Customization
         </div>

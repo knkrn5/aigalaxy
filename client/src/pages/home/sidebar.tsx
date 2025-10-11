@@ -49,10 +49,11 @@ export default function Sidebar({
   // let allItems = [];
 
   useEffect(() => {
-    getAllChatValues().then((keys) => {
+    getAllChatValues().then((keys: Array<any>) => {
       // console.log(keys.map((item) => item));
       // setAllItems([...keys.map((item) => item.chatId)]);
-      setAllItems(keys);
+      // setAllItems([...keys.map(({messages}, rest) => rest)]);
+      setAllItems([...keys.map(({ messages, ...rest }) => rest)]); // eslint-disable-line @typescript-eslint/no-unused-vars
     });
   }, [setAllItems]);
 
@@ -153,20 +154,22 @@ export default function Sidebar({
           allItems.map((item, index) => (
             <div
               key={index}
-              className={`flex px-2 py-1 rounded-md hover-bg-primary transition-all duration-300 ${
-                debateId === item.chatId ? "bg-tertiary" : ""
-              }  cursor-pointer `}
+              className={`flex items-center justify-between px-2 py-1 rounded-md hover-bg-primary transition-all duration-300 ${
+                debateId === item.chatId && "bg-primary"
+              } `}
             >
               <button
                 type="button"
-                className={`flex flex-col w-full text-left  `}
+                className={`flex-1 flex flex-col text-left whitespace-nowrap cursor-pointer `}
                 onClick={() => {
                   navigate(`/ai-debate/${item.chatId}`);
                 }}
               >
                 {item.debateTitle}
               </button>
-              <button type="button">...</button>
+              <button className="flex-shrink-0 cursor-pointer" type="button">
+                ...
+              </button>
             </div>
           ))}
       </section>
