@@ -1,3 +1,4 @@
+import axios from "axios";
 import type { Message } from "../pages/aiDebate/AiDebatePage"
 import { saveMessages } from "./indexedDb";
 
@@ -5,6 +6,7 @@ interface DebateRequestProps {
     userInput: string;
     messages: Message[];
     debateId: string;
+    debateTitle: string;
     setIsFetching: (fetching: boolean) => void;
     setCurrentAssistantMessage: (message: string) => void;
     setMessages: (messages: Message[]) => Message[];
@@ -13,7 +15,26 @@ interface DebateRequestProps {
 
 const API_URL = import.meta.env.VITE_API_URL
 
-export function debateRequest({ userInput, messages, debateId, setIsFetching, setCurrentAssistantMessage, setMessages, abortControllerRef }: DebateRequestProps) {
+export async function debateRequest({ userInput, messages, debateId, debateTitle, setIsFetching, setCurrentAssistantMessage, setMessages, abortControllerRef }: DebateRequestProps) {
+
+    // Add user message
+    const userMessage: Message = {
+        id: Date.now().toString(),
+        role: "user",
+        content: userInput.trim(),
+        timestamp: new Date(),
+    };
+
+    let baseHistory = [...messages, userMessage];
+    await saveMessages(debateId, {
+        messages: baseHistory,
+        debateTitle: debateTitle,
+        chatId: debateId,
+    });
+    // setMessages([...messages, userMessage]);
+    setMessages(baseHistory);
+    setIsFetching(true);
+    setCurrentAssistantMessage("");
 
     const controller = new AbortController();
     abortControllerRef.current = controller;
@@ -53,6 +74,17 @@ export function debateRequest({ userInput, messages, debateId, setIsFetching, se
                     for (const line of lines) {
                         if (line.startsWith("data: ")) {
                             const message = line.replace(/^data: /, "");
+
+                            // Check for special messages
+                            // if (message === "[STREAM_CANCELLED]") {
+                            //   stopStreaming();
+                            //   return Promise.resolve();
+                            // }
+                            // if (message.startsWith("[ERROR:")) {
+                            //   console.error("Stream error:", message);
+                            //   continue;
+                            // }
+
                             fullResponse += message;
                             setCurrentAssistantMessage(fullResponse);
                         }
@@ -65,9 +97,11 @@ export function debateRequest({ userInput, messages, debateId, setIsFetching, se
                         content: fullResponse.trim(),
                         timestamp: new Date(),
                     };
-                    const updatedMessages = [...messages, assistantMessage];
-                    void saveMessages(debateId, updatedMessages);
-                    setMessages(updatedMessages);
+                    // const updatedMessages = [...messages, assistantMessage];
+                    // baseHistory = [...messages, assistantMessage];
+                    baseHistory = [...baseHistory, assistantMessage];
+                    void saveMessages(debateId, { messages: baseHistory, debateTitle: "", chatId: debateId });
+                    setMessages(baseHistory);
                 }
                 setIsFetching(false);
                 setCurrentAssistantMessage("");
@@ -75,11 +109,14 @@ export function debateRequest({ userInput, messages, debateId, setIsFetching, se
                 return Promise.resolve();
             }
 
-            readStream();
+            return readStream();
         })
         .catch((error) => {
+            console.log(error.name);
             if (error.name === "AbortError") {
                 console.log("Fetch aborted by user");
+            } else if (axios.isAxiosError(error)) {
+                console.error("Axios error fetching AI response:", error.message);
             } else {
                 console.error("Error fetching AI response:", error);
             }
@@ -89,4 +126,34 @@ export function debateRequest({ userInput, messages, debateId, setIsFetching, se
             setCurrentAssistantMessage("");
             abortControllerRef.current = null;
         });
+}
+
+
+const stopStreaming = async (abortControllerRef: DebateRequestProps["abortControllerRef"], currentAssistantMessage: string, setMessages: (messages: Message[]) => Message[], debateId: string, debateTitle: string) => {
+    console.log("Stopping stream...");
+
+    // Cancel the fetch request
+    if (abortControllerRef.current) {
+        abortControllerRef.current.abort();
+    }
+
+    // Save current partial response as a message
+    if (currentAssistantMessage.trim()) {
+        const assistantMessage: Message = {
+            id: (Date.now() + 1).toString(),
+            role: "assistant",
+            content: currentAssistantMessage.trim(),
+            timestamp: new Date(),
+        };
+
+        setMessages((prev) => {
+            const updated = [...prev, assistantMessage];
+            void saveMessages(debateId, {
+                messages: updated,
+                debateTitle: debateTitle,
+                chatId: debateId!,
+            });
+            return updated;
+        });
+    }
 }
