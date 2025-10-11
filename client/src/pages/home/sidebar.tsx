@@ -3,7 +3,8 @@ import { FaUserCircle, FaRobot } from "react-icons/fa";
 import { IoSettings, IoLibraryOutline } from "react-icons/io5";
 import { TbLayoutSidebarLeftExpandFilled } from "react-icons/tb";
 import { useEffect, useRef, useState, useMemo } from "react";
-import { getAllChatKeys } from "../../utils/indexedDb";
+import { getAllChatKeys, getAllChatValues } from "../../utils/indexedDb";
+import { all } from "axios";
 
 export default function Sidebar({
   IsSidebarOpen,
@@ -13,13 +14,13 @@ export default function Sidebar({
   setIsSidebarOpen: (value: boolean) => void;
 }>) {
   const [isUpgradeHover, setIsUpgradeHover] = useState(false);
+  const [allItems, setAllItems] = useState<string[]>([]);
 
   const sideBarHeaderRef = useRef<HTMLDivElement>(null);
 
   const navigate = useNavigate();
 
   const { debateId } = useParams();
-
 
   const navigationItems = [
     {
@@ -44,15 +45,16 @@ export default function Sidebar({
     },
   ];
 
-  const allItems = useMemo(() => [] as string[], []);
+  // let allItems = useMemo(() => [] as string[], []);
+  // let allItems = [];
 
   useEffect(() => {
-    getAllChatKeys().then((keys) => {
-      keys.forEach((key) => {
-        allItems.push(key);
-      });
+    getAllChatValues().then((keys) => {
+      // console.log(keys.map((item) => item));
+      // setAllItems([...keys.map((item) => item.chatId)]);
+      setAllItems(keys);
     });
-  }, [allItems]);
+  }, [setAllItems]);
 
   // getAllChatKeys().then((keys) => {
   //   keys.forEach((key) => {
@@ -156,10 +158,10 @@ export default function Sidebar({
                 debateId === item ? "bg-tertiary" : ""
               } `}
               onClick={() => {
-                navigate(`/ai-debate/${item}`);
+                navigate(`/ai-debate/${item.chatId}`);
               }}
             >
-              {item}
+              {item.debateTitle}
             </button>
           ))}
       </section>

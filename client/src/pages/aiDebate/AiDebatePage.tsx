@@ -64,7 +64,11 @@ export default function AiDebatePage() {
 
       setMessages((prev) => {
         const updated = [...prev, assistantMessage];
-        void saveMessages(debateId, updated);
+        void saveMessages(debateId, {
+          messages: updated,
+          debateTitle: debateTitle,
+          chatId: debateId!,
+        });
         return updated;
       });
     }
@@ -97,9 +101,12 @@ export default function AiDebatePage() {
       timestamp: new Date(),
     };
 
-    console.log("add user message ind database", userMessage);
     const baseHistory = [...messages, userMessage];
-    await saveMessages(debateId, baseHistory);
+    await saveMessages(debateId, {
+      messages: baseHistory,
+      debateTitle: debateTitle,
+      chatId: debateId!,
+    });
     setMessages((prev) => [...prev, userMessage]);
     setIsFetching(true);
     setCurrentAssistantMessage("");
@@ -145,7 +152,11 @@ export default function AiDebatePage() {
 
                   setMessages((prev) => {
                     const updated = [...prev, assistantMessage];
-                    void saveMessages(debateId!, updated);
+                    void saveMessages(debateId!, {
+                      messages: updated,
+                      debateTitle: debateTitle,
+                      chatId: debateId!,
+                    });
                     return updated;
                   });
                 }

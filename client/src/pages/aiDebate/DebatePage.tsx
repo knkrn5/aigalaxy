@@ -37,9 +37,9 @@ export default function DebatePage() {
   }, [messages, currentAssistantMessage, isFetching]);
 
   useEffect(() => {
-    getMessages(debateId || "guest").then((msgs) => {
-      // console.log(msgs);
-      setMessages(msgs);
+    getMessages(debateId!).then((msgs) => {
+      // console.log(msgs.messages);
+      setMessages(msgs.messages);
     });
   }, [debateId, setMessages]);
 

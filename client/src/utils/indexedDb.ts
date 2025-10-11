@@ -11,7 +11,7 @@ export interface Message {
 
 interface DBChat {
     chatId: string;
-    title: string;
+    debateTitle: string;
     messages: Message[];
 }
 
@@ -32,7 +32,7 @@ export function openDB(): Promise<IDBDatabase> {
 }
 
 
-export async function saveMessages(chatId: string, messagesInDb: Message[]) {
+export async function saveMessages(chatId: string, messagesInDb: DBChat) {
     const db = await openDB();
     const tx = db.transaction(STORE_NAME, "readwrite");
     const store = tx.objectStore(STORE_NAME);
@@ -140,6 +140,21 @@ export async function getAllChatKeys(): Promise<string[]> {
         const store = tx.objectStore(STORE_NAME);
 
         const request = store.getAllKeys();
+
+        request.onsuccess = () => resolve(request.result as string[]);
+        request.onerror = () => reject(request.error);
+    });
+}
+
+
+export async function getAllChatValues(): Promise<string[]> {
+    const db = await openDB();
+
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const store = tx.objectStore(STORE_NAME);
+
+        const request = store.getAll();
 
         request.onsuccess = () => resolve(request.result as string[]);
         request.onerror = () => reject(request.error);
