@@ -46,8 +46,8 @@ export default function HomeLayout() {
         />
       </aside>
 
-      {/* Main content area with header, content, footer */}
-      <div className="border-5 border-blue-600 relative grid-1 grid grid-rows-[auto_1fr_auto] h-dvh">
+      {/* Main content area with header, content */}
+      <div className="border-5 border-blue-600 relative grid-1 grid grid-rows-[auto_1fr] h-dvh">
         <div>
           <Header
             toggleSidebar={toggleSidebar}
@@ -60,18 +60,6 @@ export default function HomeLayout() {
         <div className="bg-primary overflow-y-auto overflow-hidden">
           <Outlet />
         </div>
-
-        {/* Footer */}
-        <footer className="bg-primary text-primary">
-          <div className="mx-auto text-xs text-center font-mono ">
-            {
-              <p>
-                &copy; {new Date().getFullYear()} AI Galaxy. All rights
-                reserved.
-              </p>
-            }
-          </div>
-        </footer>
       </div>
 
       {/* Customization right-Sidebar */}

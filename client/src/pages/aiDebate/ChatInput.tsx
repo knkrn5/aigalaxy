@@ -35,7 +35,7 @@ export default function ChatInput({
   };
 
   return (
-    <div className=" absolute bottom-5 left-1/2 -translate-x-1/2 w-[95%] md:max-w-180 ">
+    <div className=" relative  w-[95%] md:max-w-200 mx-auto ">
       <div className="flex gap-2 p-2 rounded-full bg-tertiary border border-secondary">
         {/* <div className="flex-1"> */}
         <textarea
@@ -80,6 +80,17 @@ export default function ChatInput({
           )}
         </button>
       </div>
+      
+      {/* Footer */}
+      <footer className="bg-primary text-primary">
+        <div className="mx-auto text-xs text-center font-mono ">
+          {
+            <p>
+              &copy; {new Date().getFullYear()} AI Galaxy. All rights reserved.
+            </p>
+          }
+        </div>
+      </footer>
 
       {/* Error message */}
       <div

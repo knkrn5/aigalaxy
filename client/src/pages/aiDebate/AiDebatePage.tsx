@@ -228,21 +228,21 @@ export default function AiDebatePage() {
 
   return (
     <AiDebateContext.Provider value={contextValue}>
-      <div className="border-5 border-red-600 h-full flex flex-col w-full md:max-w-200  mx-auto">
+      <div className="border-5 border-red-600 h-full w-full  grid grid-rows-[1fr_auto]  ">
         {/* Chat Messages Area */}
-        <div className="flex-1 p-2 sm:p-4 space-y-4">
+        <div className="grid-rows-1 h-full overflow-y-auto p-2 sm:p-4 space-y-4">
           <Outlet />
         </div>
-      </div>
-      {/* Input Area */}
 
-      <ChatInput
-        debateId={debateId}
-        isFetching={isFetching}
-        handleGetAIResponse={handleGetAIResponse}
-        stopStreaming={stopStreaming}
-        debateTitle={debateTitle}
-      />
+        {/* Input Area */}
+        <ChatInput
+          debateId={debateId}
+          isFetching={isFetching}
+          handleGetAIResponse={handleGetAIResponse}
+          stopStreaming={stopStreaming}
+          debateTitle={debateTitle}
+        />
+      </div>
     </AiDebateContext.Provider>
   );
 }
