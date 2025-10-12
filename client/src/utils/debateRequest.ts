@@ -4,18 +4,22 @@ import type { Message } from "../pages/aiDebate/AiDebatePage";
 import { saveMessages } from "./indexedDb";
 
 interface DebateRequestProps {
+    API_URL: string;
     userInput: string;
     messages: Message[];
     debateId: string;
     debateTitle: string;
-    setIsFetching: Dispatch<SetStateAction<boolean>>    ;
+    currentAssistantMessage: string;
+    setIsFetching: Dispatch<SetStateAction<boolean>>;
     setCurrentAssistantMessage: Dispatch<SetStateAction<string>>;
     setMessages: Dispatch<SetStateAction<Message[]>>;
     abortControllerRef: RefObject<AbortController | null>;
 }
-const API_URL = import.meta.env.VITE_API_URL
 
-export async function debateRequest({ userInput, messages, debateId, debateTitle, setIsFetching, setCurrentAssistantMessage, setMessages, abortControllerRef }: DebateRequestProps) {
+// const API_URL = import.meta.env.VITE_API_URL
+// console.log(API_URL)
+
+export async function debateRequest({ API_URL, userInput, messages, debateId, debateTitle, currentAssistantMessage, setIsFetching, setCurrentAssistantMessage, setMessages, abortControllerRef }: DebateRequestProps) {
 
     // Add user message
     const userMessage: Message = {
@@ -51,9 +55,10 @@ export async function debateRequest({ userInput, messages, debateId, debateTitle
         }),
         signal: controller.signal,
     })
-        .then((response) => {
+        .then(async (response) => {
             if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
+                // throw new Error(`HTTP error! status: ${response.status}`);
+                console.log(response)
             }
 
             const reader = response.body?.getReader();
@@ -86,6 +91,7 @@ export async function debateRequest({ userInput, messages, debateId, debateTitle
                             // }
 
                             fullResponse += message;
+                            // console.log(fullResponse)
                             setCurrentAssistantMessage(fullResponse);
                         }
                     }
@@ -109,12 +115,32 @@ export async function debateRequest({ userInput, messages, debateId, debateTitle
                 return Promise.resolve();
             }
 
-            return readStream();
+            await readStream();
         })
         .catch((error) => {
             console.log(error.name);
             if (error.name === "AbortError") {
                 console.log("Fetch aborted by user");
+
+                if (currentAssistantMessage.trim()) {
+                    const assistantMessage: Message = {
+                        id: (Date.now() + 1).toString(),
+                        role: "assistant",
+                        content: currentAssistantMessage.trim(),
+                        timestamp: new Date(),
+                    };
+
+                    setMessages((prev) => {
+                        const updated = [...prev, assistantMessage];
+                        void saveMessages(debateId, {
+                            messages: updated,
+                            debateTitle: debateTitle,
+                            chatId: debateId,
+                        });
+                        return updated;
+                    });
+                }
+
             } else if (axios.isAxiosError(error)) {
                 console.error("Axios error fetching AI response:", error.message);
             } else {
