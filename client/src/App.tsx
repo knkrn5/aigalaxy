@@ -98,25 +98,16 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<HomeLayout />}>
-        {/* Level 2: The debate page, rendered inside HomeLayout's Outlet */}
-        {/* This route itself has children, so its element must have an Outlet */}
         <Route element={<AiDebatePage />}>
-          {/* Level 3: Content rendered inside AiDebatePage's Outlet */}
-
-          {/* The index route shows by default at "/ai-debate" */}
           <Route index element={<NewChat />} />
-
-          {/* This route shows at "/ai-debate/details" */}
           <Route path="ai-debate/:debateId" element={<DebatePage />} />
         </Route>
 
         <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
       </Route>
 
-      {/* <Route path="ai-debate/:debateId" element={<DebatePage />} /> */}
-
       <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
-      {/* Catch-all route for 404 pages */}
+      {/* Catch-all route*/}
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

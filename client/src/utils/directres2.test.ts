@@ -1,4 +1,5 @@
 import axios from "axios";
+import type { Dispatch, SetStateAction, RefObject } from "react";
 import type { Message } from "../pages/aiDebate/AiDebatePage"
 import { saveMessages } from "./indexedDb";
 
@@ -9,8 +10,8 @@ interface DebateRequestProps {
     debateTitle: string;
     setIsFetching: (fetching: boolean) => void;
     setCurrentAssistantMessage: (message: string) => void;
-    setMessages: (messages: Message[]) => Message[];
-    abortControllerRef: React.RefObject<AbortController | null>;
+    setMessages: Dispatch<SetStateAction<Message[]>>;
+    abortControllerRef: RefObject<AbortController | null>;
 }
 
 const API_URL = import.meta.env.VITE_API_URL
@@ -108,7 +109,7 @@ export async function debateRequest({ userInput, messages, debateId, debateTitle
                         baseHistory = [...baseHistory, assistantMessage];
                         await saveMessages(debateId, {
                             messages: baseHistory,
-                            debateTitle: "",
+                            debateTitle: debateTitle,
                             chatId: debateId
                         });
                         setMessages(baseHistory);

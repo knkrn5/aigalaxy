@@ -34,12 +34,21 @@ export function openDB(): Promise<IDBDatabase> {
 
 export async function saveMessages(chatId: string, messagesInDb: DBChat) {
     const db = await openDB();
-    const tx = db.transaction(STORE_NAME, "readwrite");
-    const store = tx.objectStore(STORE_NAME);
-    store.put(messagesInDb, chatId);
-    db.close();
-}
+    return new Promise<void>((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        const store = tx.objectStore(STORE_NAME);
+        store.put(messagesInDb, chatId);
 
+        tx.oncomplete = () => {
+            db.close();
+            resolve();
+        };
+        tx.onerror = () => {
+            db.close();
+            reject(tx.error);
+        };
+    });
+}
 export async function getMessages(chatId: string): Promise<Message[]> {
     const db = await openDB();
     const tx = db.transaction(STORE_NAME, "readonly");
@@ -47,19 +56,34 @@ export async function getMessages(chatId: string): Promise<Message[]> {
 
     return new Promise((resolve, reject) => {
         const req = store.get(chatId);
-        req.onsuccess = () => resolve(req.result || []);
-        req.onerror = () => reject(req.error);
+        req.onsuccess = () => {
+            // const dbChat = req.result as DBChat | undefined;
+            db.close();
+            resolve(req.result || []);
+        };
+        req.onerror = () => {
+            db.close();
+            reject(req.error);
+        };
     });
 }
-
 export async function deleteChat(chatId: string) {
     const db = await openDB();
-    const tx = db.transaction(STORE_NAME, "readwrite");
-    const store = tx.objectStore(STORE_NAME);
-    store.delete(chatId);
-    db.close();
-}
+    return new Promise<void>((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        const store = tx.objectStore(STORE_NAME);
+        store.delete(chatId);
 
+        tx.oncomplete = () => {
+            db.close();
+            resolve();
+        };
+        tx.onerror = () => {
+            db.close();
+            reject(tx.error);
+        };
+    });
+}
 
 export function getAllChats(): Promise<Map<string, Message[]>> {
     return new Promise((resolve, reject) => {
@@ -79,25 +103,26 @@ export function getAllChats(): Promise<Map<string, Message[]>> {
             tx.oncomplete = () => {
                 // The requests below will have already succeeded by this point
                 const keys = getKeysRequest.result as string[];
-                const values = getValuesRequest.result as Message[][];
+                const values = getValuesRequest.result as DBChat[];
 
                 // 4. Combine keys and values into a Map
                 for (let i = 0; i < keys.length; i++) {
-                    chatMap.set(keys[i], values[i]);
+                    chatMap.set(keys[i], values[i].messages);
                 }
 
+                db.close();
                 resolve(chatMap);
             };
 
             // 5. Handle any errors on the transaction
             tx.onerror = () => {
+                db.close();
                 reject(tx.error);
             };
 
         }).catch(reject); // Handle errors from openDB()
     });
 }
-
 export function getAllChatsWithCursor(): Promise<Map<string, Message[]>> {
     return new Promise((resolve, reject) => {
         openDB().then(db => {
@@ -147,7 +172,7 @@ export async function getAllChatKeys(): Promise<string[]> {
 }
 
 
-export async function getAllChatValues(): Promise<string[]> {
+export async function getAllChatValues(): Promise<DBChat[]> {
     const db = await openDB();
 
     return new Promise((resolve, reject) => {
@@ -156,7 +181,7 @@ export async function getAllChatValues(): Promise<string[]> {
 
         const request = store.getAll();
 
-        request.onsuccess = () => resolve(request.result as string[]);
+        request.onsuccess = () => resolve(request.result as DBChat[]);
         request.onerror = () => reject(request.error);
     });
 }

@@ -1,5 +1,6 @@
 import axios from "axios";
-import type { Message } from "../pages/aiDebate/AiDebatePage"
+import type { Dispatch, RefObject, SetStateAction } from "react";
+import type { Message } from "../pages/aiDebate/AiDebatePage";
 import { saveMessages } from "./indexedDb";
 
 interface DebateRequestProps {
@@ -7,12 +8,11 @@ interface DebateRequestProps {
     messages: Message[];
     debateId: string;
     debateTitle: string;
-    setIsFetching: (fetching: boolean) => void;
-    setCurrentAssistantMessage: (message: string) => void;
-    setMessages: (messages: Message[]) => Message[];
-    abortControllerRef: React.RefObject<AbortController | null>;
+    setIsFetching: Dispatch<SetStateAction<boolean>>    ;
+    setCurrentAssistantMessage: Dispatch<SetStateAction<string>>;
+    setMessages: Dispatch<SetStateAction<Message[]>>;
+    abortControllerRef: RefObject<AbortController | null>;
 }
-
 const API_URL = import.meta.env.VITE_API_URL
 
 export async function debateRequest({ userInput, messages, debateId, debateTitle, setIsFetching, setCurrentAssistantMessage, setMessages, abortControllerRef }: DebateRequestProps) {
@@ -32,7 +32,7 @@ export async function debateRequest({ userInput, messages, debateId, debateTitle
         chatId: debateId,
     });
     // setMessages([...messages, userMessage]);
-    setMessages(baseHistory);
+    setMessages((prev) => [...prev, userMessage]);
     setIsFetching(true);
     setCurrentAssistantMessage("");
 
@@ -100,8 +100,8 @@ export async function debateRequest({ userInput, messages, debateId, debateTitle
                     // const updatedMessages = [...messages, assistantMessage];
                     // baseHistory = [...messages, assistantMessage];
                     baseHistory = [...baseHistory, assistantMessage];
-                    void saveMessages(debateId, { messages: baseHistory, debateTitle: "", chatId: debateId });
-                    setMessages(baseHistory);
+                    void saveMessages(debateId, { messages: baseHistory, debateTitle: debateTitle, chatId: debateId });
+                    setMessages((prev) => [...prev, assistantMessage]);
                 }
                 setIsFetching(false);
                 setCurrentAssistantMessage("");

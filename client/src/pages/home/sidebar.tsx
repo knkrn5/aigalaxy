@@ -14,8 +14,7 @@ export default function Sidebar({
   setIsSidebarOpen: (value: boolean) => void;
 }>) {
   const [isUpgradeHover, setIsUpgradeHover] = useState(false);
-  const [allItems, setAllItems] = useState<string[]>([]);
-
+  const [allItems, setAllItems] = useState<Array<{ chatId: string; debateTitle: string; [key: string]: any }>>([]);
   const sideBarHeaderRef = useRef<HTMLDivElement>(null);
 
   const navigate = useNavigate();
