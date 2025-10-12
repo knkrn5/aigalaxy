@@ -42,6 +42,7 @@ export async function debateRequest({ API_URL, userInput, messages, debateId, de
 
     const controller = new AbortController();
     abortControllerRef.current = controller;
+    let fullResponse = "";
 
     fetch(`${API_URL}/aichats/aichat-res-manu`, {
         method: "POST",
@@ -63,7 +64,6 @@ export async function debateRequest({ API_URL, userInput, messages, debateId, de
 
             const reader = response.body?.getReader();
             const decoder = new TextDecoder("utf-8");
-            let fullResponse = "";
 
             async function readStream(): Promise<void> {
                 if (!reader) {
@@ -122,11 +122,11 @@ export async function debateRequest({ API_URL, userInput, messages, debateId, de
             if (error.name === "AbortError") {
                 console.log("Fetch aborted by user");
 
-                if (currentAssistantMessage.trim()) {
+                if (fullResponse.trim()) {
                     const assistantMessage: Message = {
                         id: (Date.now() + 1).toString(),
                         role: "assistant",
-                        content: currentAssistantMessage.trim(),
+                        content: fullResponse.trim(),
                         timestamp: new Date(),
                     };
 
@@ -155,7 +155,7 @@ export async function debateRequest({ API_URL, userInput, messages, debateId, de
 }
 
 
-const stopStreaming = async (abortControllerRef: DebateRequestProps["abortControllerRef"], currentAssistantMessage: string, setMessages: (messages: Message[]) => Message[], debateId: string, debateTitle: string) => {
+export const stopStreaming = (abortControllerRef: RefObject<AbortController | null>, setIsFetching: Dispatch<SetStateAction<boolean>>, setCurrentAssistantMessage: Dispatch<SetStateAction<string>>) => {
     console.log("Stopping stream...");
 
     // Cancel the fetch request
@@ -164,22 +164,27 @@ const stopStreaming = async (abortControllerRef: DebateRequestProps["abortContro
     }
 
     // Save current partial response as a message
-    if (currentAssistantMessage.trim()) {
-        const assistantMessage: Message = {
-            id: (Date.now() + 1).toString(),
-            role: "assistant",
-            content: currentAssistantMessage.trim(),
-            timestamp: new Date(),
-        };
+    // if (currentAssistantMessage.trim()) {
+    //     const assistantMessage: Message = {
+    //         id: (Date.now() + 1).toString(),
+    //         role: "assistant",
+    //         content: currentAssistantMessage.trim(),
+    //         timestamp: new Date(),
+    //     };
 
-        setMessages((prev) => {
-            const updated = [...prev, assistantMessage];
-            void saveMessages(debateId, {
-                messages: updated,
-                debateTitle: debateTitle,
-                chatId: debateId!,
-            });
-            return updated;
-        });
-    }
+    //     setMessages((prev) => {
+    //         const updated = [...prev, assistantMessage];
+    //         void saveMessages(debateId, {
+    //             messages: updated,
+    //             debateTitle: debateTitle,
+    //             chatId: debateId!,
+    //         });
+    //         return updated;
+    //     });
+    // }
+
+    // Reset states
+    setIsFetching(false);
+    setCurrentAssistantMessage("");
+    abortControllerRef.current = null;
 }

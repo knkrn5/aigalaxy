@@ -56,7 +56,7 @@ export default function AiDebatePage() {
     }
 
     // Save current partial response as a message
-    if (currentAssistantMessage.trim()) {
+    /* if (currentAssistantMessage.trim()) {
       const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
         role: "assistant",
@@ -73,7 +73,7 @@ export default function AiDebatePage() {
         });
         return updated;
       });
-    }
+    } */
 
     // Reset states
     setIsFetching(false);

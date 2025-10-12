@@ -4,7 +4,6 @@ import { IoSettings, IoLibraryOutline } from "react-icons/io5";
 import { TbLayoutSidebarLeftExpandFilled } from "react-icons/tb";
 import { useEffect, useRef, useState, useMemo } from "react";
 import { getAllChatKeys, getAllChatValues } from "../../utils/indexedDb";
-import { all } from "axios";
 
 export default function Sidebar({
   IsSidebarOpen,
@@ -48,11 +47,12 @@ export default function Sidebar({
   // let allItems = [];
 
   useEffect(() => {
-    getAllChatValues().then((keys: Array<any>) => {
+    getAllChatValues().then((values: Array<any>) => {
+      // console.log("keys value", values)
       // console.log(keys.map((item) => item));
       // setAllItems([...keys.map((item) => item.chatId)]);
       // setAllItems([...keys.map(({messages}, rest) => rest)]);
-      setAllItems([...keys.map(({ messages, ...rest }) => rest)]); // eslint-disable-line @typescript-eslint/no-unused-vars
+      setAllItems([...values.map(({ messages, ...rest }) => rest)]); // eslint-disable-line @typescript-eslint/no-unused-vars
     });
   }, [setAllItems]);
 

@@ -59,7 +59,8 @@ export async function getMessages(chatId: string): Promise<Message[]> {
         req.onsuccess = () => {
             // const dbChat = req.result as DBChat | undefined;
             db.close();
-            resolve(req.result || []);
+            // console.log("indexdb", req.result)
+            resolve(req.result ? req.result : []);
         };
         req.onerror = () => {
             db.close();

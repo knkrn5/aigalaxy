@@ -38,8 +38,8 @@ export default function DebatePage() {
 
   useEffect(() => {
     getMessages(debateId!).then((msgs) => {
-      // console.log(msgs.messages);
-      setMessages(msgs.messages);
+      console.log(msgs.debateTitle);
+      setMessages(msgs?.messages || []);
     });
   }, [debateId, setMessages]);
 
