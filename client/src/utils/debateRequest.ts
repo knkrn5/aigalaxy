@@ -19,7 +19,7 @@ interface DebateRequestProps {
 // const API_URL = import.meta.env.VITE_API_URL
 // console.log(API_URL)
 
-export async function debateRequest({ API_URL, userInput, messages, debateId, debateTitle, currentAssistantMessage, setIsFetching, setCurrentAssistantMessage, setMessages, abortControllerRef }: DebateRequestProps) {
+export async function debateRequest({ API_URL, userInput, messages, debateId, debateTitle, setIsFetching, setCurrentAssistantMessage, setMessages, abortControllerRef }: DebateRequestProps) {
 
     // Add user message
     const userMessage: Message = {

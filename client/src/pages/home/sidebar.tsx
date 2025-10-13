@@ -2,8 +2,8 @@ import { NavLink, useNavigate, useParams } from "react-router";
 import { FaUserCircle, FaRobot } from "react-icons/fa";
 import { IoSettings, IoLibraryOutline } from "react-icons/io5";
 import { TbLayoutSidebarLeftExpandFilled } from "react-icons/tb";
-import { useEffect, useRef, useState, useMemo } from "react";
-import { getAllChatKeys, getAllChatValues } from "../../utils/indexedDb";
+import { useEffect, useRef, useState } from "react";
+import { getAllChatValues } from "../../utils/indexedDb";
 
 export default function Sidebar({
   IsSidebarOpen,
@@ -13,7 +13,9 @@ export default function Sidebar({
   setIsSidebarOpen: (value: boolean) => void;
 }>) {
   const [isUpgradeHover, setIsUpgradeHover] = useState(false);
-  const [allItems, setAllItems] = useState<Array<{ chatId: string; debateTitle: string; [key: string]: any }>>([]);
+  const [allItems, setAllItems] = useState<
+    Array<{ chatId: string; debateTitle: string; [key: string]: any }>
+  >([]);
   const sideBarHeaderRef = useRef<HTMLDivElement>(null);
 
   const navigate = useNavigate();
@@ -43,11 +45,8 @@ export default function Sidebar({
     },
   ];
 
-  // let allItems = useMemo(() => [] as string[], []);
-  // let allItems = [];
-
   useEffect(() => {
-    getAllChatValues().then((values: Array<any>) => {
+    getAllChatValues().then((values) => {
       // console.log("keys value", values)
       // console.log(keys.map((item) => item));
       // setAllItems([...keys.map((item) => item.chatId)]);
@@ -55,14 +54,6 @@ export default function Sidebar({
       setAllItems([...values.map(({ messages, ...rest }) => rest)]); // eslint-disable-line @typescript-eslint/no-unused-vars
     });
   }, [setAllItems]);
-
-  // getAllChatKeys().then((keys) => {
-  //   keys.forEach((key) => {
-  //     allItems.push(key);
-  //   });
-  // });
-
-  // console.log(allItems.length);
 
   return (
     <div

@@ -3,7 +3,6 @@ import { Outlet } from "react-router";
 import Header from "../../components/header/header";
 import Sidebar from "./sidebar";
 import { RiSidebarFoldFill } from "react-icons/ri";
-import AiDebatePage from "../aiDebate/AiDebatePage";
 
 export default function HomeLayout() {
   const [IsSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);

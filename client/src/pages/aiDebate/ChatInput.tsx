@@ -1,7 +1,6 @@
 import { IoIosSend } from "react-icons/io";
 import { FaStop } from "react-icons/fa";
-import { Children, useEffect, useState } from "react";
-import { useLocation, useNavigate, useParams } from "react-router";
+import { useState } from "react";
 
 interface ChatInputProps {
   isFetching?: boolean;
@@ -15,22 +14,12 @@ export default function ChatInput({
   isFetching,
   handleGetAIResponse,
   stopStreaming,
-  debateId,
   debateTitle,
 }: Readonly<ChatInputProps>) {
   const [InputValue, setInputValue] = useState<string>("");
-  const navigate = useNavigate();
-  // const { debateId } = useParams();
-
-  // console.log("randomId", debateId);
 
   const handleSend = () => {
-    // if (!debateId) {
-    // }
-    // e.preventDefault();
-    // setTimeout(() => {
     handleGetAIResponse(InputValue);
-    // }, 100);
     setInputValue("");
   };
 
@@ -80,7 +69,7 @@ export default function ChatInput({
           )}
         </button>
       </div>
-      
+
       {/* Footer */}
       <footer className="bg-primary text-primary">
         <div className="mx-auto text-xs text-center font-mono ">

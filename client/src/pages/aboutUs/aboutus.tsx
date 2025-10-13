@@ -1,6 +1,26 @@
 import { NavLink } from "react-router";
 import { useState, useEffect } from "react";
+import { FaGithub, FaLinkedin, FaKaggle } from 'react-icons/fa';
+import { SiHuggingface } from 'react-icons/si';
+import { FaXTwitter } from 'react-icons/fa6';
 import "./aboutus.css";
+
+type SocialLinkProps = {
+  platform: keyof typeof iconMap;
+  title: string;
+  url: string;
+  fgColor: string;
+  bgColor: string;
+  ariaLabel: string;
+};
+
+const iconMap = {
+  x: <FaXTwitter size={24} />,
+  linkedin: <FaLinkedin size={24} />,
+  github: <FaGithub size={24} />,
+  kaggle: <FaKaggle size={24} />,
+  hf: <SiHuggingface size={24} />,
+};
 
 function AboutUs() {
   const [fadeIn, setFadeIn] = useState(false);
@@ -9,37 +29,69 @@ function AboutUs() {
     setFadeIn(true);
   }, []);
 
-  const teamMembers = [
+  const socialUrls: SocialLinkProps[] = [
     {
-      name: "Karan",
-      role: "AI Research Director",
-      bio: "Your AI Research Director.",
-      avatar: "🚀",
+      platform: 'x',
+      title: 'X (Twitter)',
+      url: 'https://x.com/ka_r_an5',
+      fgColor: 'text-white',
+      bgColor: 'bg-black',
+      ariaLabel: 'Visit X (Twitter) profile',
+    },
+    {
+      platform: 'linkedin',
+      title: 'LinkedIn',
+      url: 'https://linkedin.com/in/knkrn5',
+      fgColor: 'text-white',
+      bgColor: 'bg-blue-600',
+      ariaLabel: 'Visit LinkedIn profile',
+    },
+    {
+      platform: 'github',
+      title: 'GitHub',
+      url: 'https://github.com/knkrn5',
+      fgColor: 'text-white',
+      bgColor: 'bg-gray-800',
+      ariaLabel: 'Visit GitHub profile',
+    },
+    {
+      platform: 'kaggle',
+      title: 'Kaggle',
+      url: 'https://www.kaggle.com/knkrn5',
+      fgColor: 'text-blue-600',
+      bgColor: 'bg-neutral-200',
+      ariaLabel: 'Visit Kaggle profile',
+    },
+    {
+      platform: 'hf',
+      title: 'Hugging Face',
+      url: 'https://huggingface.co/knkrn5',
+      fgColor: 'text-orange-900',
+      bgColor: 'bg-yellow-500',
+      ariaLabel: 'Visit Hugging Face profile',
     },
   ];
 
-  const features = [
+  const techStack = [
+    {
+      icon: "⚛️",
+      title: "React & TypeScript",
+      description: "Modern frontend with type-safe development",
+    },
+    {
+      icon: "�",
+      title: "Python & FastAPI",
+      description: "High-performance backend infrastructure",
+    },
     {
       icon: "🤖",
-      title: "Advanced AI Models",
-      description:
-        "Powered by NVIDIA's cutting-edge AI technology for superior performance",
+      title: "AI Integration",
+      description: "Seamless integration with leading AI models",
     },
     {
-      icon: "⚡",
-      title: "Lightning Fast",
-      description: "Optimized for speed with real-time streaming responses",
-    },
-    {
-      icon: "🔒",
-      title: "Secure & Private",
-      description:
-        "Your conversations are protected with enterprise-grade security",
-    },
-    {
-      icon: "🌐",
-      title: "Always Available",
-      description: "24/7 access to AI assistance whenever you need it",
+      icon: "�",
+      title: "Modern UI/UX",
+      description: "Beautiful, responsive design with Tailwind CSS",
     },
   ];
 
@@ -88,35 +140,37 @@ function AboutUs() {
         {/* Hero Section */}
         <section className="text-center py-20 px-6">
           <div className="max-w-4xl mx-auto">
+            <div className="text-8xl mb-6">👨‍💻</div>
             <h1 className="text-6xl font-bold text-white mb-6 cosmic-glow">
-              About AI Galaxy
+              Hi, I'm Karan
             </h1>
+            <p className="text-2xl text-purple-300 font-semibold mb-4">
+              Solo Developer & AI Enthusiast
+            </p>
             <p className="text-xl text-gray-300 leading-relaxed">
-              Exploring the infinite possibilities of artificial intelligence,
-              one conversation at a time. We're building the future where AI
-              becomes your most trusted companion in the digital cosmos.
+              Building AI Galaxy from scratch – a personal project exploring the
+              fascinating intersection of web development and artificial intelligence.
             </p>
           </div>
         </section>
 
-        {/* Mission Section */}
+        {/* About the Project */}
         <section className="py-20 px-6">
           <div className="max-w-6xl mx-auto">
             <div className="grid md:grid-cols-2 gap-12 items-center">
               <div className="space-y-6">
                 <h2 className="text-4xl font-bold text-white mb-6">
-                  Our Mission
+                  About This Project
                 </h2>
                 <p className="text-lg text-gray-300 leading-relaxed">
-                  At AI Galaxy, we believe that artificial intelligence should
-                  be accessible, intuitive, and transformative. Our mission is
-                  to democratize AI technology and make it available to
-                  everyone, regardless of their technical background.
+                  AI Galaxy started as a personal experiment to create an intuitive,
+                  beautiful interface for interacting with AI models. What began as
+                  a learning project has evolved into a full-featured AI chat platform.
                 </p>
                 <p className="text-lg text-gray-300 leading-relaxed">
-                  We're not just building another AI platform – we're crafting a
-                  universe where human creativity meets artificial intelligence
-                  to unlock unprecedented possibilities.
+                  Every line of code, every design decision, and every feature you see
+                  here is crafted with care. This project represents my journey in
+                  mastering modern web technologies and AI integration.
                 </p>
               </div>
               <div className="relative">
@@ -125,7 +179,7 @@ function AboutUs() {
                   <div className="absolute inset-4 rounded-full bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 animate-pulse opacity-30"></div>
                   <div className="absolute inset-8 rounded-full bg-gradient-to-r from-cyan-400 to-purple-500 opacity-40"></div>
                   <div className="absolute inset-0 flex items-center justify-center text-6xl">
-                    🌌
+                    🚀
                   </div>
                 </div>
               </div>
@@ -133,27 +187,26 @@ function AboutUs() {
           </div>
         </section>
 
-        {/* Features Section */}
+        {/* Tech Stack */}
         <section className="py-20 px-6">
           <div className="max-w-6xl mx-auto">
             <h2 className="text-4xl font-bold text-white text-center mb-16">
-              What Makes Us Special
+              Tech Stack
             </h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {features.map((feature, index) => (
+              {techStack.map((tech, index) => (
                 <div
                   key={index}
                   className="feature-card p-6 rounded-2xl bg-gradient-to-br from-purple-900/30 to-blue-900/30 backdrop-blur-md border border-purple-500/20 hover:border-purple-400/40 transition-all duration-300"
-                  style={{ animationDelay: `${index * 0.2}s` }}
                 >
                   <div className="text-4xl mb-4 text-center">
-                    {feature.icon}
+                    {tech.icon}
                   </div>
                   <h3 className="text-xl font-semibold text-white mb-3 text-center">
-                    {feature.title}
+                    {tech.title}
                   </h3>
                   <p className="text-gray-300 text-center leading-relaxed">
-                    {feature.description}
+                    {tech.description}
                   </p>
                 </div>
               ))}
@@ -161,33 +214,45 @@ function AboutUs() {
           </div>
         </section>
 
-        {/* Team Section */}
+        {/* Developer Profile */}
         <section className="py-20 px-6">
-          <div className="max-w-6xl mx-auto">
-            <h2 className="text-4xl font-bold text-white text-center mb-16">
-              Meet Our Cosmic Team
-            </h2>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {teamMembers.map((member, index) => (
-                <div
-                  key={index}
-                  className="team-card p-6 rounded-2xl bg-gradient-to-br from-indigo-900/30 to-purple-900/30 backdrop-blur-md border border-indigo-500/20 hover:border-indigo-400/40 transition-all duration-500 hover:transform hover:scale-105"
-                  style={{ animationDelay: `${index * 0.3}s` }}
-                >
-                  <div className="text-center">
-                    <div className="text-6xl mb-4">{member.avatar}</div>
-                    <h3 className="text-xl font-semibold text-white mb-1">
-                      {member.name}
-                    </h3>
-                    <p className="text-purple-300 font-medium mb-4">
-                      {member.role}
-                    </p>
-                    <p className="text-gray-300 text-sm leading-relaxed">
-                      {member.bio}
-                    </p>
-                  </div>
+          <div className="max-w-4xl mx-auto">
+            <div className="p-8 rounded-3xl bg-gradient-to-br from-indigo-900/40 to-purple-900/40 backdrop-blur-md border border-indigo-500/30">
+              <div className="text-center mb-8">
+                <div className="text-7xl mb-4">🌟</div>
+                <h2 className="text-3xl font-bold text-white mb-2">Karan</h2>
+                <p className="text-purple-300 text-lg font-medium mb-6">
+                  Full-Stack Developer | AI Enthusiast | Lifelong Learner
+                </p>
+                <p className="text-gray-300 leading-relaxed max-w-2xl mx-auto">
+                  Passionate about creating elegant solutions to complex problems.
+                  I love experimenting with new technologies and building projects
+                  that push my skills to the next level. AI Galaxy is my playground
+                  for exploring the latest in web development and AI.
+                </p>
+              </div>
+
+              {/* Social Links */}
+              <div className="flex flex-col items-center justify-center mt-8">
+                <h3 className="text-white text-xl font-serif mb-4 font-extrabold">
+                  Connect With Me
+                </h3>
+                <div className="flex space-x-4">
+                  {socialUrls.map(({ platform, title, url, fgColor, bgColor, ariaLabel }) => (
+                    <a
+                      key={title}
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={ariaLabel}
+                      title={title}
+                      className={`flex items-center justify-center w-12 h-12 rounded-full shadow-lg duration-300 transform hover:scale-110 ${bgColor} ${fgColor}`}
+                    >
+                      {iconMap[platform] ?? <span>{platform.toUpperCase()}</span>}
+                    </a>
+                  ))}
                 </div>
-              ))}
+              </div>
             </div>
           </div>
         </section>
@@ -196,18 +261,18 @@ function AboutUs() {
         <section className="py-20 px-6">
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-4xl font-bold text-white mb-8">
-              Our Vision for the Future
+              The Journey Continues
             </h2>
             <div className="space-y-6">
               <p className="text-lg text-gray-300 leading-relaxed">
-                We envision a future where AI doesn't replace human intelligence
-                but amplifies it. A universe where creativity, innovation, and
-                problem-solving know no bounds.
+                AI Galaxy is constantly evolving. New features, improvements, and
+                experiments are added regularly as I continue to learn and grow as
+                a developer.
               </p>
               <p className="text-lg text-gray-300 leading-relaxed">
-                Join us on this cosmic journey as we push the boundaries of
-                what's possible with artificial intelligence. Together, we'll
-                explore new galaxies of knowledge and discovery.
+                Thank you for checking out my project! If you have any feedback,
+                suggestions, or just want to connect, feel free to reach out
+                through any of my social channels.
               </p>
             </div>
             <div className="mt-12">
@@ -215,7 +280,7 @@ function AboutUs() {
                 to="/"
                 className="inline-block px-8 py-4 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700 text-white font-semibold rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/25 hover:transform hover:scale-105"
               >
-                Start Your AI Journey 🚀
+                Try AI Galaxy 🚀
               </NavLink>
             </div>
           </div>
@@ -226,13 +291,11 @@ function AboutUs() {
       <footer className="relative z-10 py-12 px-6 border-t border-purple-500/20">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-gray-400 mb-4">
-            © 2025 AI Galaxy. Exploring the infinite cosmos of artificial
-            intelligence.
+            © 2025 AI Galaxy. Built with ❤️ by Karan
           </p>
-          <div className="flex justify-center space-x-6 text-sm text-gray-500">
-            <span>Made with ❤️ for the future</span>
-            <span>•</span>
-          </div>
+          <p className="text-sm text-gray-500">
+            A solo developer project exploring AI and modern web technologies
+          </p>
         </div>
       </footer>
     </div>

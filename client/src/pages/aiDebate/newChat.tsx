@@ -2,12 +2,12 @@ import { useEffect } from "react";
 import { useAiDebateContext } from "./AiDebateContext";
 
 export default function NewChat() {
-  const { setMessages } =
-    useAiDebateContext();
+  const { setMessages, setDebateTitle } = useAiDebateContext();
 
   useEffect(() => {
+    setDebateTitle("");
     setMessages([]);
-  }, [setMessages]);
+  }, [setMessages, setDebateTitle]);
 
   return (
     <div className="flex  items-end justify-center h-1/2">

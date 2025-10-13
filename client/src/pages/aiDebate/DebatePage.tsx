@@ -1,26 +1,21 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import MessageBubble from "./MessageBubble";
 import StreamingResponse from "./StreamingResponse";
 import TypingIndicator from "./TypingIndicator";
-import ChatInput from "./ChatInput";
 import { useParams } from "react-router";
-import type { Message } from "./AiDebatePage";
-// import { useAiDebateStore } from "./aiDebateStore";
 import { useAiDebateContext } from "./AiDebateContext";
-// import { getMessages } from "../../utils/indexedDb";
-import { saveMessages, getMessages } from "../../utils/indexedDb";
-import type { DBChat } from "../../utils/indexedDb";
-
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
+import { getMessages } from "../../utils/indexedDb";
 
 export default function DebatePage() {
-  // const { messages } = useAiDebateStore();
-
   const { debateId } = useParams<{ debateId: string }>();
-  // console.log("debateId", debateId);
 
-  const { messages, isFetching, currentAssistantMessage, setMessages, setDebateTitle } =
-    useAiDebateContext();
+  const {
+    messages,
+    isFetching,
+    currentAssistantMessage,
+    setMessages,
+    setDebateTitle,
+  } = useAiDebateContext();
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
 

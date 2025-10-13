@@ -1,18 +1,8 @@
-import { useEffect, useState, useRef, useMemo } from "react";
-import TypingIndicator from "./TypingIndicator";
+import { useState, useRef, useMemo } from "react";
 import ChatInput from "./ChatInput";
-import MessageBubble from "./MessageBubble";
-import StreamingResponse from "./StreamingResponse";
-import { Outlet, useNavigate, useParams, useLocation } from "react-router";
-import NewChat from "./newChat";
-import DebatePage from "./DebatePage";
-// import { useAiDebateStore } from "./aiDebateStore";
-import { saveMessages, getMessages } from "../../utils/indexedDb";
-// import type { MessageSchemaProps } from "../../utils/indexedDb";
-
+import { Outlet, useNavigate, useParams } from "react-router";
 import { AiDebateContext } from "./AiDebateContext";
 import { chatDirectRes } from "../../utils/chatDirectRes";
-import axios from "axios";
 import { debateRequest, stopStreaming } from "../../utils/debateRequest";
 
 const API_URL = import.meta.env.VITE_BACKEND_URL;
@@ -46,44 +36,10 @@ export default function AiDebatePage() {
 
   const abortControllerRef = useRef<AbortController | null>(null);
 
-  // Function to stop streaming
-  // const stopStreaming = async () => {
-  //   console.log("Stopping stream...");
-
-  //   // Cancel the fetch request
-  //   if (abortControllerRef.current) {
-  //     abortControllerRef.current.abort();
-  //   }
-
-  //   // Save current partial response as a message
-  //   /* if (currentAssistantMessage.trim()) {
-  //     const assistantMessage: Message = {
-  //       id: (Date.now() + 1).toString(),
-  //       role: "assistant",
-  //       content: currentAssistantMessage.trim(),
-  //       timestamp: new Date(),
-  //     };
-
-  //     setMessages((prev) => {
-  //       const updated = [...prev, assistantMessage];
-  //       void saveMessages(debateId, {
-  //         messages: updated,
-  //         debateTitle: debateTitle,
-  //         chatId: debateId!,
-  //       });
-  //       return updated;
-  //     });
-  //   } */
-
-  //   // Reset states
-  //   setIsFetching(false);
-  //   setCurrentAssistantMessage("");
-  //   abortControllerRef.current = null;
-  // };
-
   const handleGetAIResponse = async (userInput: string) => {
     try {
       if (!userInput.trim()) return;
+      let title = "Untitled";
 
       // Check if the input is debatable
       // const isDebateAble = await chatDirectRes(
@@ -102,12 +58,15 @@ export default function AiDebatePage() {
       //   return;
       // }
 
-      const res = await chatDirectRes(
-        userInput,
-        "titleGenerator",
-        "meta/llama-3.3-70b-instruct"
-      );
-      setDebateTitle(res);
+      if (!debateTitle || debateTitle === "Untitled") {
+        const res = await chatDirectRes(
+          userInput,
+          "titleGenerator",
+          "meta/llama-3.3-70b-instruct"
+        );
+        title = res;
+        setDebateTitle(res);
+      }
 
       navigate(`/ai-debate/${debateId}`);
 
@@ -115,7 +74,7 @@ export default function AiDebatePage() {
         API_URL,
         userInput,
         debateId,
-        debateTitle,
+        debateTitle: debateTitle || title,
         messages,
         currentAssistantMessage,
         setMessages,
@@ -129,7 +88,13 @@ export default function AiDebatePage() {
   };
 
   const contextValue = useMemo(
-    () => ({ messages, isFetching, currentAssistantMessage, setMessages, setDebateTitle }),
+    () => ({
+      messages,
+      isFetching,
+      currentAssistantMessage,
+      setMessages,
+      setDebateTitle,
+    }),
     [messages, isFetching, currentAssistantMessage]
   );
 
