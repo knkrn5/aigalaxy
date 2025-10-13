@@ -7,6 +7,7 @@ export interface AiDebateContextType {
   isFetching: boolean;
   messages: Message[];
   setMessages: React.Dispatch<React.SetStateAction<Message[]>>;
+  setDebateTitle: React.Dispatch<React.SetStateAction<string>>;
 }
 
 export const AiDebateContext = createContext<AiDebateContextType | null>(null);

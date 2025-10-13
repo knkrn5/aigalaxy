@@ -9,6 +9,7 @@ import type { Message } from "./AiDebatePage";
 import { useAiDebateContext } from "./AiDebateContext";
 // import { getMessages } from "../../utils/indexedDb";
 import { saveMessages, getMessages } from "../../utils/indexedDb";
+import type { DBChat } from "../../utils/indexedDb";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
@@ -18,7 +19,7 @@ export default function DebatePage() {
   const { debateId } = useParams<{ debateId: string }>();
   // console.log("debateId", debateId);
 
-  const { messages, isFetching, currentAssistantMessage, setMessages } =
+  const { messages, isFetching, currentAssistantMessage, setMessages, setDebateTitle } =
     useAiDebateContext();
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -38,10 +39,10 @@ export default function DebatePage() {
 
   useEffect(() => {
     getMessages(debateId!).then((msgs) => {
-      console.log(msgs.debateTitle);
+      setDebateTitle(msgs.debateTitle);
       setMessages(msgs?.messages || []);
     });
-  }, [debateId, setMessages]);
+  }, [debateId, setDebateTitle, setMessages]);
 
   // Chat Skeleton Loading
   if (messages.length === 0 && isFetching === false)

@@ -9,7 +9,7 @@ export interface Message {
     timestamp: Date;
 }
 
-interface DBChat {
+export interface DBChat {
     chatId: string;
     debateTitle: string;
     messages: Message[];
@@ -33,6 +33,7 @@ export function openDB(): Promise<IDBDatabase> {
 
 
 export async function saveMessages(chatId: string, messagesInDb: DBChat) {
+
     const db = await openDB();
     return new Promise<void>((resolve, reject) => {
         const tx = db.transaction(STORE_NAME, "readwrite");
@@ -49,7 +50,8 @@ export async function saveMessages(chatId: string, messagesInDb: DBChat) {
         };
     });
 }
-export async function getMessages(chatId: string): Promise<Message[]> {
+
+export async function getMessages(chatId: string): Promise<DBChat> {
     const db = await openDB();
     const tx = db.transaction(STORE_NAME, "readonly");
     const store = tx.objectStore(STORE_NAME);

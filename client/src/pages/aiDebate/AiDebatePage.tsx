@@ -13,7 +13,7 @@ import { saveMessages, getMessages } from "../../utils/indexedDb";
 import { AiDebateContext } from "./AiDebateContext";
 import { chatDirectRes } from "../../utils/chatDirectRes";
 import axios from "axios";
-import { debateRequest } from "../../utils/debateRequest";
+import { debateRequest, stopStreaming } from "../../utils/debateRequest";
 
 const API_URL = import.meta.env.VITE_BACKEND_URL;
 
@@ -42,69 +42,74 @@ export default function AiDebatePage() {
   const [isFetching, setIsFetching] = useState<boolean>(false);
   const [currentAssistantMessage, setCurrentAssistantMessage] =
     useState<string>("");
-  const [debateTitle, setDebateTitle] = useState<string>("");
+  const [debateTitle, setDebateTitle] = useState<string>("Untitled");
 
   const abortControllerRef = useRef<AbortController | null>(null);
 
   // Function to stop streaming
-  const stopStreaming = async () => {
-    console.log("Stopping stream...");
+  // const stopStreaming = async () => {
+  //   console.log("Stopping stream...");
 
-    // Cancel the fetch request
-    if (abortControllerRef.current) {
-      abortControllerRef.current.abort();
-    }
+  //   // Cancel the fetch request
+  //   if (abortControllerRef.current) {
+  //     abortControllerRef.current.abort();
+  //   }
 
-    // Save current partial response as a message
-    /* if (currentAssistantMessage.trim()) {
-      const assistantMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        role: "assistant",
-        content: currentAssistantMessage.trim(),
-        timestamp: new Date(),
-      };
+  //   // Save current partial response as a message
+  //   /* if (currentAssistantMessage.trim()) {
+  //     const assistantMessage: Message = {
+  //       id: (Date.now() + 1).toString(),
+  //       role: "assistant",
+  //       content: currentAssistantMessage.trim(),
+  //       timestamp: new Date(),
+  //     };
 
-      setMessages((prev) => {
-        const updated = [...prev, assistantMessage];
-        void saveMessages(debateId, {
-          messages: updated,
-          debateTitle: debateTitle,
-          chatId: debateId!,
-        });
-        return updated;
-      });
-    } */
+  //     setMessages((prev) => {
+  //       const updated = [...prev, assistantMessage];
+  //       void saveMessages(debateId, {
+  //         messages: updated,
+  //         debateTitle: debateTitle,
+  //         chatId: debateId!,
+  //       });
+  //       return updated;
+  //     });
+  //   } */
 
-    // Reset states
-    setIsFetching(false);
-    setCurrentAssistantMessage("");
-    abortControllerRef.current = null;
-  };
+  //   // Reset states
+  //   setIsFetching(false);
+  //   setCurrentAssistantMessage("");
+  //   abortControllerRef.current = null;
+  // };
 
   const handleGetAIResponse = async (userInput: string) => {
     try {
       if (!userInput.trim()) return;
 
       // Check if the input is debatable
-      /* const isDebateAble = await chatDirectRes(
+      // const isDebateAble = await chatDirectRes(
+      //   userInput,
+      //   "isDebatable",
+      //   "qwen/qwen3-coder-480b-a35b-instruct"
+      // );
+      // if (isDebateAble) {
+      // const res = await chatDirectRes(
+      //   userInput,
+      //   "titleGenerator",
+      //   "meta/llama-3.3-70b-instruct"
+      // );
+      // setDebateTitle(res);
+      // } else {
+      //   return;
+      // }
+
+      const res = await chatDirectRes(
         userInput,
-        "isDebatable",
-        "qwen/qwen3-coder-480b-a35b-instruct"
+        "titleGenerator",
+        "meta/llama-3.3-70b-instruct"
       );
-      if (isDebateAble) {
-        const res = await chatDirectRes(
-          userInput,
-          "titleGenerator",
-          "meta/llama-3.3-70b-instruct"
-        );
-        setDebateTitle(res);
-      } else {
-        return;
-      } */
+      setDebateTitle(res);
 
       navigate(`/ai-debate/${debateId}`);
-
-      // setIsFetching(true);
 
       debateRequest({
         API_URL,
@@ -124,7 +129,7 @@ export default function AiDebatePage() {
   };
 
   const contextValue = useMemo(
-    () => ({ messages, isFetching, currentAssistantMessage, setMessages }),
+    () => ({ messages, isFetching, currentAssistantMessage, setMessages, setDebateTitle }),
     [messages, isFetching, currentAssistantMessage]
   );
 
@@ -141,7 +146,13 @@ export default function AiDebatePage() {
           debateId={debateId}
           isFetching={isFetching}
           handleGetAIResponse={handleGetAIResponse}
-          stopStreaming={stopStreaming}
+          stopStreaming={() =>
+            stopStreaming(
+              abortControllerRef,
+              setIsFetching,
+              setCurrentAssistantMessage
+            )
+          }
           debateTitle={debateTitle}
         />
       </div>
