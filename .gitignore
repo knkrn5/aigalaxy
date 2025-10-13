@@ -44,3 +44,4 @@ build
 
 #other
 tests/
+heroku.sh
