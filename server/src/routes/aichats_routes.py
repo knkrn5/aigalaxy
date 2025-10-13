@@ -12,10 +12,11 @@ async def aichat(
     question: str = Body(embed=True, min_length=1),
     model: str = Body(embed=True, min_length=1),
     chat_history: list[dict[str, str]] = Body(embed=True, default=[]),
+    persona: str = Body(embed=True, default="default"),
 ):
     async def response_generator():
         async for chunk in aichatservice.aichatManu(
-            question, model, chat_history, request
+            question, model, chat_history, persona, request
         ):
             yield chunk
 

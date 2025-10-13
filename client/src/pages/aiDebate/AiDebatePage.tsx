@@ -62,7 +62,7 @@ export default function AiDebatePage() {
         const res = await chatDirectRes(
           userInput,
           "titleGenerator",
-          "meta/llama-3.3-70b-instruct"
+          "qwen/qwen3-coder-480b-a35b-instruct"
         );
         title = res;
         setDebateTitle(res);

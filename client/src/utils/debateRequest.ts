@@ -35,7 +35,6 @@ export async function debateRequest({ API_URL, userInput, messages, debateId, de
         debateTitle: debateTitle,
         chatId: debateId,
     });
-    // setMessages([...messages, userMessage]);
     setMessages((prev) => [...prev, userMessage]);
     setIsFetching(true);
     setCurrentAssistantMessage("");
@@ -53,13 +52,13 @@ export async function debateRequest({ API_URL, userInput, messages, debateId, de
             question: userInput,
             model: "google/gemma-3-1b-it",
             chat_history: messages,
+            persona: "default",
         }),
         signal: controller.signal,
     })
         .then(async (response) => {
             if (!response.ok) {
-                // throw new Error(`HTTP error! status: ${response.status}`);
-                console.log(response)
+                throw new Error(`HTTP error! status: ${response.status}`);
             }
 
             const reader = response.body?.getReader();
@@ -103,8 +102,6 @@ export async function debateRequest({ API_URL, userInput, messages, debateId, de
                         content: fullResponse.trim(),
                         timestamp: new Date(),
                     };
-                    // const updatedMessages = [...messages, assistantMessage];
-                    // baseHistory = [...messages, assistantMessage];
                     baseHistory = [...baseHistory, assistantMessage];
                     void saveMessages(debateId, { messages: baseHistory, debateTitle: debateTitle, chatId: debateId });
                     setMessages((prev) => [...prev, assistantMessage]);
