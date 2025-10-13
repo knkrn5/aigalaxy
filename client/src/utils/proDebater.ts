@@ -21,36 +21,38 @@ interface DebateRequestProps {
 
 export async function proDebater({ API_URL, userInput, messages, debateId, debateTitle, setIsFetching, setCurrentAssistantMessage, setMessages, abortControllerRef }: DebateRequestProps) {
 
-    // Add user message
-    const userMessage: Message = {
-        id: Date.now().toString(),
-        role: "user",
-        content: userInput.trim(),
-        timestamp: new Date(),
-    };
+    // Adding user message
+    // const userMessage: Message = {
+    //     id: Date.now().toString(),
+    //     role: "user",
+    //     content: userInput.trim(),
+    //     timestamp: new Date(),
+    // };
 
-    let baseHistory = [...messages, userMessage];
-    await saveMessages(debateId, {
-        messages: baseHistory,
-        debateTitle: debateTitle,
-        chatId: debateId,
-    });
-    setMessages((prev) => [...prev, userMessage]);
+    // let baseHistory = [...messages, userMessage];
+    // await saveMessages(debateId, {
+    //     messages: baseHistory,
+    //     debateTitle: debateTitle,
+    //     chatId: debateId,
+    // });
+    // setMessages((prev) => [...prev, userMessage]);
     setIsFetching(true);
-    setCurrentAssistantMessage("");
+    // setCurrentAssistantMessage("");
+
+    let baseHistory = []
 
     const controller = new AbortController();
     abortControllerRef.current = controller;
     let fullResponse = "";
 
-    fetch(`${API_URL}/aichats/aichat-res-manu`, {
+    fetch(`${API_URL}/aichats/aidebate-res-manu`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
         },
         body: JSON.stringify({
-            question: userInput,
-            model: "google/gemma-3-1b-it",
+            topic: userInput,
+            model: "qwen/qwen3-coder-480b-a35b-instruct",
             chat_history: messages,
             persona: "proDebater",
         }),
@@ -96,15 +98,15 @@ export async function proDebater({ API_URL, userInput, messages, debateId, debat
                     }
                 }
                 if (fullResponse.trim() && !controller.signal.aborted) {
-                    const assistantMessage: Message = {
+                    const userMessage: Message = {
                         id: (Date.now() + 1).toString(),
-                        role: "assistant",
+                        role: "user",
                         content: fullResponse.trim(),
                         timestamp: new Date(),
                     };
-                    baseHistory = [...baseHistory, assistantMessage];
+                    baseHistory = [...baseHistory, userMessage];
                     void saveMessages(debateId, { messages: baseHistory, debateTitle: debateTitle, chatId: debateId });
-                    setMessages((prev) => [...prev, assistantMessage]);
+                    setMessages((prev) => [...prev, userMessage]);
                 }
                 setIsFetching(false);
                 setCurrentAssistantMessage("");
@@ -120,15 +122,15 @@ export async function proDebater({ API_URL, userInput, messages, debateId, debat
                 console.log("Fetch aborted by user");
 
                 if (fullResponse.trim()) {
-                    const assistantMessage: Message = {
+                    const userMessage: Message = {
                         id: (Date.now() + 1).toString(),
-                        role: "assistant",
+                        role: "user",
                         content: fullResponse.trim(),
                         timestamp: new Date(),
                     };
 
                     setMessages((prev) => {
-                        const updated = [...prev, assistantMessage];
+                        const updated = [...prev, userMessage];
                         void saveMessages(debateId, {
                             messages: updated,
                             debateTitle: debateTitle,

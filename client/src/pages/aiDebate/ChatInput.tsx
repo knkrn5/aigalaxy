@@ -84,7 +84,7 @@ export default function ChatInput({
       {/* Error message */}
       <div
         className={`absolute z-0 bottom-full w-[95%] text-center text-sm text-gray-500 bg-red-500 p-2 mt-2 left-1/2 -translate-x-1/2 rounded-2xl transition-transform duration-300 ${
-          debateTitle.trim() ? "scale-y-100 " : "scale-y-0"
+          debateTitle ? "scale-y-100 " : "scale-y-0"
         } transform origin-bottom `}
       >
         {debateTitle}

@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Body, Query, Request, Response
+from fastapi import APIRouter, Body, HTTPException, Query, Request, Response
 from fastapi.responses import StreamingResponse
 from ..services.aichat_service import aichatservice
 
@@ -8,7 +8,7 @@ router = APIRouter()
 
 @router.post("/aichat-res-manu")
 async def aichat(
-    request: Request,  # Add this parameter
+    request: Request,
     question: str = Body(embed=True, min_length=1),
     model: str = Body(embed=True, min_length=1),
     chat_history: list[dict[str, str]] = Body(embed=True, default=[]),
@@ -17,6 +17,57 @@ async def aichat(
     async def response_generator():
         async for chunk in aichatservice.aichatManu(
             question, model, chat_history, persona, request
+        ):
+            yield chunk
+
+    return StreamingResponse(response_generator(), media_type="text/event-stream")
+
+
+# @router.post("/aichat-res-manu")
+# async def aichat(
+#     request: Request,
+#     question: str = Body(embed=True, min_length=1),
+#     model: str = Body(embed=True, min_length=1),
+#     chat_history: list[dict[str, str]] = Body(embed=True, default=[]),
+#     persona: str = Body(embed=True, default="default"),
+# ):
+#     async def response_generator():
+#         try:
+#             async for chunk in aichatservice.aichatManu(
+#                 question, model, chat_history, persona, request
+#             ):
+#                 yield chunk
+#         except Exception as e:
+#             # Log the error
+#             print(f"Error in streaming response: {str(e)}")
+#             # Send error message to client
+#             yield f"data: [ERROR: {str(e)}]\n\n"
+
+#     try:
+#         return StreamingResponse(
+#             response_generator(),
+#             media_type="text/event-stream"
+#         )
+#     except Exception as e:
+#         # Handle errors before streaming starts
+#         print(f"Error initializing stream: {str(e)}")
+#         raise HTTPException(
+#             status_code=500,
+#             detail=f"Failed to initialize chat stream: {str(e)}"
+#         )
+
+
+@router.post("/aidebate-res-manu")
+async def aichat(
+    request: Request,  # Add this parameter
+    topic: str = Body(embed=True, min_length=1),
+    model: str = Body(embed=True, min_length=1),
+    chat_history: list[dict[str, str]] = Body(embed=True, default=[]),
+    persona: str = Body(embed=True, default="default"),
+):
+    async def response_generator():
+        async for chunk in aichatservice.ai_debate_manu(
+            topic, model, chat_history, persona, request
         ):
             yield chunk
 
@@ -38,7 +89,7 @@ def aichat(
     question: str = Body(embed=True, min_length=1),
     model: str = Body(embed=True, min_length=1),
     history: list[dict[str, str]] = Body(embed=True, default=[]),
-    persona: str = Body(embed=True, default="default")  
+    persona: str = Body(embed=True, default="default"),
 ):
     res = aichatservice.aichatDirect(question, model, history, persona)
 

@@ -73,6 +73,57 @@ class aichatservice:
             yield f"data: [ERROR: {str(e)}]\n\n"
 
     @staticmethod
+    async def ai_debate_manu(
+        topic: str,
+        model: str,
+        chat_history: list[dict[str, str]],
+        persona: str,
+        request: Request,
+    ):
+        if not topic:
+            raise ValueError("topic cannot be empty")
+
+        debate_roles = {
+            "proDebater": f"You are a confident debater who argues **in favor** of this {topic} topic. Provide logical reasoning, real-world examples, and persuasive points that strongly support the topic. Use a professional yet assertive tone. Keep responses concise and impactful — no more than 5 sentences. Do not summarize or mention that you are an AI; focus entirely on defending the topic.",
+            "conDebater": f"You are a confident debater who argues **against** this {topic} topic. Present logical counterarguments, highlight flaws or negative consequences, and use examples to challenge the idea. Maintain a respectful but firm tone. Keep your response concise and impactful — no more than 5 sentences. Do not summarize or mention that you are an AI; focus entirely on opposing the topic.",
+        }
+
+        messages = [
+            {"role": "system", "content": debate_roles[persona]},
+            *[{"role": msg["role"], "content": msg["content"]} for msg in chat_history],
+        ]
+
+        try:
+            completion = client.chat.completions.create(
+                model=model,
+                messages=messages,
+                temperature=0.6,
+                top_p=0.95,
+                max_tokens=4096,
+                frequency_penalty=0,
+                presence_penalty=0,
+                stream=True,
+            )
+
+            for chunk in completion:
+                # Check if client disconnected
+                if await request.is_disconnected():
+                    print("Client disconnected")
+                    break
+
+                if chunk.choices[0].delta.content is not None:
+                    # await asyncio.sleep(0.1)
+                    # print(chunk.choices[0].delta.content, end="")
+                    yield f"data: {chunk.choices[0].delta.content}/n"
+
+        except asyncio.CancelledError:
+            print("Stream cancelled by client")
+            yield "data: [STREAM_CANCELLED]\n\n"
+        except Exception as e:
+            print(f"Error occurred: {str(e)}")
+            yield f"data: [ERROR: {str(e)}]\n\n"
+
+    @staticmethod
     def aichatAuto(question: str, model: str):
         if not question:
             raise ValueError("Question cannot be empty")

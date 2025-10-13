@@ -22,36 +22,37 @@ interface DebateRequestProps {
 export async function conDebater({ API_URL, userInput, messages, debateId, debateTitle, setIsFetching, setCurrentAssistantMessage, setMessages, abortControllerRef }: DebateRequestProps) {
 
     // Add user message
-    const userMessage: Message = {
-        id: Date.now().toString(),
-        role: "user",
-        content: userInput.trim(),
-        timestamp: new Date(),
-    };
+    // const userMessage: Message = {
+    //     id: Date.now().toString(),
+    //     role: "user",
+    //     content: userInput.trim(),
+    //     timestamp: new Date(),
+    // };
 
-    let baseHistory = [...messages, userMessage];
-    await saveMessages(debateId, {
-        messages: baseHistory,
-        debateTitle: debateTitle,
-        chatId: debateId,
-    });
-    // setMessages([...messages, userMessage]);
-    setMessages((prev) => [...prev, userMessage]);
+    // let baseHistory = [...messages, userMessage];
+    // await saveMessages(debateId, {
+    //     messages: baseHistory,
+    //     debateTitle: debateTitle,
+    //     chatId: debateId,
+    // });
+    // setMessages((prev) => [...prev, userMessage]);
     setIsFetching(true);
-    setCurrentAssistantMessage("");
+    // setCurrentAssistantMessage("");
+
+    let baseHistory = []
 
     const controller = new AbortController();
     abortControllerRef.current = controller;
     let fullResponse = "";
 
-    fetch(`${API_URL}/aichats/aichat-res-manu`, {
+    fetch(`${API_URL}/aichats/aidebate-res-manu`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
         },
         body: JSON.stringify({
-            question: userInput,
-            model: "google/gemma-3-1b-it",
+            topic: userInput,
+            model: "meta/llama-3.3-70b-instruct",
             chat_history: messages,
             persona: "conDebater",
         }),

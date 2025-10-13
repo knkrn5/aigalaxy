@@ -4,6 +4,8 @@ import { Outlet, useNavigate, useParams } from "react-router";
 import { AiDebateContext } from "./AiDebateContext";
 import { chatDirectRes } from "../../utils/chatDirectRes";
 import { debateRequest, stopStreaming } from "../../utils/debateRequest";
+import { proDebater } from "../../utils/proDebater";
+import { conDebater } from "../../utils/conDebater";
 
 const API_URL = import.meta.env.VITE_BACKEND_URL;
 
@@ -70,7 +72,7 @@ export default function AiDebatePage() {
 
       navigate(`/ai-debate/${debateId}`);
 
-      debateRequest({
+      await proDebater({
         API_URL,
         userInput,
         debateId,
@@ -82,6 +84,34 @@ export default function AiDebatePage() {
         setCurrentAssistantMessage,
         abortControllerRef,
       });
+      console.log("pro answer ended ", userInput);
+
+      await conDebater({
+        API_URL,
+        userInput,
+        debateId,
+        debateTitle: debateTitle || title,
+        messages,
+        currentAssistantMessage,
+        setMessages,
+        setIsFetching,
+        setCurrentAssistantMessage,
+        abortControllerRef,
+      });
+      console.log("con answering ended ", userInput);
+
+      /* debateRequest({
+        API_URL,
+        userInput,
+        debateId,
+        debateTitle: debateTitle || title,
+        messages,
+        currentAssistantMessage,
+        setMessages,
+        setIsFetching,
+        setCurrentAssistantMessage,
+        abortControllerRef,
+      }); */
     } catch (error) {
       console.error("Error checking if input is debatable:", error);
     }
