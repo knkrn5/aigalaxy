@@ -25,15 +25,13 @@ export default function AiDebatePage() {
     debateId = Math.random().toString(36).substring(2, 10);
   }
 
-  // console.log(debateId);
-
   const [messages, setMessages] = useState<Message[]>([]);
+  const [isProResponding, setIsProResponding] = useState<boolean>(false);
+  const [isConResponding, setIsConResponding] = useState<boolean>(false);
 
-  // const { messages, setMessages } = useAiDebateStore();
+  const [currentProMsg, setCurrentProMsg] = useState<string>("");
+  const [currentConMsg, setCurrentConMsg] = useState<string>("");
 
-  const [isFetching, setIsFetching] = useState<boolean>(false);
-  const [currentAssistantMessage, setCurrentAssistantMessage] =
-    useState<string>("");
   const [debateTitle, setDebateTitle] = useState<string>("Untitled");
 
   const abortControllerRef = useRef<AbortController | null>(null);
@@ -78,13 +76,12 @@ export default function AiDebatePage() {
         debateId,
         debateTitle: debateTitle || title,
         messages,
-        currentAssistantMessage,
+        // currentProMsg,
         setMessages,
-        setIsFetching,
-        setCurrentAssistantMessage,
+        setIsProResponding,
+        setCurrentProMsg,
         abortControllerRef,
       });
-      console.log("pro answer ended ", userInput);
 
       await conDebater({
         API_URL,
@@ -92,26 +89,12 @@ export default function AiDebatePage() {
         debateId,
         debateTitle: debateTitle || title,
         messages,
-        currentAssistantMessage,
+        // currentConMsg,
         setMessages,
-        setIsFetching,
-        setCurrentAssistantMessage,
+        setIsConResponding,
+        setCurrentConMsg,
         abortControllerRef,
       });
-      console.log("con answering ended ", userInput);
-
-      /* debateRequest({
-        API_URL,
-        userInput,
-        debateId,
-        debateTitle: debateTitle || title,
-        messages,
-        currentAssistantMessage,
-        setMessages,
-        setIsFetching,
-        setCurrentAssistantMessage,
-        abortControllerRef,
-      }); */
     } catch (error) {
       console.error("Error checking if input is debatable:", error);
     }
@@ -120,12 +103,16 @@ export default function AiDebatePage() {
   const contextValue = useMemo(
     () => ({
       messages,
-      isFetching,
-      currentAssistantMessage,
+      // isFetching,
+      // currentAssistantMessage,
+      isProResponding,
+      isConResponding,
+      currentProMsg,
+      currentConMsg,
       setMessages,
       setDebateTitle,
     }),
-    [messages, isFetching, currentAssistantMessage]
+    [messages, isProResponding, isConResponding, currentProMsg, currentConMsg]
   );
 
   return (
@@ -139,15 +126,17 @@ export default function AiDebatePage() {
         {/* Input Area */}
         <ChatInput
           debateId={debateId}
-          isFetching={isFetching}
+          // isFetching={isFetching}
+          isProResponding={isProResponding}
+          isConResponding={isConResponding}
           handleGetAIResponse={handleGetAIResponse}
-          stopStreaming={() =>
+          /* stopStreaming={() =>
             stopStreaming(
               abortControllerRef,
               setIsFetching,
               setCurrentAssistantMessage
             )
-          }
+          } */
           debateTitle={debateTitle}
         />
       </div>

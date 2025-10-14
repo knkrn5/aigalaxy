@@ -9,9 +9,8 @@ interface DebateRequestProps {
     messages: Message[];
     debateId: string;
     debateTitle: string;
-    currentAssistantMessage: string;
-    setIsFetching: Dispatch<SetStateAction<boolean>>;
-    setCurrentAssistantMessage: Dispatch<SetStateAction<string>>;
+    setIsConResponding: Dispatch<SetStateAction<boolean>>;
+    setCurrentConMsg: Dispatch<SetStateAction<string>>;
     setMessages: Dispatch<SetStateAction<Message[]>>;
     abortControllerRef: RefObject<AbortController | null>;
 }
@@ -19,7 +18,7 @@ interface DebateRequestProps {
 // const API_URL = import.meta.env.VITE_API_URL
 // console.log(API_URL)
 
-export async function conDebater({ API_URL, userInput, messages, debateId, debateTitle, setIsFetching, setCurrentAssistantMessage, setMessages, abortControllerRef }: DebateRequestProps) {
+export async function conDebater({ API_URL, userInput, messages, debateId, debateTitle, setIsConResponding, setCurrentConMsg, setMessages, abortControllerRef }: DebateRequestProps) {
 
     // Add user message
     // const userMessage: Message = {
@@ -36,22 +35,22 @@ export async function conDebater({ API_URL, userInput, messages, debateId, debat
     //     chatId: debateId,
     // });
     // setMessages((prev) => [...prev, userMessage]);
-    setIsFetching(true);
+    setIsConResponding(true);
     // setCurrentAssistantMessage("");
 
-    let baseHistory = []
+    let baseHistory = [...messages]
 
     const controller = new AbortController();
     abortControllerRef.current = controller;
     let fullResponse = "";
 
-    fetch(`${API_URL}/aichats/aidebate-res-manu`, {
+    return fetch(`${API_URL}/aichats/aidebate-res-manu`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
         },
         body: JSON.stringify({
-            topic: userInput,
+            topic: debateTitle,
             model: "meta/llama-3.3-70b-instruct",
             chat_history: messages,
             persona: "conDebater",
@@ -68,8 +67,8 @@ export async function conDebater({ API_URL, userInput, messages, debateId, debat
 
             async function readStream(): Promise<void> {
                 if (!reader) {
-                    setIsFetching(false);
-                    setCurrentAssistantMessage("");
+                    setIsConResponding(false);
+                    setCurrentConMsg("");
                     return;
                 }
                 while (!controller.signal.aborted) {
@@ -93,7 +92,7 @@ export async function conDebater({ API_URL, userInput, messages, debateId, debat
 
                             fullResponse += message;
                             // console.log(fullResponse)
-                            setCurrentAssistantMessage(fullResponse);
+                            setCurrentConMsg(fullResponse);
                         }
                     }
                 }
@@ -108,8 +107,8 @@ export async function conDebater({ API_URL, userInput, messages, debateId, debat
                     void saveMessages(debateId, { messages: baseHistory, debateTitle: debateTitle, chatId: debateId });
                     setMessages((prev) => [...prev, assistantMessage]);
                 }
-                setIsFetching(false);
-                setCurrentAssistantMessage("");
+                setIsConResponding(false);
+                setCurrentConMsg("");
                 abortControllerRef.current = null;
                 return Promise.resolve();
             }
@@ -147,8 +146,8 @@ export async function conDebater({ API_URL, userInput, messages, debateId, debat
             }
         })
         .finally(() => {
-            setIsFetching(false);
-            setCurrentAssistantMessage("");
+            setIsConResponding(false);
+            setCurrentConMsg("");
             abortControllerRef.current = null;
         });
 }

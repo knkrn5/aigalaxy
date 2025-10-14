@@ -9,9 +9,9 @@ interface DebateRequestProps {
     messages: Message[];
     debateId: string;
     debateTitle: string;
-    currentAssistantMessage: string;
-    setIsFetching: Dispatch<SetStateAction<boolean>>;
-    setCurrentAssistantMessage: Dispatch<SetStateAction<string>>;
+    // currentProMsg: string;
+    setIsProResponding: Dispatch<SetStateAction<boolean>>;
+    setCurrentProMsg: Dispatch<SetStateAction<string>>;
     setMessages: Dispatch<SetStateAction<Message[]>>;
     abortControllerRef: RefObject<AbortController | null>;
 }
@@ -19,7 +19,7 @@ interface DebateRequestProps {
 // const API_URL = import.meta.env.VITE_API_URL
 // console.log(API_URL)
 
-export async function proDebater({ API_URL, userInput, messages, debateId, debateTitle, setIsFetching, setCurrentAssistantMessage, setMessages, abortControllerRef }: DebateRequestProps) {
+export async function proDebater({ API_URL, userInput, messages, debateId, debateTitle, setIsProResponding, setCurrentProMsg, setMessages, abortControllerRef }: DebateRequestProps) {
 
     // Adding user message
     // const userMessage: Message = {
@@ -36,22 +36,22 @@ export async function proDebater({ API_URL, userInput, messages, debateId, debat
     //     chatId: debateId,
     // });
     // setMessages((prev) => [...prev, userMessage]);
-    setIsFetching(true);
+    setIsProResponding(true);
     // setCurrentAssistantMessage("");
 
-    let baseHistory = []
+    let baseHistory = [...messages]
 
     const controller = new AbortController();
     abortControllerRef.current = controller;
     let fullResponse = "";
 
-    fetch(`${API_URL}/aichats/aidebate-res-manu`, {
+    return fetch(`${API_URL}/aichats/aidebate-res-manu`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
         },
         body: JSON.stringify({
-            topic: userInput,
+            topic: debateTitle,
             model: "qwen/qwen3-coder-480b-a35b-instruct",
             chat_history: messages,
             persona: "proDebater",
@@ -68,8 +68,8 @@ export async function proDebater({ API_URL, userInput, messages, debateId, debat
 
             async function readStream(): Promise<void> {
                 if (!reader) {
-                    setIsFetching(false);
-                    setCurrentAssistantMessage("");
+                    setIsProResponding(false);
+                    setCurrentProMsg("");
                     return;
                 }
                 while (!controller.signal.aborted) {
@@ -93,7 +93,7 @@ export async function proDebater({ API_URL, userInput, messages, debateId, debat
 
                             fullResponse += message;
                             // console.log(fullResponse)
-                            setCurrentAssistantMessage(fullResponse);
+                            setCurrentProMsg(fullResponse);
                         }
                     }
                 }
@@ -108,8 +108,8 @@ export async function proDebater({ API_URL, userInput, messages, debateId, debat
                     void saveMessages(debateId, { messages: baseHistory, debateTitle: debateTitle, chatId: debateId });
                     setMessages((prev) => [...prev, userMessage]);
                 }
-                setIsFetching(false);
-                setCurrentAssistantMessage("");
+                setIsProResponding(false);
+                setCurrentProMsg("");
                 abortControllerRef.current = null;
                 return Promise.resolve();
             }
@@ -147,8 +147,8 @@ export async function proDebater({ API_URL, userInput, messages, debateId, debat
             }
         })
         .finally(() => {
-            setIsFetching(false);
-            setCurrentAssistantMessage("");
+            setIsProResponding(false);
+            setCurrentProMsg("");
             abortControllerRef.current = null;
         });
 }

@@ -11,8 +11,10 @@ export default function DebatePage() {
 
   const {
     messages,
-    isFetching,
-    currentAssistantMessage,
+    isProResponding,
+    isConResponding,
+    currentProMsg,
+    currentConMsg,
     setMessages,
     setDebateTitle,
   } = useAiDebateContext();
@@ -29,8 +31,14 @@ export default function DebatePage() {
   };
 
   useEffect(() => {
-    scrollToBottom(!isFetching);
-  }, [messages, currentAssistantMessage, isFetching]);
+    scrollToBottom(!isProResponding || !isConResponding);
+  }, [
+    messages,
+    currentProMsg,
+    currentConMsg,
+    isProResponding,
+    isConResponding,
+  ]);
 
   useEffect(() => {
     getMessages(debateId!).then((msgs) => {
@@ -40,7 +48,11 @@ export default function DebatePage() {
   }, [debateId, setDebateTitle, setMessages]);
 
   // Chat Skeleton Loading
-  if (messages.length === 0 && isFetching === false)
+  if (
+    messages.length === 0 &&
+    isProResponding === false &&
+    isConResponding === false
+  )
     return (
       <div className="text-center text-primary  h-full">
         {" "}
@@ -56,14 +68,21 @@ export default function DebatePage() {
         <MessageBubble messages={messages} />
 
         {/* Current streaming message */}
-        {isFetching && currentAssistantMessage && (
+        {((isProResponding && currentProMsg) ||
+          (isConResponding && currentConMsg)) && (
           <StreamingResponse
-            currentAssistantMessage={currentAssistantMessage}
+            currentAssistantMessage={
+              isProResponding ? currentProMsg : currentConMsg
+            }
+            debater={isProResponding ? "user" : "ai"}
           />
         )}
 
-        {/* AI response Loading Animation */}
-        {isFetching && !currentAssistantMessage && <TypingIndicator />}
+        {/* Typing Loading Animation */}
+        {((isProResponding && !currentProMsg) ||
+          (isConResponding && !currentConMsg)) && (
+          <TypingIndicator debater={isProResponding ? "user" : "ai"} />
+        )}
       </div>
 
       {messages.length > 0 && (

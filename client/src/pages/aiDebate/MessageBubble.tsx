@@ -99,11 +99,11 @@ export default function MessageBubble({
                 )}
               </div>
 
-              {message.role === "user" ? (
+              {/* {message.role === "user" ? (
                 <p className="text-sm text-left leading-relaxed whitespace-pre-wrap">
                   {message.content}
                 </p>
-              ) : (
+              ) : ( */}
                 <div className="prose prose-invert prose-md prose-pre:p-0 prose-hr:my-3">
                   <ReactMarkdown
                     remarkPlugins={[remarkGfm]}
@@ -112,7 +112,7 @@ export default function MessageBubble({
                     {message.content}
                   </ReactMarkdown>
                 </div>
-              )}
+              {/* )} */}
             </div>
           </div>
         </div>

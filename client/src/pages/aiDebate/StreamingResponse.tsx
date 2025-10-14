@@ -3,6 +3,7 @@ import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
 import { FaRobot } from "react-icons/fa";
 import remarkGfm from "remark-gfm";
+import { FaUser } from "react-icons/fa6";
 
 const CustomComponents: Components = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -59,16 +60,40 @@ const CustomComponents: Components = {
 };
 
 export default function StreamingResponse({
+  debater,
   currentAssistantMessage,
 }: Readonly<{
+  debater: string;
   currentAssistantMessage: string;
 }>) {
+  const isUser = debater === "user";
+
   return (
-    <div className="relative flex  mb-40">
-      <div className="prose prose-invert prose-md prose-pre:p-0 px-4 rounded-lg bg-gray-800 text-gray-100 max-w-[80%]">
+    <div
+      className={`relative mb-40 flex ${
+        isUser ? "justify-end" : "justify-start"
+      }`}
+    >
+      <div
+        className={`prose prose-invert prose-md prose-pre:p-0 px-4 rounded-lg max-w-[80%] ${
+          isUser
+            ? "bg-gradient-to-br from-blue-600 to-purple-700 text-white"
+            : "bg-gradient-to-br from-gray-900 to-gray-700 text-gray-100"
+        }`}
+      >
         {/* Robot Avatar */}
-        <div className="absolute -top-5 -left-2 w-10 h-10 rounded-full flex items-center justify-center bg-gradient-to-br from-gray-900 to-gray-700 shadow-lg">
-          <FaRobot className="w-5 h-5 text-white" />
+        <div
+          className={`w-10 h-10 rounded-full flex items-center justify-center shadow-lg ${
+            isUser
+              ? "absolute -top-5 -right-2 bg-gradient-to-br from-blue-500 to-purple-600"
+              : "absolute -top-5 -left-2 bg-gradient-to-br from-gray-900 to-gray-700"
+          } `}
+        >
+          {isUser ? (
+            <FaUser className="w-5 h-5 text-white shadow-lg" />
+          ) : (
+            <FaRobot className="w-5 h-5 text-white shadow-lg" />
+          )}
         </div>
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}

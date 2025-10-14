@@ -3,17 +3,21 @@ import { FaStop } from "react-icons/fa";
 import { useState } from "react";
 
 interface ChatInputProps {
-  isFetching?: boolean;
+  // isFetching?: boolean;
+  isProResponding: boolean;
+  isConResponding: boolean;
   handleGetAIResponse: (message: string) => void;
-  stopStreaming: () => void;
+  // stopStreaming: () => void;
   debateId: string;
   debateTitle: string;
 }
 
 export default function ChatInput({
-  isFetching,
+  // isFetching,
+  isProResponding,
+  isConResponding,
   handleGetAIResponse,
-  stopStreaming,
+  // stopStreaming,
   debateTitle,
 }: Readonly<ChatInputProps>) {
   const [InputValue, setInputValue] = useState<string>("");
@@ -34,7 +38,7 @@ export default function ChatInput({
             if (
               e.key === "Enter" &&
               !e.shiftKey &&
-              !isFetching &&
+              (!isProResponding || !isConResponding) &&
               InputValue.trim()
             ) {
               e.preventDefault();
@@ -43,26 +47,31 @@ export default function ChatInput({
           }}
           placeholder="Ask Anything..."
           className="w-full px-4 py-2 rounded-md text-primary text-placeholder focus:outline-none resize-none"
-          disabled={isFetching}
+          disabled={isProResponding || isConResponding}
           rows={1}
         />
         {/* </div> */}
         <button
           type="button"
           onClick={() => {
-            if (!isFetching) {
+            if (!isProResponding && !isConResponding && InputValue.trim()) {
               handleSend();
             } else {
-              stopStreaming();
+              console.log("stoping stream");
+              // stopStreaming();
             }
           }}
-          disabled={!isFetching && !InputValue.trim()}
+          disabled={!isConResponding && !InputValue.trim()}
           className={`${
-            isFetching ? "bg-red-600" : "bg-blue-500"
+            isProResponding || isConResponding ? "bg-red-600" : "bg-blue-500"
           } text-white p-2 rounded-full  cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed`}
-          title={isFetching ? "Stop streaming" : "Send message"}
+          title={
+            isProResponding || isConResponding
+              ? "Stop streaming"
+              : "Send message"
+          }
         >
-          {isFetching ? (
+          {isProResponding || isConResponding ? (
             <FaStop className="p-1 w-5 h-5 text-white hover:scale-105" />
           ) : (
             <IoIosSend className="w-5 h-5 hover:scale-105" />
