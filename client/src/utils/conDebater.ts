@@ -38,7 +38,7 @@ export async function conDebater({ API_URL, userInput, messages, debateId, debat
     setIsConResponding(true);
     // setCurrentAssistantMessage("");
 
-    let baseHistory = [...messages]
+    // let baseHistory = [...messages]
 
     const controller = new AbortController();
     abortControllerRef.current = controller;
@@ -103,9 +103,12 @@ export async function conDebater({ API_URL, userInput, messages, debateId, debat
                         content: fullResponse.trim(),
                         timestamp: new Date(),
                     };
-                    baseHistory = [...baseHistory, assistantMessage];
-                    void saveMessages(debateId, { messages: baseHistory, debateTitle: debateTitle, chatId: debateId });
-                    setMessages((prev) => [...prev, assistantMessage]);
+                    // baseHistory = [...baseHistory, assistantMessage];
+                    setMessages((prev) => {
+                        const updated = [...prev, assistantMessage];
+                        void saveMessages(debateId, { messages: updated, debateTitle: debateTitle, chatId: debateId });
+                        return updated;
+                    });
                 }
                 setIsConResponding(false);
                 setCurrentConMsg("");

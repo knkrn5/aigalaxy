@@ -22,7 +22,7 @@ export default function AiDebatePage() {
 
   let { debateId } = useParams<{ debateId: string }>();
   if (!debateId) {
-    debateId = Math.random().toString(36).substring(2, 10);
+    debateId = crypto.randomUUID();
   }
 
   const [messages, setMessages] = useState<Message[]>([]);
@@ -70,7 +70,9 @@ export default function AiDebatePage() {
 
       navigate(`/ai-debate/${debateId}`);
 
-      await proDebater({
+      // const baseHistory = [...messages];
+
+      const res = await proDebater({
         API_URL,
         userInput,
         debateId,
@@ -82,6 +84,8 @@ export default function AiDebatePage() {
         setCurrentProMsg,
         abortControllerRef,
       });
+
+      console.log("pro response", res);
 
       await conDebater({
         API_URL,
@@ -95,10 +99,18 @@ export default function AiDebatePage() {
         setCurrentConMsg,
         abortControllerRef,
       });
+
+      // console.log("basehistory", baseHistory);
     } catch (error) {
       console.error("Error checking if input is debatable:", error);
     }
   };
+
+  //   useEffect(() => {
+  //   if (newMessage) {
+  //     saveMessages(debateId, { messages: [...messages, newMessage], ... });
+  //   }
+  // }, [messages, newMessage]);
 
   const contextValue = useMemo(
     () => ({
