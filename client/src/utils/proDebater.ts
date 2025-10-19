@@ -41,6 +41,8 @@ export async function proDebater({ API_URL, userInput, messages, debateId, debat
 
     // let baseHistory = [...messages]
 
+    let baseHistory: Message[]
+
     const controller = new AbortController();
     abortControllerRef.current = controller;
     let fullResponse = "";
@@ -106,10 +108,12 @@ export async function proDebater({ API_URL, userInput, messages, debateId, debat
                     };
                     // baseHistory = [...baseHistory, userMessage];
                     setMessages((prev) => {
-                        const updated = [...prev, userMessage]
-                        void saveMessages(debateId, { messages: updated, debateTitle: debateTitle, chatId: debateId });
-                        return updated;
+                        baseHistory = [...prev, userMessage]
+                        return baseHistory;
                     });
+
+                    await saveMessages(debateId, { messages: baseHistory, debateTitle: debateTitle, chatId: debateId });
+
                 }
                 setIsProResponding(false);
                 setCurrentProMsg("");
