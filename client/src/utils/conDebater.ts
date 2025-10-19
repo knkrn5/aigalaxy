@@ -20,25 +20,9 @@ interface DebateRequestProps {
 
 export async function conDebater({ API_URL, userInput, debateHistory, debateId, debateTitle, setIsConResponding, setCurrentConMsg, setMessages, abortControllerRef }: DebateRequestProps) {
 
-    // Add user message
-    // const userMessage: Message = {
-    //     id: Date.now().toString(),
-    //     role: "user",
-    //     content: userInput.trim(),
-    //     timestamp: new Date(),
-    // };
-
-    // let baseHistory = [...messages, userMessage];
-    // await saveMessages(debateId, {
-    //     messages: baseHistory,
-    //     debateTitle: debateTitle,
-    //     chatId: debateId,
-    // });
-    // setMessages((prev) => [...prev, userMessage]);
     setIsConResponding(true);
-    // setCurrentAssistantMessage("");
 
-    let baseHistory: Message[]
+    let baseHistory: Message[] = debateHistory;
 
     const controller = new AbortController();
     abortControllerRef.current = controller;
@@ -65,11 +49,11 @@ export async function conDebater({ API_URL, userInput, debateHistory, debateId, 
             const reader = response.body?.getReader();
             const decoder = new TextDecoder("utf-8");
 
-            async function readStream(): Promise<void | Message[]> {
+            async function readStream(): Promise<Message[]> {
                 if (!reader) {
                     setIsConResponding(false);
                     setCurrentConMsg("");
-                    return;
+                    return baseHistory;
                 }
                 while (!controller.signal.aborted) {
                     const { done, value } = await reader.read();

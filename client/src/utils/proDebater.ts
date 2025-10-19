@@ -21,27 +21,10 @@ interface DebateRequestProps {
 
 export async function proDebater({ API_URL, userInput, debateHistory, debateId, debateTitle, setIsProResponding, setCurrentProMsg, setMessages, abortControllerRef }: DebateRequestProps) {
 
-    // Adding user message
-    // const userMessage: Message = {
-    //     id: Date.now().toString(),
-    //     role: "user",
-    //     content: userInput.trim(),
-    //     timestamp: new Date(),
-    // };
-
-    // let baseHistory = [...messages, userMessage];
-    // await saveMessages(debateId, {
-    //     messages: baseHistory,
-    //     debateTitle: debateTitle,
-    //     chatId: debateId,
-    // });
-    // setMessages((prev) => [...prev, userMessage]);
     setIsProResponding(true);
     // setCurrentAssistantMessage("");
 
-    // let baseHistory = [...messages]
-
-    let baseHistory: Message[]
+    let baseHistory: Message[] = debateHistory;
 
     const controller = new AbortController();
     abortControllerRef.current = controller;
