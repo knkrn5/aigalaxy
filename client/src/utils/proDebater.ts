@@ -68,7 +68,7 @@ export async function proDebater({ API_URL, userInput, messages, debateId, debat
             const reader = response.body?.getReader();
             const decoder = new TextDecoder("utf-8");
 
-            async function readStream(): Promise<void> {
+            async function readStream(): Promise<void | Message[]> {
                 if (!reader) {
                     setIsProResponding(false);
                     setCurrentProMsg("");
@@ -118,10 +118,11 @@ export async function proDebater({ API_URL, userInput, messages, debateId, debat
                 setIsProResponding(false);
                 setCurrentProMsg("");
                 abortControllerRef.current = null;
-                return Promise.resolve();
+                // return Promise.resolve();
+                return baseHistory;
             }
 
-            await readStream();
+           return await readStream();
         })
         .catch((error) => {
             console.log(error.name);

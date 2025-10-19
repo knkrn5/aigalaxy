@@ -82,6 +82,8 @@ class aichatservice:
     ):
         if not topic:
             raise ValueError("topic cannot be empty")
+        
+        print("Debate History:", chat_history, end="===========================")
 
         debate_roles = {
             "proDebater": f"You are a confident debater who argues **in favor** of this {topic} topic. Provide logical reasoning, real-world examples, and persuasive points that strongly support the topic. Use a professional yet assertive tone. Keep responses concise and impactful — no more than 5 sentences. Do not summarize or mention that you are an AI; focus entirely on defending the topic.",

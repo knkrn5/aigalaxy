@@ -39,7 +39,7 @@ export default function AiDebatePage() {
   const handleGetAIResponse = async (userInput: string) => {
     try {
       if (!userInput.trim()) return;
-      let title = "Untitled";
+      let title = debateTitle;
 
       // Check if the input is debatable
       // const isDebateAble = await chatDirectRes(
@@ -70,9 +70,7 @@ export default function AiDebatePage() {
 
       navigate(`/ai-debate/${debateId}`);
 
-      // const baseHistory = [...messages];
-
-      const res = await proDebater({
+      const proRes = await proDebater({
         API_URL,
         userInput,
         debateId,
@@ -84,10 +82,9 @@ export default function AiDebatePage() {
         setCurrentProMsg,
         abortControllerRef,
       });
+      console.log("pro response", proRes);
 
-      console.log("pro response", res);
-
-      await conDebater({
+      const conRes = await conDebater({
         API_URL,
         userInput,
         debateId,
@@ -99,8 +96,8 @@ export default function AiDebatePage() {
         setCurrentConMsg,
         abortControllerRef,
       });
+      console.log("con response", conRes);
 
-      // console.log("basehistory", baseHistory);
     } catch (error) {
       console.error("Error checking if input is debatable:", error);
     }
