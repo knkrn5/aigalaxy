@@ -6,7 +6,7 @@ import { saveMessages } from "./indexedDb";
 interface DebateRequestProps {
     API_URL: string;
     userInput: string;
-    messages: Message[];
+    debateHistory: Message[];
     debateId: string;
     debateTitle: string;
     setIsConResponding: Dispatch<SetStateAction<boolean>>;
@@ -18,7 +18,7 @@ interface DebateRequestProps {
 // const API_URL = import.meta.env.VITE_API_URL
 // console.log(API_URL)
 
-export async function conDebater({ API_URL, userInput, messages, debateId, debateTitle, setIsConResponding, setCurrentConMsg, setMessages, abortControllerRef }: DebateRequestProps) {
+export async function conDebater({ API_URL, userInput, debateHistory, debateId, debateTitle, setIsConResponding, setCurrentConMsg, setMessages, abortControllerRef }: DebateRequestProps) {
 
     // Add user message
     // const userMessage: Message = {
@@ -52,7 +52,7 @@ export async function conDebater({ API_URL, userInput, messages, debateId, debat
         body: JSON.stringify({
             topic: debateTitle,
             model: "meta/llama-3.3-70b-instruct",
-            chat_history: messages,
+            chat_history: debateHistory,
             persona: "conDebater",
         }),
         signal: controller.signal,
@@ -119,7 +119,8 @@ export async function conDebater({ API_URL, userInput, messages, debateId, debat
                 return baseHistory;
             }
 
-            return await readStream();
+            // return await readStream();
+            return readStream();
         })
         .catch((error) => {
             console.log(error.name);

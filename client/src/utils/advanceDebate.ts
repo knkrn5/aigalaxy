@@ -8,3 +8,10 @@
 //     return this.messages;
 //   }
 // }
+
+
+//*** usage */
+// const debate = new DebateManager([]);
+
+// await debate.nextTurn(proDebater, {...});
+// await debate.nextTurn(conDebater, {...});

@@ -6,7 +6,7 @@ import { saveMessages } from "./indexedDb";
 interface DebateRequestProps {
     API_URL: string;
     userInput: string;
-    messages: Message[];
+    debateHistory: Message[];
     debateId: string;
     debateTitle: string;
     // currentProMsg: string;
@@ -19,7 +19,7 @@ interface DebateRequestProps {
 // const API_URL = import.meta.env.VITE_API_URL
 // console.log(API_URL)
 
-export async function proDebater({ API_URL, userInput, messages, debateId, debateTitle, setIsProResponding, setCurrentProMsg, setMessages, abortControllerRef }: DebateRequestProps) {
+export async function proDebater({ API_URL, userInput, debateHistory, debateId, debateTitle, setIsProResponding, setCurrentProMsg, setMessages, abortControllerRef }: DebateRequestProps) {
 
     // Adding user message
     // const userMessage: Message = {
@@ -55,7 +55,7 @@ export async function proDebater({ API_URL, userInput, messages, debateId, debat
         body: JSON.stringify({
             topic: debateTitle,
             model: "qwen/qwen3-coder-480b-a35b-instruct",
-            chat_history: messages,
+            chat_history: debateHistory,
             persona: "proDebater",
         }),
         signal: controller.signal,
@@ -122,7 +122,8 @@ export async function proDebater({ API_URL, userInput, messages, debateId, debat
                 return baseHistory;
             }
 
-           return await readStream();
+            //    return await readStream();
+            return readStream();
         })
         .catch((error) => {
             console.log(error.name);

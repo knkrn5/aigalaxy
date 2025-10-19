@@ -1,4 +1,4 @@
-import { useState, useRef, useMemo } from "react";
+import { useState, useRef, useMemo, useEffect } from "react";
 import ChatInput from "./ChatInput";
 import { Outlet, useNavigate, useParams } from "react-router";
 import { AiDebateContext } from "./AiDebateContext";
@@ -70,44 +70,45 @@ export default function AiDebatePage() {
 
       navigate(`/ai-debate/${debateId}`);
 
-      const proRes = await proDebater({
+      let latestMessages = messages;
+
+      latestMessages = await proDebater({
         API_URL,
         userInput,
         debateId,
         debateTitle: debateTitle || title,
-        messages,
+        debateHistory: latestMessages,
         // currentProMsg,
         setMessages,
         setIsProResponding,
         setCurrentProMsg,
         abortControllerRef,
       });
-      console.log("pro response", proRes);
+      console.log("pro response", latestMessages);
 
-      const conRes = await conDebater({
+      latestMessages = await conDebater({
         API_URL,
         userInput,
         debateId,
         debateTitle: debateTitle || title,
-        messages,
+        debateHistory: latestMessages,
         // currentConMsg,
         setMessages,
         setIsConResponding,
         setCurrentConMsg,
         abortControllerRef,
       });
-      console.log("con response", conRes);
-
+      console.log("con response", latestMessages);
     } catch (error) {
       console.error("Error checking if input is debatable:", error);
     }
   };
 
-  //   useEffect(() => {
-  //   if (newMessage) {
-  //     saveMessages(debateId, { messages: [...messages, newMessage], ... });
-  //   }
-  // }, [messages, newMessage]);
+  //Using useEffect to keep messagesRef updated with latest messages
+  // const messagesRef = useRef<Message[]>([]);
+  // useEffect(() => {
+  //   messagesRef.current = messages;
+  // }, [messages]);
 
   const contextValue = useMemo(
     () => ({
