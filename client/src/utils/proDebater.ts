@@ -24,7 +24,7 @@ export async function proDebater({ API_URL, userInput, debateHistory, debateId, 
     setIsProResponding(true);
     // setCurrentAssistantMessage("");
 
-    let baseHistory: Message[] = debateHistory;
+    let baseHistory: Message[] = [...debateHistory];
 
     const controller = new AbortController();
     abortControllerRef.current = controller;
@@ -89,13 +89,12 @@ export async function proDebater({ API_URL, userInput, debateHistory, debateId, 
                         content: fullResponse.trim(),
                         timestamp: new Date(),
                     };
-                    // baseHistory = [...baseHistory, userMessage];
-                    setMessages((prev) => {
-                        baseHistory = [...prev, userMessage]
-                        return baseHistory;
-                    });
 
+                    baseHistory = [...baseHistory, userMessage];
+                    setMessages((prev) => [...prev, userMessage]);
                     await saveMessages(debateId, { messages: baseHistory, debateTitle: debateTitle, chatId: debateId });
+
+                    return baseHistory;
 
                 }
                 setIsProResponding(false);

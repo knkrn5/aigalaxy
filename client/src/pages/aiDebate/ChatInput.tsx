@@ -7,7 +7,7 @@ interface ChatInputProps {
   isProResponding: boolean;
   isConResponding: boolean;
   handleGetAIResponse: (message: string) => void;
-  // stopStreaming: () => void;
+  stopStreaming: () => void;
   debateId: string;
   debateTitle: string;
 }
@@ -17,7 +17,7 @@ export default function ChatInput({
   isProResponding,
   isConResponding,
   handleGetAIResponse,
-  // stopStreaming,
+  stopStreaming,
   debateTitle,
 }: Readonly<ChatInputProps>) {
   const [InputValue, setInputValue] = useState<string>("");
@@ -58,10 +58,10 @@ export default function ChatInput({
               handleSend();
             } else {
               console.log("stoping stream");
-              // stopStreaming();
+              stopStreaming();
             }
           }}
-          disabled={!isConResponding && !InputValue.trim()}
+          // disabled={!isConResponding && !InputValue.trim()}
           className={`${
             isProResponding || isConResponding ? "bg-red-600" : "bg-blue-500"
           } text-white p-2 rounded-full  cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed`}

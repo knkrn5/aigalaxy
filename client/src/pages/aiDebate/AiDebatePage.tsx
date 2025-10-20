@@ -3,7 +3,7 @@ import ChatInput from "./ChatInput";
 import { Outlet, useNavigate, useParams } from "react-router";
 import { AiDebateContext } from "./AiDebateContext";
 import { chatDirectRes } from "../../utils/chatDirectRes";
-import { debateRequest, stopStreaming } from "../../utils/debateRequest";
+// import { debateRequest, stopStreaming } from "../../utils/debateRequest";
 import { proDebater } from "../../utils/proDebater";
 import { conDebater } from "../../utils/conDebater";
 
@@ -35,6 +35,42 @@ export default function AiDebatePage() {
   const [debateTitle, setDebateTitle] = useState<string>("Untitled");
 
   const abortControllerRef = useRef<AbortController | null>(null);
+
+  const stopStreaming = () => {
+    console.log("Stopping stream...");
+
+    // Cancel the fetch request
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort();
+    }
+
+    // Save current partial response as a message
+    // if (currentAssistantMessage.trim()) {
+    //     const assistantMessage: Message = {
+    //         id: (Date.now() + 1).toString(),
+    //         role: "assistant",
+    //         content: currentAssistantMessage.trim(),
+    //         timestamp: new Date(),
+    //     };
+
+    //     setMessages((prev) => {
+    //         const updated = [...prev, assistantMessage];
+    //         void saveMessages(debateId, {
+    //             messages: updated,
+    //             debateTitle: debateTitle,
+    //             chatId: debateId!,
+    //         });
+    //         return updated;
+    //     });
+    // }
+
+    // Reset states
+    setIsProResponding(false);
+    setIsConResponding(false);
+    setCurrentProMsg("");
+    setCurrentConMsg("");
+    abortControllerRef.current = null;
+  };
 
   const handleGetAIResponse = async (userInput: string) => {
     try {
@@ -72,35 +108,37 @@ export default function AiDebatePage() {
 
       let latestMessages = messages;
 
-      latestMessages = await proDebater({
-        API_URL,
-        userInput,
-        debateId,
-        debateTitle: debateTitle || title,
-        debateHistory: latestMessages,
-        // currentProMsg,
-        setMessages,
-        setIsProResponding,
-        setCurrentProMsg,
-        abortControllerRef,
-      });
-      console.log("pro response", latestMessages);
+      for (let i = 0; i < 2; i++) {
+        latestMessages = await proDebater({
+          API_URL,
+          userInput,
+          debateId,
+          debateTitle: debateTitle || title,
+          debateHistory: latestMessages,
+          // currentProMsg,
+          setMessages,
+          setIsProResponding,
+          setCurrentProMsg,
+          abortControllerRef,
+        });
+        console.log("pro response", latestMessages);
 
-      latestMessages = await conDebater({
-        API_URL,
-        userInput,
-        debateId,
-        debateTitle: debateTitle || title,
-        debateHistory: latestMessages,
-        // currentConMsg,
-        setMessages,
-        setIsConResponding,
-        setCurrentConMsg,
-        abortControllerRef,
-      });
-      console.log("con response", latestMessages);
+        latestMessages = await conDebater({
+          API_URL,
+          userInput,
+          debateId,
+          debateTitle: debateTitle || title,
+          debateHistory: latestMessages,
+          // currentConMsg,
+          setMessages,
+          setIsConResponding,
+          setCurrentConMsg,
+          abortControllerRef,
+        });
+        console.log("con response", latestMessages);
+      }
     } catch (error) {
-      console.error("Error checking if input is debatable:", error);
+      console.error(error);
     }
   };
 
@@ -140,13 +178,7 @@ export default function AiDebatePage() {
           isProResponding={isProResponding}
           isConResponding={isConResponding}
           handleGetAIResponse={handleGetAIResponse}
-          /* stopStreaming={() =>
-            stopStreaming(
-              abortControllerRef,
-              setIsFetching,
-              setCurrentAssistantMessage
-            )
-          } */
+          stopStreaming={() => stopStreaming()}
           debateTitle={debateTitle}
         />
       </div>

@@ -22,7 +22,7 @@ export async function conDebater({ API_URL, userInput, debateHistory, debateId, 
 
     setIsConResponding(true);
 
-    let baseHistory: Message[] = debateHistory;
+    let baseHistory: Message[] = [...debateHistory];
 
     const controller = new AbortController();
     abortControllerRef.current = controller;
@@ -87,13 +87,12 @@ export async function conDebater({ API_URL, userInput, debateHistory, debateId, 
                         content: fullResponse.trim(),
                         timestamp: new Date(),
                     };
-                    // baseHistory = [...baseHistory, assistantMessage];
-                    setMessages((prev) => {
-                        baseHistory = [...prev, assistantMessage];
-                        return baseHistory;
-                    });
 
+                    baseHistory = [...baseHistory, assistantMessage];
+                    setMessages((prev) => [...prev, assistantMessage]);
                     await saveMessages(debateId, { messages: baseHistory, debateTitle: debateTitle, chatId: debateId });
+
+                    return baseHistory;
 
                 }
                 setIsConResponding(false);
