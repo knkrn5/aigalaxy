@@ -63,10 +63,9 @@ export default function StreamingResponse({
   debater,
   currentAssistantMessage,
 }: Readonly<{
-  debater: string;
+  debater: "user" | "assistant";
   currentAssistantMessage: string;
-}>) {
-  const isUser = debater === "user";
+}>) {  const isUser = debater === "user";
 
   return (
     <div
@@ -88,14 +87,15 @@ export default function StreamingResponse({
               ? "absolute -top-5 -right-2 bg-gradient-to-br from-blue-500 to-purple-600"
               : "absolute -top-5 -left-2 bg-gradient-to-br from-gray-900 to-gray-700"
           } `}
+          aria-label={isUser ? "User" : "Assistant"}
+          // role="img"
         >
           {isUser ? (
             <FaUser className="w-5 h-5 text-white shadow-lg" />
           ) : (
             <FaRobot className="w-5 h-5 text-white shadow-lg" />
           )}
-        </div>
-        <ReactMarkdown
+        </div>        <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           components={CustomComponents}
         >

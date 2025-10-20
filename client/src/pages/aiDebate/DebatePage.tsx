@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import MessageBubble from "./MessageBubble";
 import StreamingResponse from "./StreamingResponse";
 import TypingIndicator from "./TypingIndicator";
@@ -20,6 +20,7 @@ export default function DebatePage() {
   } = useAiDebateContext();
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [isLoadingFromDb, setIsLoadingFromDb] = useState<boolean>(true);
 
   const scrollToBottom = (smooth: boolean = true) => {
     if (messagesEndRef.current) {
@@ -31,8 +32,7 @@ export default function DebatePage() {
   };
 
   useEffect(() => {
-    scrollToBottom(!isProResponding || !isConResponding);
-  }, [
+    scrollToBottom(!isProResponding && !isConResponding);  }, [
     messages,
     currentProMsg,
     currentConMsg,
@@ -41,18 +41,24 @@ export default function DebatePage() {
   ]);
 
   useEffect(() => {
-    getMessages(debateId!).then((msgs) => {
-      setDebateTitle(msgs.debateTitle);
-      setMessages(msgs?.messages || []);
-    });
+    if (!debateId) {
+      setIsLoadingFromDb(false);
+      return;
+    }
+
+    setIsLoadingFromDb(true);
+    getMessages(debateId)
+      .then((msgs) => {
+        setDebateTitle(msgs?.debateTitle ?? "Untitled");
+        setMessages(msgs?.messages ?? []);
+      })
+      .finally(() => {
+        setIsLoadingFromDb(false);
+      });
   }, [debateId, setDebateTitle, setMessages]);
 
   // Chat Skeleton Loading
-  if (
-    messages.length === 0 &&
-    isProResponding === false &&
-    isConResponding === false
-  )
+  if (isLoadingFromDb)
     return (
       <div className="text-center text-primary  h-full">
         {" "}

@@ -1,4 +1,3 @@
-import axios from "axios";
 import type { Dispatch, RefObject, SetStateAction } from "react";
 import type { Message } from "../pages/aiDebate/AiDebatePage";
 import { saveMessages } from "./indexedDb";
@@ -125,12 +124,10 @@ export async function conDebater({ API_URL, debateHistory, debateId, debateTitle
                     });
                 }
 
-            } else if (axios.isAxiosError(error)) {
-                console.error("Axios error fetching AI response:", error.message);
             } else {
                 console.error("Error fetching AI response:", error);
             }
-            
+
             return baseHistory;
         })
         .finally(() => {
@@ -141,7 +138,7 @@ export async function conDebater({ API_URL, debateHistory, debateId, debateTitle
 }
 
 
-export const stopStreaming = (abortControllerRef: RefObject<AbortController | null>, setIsFetching: Dispatch<SetStateAction<boolean>>, setCurrentAssistantMessage: Dispatch<SetStateAction<string>>) => {
+export const stopStreaming = (abortControllerRef: RefObject<AbortController | null>) => {
     console.log("Stopping stream...");
 
     // Cancel the fetch request
@@ -170,7 +167,5 @@ export const stopStreaming = (abortControllerRef: RefObject<AbortController | nu
     // }
 
     // Reset states
-    setIsFetching(false);
-    setCurrentAssistantMessage("");
     abortControllerRef.current = null;
 }

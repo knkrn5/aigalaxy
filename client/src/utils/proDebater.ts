@@ -1,4 +1,3 @@
-import axios from "axios";
 import type { Dispatch, RefObject, SetStateAction } from "react";
 import type { Message } from "../pages/aiDebate/AiDebatePage";
 import { saveMessages } from "./indexedDb";
@@ -127,9 +126,6 @@ export async function proDebater({ API_URL, debateHistory, debateId, debateTitle
                         chatId: debateId,
                     });
                 }
-
-            } else if (axios.isAxiosError(error)) {
-                console.error("Axios error fetching AI response:", error.message);
             } else {
                 console.error("Error fetching AI response:", error);
             }

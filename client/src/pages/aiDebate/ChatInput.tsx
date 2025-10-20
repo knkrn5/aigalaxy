@@ -38,8 +38,7 @@ export default function ChatInput({
             if (
               e.key === "Enter" &&
               !e.shiftKey &&
-              (!isProResponding || !isConResponding) &&
-              InputValue.trim()
+              !isProResponding && !isConResponding &&              InputValue.trim()
             ) {
               e.preventDefault();
               handleSend();
