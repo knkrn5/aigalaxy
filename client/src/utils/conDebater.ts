@@ -96,17 +96,16 @@ export async function conDebater({ API_URL, debateHistory, debateId, debateTitle
                 setIsConResponding(false);
                 setCurrentConMsg("");
                 abortControllerRef.current = null;
-                // return Promise.resolve();
                 return baseHistory;
             }
 
             // return await readStream();
             return readStream();
         })
-        .catch((error) => {
+        .catch(async (error) => {
             console.log(error.name);
             if (error.name === "AbortError") {
-                console.log("Fetch aborted by user");
+                console.log("Fetch aborted in ai response");
 
                 if (fullResponse.trim()) {
                     const assistantMessage: Message = {
@@ -116,14 +115,13 @@ export async function conDebater({ API_URL, debateHistory, debateId, debateTitle
                         timestamp: new Date(),
                     };
 
-                    setMessages((prev) => {
-                        const updated = [...prev, assistantMessage];
-                        void saveMessages(debateId, {
-                            messages: updated,
-                            debateTitle: debateTitle,
-                            chatId: debateId,
-                        });
-                        return updated;
+                    baseHistory = [...baseHistory, assistantMessage];
+
+                    setMessages((prev) => [...prev, assistantMessage]);
+                    await saveMessages(debateId, {
+                        messages: baseHistory,
+                        debateTitle: debateTitle,
+                        chatId: debateId,
                     });
                 }
 
@@ -132,6 +130,8 @@ export async function conDebater({ API_URL, debateHistory, debateId, debateTitle
             } else {
                 console.error("Error fetching AI response:", error);
             }
+            
+            return baseHistory;
         })
         .finally(() => {
             setIsConResponding(false);

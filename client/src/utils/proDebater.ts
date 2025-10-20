@@ -99,17 +99,16 @@ export async function proDebater({ API_URL, debateHistory, debateId, debateTitle
                 setIsProResponding(false);
                 setCurrentProMsg("");
                 abortControllerRef.current = null;
-                // return Promise.resolve();
                 return baseHistory;
             }
 
             //    return await readStream();
             return readStream();
         })
-        .catch((error) => {
+        .catch(async (error) => {
             console.log(error.name);
             if (error.name === "AbortError") {
-                console.log("Fetch aborted by user");
+                console.log("Fetch aborted in user response");
 
                 if (fullResponse.trim()) {
                     const userMessage: Message = {
@@ -119,14 +118,13 @@ export async function proDebater({ API_URL, debateHistory, debateId, debateTitle
                         timestamp: new Date(),
                     };
 
-                    setMessages((prev) => {
-                        const updated = [...prev, userMessage];
-                        void saveMessages(debateId, {
-                            messages: updated,
-                            debateTitle: debateTitle,
-                            chatId: debateId,
-                        });
-                        return updated;
+                    baseHistory = [...baseHistory, userMessage];
+
+                    setMessages((prev) => [...prev, userMessage]);
+                    await saveMessages(debateId, {
+                        messages: baseHistory,
+                        debateTitle: debateTitle,
+                        chatId: debateId,
                     });
                 }
 
@@ -135,6 +133,8 @@ export async function proDebater({ API_URL, debateHistory, debateId, debateTitle
             } else {
                 console.error("Error fetching AI response:", error);
             }
+
+            return baseHistory;
         })
         .finally(() => {
             setIsProResponding(false);
