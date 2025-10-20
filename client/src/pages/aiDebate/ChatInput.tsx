@@ -61,7 +61,7 @@ export default function ChatInput({
               stopStreaming();
             }
           }}
-          // disabled={!isConResponding && !InputValue.trim()}
+          disabled={!isConResponding && !isProResponding && !InputValue.trim()}
           className={`${
             isProResponding || isConResponding ? "bg-red-600" : "bg-blue-500"
           } text-white p-2 rounded-full  cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed`}

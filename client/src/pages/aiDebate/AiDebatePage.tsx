@@ -1,9 +1,8 @@
-import { useState, useRef, useMemo, useEffect } from "react";
+import { useState, useRef, useMemo } from "react";
 import ChatInput from "./ChatInput";
 import { Outlet, useNavigate, useParams } from "react-router";
 import { AiDebateContext } from "./AiDebateContext";
 import { chatDirectRes } from "../../utils/chatDirectRes";
-// import { debateRequest, stopStreaming } from "../../utils/debateRequest";
 import { proDebater } from "../../utils/proDebater";
 import { conDebater } from "../../utils/conDebater";
 
@@ -43,26 +42,6 @@ export default function AiDebatePage() {
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
     }
-
-    // Save current partial response as a message
-    // if (currentAssistantMessage.trim()) {
-    //     const assistantMessage: Message = {
-    //         id: (Date.now() + 1).toString(),
-    //         role: "assistant",
-    //         content: currentAssistantMessage.trim(),
-    //         timestamp: new Date(),
-    //     };
-
-    //     setMessages((prev) => {
-    //         const updated = [...prev, assistantMessage];
-    //         void saveMessages(debateId, {
-    //             messages: updated,
-    //             debateTitle: debateTitle,
-    //             chatId: debateId!,
-    //         });
-    //         return updated;
-    //     });
-    // }
 
     // Reset states
     setIsProResponding(false);
@@ -109,33 +88,31 @@ export default function AiDebatePage() {
       let latestMessages = messages;
 
       for (let i = 0; i < 2; i++) {
-        latestMessages = await proDebater({
+        const proResponse = await proDebater({
           API_URL,
-          userInput,
           debateId,
           debateTitle: debateTitle || title,
           debateHistory: latestMessages,
-          // currentProMsg,
           setMessages,
           setIsProResponding,
           setCurrentProMsg,
           abortControllerRef,
         });
-        console.log("pro response", latestMessages);
+        if (!proResponse) break;
+        latestMessages = proResponse;
 
-        latestMessages = await conDebater({
+        const conResponse = await conDebater({
           API_URL,
-          userInput,
           debateId,
           debateTitle: debateTitle || title,
           debateHistory: latestMessages,
-          // currentConMsg,
           setMessages,
           setIsConResponding,
           setCurrentConMsg,
           abortControllerRef,
         });
-        console.log("con response", latestMessages);
+        if (!conResponse) break;
+        latestMessages = conResponse;
       }
     } catch (error) {
       console.error(error);
@@ -151,8 +128,6 @@ export default function AiDebatePage() {
   const contextValue = useMemo(
     () => ({
       messages,
-      // isFetching,
-      // currentAssistantMessage,
       isProResponding,
       isConResponding,
       currentProMsg,

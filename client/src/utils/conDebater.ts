@@ -5,7 +5,7 @@ import { saveMessages } from "./indexedDb";
 
 interface DebateRequestProps {
     API_URL: string;
-    userInput: string;
+    // userInput: string;
     debateHistory: Message[];
     debateId: string;
     debateTitle: string;
@@ -15,10 +15,8 @@ interface DebateRequestProps {
     abortControllerRef: RefObject<AbortController | null>;
 }
 
-// const API_URL = import.meta.env.VITE_API_URL
-// console.log(API_URL)
 
-export async function conDebater({ API_URL, userInput, debateHistory, debateId, debateTitle, setIsConResponding, setCurrentConMsg, setMessages, abortControllerRef }: DebateRequestProps) {
+export async function conDebater({ API_URL, debateHistory, debateId, debateTitle, setIsConResponding, setCurrentConMsg, setMessages, abortControllerRef }: DebateRequestProps) {
 
     setIsConResponding(true);
 
