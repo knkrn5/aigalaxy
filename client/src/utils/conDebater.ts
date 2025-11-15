@@ -25,116 +25,109 @@ export async function conDebater({ API_URL, debateHistory, debateId, debateTitle
     abortControllerRef.current = controller;
     let fullResponse = "";
 
-    return fetch(`${API_URL}/aichats/aidebate-res-manu`, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-            topic: debateTitle,
-            model: "meta/llama-3.3-70b-instruct",
-            chat_history: debateHistory,
-            persona: "conDebater",
-        }),
-        signal: controller.signal,
-    })
-        .then(async (response) => {
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
+    try {
 
-            const reader = response.body?.getReader();
-            const decoder = new TextDecoder("utf-8");
+        const response = await fetch(`${API_URL}/aichats/aidebate-res-manu`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                topic: debateTitle,
+                model: "meta/llama-3.3-70b-instruct",
+                chat_history: debateHistory,
+                persona: "conDebater",
+            }),
+            signal: controller.signal,
+        })
 
-            async function readStream(): Promise<Message[]> {
-                if (!reader) {
-                    setIsConResponding(false);
-                    setCurrentConMsg("");
-                    return baseHistory;
-                }
-                while (!controller.signal.aborted) {
-                    const { done, value } = await reader.read();
-                    if (done) break;
-                    const chunk = decoder.decode(value);
-                    const lines = chunk.split("/n");
-                    for (const line of lines) {
-                        if (line.startsWith("data: ")) {
-                            const message = line.replace(/^data: /, "");
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
 
-                            // Check for special messages
-                            // if (message === "[STREAM_CANCELLED]") {
-                            //   stopStreaming();
-                            //   return Promise.resolve();
-                            // }
-                            // if (message.startsWith("[ERROR:")) {
-                            //   console.error("Stream error:", message);
-                            //   continue;
-                            // }
+        const reader = response.body?.getReader();
+        const decoder = new TextDecoder("utf-8");
 
-                            fullResponse += message;
-                            // console.log(fullResponse)
-                            setCurrentConMsg(fullResponse);
-                        }
-                    }
-                }
-                if (fullResponse.trim() && !controller.signal.aborted) {
-                    const assistantMessage: Message = {
-                        id: (Date.now() + 1).toString(),
-                        role: "assistant",
-                        content: fullResponse.trim(),
-                        timestamp: new Date(),
-                    };
-
-                    baseHistory = [...baseHistory, assistantMessage];
-                    setMessages((prev) => [...prev, assistantMessage]);
-                    await saveMessages(debateId, { messages: baseHistory, debateTitle: debateTitle, chatId: debateId });
-
-                    return baseHistory;
-
-                }
+        async function readStream(): Promise<Message[]> {
+            if (!reader) {
                 setIsConResponding(false);
                 setCurrentConMsg("");
-                abortControllerRef.current = null;
                 return baseHistory;
             }
 
-            // return await readStream();
-            return readStream();
-        })
-        .catch(async (error) => {
-            console.log(error.name);
-            if (error.name === "AbortError") {
-                console.log("Fetch aborted in ai response");
+            while (!controller.signal.aborted) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                const chunk = decoder.decode(value);
+                const lines = chunk.split("/n");
+                for (const line of lines) {
+                    if (line.startsWith("data: ")) {
+                        const message = line.replace(/^data: /, "");
 
-                if (fullResponse.trim()) {
-                    const assistantMessage: Message = {
-                        id: (Date.now() + 1).toString(),
-                        role: "assistant",
-                        content: fullResponse.trim(),
-                        timestamp: new Date(),
-                    };
+                        // Check for special messages
+                        // if (message.startsWith("[ERROR:")) {
+                        //   console.error("Stream error:", message);
+                        //  do sonething here
+                        //   continue;
+                        // }
 
-                    baseHistory = [...baseHistory, assistantMessage];
-
-                    setMessages((prev) => [...prev, assistantMessage]);
-                    await saveMessages(debateId, {
-                        messages: baseHistory,
-                        debateTitle: debateTitle,
-                        chatId: debateId,
-                    });
+                        fullResponse += message;
+                        setCurrentConMsg(fullResponse);
+                    }
                 }
+            }
+            if (fullResponse.trim() && !controller.signal.aborted) {
+                const assistantMessage: Message = {
+                    id: (Date.now() + 1).toString(),
+                    role: "assistant",
+                    content: fullResponse.trim(),
+                    timestamp: new Date(),
+                };
 
-            } else {
-                console.error("Error fetching AI response:", error);
+                baseHistory = [...baseHistory, assistantMessage];
+                setMessages((prev) => [...prev, assistantMessage]);
+                await saveMessages(debateId, { messages: baseHistory, debateTitle: debateTitle, chatId: debateId });
+
+            }
+            return baseHistory;
+        }
+
+        const updatedHistory = await readStream();
+        return updatedHistory;
+    } catch (error) {
+        const err = error as Error;
+        console.log(err.name);
+        if (err.name === "AbortError") {
+            console.log("Fetch aborted in ai response");
+
+            if (fullResponse.trim()) {
+                const assistantMessage: Message = {
+                    id: (Date.now() + 1).toString(),
+                    role: "assistant",
+                    content: fullResponse.trim(),
+                    timestamp: new Date(),
+                };
+
+                baseHistory = [...baseHistory, assistantMessage];
+
+                setMessages((prev) => [...prev, assistantMessage]);
+                await saveMessages(debateId, {
+                    messages: baseHistory,
+                    debateTitle: debateTitle,
+                    chatId: debateId,
+                });
             }
 
-            return baseHistory;
-        })
-        .finally(() => {
-            setIsConResponding(false);
-            setCurrentConMsg("");
-            abortControllerRef.current = null;
-        });
+        } else {
+            console.error("Error fetching AI response:", err);
+        }
+
+        return baseHistory;
+    } finally {
+        setIsConResponding(false);
+        setCurrentConMsg("");
+        abortControllerRef.current = null;
+    }
 }
 
 

@@ -2,7 +2,7 @@ import { FaRobot } from "react-icons/fa";
 import { FaUser } from "react-icons/fa6";
 
 export default function TypingIndicator({ debater }: { debater: string }) {
-  const isUser = debater === "user" || debater === "proDebater";
+  const isUser = debater === "user";
 
   return (
     <div
