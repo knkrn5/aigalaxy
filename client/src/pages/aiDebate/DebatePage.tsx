@@ -4,7 +4,7 @@ import StreamingResponse from "./StreamingResponse";
 import TypingIndicator from "./TypingIndicator";
 import { useParams } from "react-router";
 import { useAiDebateContext } from "./AiDebateContext";
-import { getMessages } from "../../utils/indexedDb";
+import { getAllDebates, getMessages } from "../../utils/indexedDb";
 
 export default function DebatePage() {
   const { debateId } = useParams<{ debateId: string }>();
@@ -32,7 +32,8 @@ export default function DebatePage() {
   };
 
   useEffect(() => {
-    scrollToBottom(!isProResponding && !isConResponding);  }, [
+    scrollToBottom(!isProResponding && !isConResponding);
+  }, [
     messages,
     currentProMsg,
     currentConMsg,
@@ -46,15 +47,49 @@ export default function DebatePage() {
       return;
     }
 
-    setIsLoadingFromDb(true);
-    getMessages(debateId)
-      .then((msgs) => {
-        setDebateTitle(msgs?.debateTitle ?? "Untitled");
-        setMessages(msgs?.messages ?? []);
-      })
-      .finally(() => {
-        setIsLoadingFromDb(false);
-      });
+    let cancelled = false;
+
+    (async () => {
+      setIsLoadingFromDb(true);
+
+      async function getMessagesFromDb(debateId: string) {
+        try {
+          const msgs = await getMessages(debateId);
+          if (!cancelled) {
+            setMessages(msgs);
+            if (!cancelled) {
+              setMessages(msgs);
+            }
+          }
+        } catch (error) {
+          console.error("Error loading messages from IndexedDB:", error);
+        } finally {
+          if (!cancelled) {
+            setIsLoadingFromDb(false);
+          }
+        }
+      }
+
+      async function getDebateTitleFromDb(debateId: string) {
+        try {
+          const allDebates = await getAllDebates();
+          const debate = allDebates.find((d) => d.debateId === debateId);
+          if (debate && !cancelled) {
+            setDebateTitle(debate.debateTitle);
+          }
+        } catch (error) {
+          console.error("Error loading debate title from IndexedDB:", error);
+        }
+      }
+      await Promise.all([
+        getMessagesFromDb(debateId),
+        getDebateTitleFromDb(debateId),
+      ]);
+    })();
+
+    return () => {
+      cancelled = true;
+    };
   }, [debateId, setDebateTitle, setMessages]);
 
   // Chat Skeleton Loading

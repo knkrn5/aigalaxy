@@ -3,7 +3,7 @@ import { FaUserCircle, FaRobot } from "react-icons/fa";
 import { IoSettings, IoLibraryOutline } from "react-icons/io5";
 import { TbLayoutSidebarLeftExpandFilled } from "react-icons/tb";
 import { useEffect, useRef, useState } from "react";
-import { getAllChatValues } from "../../utils/indexedDb";
+import { getAllDebates } from "../../utils/indexedDb";
 
 export default function Sidebar({
   IsSidebarOpen,
@@ -12,9 +12,9 @@ export default function Sidebar({
   IsSidebarOpen: boolean;
   setIsSidebarOpen: (value: boolean) => void;
 }>) {
-  const [isUpgradeHover, setIsUpgradeHover] = useState(false);
+  const [isUpgradeHover] = useState(false);
   const [allItems, setAllItems] = useState<
-    Array<{ chatId: string; debateTitle: string; [key: string]: any }>
+    Array<{ debateId: string; debateTitle: string; }>
   >([]);
   const sideBarHeaderRef = useRef<HTMLDivElement>(null);
 
@@ -46,12 +46,12 @@ export default function Sidebar({
   ];
 
   useEffect(() => {
-    getAllChatValues().then((values) => {
-      // console.log("keys value", values)
+    getAllDebates().then((values) => {
+      console.log("keys value", values)
       // console.log(keys.map((item) => item));
       // setAllItems([...keys.map((item) => item.chatId)]);
       // setAllItems([...keys.map(({messages}, rest) => rest)]);
-      setAllItems([...values.map(({ messages, ...rest }) => rest)]); // eslint-disable-line @typescript-eslint/no-unused-vars
+      setAllItems(values); // eslint-disable-line @typescript-eslint/no-unused-vars
     });
   }, [setAllItems]);
 
@@ -84,11 +84,12 @@ export default function Sidebar({
         >
           <img
             src="/favicon/brandLogo.svg"
+            // src="/svg/test2.svg"
             alt="AI Galaxy Logo"
             className="w-8 h-8 rounded-full"
           />
           <h1 className="text-2xl pl-2 font-extrabold  font-Archivo-Black whitespace-nowrap">
-            AI Galaxy
+            AI Debate
           </h1>
         </div>
 
@@ -145,14 +146,14 @@ export default function Sidebar({
             <div
               key={index}
               className={`flex items-center justify-between px-2 py-1 rounded-md hover-bg-primary transition-all duration-300 ${
-                debateId === item.chatId && "bg-primary"
+                debateId === item.debateId && "bg-primary"
               } `}
             >
               <button
                 type="button"
                 className={`flex-1 flex flex-col text-left whitespace-nowrap cursor-pointer `}
                 onClick={() => {
-                  navigate(`/ai-debate/${item.chatId}`);
+                  navigate(`/ai-debate/${item.debateId}`);
                 }}
               >
                 {item.debateTitle}
@@ -181,7 +182,7 @@ export default function Sidebar({
               <p className="text-sm font-extrabold">Guest</p>
               <p className="text-xs font-Oswald text-gray-500"> Free Trial</p>
             </div>
-            <button
+            {/* <button
               type="button"
               className={`px-1 text-sm text-blue-500 font-bold border-2 border-blue-400 dark:border-blue-950 rounded-2xl cursor-pointer transition-colors hover:bg-blue-600 hover:text-white`}
               onMouseEnter={() => setIsUpgradeHover(true)}
@@ -191,7 +192,10 @@ export default function Sidebar({
               }}
             >
               Upgrade
-            </button>
+            </button> */}
+            <span className="px-1 text-sm font-bold border-2 border-blue-400 dark:border-blue-950 rounded-2xl bg-blue-500 text-white">
+              V0.1
+            </span>
           </div>
         </div>
       </div>

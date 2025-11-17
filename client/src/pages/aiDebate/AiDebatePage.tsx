@@ -5,6 +5,7 @@ import { AiDebateContext } from "./AiDebateContext";
 import { chatDirectRes } from "../../utils/chatDirectRes";
 import { proDebater } from "../../utils/proDebater";
 import { conDebater } from "../../utils/conDebater";
+import { addDebate } from "../../utils/indexedDb";
 
 const API_URL = import.meta.env.VITE_BACKEND_URL;
 
@@ -27,6 +28,8 @@ export default function AiDebatePage() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [isProResponding, setIsProResponding] = useState<boolean>(false);
   const [isConResponding, setIsConResponding] = useState<boolean>(false);
+
+  // const [isDebating, setIsDebating] = useState<boolean>(false);
 
   const [currentProMsg, setCurrentProMsg] = useState<string>("");
   const [currentConMsg, setCurrentConMsg] = useState<string>("");
@@ -80,14 +83,16 @@ export default function AiDebatePage() {
           "qwen/qwen3-coder-480b-a35b-instruct"
         );
         title = res;
+        console.log(title);
         setDebateTitle(res);
+        await addDebate(debateId, title);
       }
 
       navigate(`/ai-debate/${debateId}`);
 
       let latestMessages = messages;
 
-      for (let i = 0; i < 2; i++) {
+      for (let i = 0; i < 1; i++) {
         const proResponse = await proDebater({
           API_URL,
           debateId,

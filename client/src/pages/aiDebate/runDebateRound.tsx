@@ -1,4 +1,4 @@
-/* 
+
 
 const [debateRounds, setDebateRounds] = useState<number>(0);
 const [maxRounds, setMaxRounds] = useState<number>(3); // Configure as needed
@@ -86,4 +86,4 @@ const handleGetAIResponse = async (userInput: string) => {
   } catch (error) {
     console.error("Error in debate:", error);
   }
-}; */
+};

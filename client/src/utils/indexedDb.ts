@@ -1,75 +1,168 @@
-const DB_NAME = "AIChatSimpleDB";
-const DB_VERSION = 1;
+import type { Message } from "../pages/aiDebate/AiDebatePage";
+
+const DB_NAME = "AI DEBATE DB";
+const DB_VERSION = 3;
 const STORE_NAME = "chats";
 
-export interface Message {
-    id: string;
-    role: "user" | "assistant";
-    content: string;
-    timestamp: Date;
-}
+// export interface Message {
+//     id: string;
+//     role: "user" | "assistant";
+//     content: string;
+//     timestamp: Date;
+// }
 
-export interface DBChat {
-    chatId: string;
+// export interface DBChat {
+//     debateId: string;
+//     debateTitle: string;
+//     messages: Message[];
+// }
+
+
+export interface Debates {
+    debateId: string;
     debateTitle: string;
-    messages: Message[];
 }
 
-export function openDB(): Promise<IDBDatabase> {
+function openDB(): Promise<IDBDatabase> {
     return new Promise((resolve, reject) => {
-        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
 
-        // Defining the object store Schema
-        request.onupgradeneeded = () => {
-            const db = request.result;
-            if (!db.objectStoreNames.contains(STORE_NAME)) {
-                db.createObjectStore(STORE_NAME); // key = chatId, value = Message[]
+        req.onupgradeneeded = (event: IDBVersionChangeEvent) => {
+            const db = req.result;
+            const oldVersion = event.oldVersion;
+
+            if (oldVersion < DB_VERSION) {
+                // Delete old stores if they exist
+                if (db.objectStoreNames.contains("debate")) {
+                    db.deleteObjectStore("debate");
+                }
+                if (db.objectStoreNames.contains("messages")) {
+                    db.deleteObjectStore("messages");
+                }
+            }
+
+            // Store chat title + id
+            if (!db.objectStoreNames.contains("debate")) {
+                db.createObjectStore("debate", { keyPath: "debateId" });
+            }
+            if (!db.objectStoreNames.contains("messages")) {
+                db.createObjectStore("messages", { keyPath: "debateId" });
             }
         };
-        request.onsuccess = () => resolve(request.result);
-        request.onerror = () => reject(request.error);
+
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
     });
 }
 
 
-export async function saveMessages(chatId: string, messagesInDb: DBChat) {
-
+/* export async function addDebate(debateId: string, debateTitle: string): Promise<string> {
     const db = await openDB();
-    return new Promise<void>((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, "readwrite");
-        const store = tx.objectStore(STORE_NAME);
-        store.put(messagesInDb, chatId);
-
-        tx.oncomplete = () => {
-            db.close();
-            resolve();
-        };
-        tx.onerror = () => {
-            db.close();
-            reject(tx.error);
-        };
-    });
-}
-
-export async function getMessages(chatId: string): Promise<DBChat> {
-    const db = await openDB();
-    const tx = db.transaction(STORE_NAME, "readonly");
-    const store = tx.objectStore(STORE_NAME);
 
     return new Promise((resolve, reject) => {
-        const req = store.get(chatId);
+        const tx = db.transaction("debate", "readwrite");
+        const store = tx.objectStore("debate")
+
+        const req = store.get(debateId);
+
         req.onsuccess = () => {
-            // const dbChat = req.result as DBChat | undefined;
-            db.close();
-            // console.log("indexdb", req.result)
-            resolve(req.result ? req.result : []);
+            let debate = req.result;
+            if (!debate) {
+                debate = { debateId, debateTitle };
+            }
+
+            debate.debateTitle = debateTitle;
+
+            store.put(debate);
+
         };
-        req.onerror = () => {
-            db.close();
-            reject(req.error);
+
+        req.onerror = () => reject(req.error);
+
+        tx.oncomplete = () => resolve(debateId);
+        tx.onerror = () => {
+            const error = tx.error || new Error("IDB Transaction failed", { cause: tx.error });
+            reject(error instanceof Error ? error : new Error(String(error)));
         };
     });
+} */
+
+
+export async function addDebate(debateId: string, debateTitle: string): Promise<string> {
+    const db = await openDB();
+
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction("debate", "readwrite");
+        const store = tx.objectStore("debate");
+
+        store.put({ debateId, debateTitle });
+
+        tx.oncomplete = () => resolve(debateId);
+        tx.onerror = () => reject(tx.error);
+    });
 }
+
+
+export async function getAllDebates(): Promise<Debates[]> {
+    const db = await openDB();
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction("debate", "readonly");
+        const req = tx.objectStore("debate").getAll();
+
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+    });
+}
+
+
+
+export async function saveMessages(debateId: string, message: Message) {
+    const db = await openDB();
+
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction("messages", "readwrite");
+        const store = tx.objectStore("messages");
+
+        const req = store.get(debateId);
+
+        req.onsuccess = () => {
+            let chatData = req.result;
+
+            // If first time creating message entry
+            if (!chatData) {
+                chatData = { debateId, messages: [] };
+            }
+
+            chatData.messages.push(message);
+
+            store.put(chatData);
+
+        };
+
+        req.onerror = () => reject(req.error);
+
+        tx.oncomplete = () => resolve("messages saved");
+        tx.onerror = () => reject(tx.error);
+    });
+}
+
+
+export async function getMessages(debateId: string): Promise<Message[]> {
+    const db = await openDB();
+
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction("messages", "readonly");
+        const req = tx.objectStore("messages").get(debateId);
+
+        req.onsuccess = () => {
+            const data = req.result;
+            resolve(data ? data.messages : []);
+        };
+        req.onerror = () => reject(req.error);
+    });
+}
+
+
 export async function deleteChat(chatId: string) {
     const db = await openDB();
     return new Promise<void>((resolve, reject) => {
@@ -78,113 +171,10 @@ export async function deleteChat(chatId: string) {
         store.delete(chatId);
 
         tx.oncomplete = () => {
-            db.close();
             resolve();
         };
         tx.onerror = () => {
-            db.close();
             reject(tx.error);
         };
-    });
-}
-
-export function getAllChats(): Promise<Map<string, Message[]>> {
-    return new Promise((resolve, reject) => {
-        openDB().then(db => {
-            // 1. Start a transaction in "readonly" mode
-            const tx = db.transaction(STORE_NAME, "readonly");
-            const store = tx.objectStore(STORE_NAME);
-
-            // 2. Create requests to get all keys and all values
-            const getKeysRequest = store.getAllKeys();
-            const getValuesRequest = store.getAll();
-
-            // This will hold our final result
-            const chatMap = new Map<string, Message[]>();
-
-            // 3. When the transaction completes, resolve the promise
-            tx.oncomplete = () => {
-                // The requests below will have already succeeded by this point
-                const keys = getKeysRequest.result as string[];
-                const values = getValuesRequest.result as DBChat[];
-
-                // 4. Combine keys and values into a Map
-                for (let i = 0; i < keys.length; i++) {
-                    chatMap.set(keys[i], values[i].messages);
-                }
-
-                db.close();
-                resolve(chatMap);
-            };
-
-            // 5. Handle any errors on the transaction
-            tx.onerror = () => {
-                db.close();
-                reject(tx.error);
-            };
-
-        }).catch(reject); // Handle errors from openDB()
-    });
-}
-export function getAllChatsWithCursor(): Promise<Map<string, Message[]>> {
-    return new Promise((resolve, reject) => {
-        openDB().then(db => {
-            const tx = db.transaction(STORE_NAME, "readonly");
-            const store = tx.objectStore(STORE_NAME);
-            const chatMap = new Map<string, Message[]>();
-
-            // Create a cursor request
-            const request = store.openCursor();
-
-            request.onsuccess = () => {
-                const cursor = request.result;
-                if (cursor) {
-                    // A record was found
-                    const chatId = cursor.key as string;
-                    const messages = cursor.value as Message[];
-                    chatMap.set(chatId, messages);
-
-                    // Move to the next record
-                    cursor.continue();
-                } else {
-                    // No more records, we are done iterating
-                    resolve(chatMap);
-                }
-            };
-
-            request.onerror = () => {
-                reject(request.error);
-            };
-        }).catch(reject);
-    });
-}
-
-
-export async function getAllChatKeys(): Promise<string[]> {
-    const db = await openDB();
-
-    return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, "readonly");
-        const store = tx.objectStore(STORE_NAME);
-
-        const request = store.getAllKeys();
-
-        request.onsuccess = () => resolve(request.result as string[]);
-        request.onerror = () => reject(request.error);
-    });
-}
-
-
-export async function getAllChatValues(): Promise<DBChat[]> {
-    const db = await openDB();
-
-    return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, "readonly");
-        const store = tx.objectStore(STORE_NAME);
-
-        const request = store.getAll();
-
-        request.onsuccess = () => resolve(request.result as DBChat[]);
-        request.onerror = () => reject(request.error);
     });
 }

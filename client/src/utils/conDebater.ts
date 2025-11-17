@@ -76,6 +76,7 @@ export async function conDebater({ API_URL, debateHistory, debateId, debateTitle
                     }
                 }
             }
+
             if (fullResponse.trim() && !controller.signal.aborted) {
                 const assistantMessage: Message = {
                     id: (Date.now() + 1).toString(),
@@ -86,7 +87,7 @@ export async function conDebater({ API_URL, debateHistory, debateId, debateTitle
 
                 baseHistory = [...baseHistory, assistantMessage];
                 setMessages((prev) => [...prev, assistantMessage]);
-                await saveMessages(debateId, { messages: baseHistory, debateTitle: debateTitle, chatId: debateId });
+                await saveMessages(debateId, assistantMessage);
 
             }
             return baseHistory;
@@ -111,11 +112,7 @@ export async function conDebater({ API_URL, debateHistory, debateId, debateTitle
                 baseHistory = [...baseHistory, assistantMessage];
 
                 setMessages((prev) => [...prev, assistantMessage]);
-                await saveMessages(debateId, {
-                    messages: baseHistory,
-                    debateTitle: debateTitle,
-                    chatId: debateId,
-                });
+                await saveMessages(debateId, assistantMessage);
             }
 
         } else {
@@ -131,7 +128,7 @@ export async function conDebater({ API_URL, debateHistory, debateId, debateTitle
 }
 
 
-export const stopStreaming = (abortControllerRef: RefObject<AbortController | null>) => {
+/* export const stopStreaming = (abortControllerRef: RefObject<AbortController | null>) => {
     console.log("Stopping stream...");
 
     // Cancel the fetch request
@@ -139,26 +136,6 @@ export const stopStreaming = (abortControllerRef: RefObject<AbortController | nu
         abortControllerRef.current.abort();
     }
 
-    // Save current partial response as a message
-    // if (currentAssistantMessage.trim()) {
-    //     const assistantMessage: Message = {
-    //         id: (Date.now() + 1).toString(),
-    //         role: "assistant",
-    //         content: currentAssistantMessage.trim(),
-    //         timestamp: new Date(),
-    //     };
-
-    //     setMessages((prev) => {
-    //         const updated = [...prev, assistantMessage];
-    //         void saveMessages(debateId, {
-    //             messages: updated,
-    //             debateTitle: debateTitle,
-    //             chatId: debateId!,
-    //         });
-    //         return updated;
-    //     });
-    // }
-
     // Reset states
     abortControllerRef.current = null;
-}
+} */
