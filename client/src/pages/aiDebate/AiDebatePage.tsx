@@ -56,37 +56,44 @@ export default function AiDebatePage() {
 
   const handleGetAIResponse = async (userInput: string) => {
     try {
-      if (!userInput.trim()) return;
       let title = debateTitle;
 
       // Check if the input is debatable
-      // const isDebateAble = await chatDirectRes(
-      //   userInput,
-      //   "isDebatable",
-      //   "qwen/qwen3-coder-480b-a35b-instruct"
-      // );
-      // if (isDebateAble) {
-      // const res = await chatDirectRes(
-      //   userInput,
-      //   "titleGenerator",
-      //   "meta/llama-3.3-70b-instruct"
-      // );
-      // setDebateTitle(res);
-      // } else {
-      //   return;
-      // }
-
       if (!debateTitle || debateTitle === "Untitled") {
-        const res = await chatDirectRes(
+        const isDebateAble = await chatDirectRes(
           userInput,
-          "titleGenerator",
+          "isDebatable",
           "qwen/qwen3-coder-480b-a35b-instruct"
         );
-        title = res;
-        console.log(title);
-        setDebateTitle(res);
-        await addDebate(debateId, title);
+        if (isDebateAble) {
+          const res = await chatDirectRes(
+            userInput,
+            "titleGenerator",
+            "qwen/qwen3-coder-480b-a35b-instruct"
+          );
+          title = res;
+          console.log(title);
+          setDebateTitle(res);
+          await addDebate(debateId, title);
+        } else {
+          console.log("Topic is not debateable")
+          return;
+        }
       }
+
+      // if (!debateTitle || debateTitle === "Untitled") {
+      //   const res = await chatDirectRes(
+      //     userInput,
+      //     "titleGenerator",
+      //     "qwen/qwen3-coder-480b-a35b-instruct"
+      //   );
+      //   title = res;
+      //   console.log(title);
+      //   setDebateTitle(res);
+      //   await addDebate(debateId, title);
+      // }
+
+      if (!title.trim() || title === "Untitled") return;
 
       navigate(`/ai-debate/${debateId}`);
 
@@ -145,7 +152,7 @@ export default function AiDebatePage() {
 
   return (
     <AiDebateContext.Provider value={contextValue}>
-      <div className="border-5 border-red-600 h-full w-full  grid grid-rows-[1fr_auto]  ">
+      <div className="h-full w-full  grid grid-rows-[1fr_auto]  ">
         {/* Chat Messages Area */}
         <div className="grid-rows-1 h-full overflow-y-auto p-2 sm:p-4 space-y-4">
           <Outlet />

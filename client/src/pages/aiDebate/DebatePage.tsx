@@ -102,7 +102,7 @@ export default function DebatePage() {
     );
 
   return (
-    <div className="border-5 border-green-600 relative flex flex-col w-full md:max-w-200  mx-auto">
+    <div className="relative flex flex-col w-full md:max-w-200  mx-auto">
       {/* Chat Messages Area */}
       <div className="flex-1 p-2 sm:p-4 space-y-4">
         {/* Message Bubbles */}

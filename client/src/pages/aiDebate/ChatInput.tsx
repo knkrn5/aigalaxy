@@ -31,38 +31,66 @@ export default function ChatInput({
     <div className=" relative  w-[95%] md:max-w-200 mx-auto ">
       <div className="flex gap-2 p-2 rounded-full bg-tertiary border border-secondary">
         {/* <div className="flex-1"> */}
-        <textarea
-          value={InputValue}
-          onChange={(e) => setInputValue(e.target.value)}
-          onKeyDown={(e) => {
-            if (
-              e.key === "Enter" &&
-              !e.shiftKey &&
-              !isProResponding &&
-              !isConResponding &&
-              InputValue.trim()
-            ) {
-              e.preventDefault();
-              handleSend();
-            }
-          }}
-          placeholder="Ask Anything..."
-          className="w-full px-4 py-2 rounded-md text-primary text-placeholder focus:outline-none resize-none"
-          disabled={isProResponding || isConResponding}
-          rows={1}
-        />
+        {debateTitle ? (
+          <div
+            className={` w-[95%] text-center text-sm text-primary bg-primary p-2 mt-2 rounded-2xl transition-transform duration-300  `}
+          >
+            {debateTitle}
+          </div>
+        ) : (
+          <textarea
+            value={InputValue}
+            onChange={(e) => setInputValue(e.target.value)}
+            onKeyDown={(e) => {
+              if (
+                e.key === "Enter" &&
+                !e.shiftKey &&
+                !isProResponding &&
+                !isConResponding &&
+                InputValue.trim()
+              ) {
+                e.preventDefault();
+                handleSend();
+              }
+            }}
+            placeholder="Ask Anything..."
+            className="w-full px-4 py-2 rounded-md text-primary text-placeholder focus:outline-none resize-none"
+            disabled={isProResponding || isConResponding}
+            rows={1}
+          />
+        )}
+
         {/* </div> */}
         <button
           type="button"
           onClick={() => {
-            if (!isProResponding && !isConResponding && InputValue.trim()) {
-              handleSend();
-            } else {
+            // if (
+            //   !isProResponding &&
+            //   !isConResponding &&
+            //   InputValue.trim() &&
+            //   !debateTitle
+            // ) {
+            //   handleSend();
+            // } else {
+            //   console.log("stoping stream");
+            //   stopStreaming();
+            // }
+
+            console.log("button clicked")
+
+            if (isProResponding || isConResponding) {
               console.log("stoping stream");
               stopStreaming();
+            } else {
+              handleSend();
             }
           }}
-          disabled={!isConResponding && !isProResponding && !InputValue.trim()}
+          disabled={
+            !isConResponding &&
+            !isProResponding &&
+            !InputValue.trim() &&
+            !debateTitle
+          }
           className={`${
             isProResponding || isConResponding ? "bg-red-600" : "bg-blue-500"
           } text-white p-2 rounded-full  cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed`}
@@ -91,14 +119,14 @@ export default function ChatInput({
         </div>
       </footer>
 
-      {/* Error message */}
-      <div
+      {/* debate title message */}
+      {/* <div
         className={`absolute z-0 bottom-full w-[95%] text-center text-sm text-gray-500 bg-red-500 p-2 mt-2 left-1/2 -translate-x-1/2 rounded-2xl transition-transform duration-300 ${
           debateTitle ? "scale-y-100 " : "scale-y-0"
         } transform origin-bottom `}
       >
         {debateTitle}
-      </div>
+      </div> */}
     </div>
   );
 }
