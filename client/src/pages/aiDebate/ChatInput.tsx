@@ -29,6 +29,7 @@ export default function ChatInput({
   debateTitle,
 }: Readonly<ChatInputProps>) {
   const [InputValue, setInputValue] = useState<string>("");
+  const [placeholder, setPlaceholder] = useState("Ask Anything...");
 
   const textAreaRef = useRef<HTMLTextAreaElement | null>(null);
 
@@ -44,6 +45,24 @@ export default function ChatInput({
     handleGetAIResponse(InputValue);
     setInputValue("");
   };
+
+  // useEffect(() => {
+  //   const placeholderMessages = [
+  //     "Ask anything. Type @ for mentions.",
+  //     "Need evidence for your claim?",
+  //     "Try 'Compare arguments on climate policy'",
+  //   ];
+
+  //   const rotation = setInterval(() => {
+  //     setPlaceholder((prev) => {
+  //       const nextIndex =
+  //         (placeholderMessages.indexOf(prev) + 1) % placeholderMessages.length;
+  //       return placeholderMessages[nextIndex];
+  //     });
+  //   }, 1000);
+
+  //   return () => clearInterval(rotation);
+  // }, []);
 
   useEffect(() => {
     if (textAreaRef.current) {
@@ -67,7 +86,7 @@ export default function ChatInput({
         <div className="col-start-1 col-end-4 row-start-1 row-end-2">
           {debateTitle ? (
             <div
-              className={`text-center text-sm text-primary font-extrabold bg-primary p-2 mt-2 rounded-2xl transition-transform duration-300  `}
+              className={`text-center text-sm text-primary font-extrabold bg-primary p-2 rounded-t-3xl  rounded-b-md `}
             >
               {debateTitle}
             </div>
@@ -88,8 +107,8 @@ export default function ChatInput({
                   handleSend();
                 }
               }}
-              placeholder="Ask Anything..."
-              className="w-full max-h-30 px-4 py-2 rounded-md text-primary text-placeholder focus:outline-none resize-none"
+              placeholder={placeholder}
+              className="w-full max-h-40 px-4 py-2 rounded-md text-primary text-placeholder focus:outline-none resize-none"
               disabled={isProResponding || isConResponding}
               rows={1}
             />
@@ -114,9 +133,8 @@ export default function ChatInput({
             !InputValue.trim() &&
             !debateTitle
           }
-          className={` ${
-            isProResponding || isConResponding ? "bg-red-600" : "bg-blue-500"
-          } text-white p-2 rounded-full  cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed`}
+          className={` ${isProResponding || isConResponding ? "bg-red-600" : "bg-blue-500"
+            } text-white p-2 rounded-full  cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed`}
           title={
             isProResponding || isConResponding
               ? "Stop streaming"
@@ -134,23 +152,18 @@ export default function ChatInput({
         <div className="[grid-area:2/2/3/3] relative flex justify-center items-center">
           <button
             type="button"
-            title="change rounds"
-            className="flex justify-center items-center px-3 py-1 rounded-lg bg-blue-500 text-white cursor-pointer"
+            title="select rounds"
+            className="flex flex-row justify-center items-center text-primary bg-primary font-bold px-2 py-1 rounded-full cursor-pointer"
             onClick={() => setShowRounds(!showRounds)}
           >
-            {maxRounds}{" "}
-            {
-              <FaCaretUp
-                className={`${
-                  showRounds && "rotate-180"
-                } transform duration-300`}
-              />
-            }
+            {maxRounds}<FaCaretUp
+              size={20}
+              className={` ${showRounds && "rotate-180"} transform duration-200`}
+            />
           </button>
           <div
-            className={`absolute bottom-full flex flex-col ${
-              showRounds ? "scale-100" : "scale-0"
-            } origin-bottom transition-transform duration-200`}
+            className={`absolute bottom-full flex flex-col ${showRounds ? "scale-100" : "scale-0"
+              } origin-bottom transition-transform duration-200`}
           >
             {[1, 2, 3].map((round) => (
               <button
@@ -160,11 +173,10 @@ export default function ChatInput({
                   dispatch(setMaxRounds(round));
                   setShowRounds(false);
                 }}
-                className={` ${
-                  maxRounds === round
-                    ? "bg-blue-500 text-white"
-                    : "bg-gray-300 text-gray-700 hover-bg-gray-400"
-                }  px-3 py-1 rounded-full  cursor-pointer`}
+                className={` ${maxRounds === round
+                  ? "bg-blue-500 text-white"
+                  : "bg-gray-300 text-gray-700 hover-bg-gray-400"
+                  }  px-3 py-1 rounded-full  cursor-pointer`}
                 title={`Set Max Rounds to ${round}`}
               >
                 {round}

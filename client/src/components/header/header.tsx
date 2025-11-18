@@ -4,7 +4,6 @@ import { LuGhost } from "react-icons/lu";
 import { FaGhost } from "react-icons/fa6";
 import { useState } from "react";
 
-import { useAppDispatch, useAppSelector } from "../../stores/hook";
 
 export default function Header({
   IsSidebarOpen,
@@ -18,11 +17,6 @@ export default function Header({
   const [IsPrivateModeEnable, setIsPrivateModeEnable] =
     useState<boolean>(false);
 
-  const { maxRounds, proDebaterModel, conDebaterModel } = useAppSelector(
-    (state) => state.debate
-  );
-
-  console.log("state value", maxRounds, proDebaterModel, conDebaterModel);
 
   return (
     <header className="relative bg-primary backdrop-blur-xl border-b-2 border-primary">

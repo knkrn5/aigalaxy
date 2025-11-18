@@ -4,6 +4,7 @@ import { IoSettings, IoLibraryOutline } from "react-icons/io5";
 import { TbLayoutSidebarLeftExpandFilled } from "react-icons/tb";
 import { useEffect, useRef, useState } from "react";
 import { getAllDebates } from "../../utils/indexedDb";
+import { IoMdMore } from "react-icons/io";
 
 export default function Sidebar({
   IsSidebarOpen,
@@ -14,7 +15,7 @@ export default function Sidebar({
 }>) {
   const [isUpgradeHover] = useState(false);
   const [allItems, setAllItems] = useState<
-    Array<{ debateId: string; debateTitle: string; }>
+    Array<{ debateId: string; debateTitle: string }>
   >([]);
   const sideBarHeaderRef = useRef<HTMLDivElement>(null);
 
@@ -47,7 +48,7 @@ export default function Sidebar({
 
   useEffect(() => {
     getAllDebates().then((values) => {
-      console.log("keys value", values)
+      console.log("keys value", values);
       // console.log(keys.map((item) => item));
       // setAllItems([...keys.map((item) => item.chatId)]);
       // setAllItems([...keys.map(({messages}, rest) => rest)]);
@@ -59,9 +60,8 @@ export default function Sidebar({
     <div
       // role="button"
       // tabIndex={0}
-      className={`flex flex-col h-full text-primary ${
-        IsSidebarOpen ? "bg-secondary" : "bg-primary cursor-ew-resize"
-      } border-r-2 border-primary `}
+      className={`flex flex-col h-full text-primary ${IsSidebarOpen ? "bg-secondary" : "bg-primary cursor-ew-resize"
+        } border-r-2 border-primary `}
       onClick={(e) => {
         e.stopPropagation();
         if (
@@ -75,12 +75,11 @@ export default function Sidebar({
       {/* sidebar header */}
       <div
         className="flex items-center justify-between px-2 py-1 border-b border-primary "
-        // ref={sideBarHeaderRef}
+      // ref={sideBarHeaderRef}
       >
         <div
-          className={`flex items-center transition-all duration-300 overflow-hidden ${
-            IsSidebarOpen ? "opacity-100 w-auto" : "opacity-0 w-0"
-          }`}
+          className={`flex items-center transition-all duration-300 overflow-hidden ${IsSidebarOpen ? "opacity-100 w-auto" : "opacity-0 w-0"
+            }`}
         >
           <img
             src="/favicon/brandLogo.svg"
@@ -114,8 +113,7 @@ export default function Sidebar({
             to={item.path}
             title={item.name}
             className={({ isActive }) =>
-              `flex items-center gap-4 px-1 py-2 hover-bg-primary border-b border-primary rounded-xl overflow-hidden transition-all duration-300 ${
-                isActive && "bg-neutral-300 dark:bg-neutral-700"
+              `flex items-center gap-4 px-1 py-2 hover-bg-primary border-b border-primary rounded-xl overflow-hidden transition-all duration-300 ${isActive && "bg-neutral-300 dark:bg-neutral-700"
               }`
             }
             style={{ animationDelay: `${index * 0.1}s` }}
@@ -124,9 +122,8 @@ export default function Sidebar({
               <item.icon size={24} className="" />{" "}
             </span>
             <div
-              className={`font-serif font-bold whitespace-nowrap transition-opacity duration-300 ${
-                IsSidebarOpen ? "opacity-100" : "opacity-0"
-              }`}
+              className={`font-serif font-bold whitespace-nowrap transition-opacity duration-300 ${IsSidebarOpen ? "opacity-100" : "opacity-0"
+                }`}
             >
               {item.name}
             </div>
@@ -136,30 +133,36 @@ export default function Sidebar({
 
       {/* Other sidebar middle Contents*/}
       <section
-        className={`flex-1 px-1 overflow-y-auto ${
-          IsSidebarOpen ? "opacity-100" : "opacity-0"
-        }`}
+        className={`flex-1 px-1 overflow-y-auto ${IsSidebarOpen ? "opacity-100" : "opacity-0"
+          }`}
       >
         {/*Chat History */}
         {IsSidebarOpen &&
-          allItems.map((item, index) => (
+          allItems.map((item) => (
             <div
-              key={index}
-              className={`flex items-center justify-between px-2 py-1 rounded-md hover-bg-primary transition-all duration-300 ${
-                debateId === item.debateId && "bg-primary"
-              } `}
+              key={item.debateId}
+              className={`group flex items-center justify-between rounded-xl hover-bg-primary transition-all duration-300 ${debateId === item.debateId && "bg-primary"
+                } `}
             >
               <button
                 type="button"
-                className={`flex-1 flex flex-col text-left whitespace-nowrap cursor-pointer `}
+                title={item.debateTitle}
+                className={`flex-1 flex flex-col px-2 py-1 text-left whitespace-nowrap cursor-pointer `}
                 onClick={() => {
                   navigate(`/ai-debate/${item.debateId}`);
                 }}
               >
-                {item.debateTitle}
+                {item.debateTitle.length > 22 ? (
+                  <span>{item.debateTitle.slice(0, 22)}...</span>
+                ) : (
+                  <span>{item.debateTitle}</span>
+                )}
               </button>
-              <button className="flex-shrink-0 cursor-pointer" type="button">
-                ...
+              <button
+                type="button"
+                title="more"
+                className={`shrink-0 p-1 rounded-full cursor-pointer group-hover:block hover-bg-secondary ${debateId === item.debateId ? "block" : "hidden"}`} >
+                <IoMdMore size={20} />
               </button>
             </div>
           ))}
@@ -168,15 +171,13 @@ export default function Sidebar({
       {/* sidebar footer */}
       <div className="flex text-primary justify-center p-1 border-t border-primary flex-shrink-0">
         <div
-          className={`flex items-center gap-2 w-full px-2 py-2 rounded-2xl transition-all duration-300 cursor-pointer overflow-hidden ${
-            isUpgradeHover ? "" : "hover-bg-primary"
-          }`}
+          className={`flex items-center gap-2 w-full px-2 py-2 rounded-2xl transition-all duration-300 cursor-pointer overflow-hidden ${isUpgradeHover ? "" : "hover-bg-primary"
+            }`}
         >
           <FaUserCircle size={28} className="mr-1 flex-shrink-0" />
           <div
-            className={`flex items-center justify-between w-full transition-opacity duration-300 ${
-              IsSidebarOpen ? "opacity-100" : "opacity-0"
-            }`}
+            className={`flex items-center justify-between w-full transition-opacity duration-300 ${IsSidebarOpen ? "opacity-100" : "opacity-0"
+              }`}
           >
             <div className="whitespace-nowrap">
               <p className="text-sm font-extrabold">Guest</p>
