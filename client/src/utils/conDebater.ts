@@ -1,10 +1,10 @@
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import type { Message } from "../pages/aiDebate/AiDebatePage";
 import { saveMessages } from "./indexedDb";
+import type { Models, Message } from "../types";
 
 interface DebateRequestProps {
     API_URL: string;
-    // userInput: string;
+    conDebaterModel: Models;
     debateHistory: Message[];
     debateId: string;
     debateTitle: string;
@@ -15,7 +15,7 @@ interface DebateRequestProps {
 }
 
 
-export async function conDebater({ API_URL, debateHistory, debateId, debateTitle, setIsConResponding, setCurrentConMsg, setMessages, abortControllerRef }: DebateRequestProps) {
+export async function conDebater({ API_URL, conDebaterModel, debateHistory, debateId, debateTitle, setIsConResponding, setCurrentConMsg, setMessages, abortControllerRef }: DebateRequestProps) {
 
     setIsConResponding(true);
 
@@ -34,7 +34,7 @@ export async function conDebater({ API_URL, debateHistory, debateId, debateTitle
             },
             body: JSON.stringify({
                 topic: debateTitle,
-                model: "meta/llama-3.3-70b-instruct",
+                model: conDebaterModel,
                 chat_history: debateHistory,
                 persona: "conDebater",
             }),
@@ -126,16 +126,3 @@ export async function conDebater({ API_URL, debateHistory, debateId, debateTitle
         abortControllerRef.current = null;
     }
 }
-
-
-/* export const stopStreaming = (abortControllerRef: RefObject<AbortController | null>) => {
-    console.log("Stopping stream...");
-
-    // Cancel the fetch request
-    if (abortControllerRef.current) {
-        abortControllerRef.current.abort();
-    }
-
-    // Reset states
-    abortControllerRef.current = null;
-} */

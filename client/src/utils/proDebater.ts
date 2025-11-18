@@ -1,14 +1,13 @@
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import type { Message } from "../pages/aiDebate/AiDebatePage";
 import { saveMessages } from "./indexedDb";
+import type { Models, Message } from "../types";
 
 interface DebateRequestProps {
     API_URL: string;
-    // userInput: string;
+    proDebaterModel: Models;
     debateHistory: Message[];
     debateId: string;
     debateTitle: string;
-    // currentProMsg: string;
     setIsProResponding: Dispatch<SetStateAction<boolean>>;
     setCurrentProMsg: Dispatch<SetStateAction<string>>;
     setMessages: Dispatch<SetStateAction<Message[]>>;
@@ -16,9 +15,8 @@ interface DebateRequestProps {
 }
 
 // const API_URL = import.meta.env.VITE_API_URL
-// console.log(API_URL)
 
-export async function proDebater({ API_URL, debateHistory, debateId, debateTitle, setIsProResponding, setCurrentProMsg, setMessages, abortControllerRef }: DebateRequestProps): Promise<Message[]> {
+export async function proDebater({ API_URL, proDebaterModel, debateHistory, debateId, debateTitle, setIsProResponding, setCurrentProMsg, setMessages, abortControllerRef }: DebateRequestProps): Promise<Message[]> {
 
     setIsProResponding(true);
 
@@ -36,7 +34,7 @@ export async function proDebater({ API_URL, debateHistory, debateId, debateTitle
             },
             body: JSON.stringify({
                 topic: debateTitle,
-                model: "qwen/qwen3-coder-480b-a35b-instruct",
+                model: proDebaterModel,
                 chat_history: debateHistory,
                 persona: "proDebater",
             }),
@@ -128,18 +126,3 @@ export async function proDebater({ API_URL, debateHistory, debateId, debateTitle
         abortControllerRef.current = null;
     }
 }
-
-
-/* export const stopStreaming = (abortControllerRef: RefObject<AbortController | null>, setIsFetching: Dispatch<SetStateAction<boolean>>, setCurrentAssistantMessage: Dispatch<SetStateAction<string>>) => {
-    console.log("Stopping stream...");
-
-    // Cancel the fetch request
-    if (abortControllerRef.current) {
-        abortControllerRef.current.abort();
-    }
-
-    // Reset states
-    setIsFetching(false);
-    setCurrentAssistantMessage("");
-    abortControllerRef.current = null;
-} */

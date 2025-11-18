@@ -8,6 +8,7 @@ import { conDebater } from "../../utils/conDebater";
 import { addDebate } from "../../utils/indexedDb";
 
 import type { Message } from "../../types";
+import { useAppSelector } from "../../stores/hook";
 
 const API_URL = import.meta.env.VITE_BACKEND_URL;
 
@@ -29,6 +30,10 @@ export default function AiDebatePage() {
   const [currentConMsg, setCurrentConMsg] = useState<string>("");
 
   const [debateTitle, setDebateTitle] = useState<string>("Untitled");
+
+  const { maxRounds, proDebaterModel, conDebaterModel } = useAppSelector(
+    (state) => state.debate
+  );
 
   const abortControllerRef = useRef<AbortController | null>(null);
 
@@ -93,9 +98,10 @@ export default function AiDebatePage() {
 
       let latestMessages = messages;
 
-      for (let i = 0; i < 1; i++) {
+      for (let i = 0; i < maxRounds; i++) {
         const proResponse = await proDebater({
           API_URL,
+          proDebaterModel,
           debateId,
           debateTitle: debateTitle || title,
           debateHistory: latestMessages,
@@ -109,6 +115,7 @@ export default function AiDebatePage() {
 
         const conResponse = await conDebater({
           API_URL,
+          conDebaterModel,
           debateId,
           debateTitle: debateTitle || title,
           debateHistory: latestMessages,

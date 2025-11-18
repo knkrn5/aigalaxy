@@ -1,15 +1,16 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import type { Models } from "../../types";
 
 export interface ModelState {
   maxRounds: 1 | 2 | 3;
-  proDebaterModel: string;
-  conDebaterModel: string;
+  proDebaterModel: Models;
+  conDebaterModel: Models;
 }
 
 const initialState: ModelState = {
-  maxRounds: 2,
-  proDebaterModel: "quen",
-  conDebaterModel: "llama",
+  maxRounds: 1,
+  proDebaterModel: "qwen/qwen3-coder-480b-a35b-instruct",
+  conDebaterModel: "meta/llama-3.3-70b-instruct",
 };
 
 const debateSlice = createSlice({

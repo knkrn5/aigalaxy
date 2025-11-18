@@ -1,6 +1,14 @@
 import { IoIosSend } from "react-icons/io";
 import { FaStop } from "react-icons/fa";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useAppDispatch, useAppSelector } from "../../stores/hook";
+import {
+  setMaxRounds,
+  setProDebaterModel,
+  setConDebaterModel,
+} from "../../stores/slices/debateSlice";
+import { FaCaretUp } from "react-icons/fa";
+import { IoAddSharp } from "react-icons/io5";
 
 interface ChatInputProps {
   // isFetching?: boolean;
@@ -22,61 +30,76 @@ export default function ChatInput({
 }: Readonly<ChatInputProps>) {
   const [InputValue, setInputValue] = useState<string>("");
 
+  const textAreaRef = useRef<HTMLTextAreaElement | null>(null);
+
+  const { maxRounds, proDebaterModel, conDebaterModel } = useAppSelector(
+    (state) => state.debate
+  );
+
+  const [showRounds, setShowRounds] = useState<boolean>(false);
+
+  const dispatch = useAppDispatch();
+
   const handleSend = () => {
     handleGetAIResponse(InputValue);
     setInputValue("");
   };
 
-  return (
-    <div className=" relative  w-[95%] md:max-w-200 mx-auto ">
-      <div className="flex gap-2 p-2 rounded-full bg-tertiary border border-secondary">
-        {/* <div className="flex-1"> */}
-        {debateTitle ? (
-          <div
-            className={` w-[95%] text-center text-sm text-primary font-extrabold bg-primary p-2 mt-2 rounded-2xl transition-transform duration-300  `}
-          >
-            {debateTitle}
-          </div>
-        ) : (
-          <textarea
-            value={InputValue}
-            onChange={(e) => setInputValue(e.target.value)}
-            onKeyDown={(e) => {
-              if (
-                e.key === "Enter" &&
-                !e.shiftKey &&
-                !isProResponding &&
-                !isConResponding &&
-                InputValue.trim()
-              ) {
-                e.preventDefault();
-                handleSend();
-              }
-            }}
-            placeholder="Ask Anything..."
-            className="w-full px-4 py-2 rounded-md text-primary text-placeholder focus:outline-none resize-none"
-            disabled={isProResponding || isConResponding}
-            rows={1}
-          />
-        )}
+  useEffect(() => {
+    if (textAreaRef.current) {
+      const textarea = textAreaRef.current;
+      textarea.style.height = "auto";
+      textarea.style.height = `${textarea.scrollHeight}px`;
+    }
+  }, [InputValue]);
 
-        {/* </div> */}
+  return (
+    <div className=" relative w-[95%] md:max-w-200 mx-auto">
+      <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] grid-rows-[auto_auto] gap-2 p-2 rounded-4xl bg-tertiary border border-secondary">
+        <button
+          type="button"
+          title="add files"
+          className=" bg-primary rounded-full p-1"
+        >
+          <IoAddSharp size={28} className="p-1 text-primary hover:scale-105" />
+        </button>
+
+        <div className="col-start-1 col-end-4 row-start-1 row-end-2">
+          {debateTitle ? (
+            <div
+              className={`text-center text-sm text-primary font-extrabold bg-primary p-2 mt-2 rounded-2xl transition-transform duration-300  `}
+            >
+              {debateTitle}
+            </div>
+          ) : (
+            <textarea
+              ref={textAreaRef}
+              value={InputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              onKeyDown={(e) => {
+                if (
+                  e.key === "Enter" &&
+                  !e.shiftKey &&
+                  !isProResponding &&
+                  !isConResponding &&
+                  InputValue.trim()
+                ) {
+                  e.preventDefault();
+                  handleSend();
+                }
+              }}
+              placeholder="Ask Anything..."
+              className="w-full max-h-30 px-4 py-2 rounded-md text-primary text-placeholder focus:outline-none resize-none"
+              disabled={isProResponding || isConResponding}
+              rows={1}
+            />
+          )}
+        </div>
+
         <button
           type="button"
           onClick={() => {
-            // if (
-            //   !isProResponding &&
-            //   !isConResponding &&
-            //   InputValue.trim() &&
-            //   !debateTitle
-            // ) {
-            //   handleSend();
-            // } else {
-            //   console.log("stoping stream");
-            //   stopStreaming();
-            // }
-
-            console.log("button clicked")
+            console.log("button clicked");
 
             if (isProResponding || isConResponding) {
               console.log("stoping stream");
@@ -91,7 +114,7 @@ export default function ChatInput({
             !InputValue.trim() &&
             !debateTitle
           }
-          className={`${
+          className={` ${
             isProResponding || isConResponding ? "bg-red-600" : "bg-blue-500"
           } text-white p-2 rounded-full  cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed`}
           title={
@@ -106,6 +129,49 @@ export default function ChatInput({
             <IoIosSend className="w-5 h-5 hover:scale-105" />
           )}
         </button>
+
+        {/* Rounds Selector */}
+        <div className="[grid-area:2/2/3/3] relative flex justify-center items-center">
+          <button
+            type="button"
+            title="change rounds"
+            className="flex justify-center items-center px-3 py-1 rounded-lg bg-blue-500 text-white cursor-pointer"
+            onClick={() => setShowRounds(!showRounds)}
+          >
+            {maxRounds}{" "}
+            {
+              <FaCaretUp
+                className={`${
+                  showRounds && "rotate-180"
+                } transform duration-300`}
+              />
+            }
+          </button>
+          <div
+            className={`absolute bottom-full flex flex-col ${
+              showRounds ? "scale-100" : "scale-0"
+            } origin-bottom transition-transform duration-200`}
+          >
+            {[1, 2, 3].map((round) => (
+              <button
+                key={round}
+                type="button"
+                onClick={() => {
+                  dispatch(setMaxRounds(round));
+                  setShowRounds(false);
+                }}
+                className={` ${
+                  maxRounds === round
+                    ? "bg-blue-500 text-white"
+                    : "bg-gray-300 text-gray-700 hover-bg-gray-400"
+                }  px-3 py-1 rounded-full  cursor-pointer`}
+                title={`Set Max Rounds to ${round}`}
+              >
+                {round}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* Footer */}
