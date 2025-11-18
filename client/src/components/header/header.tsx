@@ -4,6 +4,14 @@ import { LuGhost } from "react-icons/lu";
 import { FaGhost } from "react-icons/fa6";
 import { useState } from "react";
 
+import {
+  setMaxRounds,
+  setProDebaterModel,
+  setConDebaterModel,
+} from "../../stores/slices/debateSlice";
+
+import { useAppDispatch, useAppSelector } from "../../stores/hook";
+
 export default function Header({
   IsSidebarOpen,
   toggleSidebar,
@@ -15,6 +23,18 @@ export default function Header({
 }>) {
   const [IsPrivateModeEnable, setIsPrivateModeEnable] =
     useState<boolean>(false);
+
+  const maxRounds = useAppSelector((state) => state.debate.maxRounds);
+  const pro = useAppSelector((state) => state.debate.proDebaterModel);
+  const con = useAppSelector((state) => state.debate.conDebaterModel);
+
+  const dispatch = useAppDispatch();
+
+  // dispatch(increment());
+  // dispatch(decrement());
+  // dispatch(incrementByAmount(5));
+
+  console.log("state value", maxRounds, pro, con);
 
   return (
     <header className="relative bg-primary backdrop-blur-xl border-b-2 border-primary">
@@ -41,6 +61,7 @@ export default function Header({
               className="p-0.5 text-primary rounded-lg bg-tertiary border-b border-secondary shadow shadow-black hover-bg-secondary hover:scale-105 cursor-pointer"
               onClick={() => {
                 setIsPrivateModeEnable(!IsPrivateModeEnable);
+                dispatch(setMaxRounds(2));
               }}
             >
               {IsPrivateModeEnable ? (

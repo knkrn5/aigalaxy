@@ -1,27 +1,10 @@
-import type { Message } from "../pages/aiDebate/AiDebatePage";
+import type { Message, Debates } from "../types";
 
 const DB_NAME = "AI DEBATE DB";
 const DB_VERSION = 3;
 const STORE_NAME = "chats";
 
-// export interface Message {
-//     id: string;
-//     role: "user" | "assistant";
-//     content: string;
-//     timestamp: Date;
-// }
 
-// export interface DBChat {
-//     debateId: string;
-//     debateTitle: string;
-//     messages: Message[];
-// }
-
-
-export interface Debates {
-    debateId: string;
-    debateTitle: string;
-}
 
 function openDB(): Promise<IDBDatabase> {
     return new Promise((resolve, reject) => {
@@ -54,38 +37,6 @@ function openDB(): Promise<IDBDatabase> {
         req.onerror = () => reject(req.error);
     });
 }
-
-
-/* export async function addDebate(debateId: string, debateTitle: string): Promise<string> {
-    const db = await openDB();
-
-    return new Promise((resolve, reject) => {
-        const tx = db.transaction("debate", "readwrite");
-        const store = tx.objectStore("debate")
-
-        const req = store.get(debateId);
-
-        req.onsuccess = () => {
-            let debate = req.result;
-            if (!debate) {
-                debate = { debateId, debateTitle };
-            }
-
-            debate.debateTitle = debateTitle;
-
-            store.put(debate);
-
-        };
-
-        req.onerror = () => reject(req.error);
-
-        tx.oncomplete = () => resolve(debateId);
-        tx.onerror = () => {
-            const error = tx.error || new Error("IDB Transaction failed", { cause: tx.error });
-            reject(error instanceof Error ? error : new Error(String(error)));
-        };
-    });
-} */
 
 
 export async function addDebate(debateId: string, debateTitle: string): Promise<string> {

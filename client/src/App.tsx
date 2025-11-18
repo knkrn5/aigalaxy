@@ -5,11 +5,14 @@ import AiDebatePage from "./pages/aiDebate/AiDebatePage";
 const AboutUs = lazy(() => import("./pages/aboutUs/aboutus"));
 import axios from "axios";
 import Loading from "./components/ui/loading";
-import AppAccessDenied from "./pages/appAccess/appAccessDenied";
-import AppAccessLogin from "./pages/appAccess/appAccessLogin";
+import AppAccessDenied from "./firewall/appAccess/appAccessDenied";
+import AppAccessLogin from "./firewall/appAccess/appAccessLogin";
 import PageNotFound from "./pages/pageNotFound/pageNotFound";
 import DebatePage from "./pages/aiDebate/DebatePage";
-import NewChat from "./pages/aiDebate/newChat";
+import NewChat from "./pages/aiDebate/newDebate";
+
+import { Provider } from "react-redux";
+import { store } from "./stores/store";
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
@@ -96,20 +99,22 @@ function App() {
   }
 
   return (
-    <Routes>
-      <Route path="/" element={<HomeLayout />}>
-        <Route element={<AiDebatePage />}>
-          <Route index element={<NewChat />} />
-          <Route path="ai-debate/:debateId" element={<DebatePage />} />
+    <Provider store={store}>
+      <Routes>
+        <Route path="/" element={<HomeLayout />}>
+          <Route element={<AiDebatePage />}>
+            <Route index element={<NewChat />} />
+            <Route path="ai-debate/:debateId" element={<DebatePage />} />
+          </Route>
+
+          <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
         </Route>
 
         <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
-      </Route>
-
-      <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
-      {/* Catch-all route*/}
-      <Route path="*" element={<PageNotFound />} />
-    </Routes>
+        {/* Catch-all route*/}
+        <Route path="*" element={<PageNotFound />} />
+      </Routes>
+    </Provider>
   );
 }
 

@@ -33,7 +33,7 @@ export default function ChatInput({
         {/* <div className="flex-1"> */}
         {debateTitle ? (
           <div
-            className={` w-[95%] text-center text-sm text-primary bg-primary p-2 mt-2 rounded-2xl transition-transform duration-300  `}
+            className={` w-[95%] text-center text-sm text-primary font-extrabold bg-primary p-2 mt-2 rounded-2xl transition-transform duration-300  `}
           >
             {debateTitle}
           </div>

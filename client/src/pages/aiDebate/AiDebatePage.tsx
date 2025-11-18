@@ -7,15 +7,9 @@ import { proDebater } from "../../utils/proDebater";
 import { conDebater } from "../../utils/conDebater";
 import { addDebate } from "../../utils/indexedDb";
 
-const API_URL = import.meta.env.VITE_BACKEND_URL;
+import type { Message } from "../../types";
 
-export interface Message {
-  id: string;
-  role: "user" | "assistant";
-  name?: string;
-  content: string;
-  timestamp: Date;
-}
+const API_URL = import.meta.env.VITE_BACKEND_URL;
 
 export default function AiDebatePage() {
   const navigate = useNavigate();
@@ -76,7 +70,7 @@ export default function AiDebatePage() {
           setDebateTitle(res);
           await addDebate(debateId, title);
         } else {
-          console.log("Topic is not debateable")
+          console.log("Topic is not debateable");
           return;
         }
       }
