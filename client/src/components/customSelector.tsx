@@ -1,4 +1,4 @@
-import React from "react";
+/* import React from "react";
 
 export default function CustomSelector(buttonName, arrData) {
   return (
@@ -36,3 +36,4 @@ export default function CustomSelector(buttonName, arrData) {
     </div>
   );
 }
+ */

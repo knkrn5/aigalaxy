@@ -1,10 +1,11 @@
 import { NavLink, useNavigate, useParams } from "react-router";
-import { FaUserCircle, FaRobot } from "react-icons/fa";
-import { IoSettings, IoLibraryOutline } from "react-icons/io5";
+import { FaUserCircle } from "react-icons/fa";
+import { IoSettings } from "react-icons/io5";
 import { TbLayoutSidebarLeftExpandFilled } from "react-icons/tb";
 import { useEffect, useRef, useState } from "react";
 import { getAllDebates } from "../../utils/indexedDb";
-import { IoMdMore } from "react-icons/io";
+import { IoMdMore, IoMdChatboxes } from "react-icons/io";
+import { MdContactSupport } from "react-icons/md";
 
 export default function Sidebar({
   IsSidebarOpen,
@@ -25,9 +26,9 @@ export default function Sidebar({
 
   const navigationItems = [
     {
-      name: "New Chat",
+      name: "New Debate",
       path: "/",
-      icon: FaRobot,
+      icon: IoMdChatboxes,
     },
     {
       name: "About Us",
@@ -37,7 +38,7 @@ export default function Sidebar({
     {
       name: "Contact Us",
       path: "/contact-us",
-      icon: IoLibraryOutline,
+      icon: MdContactSupport,
     },
     {
       name: "Settings",
@@ -45,6 +46,7 @@ export default function Sidebar({
       icon: IoSettings,
     },
   ];
+
 
   useEffect(() => {
     getAllDebates().then((values) => {
@@ -81,12 +83,20 @@ export default function Sidebar({
           className={`flex items-center transition-all duration-300 overflow-hidden ${IsSidebarOpen ? "opacity-100 w-auto" : "opacity-0 w-0"
             }`}
         >
+          {/* light favicon */}
           <img
-            src="/favicon/brandLogo.svg"
-            // src="/svg/test2.svg"
-            alt="AI Galaxy Logo"
-            className="w-8 h-8 rounded-full"
+            src="/favicon/brandLogo-w.svg"
+            alt="AI Debate"
+            className="w-7 h-7 rounded-full dark:hidden"
           />
+
+          {/* dark favicon */}
+          <img
+            src="/favicon/brandLogo-b.svg"
+            alt="AI Debate"
+            className="w-7 h-7 rounded-full hidden dark:block "
+          />
+
           <h1 className="text-2xl pl-2 font-extrabold  font-Archivo-Black whitespace-nowrap">
             AI Debate
           </h1>
