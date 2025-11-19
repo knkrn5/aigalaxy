@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useAiDebateContext } from "./AiDebateContext";
+import { useAiDebateContext } from "../../contexts/AiDebateContext";
 
 export default function NewChat() {
   const { setMessages, setDebateTitle } = useAiDebateContext();

@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from "react";
 import MessageBubble from "./MessageBubble";
 import StreamingResponse from "./StreamingResponse";
 import TypingIndicator from "./TypingIndicator";
 import { useParams } from "react-router";
-import { useAiDebateContext } from "./AiDebateContext";
-import { getAllDebates, getMessages } from "../../utils/indexedDb";
+import { useAiDebateContext } from "../../contexts/AiDebateContext";
+import { useDebateData } from "../../hooks/useDebateData";
+import { useAutoScroll } from "../../hooks/useAutoScroll";
 
 export default function DebatePage() {
   const { debateId } = useParams<{ debateId: string }>();
@@ -19,78 +19,23 @@ export default function DebatePage() {
     setDebateTitle,
   } = useAiDebateContext();
 
-  const messagesEndRef = useRef<HTMLDivElement>(null);
-  const [isLoadingFromDb, setIsLoadingFromDb] = useState<boolean>(true);
+  const { isLoadingFromDb } = useDebateData({
+    debateId,
+    setMessages,
+    setDebateTitle,
+  });
 
-  const scrollToBottom = (smooth: boolean = true) => {
-    if (messagesEndRef.current) {
-      messagesEndRef.current.scrollIntoView({
-        behavior: smooth ? "smooth" : "auto",
-        block: "end",
-      });
-    }
-  };
-
-  useEffect(() => {
-    scrollToBottom(!isProResponding && !isConResponding);
-  }, [
-    messages,
-    currentProMsg,
-    currentConMsg,
-    isProResponding,
-    isConResponding,
-  ]);
-
-  useEffect(() => {
-    if (!debateId) {
-      setIsLoadingFromDb(false);
-      return;
-    }
-
-    let cancelled = false;
-
-    (async () => {
-      setIsLoadingFromDb(true);
-
-      async function getMessagesFromDb(debateId: string) {
-        try {
-          const msgs = await getMessages(debateId);
-          if (!cancelled) {
-            setMessages(msgs);
-            if (!cancelled) {
-              setMessages(msgs);
-            }
-          }
-        } catch (error) {
-          console.error("Error loading messages from IndexedDB:", error);
-        } finally {
-          if (!cancelled) {
-            setIsLoadingFromDb(false);
-          }
-        }
-      }
-
-      async function getDebateTitleFromDb(debateId: string) {
-        try {
-          const allDebates = await getAllDebates();
-          const debate = allDebates.find((d) => d.debateId === debateId);
-          if (debate && !cancelled) {
-            setDebateTitle(debate.debateTitle);
-          }
-        } catch (error) {
-          console.error("Error loading debate title from IndexedDB:", error);
-        }
-      }
-      await Promise.all([
-        getMessagesFromDb(debateId),
-        getDebateTitleFromDb(debateId),
-      ]);
-    })();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [debateId, setDebateTitle, setMessages]);
+  const { messagesEndRef } = useAutoScroll({
+    dependencies: [
+      messages,
+      currentProMsg,
+      currentConMsg,
+      isProResponding,
+      isConResponding,
+      isLoadingFromDb,
+    ],
+    smooth: !isLoadingFromDb && !isProResponding && !isConResponding,
+  });
 
   // Chat Skeleton Loading
   if (isLoadingFromDb)
@@ -115,14 +60,14 @@ export default function DebatePage() {
             currentAssistantMessage={
               isProResponding ? currentProMsg : currentConMsg
             }
-            debater={isProResponding ? "user" : "ai"}
+            debater={isProResponding ? "user" : "assistant"}
           />
         )}
 
         {/* Typing Loading Animation */}
         {((isProResponding && !currentProMsg) ||
           (isConResponding && !currentConMsg)) && (
-          <TypingIndicator debater={isProResponding ? "user" : "ai"} />
+          <TypingIndicator debater={isProResponding ? "user" : "assistant"} />
         )}
       </div>
 

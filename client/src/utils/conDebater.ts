@@ -1,8 +1,8 @@
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { saveMessages } from "./indexedDb";
 import type { Models, Message } from "../types";
+import { debater } from "./debater";
 
-interface DebateRequestProps {
+interface ConDebaterProps {
     API_URL: string;
     conDebaterModel: Models;
     debateHistory: Message[];
@@ -14,115 +14,12 @@ interface DebateRequestProps {
     abortControllerRef: RefObject<AbortController | null>;
 }
 
-
-export async function conDebater({ API_URL, conDebaterModel, debateHistory, debateId, debateTitle, setIsConResponding, setCurrentConMsg, setMessages, abortControllerRef }: DebateRequestProps) {
-
-    setIsConResponding(true);
-
-    let baseHistory: Message[] = [...debateHistory];
-
-    const controller = new AbortController();
-    abortControllerRef.current = controller;
-    let fullResponse = "";
-
-    try {
-
-        const response = await fetch(`${API_URL}/aichats/aidebate-res-manu`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-                topic: debateTitle,
-                model: conDebaterModel,
-                chat_history: debateHistory,
-                persona: "conDebater",
-            }),
-            signal: controller.signal,
-        })
-
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-
-        const reader = response.body?.getReader();
-        const decoder = new TextDecoder("utf-8");
-
-        async function readStream(): Promise<Message[]> {
-            if (!reader) {
-                setIsConResponding(false);
-                setCurrentConMsg("");
-                return baseHistory;
-            }
-
-            while (!controller.signal.aborted) {
-                const { done, value } = await reader.read();
-                if (done) break;
-                const chunk = decoder.decode(value);
-                const lines = chunk.split("/n");
-                for (const line of lines) {
-                    if (line.startsWith("data: ")) {
-                        const message = line.replace(/^data: /, "");
-
-                        // Check for special messages
-                        // if (message.startsWith("[ERROR:")) {
-                        //   console.error("Stream error:", message);
-                        //  do sonething here
-                        //   continue;
-                        // }
-
-                        fullResponse += message;
-                        setCurrentConMsg(fullResponse);
-                    }
-                }
-            }
-
-            if (fullResponse.trim() && !controller.signal.aborted) {
-                const assistantMessage: Message = {
-                    id: (Date.now() + 1).toString(),
-                    role: "assistant",
-                    content: fullResponse.trim(),
-                    timestamp: new Date(),
-                };
-
-                baseHistory = [...baseHistory, assistantMessage];
-                setMessages((prev) => [...prev, assistantMessage]);
-                await saveMessages(debateId, assistantMessage);
-
-            }
-            return baseHistory;
-        }
-
-        const updatedHistory = await readStream();
-        return updatedHistory;
-    } catch (error) {
-        const err = error as Error;
-        console.log(err.name);
-        if (err.name === "AbortError") {
-            console.log("Fetch aborted in ai response");
-
-            if (fullResponse.trim()) {
-                const assistantMessage: Message = {
-                    id: (Date.now() + 1).toString(),
-                    role: "assistant",
-                    content: fullResponse.trim(),
-                    timestamp: new Date(),
-                };
-
-                baseHistory = [...baseHistory, assistantMessage];
-
-                setMessages((prev) => [...prev, assistantMessage]);
-                await saveMessages(debateId, assistantMessage);
-            }
-
-        } else {
-            console.error("Error fetching AI response:", err);
-        }
-
-        return baseHistory;
-    } finally {
-        setIsConResponding(false);
-        setCurrentConMsg("");
-        abortControllerRef.current = null;
-    }
+export async function conDebater(props: ConDebaterProps): Promise<Message[]> {
+    return debater({
+        ...props,
+        model: props.conDebaterModel,
+        persona: "conDebater",
+        setIsResponding: props.setIsConResponding,
+        setCurrentMsg: props.setCurrentConMsg,
+    });
 }

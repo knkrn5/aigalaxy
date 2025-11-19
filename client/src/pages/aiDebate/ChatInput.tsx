@@ -72,16 +72,28 @@ export default function ChatInput({
     }
   }, [InputValue]);
 
+  const toolButtons = [
+    { title: "Search", icon: IoAddSharp },
+    { title: "Shuffle", icon: IoIosSend },
+    { title: "Idea", icon: IoIosSend },
+  ];
+
   return (
     <div className=" relative w-[95%] md:max-w-200 mx-auto">
       <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] grid-rows-[auto_auto] gap-2 p-2 rounded-4xl bg-tertiary border border-secondary">
-        <button
-          type="button"
-          title="add files"
-          className=" bg-primary rounded-full p-1"
-        >
-          <IoAddSharp size={28} className="p-1 text-primary hover:scale-105" />
-        </button>
+        <div>
+          {toolButtons.map(({ title, icon: Icon }) => (
+            <button
+              key={title}
+              type="button"
+              title={title}
+              className="bg-primary rounded-full p-1"
+            >
+              <Icon size={24} className="p-1 text-primary hover:scale-105" />
+            </button>
+          ))}
+        </div>
+
 
         <div className="col-start-1 col-end-4 row-start-1 row-end-2">
           {debateTitle ? (
