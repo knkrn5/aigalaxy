@@ -1,4 +1,4 @@
-import { useState } from "react";
+/* import { useState } from "react";
 import { chatDirectRes } from "../utils/chatDirectRes";
 
 export function useTextGenerator() {
@@ -25,3 +25,4 @@ export function useTextGenerator() {
     return { validateAndSetTitle };
 }
 
+ */

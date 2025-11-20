@@ -32,7 +32,7 @@ export default function RoundsSelector() {
             key={round}
             type="button"
             onClick={() => {
-              dispatch(setMaxRounds(round));
+              dispatch(setMaxRounds(round as 1 | 2 | 3));
               setShowRounds(false);
             }}
             className={`${

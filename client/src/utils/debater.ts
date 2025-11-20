@@ -86,7 +86,7 @@ export async function debater({
     // Save message if we have content (whether aborted or not)
     if (fullResponse.trim()) {
       const role = persona === "proDebater" ? "user" : "assistant";
-      const newMessage = createMessage(fullResponse, role);
+      const newMessage = createMessage(role, model, fullResponse);
       baseHistory = [...baseHistory, newMessage];
       setMessages((prev) => [...prev, newMessage]);
       await saveMessages(debateId, newMessage);
@@ -109,7 +109,7 @@ export async function debater({
       // The fullResponse should already contain the accumulated data from readStream
       if (fullResponse.trim()) {
         const role = persona === "proDebater" ? "user" : "assistant";
-        const newMessage = createMessage(fullResponse, role);
+        const newMessage = createMessage(role, model, fullResponse);
         baseHistory = [...baseHistory, newMessage];
         setMessages((prev) => [...prev, newMessage]);
         await saveMessages(debateId, newMessage);

@@ -40,7 +40,7 @@ export default function MessageBubble({
             </div>
 
             {/* Message Footer */}
-            <MessageFooter msgId={message.id} name={message.role} content={message.content} />
+            <MessageFooter msgId={message.id} role={message.role} name={message.name} content={message.content} />
 
           </div>
         </div>

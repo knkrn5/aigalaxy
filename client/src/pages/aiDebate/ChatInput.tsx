@@ -1,22 +1,8 @@
-import { IoIosSend } from "react-icons/io";
-import { FaStop } from "react-icons/fa";
 import { useEffect, useRef, useState } from "react";
-import { useAppDispatch, useAppSelector } from "../../stores/hook";
-import {
-  setMaxRounds,
-  setProDebaterModel,
-  setConDebaterModel,
-} from "../../stores/slices/debateSlice";
-import { FaCaretUp } from "react-icons/fa";
-import { IoAddSharp } from "react-icons/io5";
 import RoundsSelector from "../../components/userInputs/RoundsSelector";
 import ChatFooter from "../../components/userInputs/ChatFooter";
 import SendButton from "../../components/userInputs/sendButton";
 import RoundTypeSelector from "../../components/userInputs/RoundTypeSelector";
-
-
-
-
 interface ChatInputProps {
   // isFetching?: boolean;
   isProResponding: boolean;
@@ -36,17 +22,9 @@ export default function ChatInput({
   debateTitle,
 }: Readonly<ChatInputProps>) {
   const [InputValue, setInputValue] = useState<string>("");
-  const [placeholder, setPlaceholder] = useState("Ask Anything...");
+  // const [placeholder, setPlaceholder] = useState("Ask Anything...");
 
   const textAreaRef = useRef<HTMLTextAreaElement | null>(null);
-
-  const { maxRounds, proDebaterModel, conDebaterModel } = useAppSelector(
-    (state) => state.debate
-  );
-
-  const [showRounds, setShowRounds] = useState<boolean>(false);
-
-  const dispatch = useAppDispatch();
 
   const handleSend = () => {
     handleGetAIResponse(InputValue);
@@ -113,7 +91,7 @@ export default function ChatInput({
                   handleSend();
                 }
               }}
-              placeholder={placeholder}
+              placeholder="Type your argument here..."
               className="w-full max-h-40 px-4 py-2 rounded-md text-primary text-placeholder focus:outline-none resize-none"
               disabled={isProResponding || isConResponding}
               rows={1}

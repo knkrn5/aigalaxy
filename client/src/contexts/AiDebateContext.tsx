@@ -1,9 +1,8 @@
 // AiDebateContext.tsx
 import { createContext, useContext } from "react";
-import type { Message } from "./AiDebatePage";
+import type { Message } from "../types";
 
 export interface AiDebateContextType {
-  // currentAssistantMessage: string;
   // isFetching: boolean;
   isProResponding: boolean;
   isConResponding: boolean;
