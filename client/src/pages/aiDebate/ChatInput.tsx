@@ -9,6 +9,11 @@ import {
 } from "../../stores/slices/debateSlice";
 import { FaCaretUp } from "react-icons/fa";
 import { IoAddSharp } from "react-icons/io5";
+import RoundsSelector from "../../components/userInputs/RoundsSelector";
+import ChatFooter from "../../components/userInputs/ChatFooter";
+import SendButton from "../../components/userInputs/sendButton";
+
+
 
 interface ChatInputProps {
   // isFetching?: boolean;
@@ -81,13 +86,13 @@ export default function ChatInput({
   return (
     <div className=" relative w-[95%] md:max-w-200 mx-auto">
       <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] grid-rows-[auto_auto] gap-2 p-2 rounded-4xl bg-tertiary border border-secondary">
-        <div>
+        <div className="bg-primary rounded-2xl">
           {toolButtons.map(({ title, icon: Icon }) => (
             <button
               key={title}
               type="button"
               title={title}
-              className="bg-primary rounded-full p-1"
+              className="bg-primary border border-secondary rounded-2xl p-1"
             >
               <Icon size={24} className="p-1 text-primary hover:scale-105" />
             </button>
@@ -127,96 +132,22 @@ export default function ChatInput({
           )}
         </div>
 
-        <button
-          type="button"
-          onClick={() => {
-            console.log("button clicked");
-
-            if (isProResponding || isConResponding) {
-              console.log("stoping stream");
-              stopStreaming();
-            } else {
-              handleSend();
-            }
-          }}
-          disabled={
-            !isConResponding &&
-            !isProResponding &&
-            !InputValue.trim() &&
-            !debateTitle
-          }
-          className={` ${isProResponding || isConResponding ? "bg-red-600" : "bg-blue-500"
-            } text-white p-2 rounded-full  cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed`}
-          title={
-            isProResponding || isConResponding
-              ? "Stop streaming"
-              : "Send message"
-          }
-        >
-          {isProResponding || isConResponding ? (
-            <FaStop className="p-1 w-5 h-5 text-white hover:scale-105" />
-          ) : (
-            <IoIosSend className="w-5 h-5 hover:scale-105" />
-          )}
-        </button>
+        {/* send button */}
+        <SendButton
+          isProResponding={isProResponding}
+          isConResponding={isConResponding}
+          stopStreaming={stopStreaming}
+          handleSend={handleSend}
+          InputValue={InputValue}
+          debateTitle={debateTitle}
+        />
 
         {/* Rounds Selector */}
-        <div className="[grid-area:2/2/3/3] relative flex justify-center items-center">
-          <button
-            type="button"
-            title="select rounds"
-            className="flex flex-row justify-center items-center text-primary bg-primary font-bold px-2 py-1 rounded-full cursor-pointer"
-            onClick={() => setShowRounds(!showRounds)}
-          >
-            {maxRounds}<FaCaretUp
-              size={20}
-              className={` ${showRounds && "rotate-180"} transform duration-200`}
-            />
-          </button>
-          <div
-            className={`absolute bottom-full flex flex-col ${showRounds ? "scale-100" : "scale-0"
-              } origin-bottom transition-transform duration-200`}
-          >
-            {[1, 2, 3].map((round) => (
-              <button
-                key={round}
-                type="button"
-                onClick={() => {
-                  dispatch(setMaxRounds(round));
-                  setShowRounds(false);
-                }}
-                className={` ${maxRounds === round
-                  ? "bg-blue-500 text-white"
-                  : "bg-gray-300 text-gray-700 hover-bg-gray-400"
-                  }  px-3 py-1 rounded-full  cursor-pointer`}
-                title={`Set Max Rounds to ${round}`}
-              >
-                {round}
-              </button>
-            ))}
-          </div>
-        </div>
+        <RoundsSelector />
       </div>
 
       {/* Footer */}
-      <footer className="bg-primary text-primary">
-        <div className="mx-auto text-xs text-center font-mono ">
-          {
-            <p>
-              &copy; {new Date().getFullYear()} AI Galaxy. All rights reserved.
-            </p>
-          }
-        </div>
-      </footer>
-
-      {/* debate title message */}
-      {/* <div
-        className={`absolute z-0 bottom-full w-[95%] text-center text-sm text-gray-500 bg-red-500 p-2 mt-2 left-1/2 -translate-x-1/2 rounded-2xl transition-transform duration-300 ${
-          debateTitle ? "scale-y-100 " : "scale-y-0"
-        } transform origin-bottom `}
-      >
-        {debateTitle}
-      </div> */}
+      <ChatFooter />
     </div>
   );
 }

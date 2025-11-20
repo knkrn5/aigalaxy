@@ -24,33 +24,43 @@ export default function Sidebar({
     });
   }, []);
 
+  const handleSidebarClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    e.stopPropagation();
+    if (
+      !IsSidebarOpen &&
+      !sideBarHeaderRef.current?.contains(e.target as Node)
+    ) {
+      setIsSidebarOpen(true);
+    }
+  };
+
+  const handleSidebarKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      e.stopPropagation();
+      if (
+        !IsSidebarOpen &&
+        !sideBarHeaderRef.current?.contains(e.target as Node)
+      ) {
+        setIsSidebarOpen(true);
+      }
+    }
+  };
+
+  // const isCollapsed = !IsSidebarOpen;
+
   return (
     <div
       className={`flex flex-col h-full text-primary ${
         IsSidebarOpen ? "bg-secondary" : "bg-primary cursor-ew-resize"
       } border-r-2 border-primary`}
-      onClick={(e) => {
-        e.stopPropagation();
-        if (
-          !IsSidebarOpen &&
-          !sideBarHeaderRef.current?.contains(e.target as Node)
-        ) {
-          setIsSidebarOpen(true);
-        }
-      }}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.stopPropagation();
-          if (
-            !IsSidebarOpen &&
-            !sideBarHeaderRef.current?.contains(e.target as Node)
-          ) {
-            setIsSidebarOpen(true);
-          }
-        }
-      }}
-      role="button"
-      tabIndex={0}
+      onClick={handleSidebarClick}
+      onKeyDown={handleSidebarKeyDown}
+      {...(!IsSidebarOpen && {
+        role: "button",
+        tabIndex: 0,
+        "aria-label": "Click to expand sidebar",
+      })}
     >
       {/* sidebar header */}
       <div ref={sideBarHeaderRef}>

@@ -1,5 +1,5 @@
 import MarkdownRenderer from "../../components/markdown/MarkdownRenderer";
-import MessageAvatar from "../../components/debate/MessageAvatar";
+import MessageAvatar from "../../components/userInputs/MessageAvatar";
 
 export default function StreamingResponse({
   debater,
@@ -19,8 +19,8 @@ export default function StreamingResponse({
       <div
         className={`prose prose-invert prose-md prose-pre:p-0 px-4 rounded-lg max-w-[80%] ${
           isUser
-            ? "bg-gradient-to-br from-blue-600 to-purple-700 text-white"
-            : "bg-gradient-to-br from-gray-900 to-gray-700 text-gray-100"
+            ? "bg-linear-to-br from-blue-600 to-purple-700 text-white"
+            : "bg-linear-to-br from-gray-900 to-gray-700 text-gray-100"
         }`}
       >
         {/* Avatar */}

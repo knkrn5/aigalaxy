@@ -28,53 +28,6 @@ personas = {
 
 class aichatservice:
     @staticmethod
-    async def aichatManu(
-        question: str,
-        model: str,
-        chat_history: list[dict[str, str]],
-        persona: str,
-        request: Request,
-    ):
-        if not question:
-            raise ValueError("Question cannot be empty")
-
-        messages = [
-            {"role": "system", "content": personas[persona]},
-            *[{"role": msg["role"], "content": msg["content"]} for msg in chat_history],
-            {"role": "user", "content": question},
-        ]
-
-        try:
-            completion = client.chat.completions.create(
-                model=model,
-                messages=messages,
-                temperature=0.6,
-                top_p=0.95,
-                max_tokens=4096,
-                frequency_penalty=0,
-                presence_penalty=0,
-                stream=True,
-            )
-
-            for chunk in completion:
-                # Check if client disconnected
-                if await request.is_disconnected():
-                    print("Client disconnected")
-                    break
-
-                if chunk.choices[0].delta.content is not None:
-                    # await asyncio.sleep(0.1)
-                    # print(chunk.choices[0].delta.content, end="")
-                    yield f"data: {chunk.choices[0].delta.content}/n"
-
-        except asyncio.CancelledError:
-            print("Stream cancelled by client")
-            yield "data: [STREAM_CANCELLED]\n\n"
-        except Exception as e:
-            print(f"Error occurred: {str(e)}")
-            yield f"data: [ERROR: {str(e)}]\n\n"
-
-    @staticmethod
     async def ai_debate_manu(
         topic: str,
         model: str,

@@ -3,6 +3,7 @@ import { useAiDebateContext } from "../../contexts/AiDebateContext";
 
 export default function NewChat() {
   const { setMessages, setDebateTitle } = useAiDebateContext();
+  // const [welcomeMsg, setWelcomeMsg] = useState("Welcome to AI Galaxy");
 
   useEffect(() => {
     setDebateTitle("");

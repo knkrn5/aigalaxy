@@ -130,6 +130,5 @@ export async function debater({
     setIsResponding(false);
     // Clear the current message after we've saved it (or if there's nothing to save)
     setCurrentMsg("");
-    // abortControllerRef.current = null;
   }
 }
