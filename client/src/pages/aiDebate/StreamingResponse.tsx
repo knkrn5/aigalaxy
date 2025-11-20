@@ -1,5 +1,5 @@
 import MarkdownRenderer from "../../components/markdown/MarkdownRenderer";
-import MessageAvatar from "../../components/userInputs/MessageAvatar";
+import MessageAvatar from "../../components/markdown/MessageAvatar";
 
 export default function StreamingResponse({
   debater,

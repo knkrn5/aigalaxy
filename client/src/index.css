@@ -38,6 +38,8 @@
 
   --interactive-bg-primary-hover: var(--color-neutral-300);
   --interactive-bg-secondary-hover: var(--color-neutral-50);
+
+  --hover-text-primary: #000000;
 }
 
 .dark {
@@ -60,6 +62,8 @@
 
   --interactive-bg-primary-hover: var(--color-neutral-700);
   --interactive-bg-secondary-hover: var(--color-neutral-950);
+
+  --hover-text-primary: #ffffff;
 
   --interactive-bg-primary-press: #fff0;
   --interactive-bg-primary-inactive: #fff0;
@@ -91,6 +95,9 @@
 @layer utilities {
   .bg-primary {
     background-color: var(--bg-primary);
+  }
+  .bg-primary-inverted {
+    background-color: var(--bg-primary-inverted);
   }
   .bg-secondary {
     background-color: var(--bg-secondary);
@@ -133,6 +140,10 @@
   } */
   .hover-bg-secondary:hover {
     background-color: var(--interactive-bg-secondary-hover);
+  }
+
+  .hover-text-primary:hover {
+    color: var(--hover-text-primary);
   }
 }
 

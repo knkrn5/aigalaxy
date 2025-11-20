@@ -20,7 +20,7 @@ export default function RoundTypeSelector() {
           key={title}
           type="button"
           title={title}
-          className={`bg-primary border border-secondary rounded-lg cursor-pointer ${selectedRoundType === roundType ? "ring-2 ring-offset-2 ring-primary" : ""
+          className={`bg-primary border border-secondary rounded-lg cursor-pointer ${selectedRoundType === roundType ? "ring-2 ring-primary" : ""
             }`}
           onClick={() => setSelectedRoundType(roundType)}
         >

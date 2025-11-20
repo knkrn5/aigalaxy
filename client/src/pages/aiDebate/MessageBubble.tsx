@@ -1,29 +1,30 @@
 import MarkdownRenderer from "../../components/markdown/MarkdownRenderer";
-import MessageAvatar from "../../components/userInputs/MessageAvatar";
+import MessageAvatar from "../../components/markdown/MessageAvatar";
 import type { Message } from "../../types";
+import MessageFooter from "../../components/markdown/MessageFooter";
+
 
 export default function MessageBubble({
   messages,
 }: Readonly<{
   messages: Message[];
 }>) {
+
   return (
     <>
       {messages.map((message) => (
         <div
           key={message.id}
-          className={`flex ${
-            message.role === "user" ? "justify-end" : "justify-start"
-          } mb-4`}
+          className={`flex ${message.role === "user" ? "justify-end" : "justify-start"
+            } mb-4`}
         >
-          <div className={`flex gap-3 max-w-[90%]`}>
+          <div className={`flex flex-col max-w-[90%]`}>
             {/* Message Bubble */}
             <div
-              className={`relative rounded-2xl px-4 py-3 ${
-                message.role === "user"
-                  ? "bg-gradient-to-br from-blue-600 to-purple-700 text-white"
-                  : "bg-gray-800 border-gray-700 text-gray-100 w-full"
-              }`}
+              className={`relative rounded-t-2xl px-4 py-3 ${message.role === "user"
+                ? "bg-linear-to-br from-blue-600 to-purple-700 text-white"
+                : "bg-gray-800 border-gray-700 text-gray-100 w-full"
+                }`}
             >
               {/* Avatar */}
               <MessageAvatar
@@ -37,6 +38,10 @@ export default function MessageBubble({
 
               <MarkdownRenderer content={message.content} />
             </div>
+
+            {/* Message Footer */}
+            <MessageFooter msgId={message.id} name={message.role} content={message.content} />
+
           </div>
         </div>
       ))}
