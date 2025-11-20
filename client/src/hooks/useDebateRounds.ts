@@ -1,8 +1,7 @@
 import { useRef } from "react";
-import type { Message } from "../types";
 import { proDebater } from "../utils/proDebater";
 import { conDebater } from "../utils/conDebater";
-import type { Models } from "../types";
+import type { Models, Message } from "../types";
 
 interface UseDebateRoundsOptions {
   API_URL: string;
@@ -35,51 +34,75 @@ export function useDebateRounds({
     debateTitle: string,
     initialMessages: Message[]
   ): Promise<void> => {
+
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+
     let latestMessages = initialMessages;
 
-    for (let i = 0; i < maxRounds; i++) {
-      const proResponse = await proDebater({
-        API_URL,
-        proDebaterModel,
-        debateId,
-        debateTitle,
-        debateHistory: latestMessages,
-        setMessages,
-        setIsProResponding,
-        setCurrentProMsg,
-        abortControllerRef,
-      });
+    try {
+      for (let i = 0; i < maxRounds; i++) {
+        // Check if aborted before starting each round
+        if (controller.signal.aborted) {
+          console.log("Debate rounds aborted by user");
+          break;
+        }
 
-      if (!proResponse) break;
-      latestMessages = proResponse;
+        const proResponse = await proDebater({
+          API_URL,
+          proDebaterModel,
+          debateId,
+          debateTitle,
+          debateHistory: latestMessages,
+          setMessages,
+          setIsProResponding,
+          setCurrentProMsg,
+          abortControllerRef,
+        });
 
-      const conResponse = await conDebater({
-        API_URL,
-        conDebaterModel,
-        debateId,
-        debateTitle,
-        debateHistory: latestMessages,
-        setMessages,
-        setIsConResponding,
-        setCurrentConMsg,
-        abortControllerRef,
-      });
+        // Check if aborted after pro debater
+        if (controller.signal.aborted) {
+          break;
+        }
+        latestMessages = proResponse;
 
-      if (!conResponse) break;
-      latestMessages = conResponse;
+        const conResponse = await conDebater({
+          API_URL,
+          conDebaterModel,
+          debateId,
+          debateTitle,
+          debateHistory: latestMessages,
+          setMessages,
+          setIsConResponding,
+          setCurrentConMsg,
+          abortControllerRef,
+        });
+
+        // Check if aborted after con debater
+        if (controller.signal.aborted) {
+          break;
+        }
+        latestMessages = conResponse;
+      }
+    } finally {
+      // Clean up the controller reference when done
+      if (abortControllerRef.current === controller) {
+        abortControllerRef.current = null;
+      }
     }
   };
 
   const stopStreaming = () => {
     console.log("Stopping stream...");
     if (abortControllerRef.current) {
-      abortControllerRef.current.abort();
+      abortControllerRef.current.abort("User stopped streaming");
+      // Don't set to null here - let runDebateRounds clean it up
+      // This ensures the abort signal is preserved
     }
     setIsProResponding(false);
     setIsConResponding(false);
     setCurrentProMsg("");
     setCurrentConMsg("");
-    abortControllerRef.current = null;
   };
 
   return { runDebateRounds, stopStreaming, abortControllerRef };

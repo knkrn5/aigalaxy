@@ -34,8 +34,13 @@ export async function debater({
   setIsResponding(true);
 
   let baseHistory: Message[] = [...debateHistory];
-  const controller = new AbortController();
-  abortControllerRef.current = controller;
+
+  // abortControllerRef.current ??= new AbortController();
+  const controller = abortControllerRef.current;
+  if (!controller) {
+    throw new Error("AbortController not initialized");
+  }
+
   let fullResponse = "";
 
   try {
@@ -85,7 +90,11 @@ export async function debater({
       baseHistory = [...baseHistory, newMessage];
       setMessages((prev) => [...prev, newMessage]);
       await saveMessages(debateId, newMessage);
-      console.log(`Message saved (aborted: ${wasAborted}):`, fullResponse.substring(0, 50) + "...");
+      console.log(
+        `Message saved (aborted: ${wasAborted}):`,
+        abortControllerRef.current?.signal.reason,
+        fullResponse.substring(0, 50) + "..."
+      );
     }
 
     return baseHistory;
@@ -104,7 +113,10 @@ export async function debater({
         baseHistory = [...baseHistory, newMessage];
         setMessages((prev) => [...prev, newMessage]);
         await saveMessages(debateId, newMessage);
-        console.log("Aborted message saved:", fullResponse.substring(0, 50) + "...");
+        console.log(
+          "Aborted message saved:",
+          fullResponse.substring(0, 50) + "..."
+        );
       } else {
         // If fullResponse is empty, the stream was aborted before any data arrived
         console.warn("No accumulated response found when stream was aborted");
@@ -118,7 +130,6 @@ export async function debater({
     setIsResponding(false);
     // Clear the current message after we've saved it (or if there's nothing to save)
     setCurrentMsg("");
-    abortControllerRef.current = null;
+    // abortControllerRef.current = null;
   }
 }
-
