@@ -37,8 +37,8 @@ export default function RoundsSelector() {
             }}
             className={`${
               maxRounds === round
-                ? "bg-blue-500 text-white"
-                : "bg-gray-300 text-gray-700 hover-bg-gray-400"
+                ? "bg-secondary"
+                : "bg-primary text-gray-700 hover:bg-gray-400"
             } px-3 py-1 rounded-full cursor-pointer`}
             title={`Set Max Rounds to ${round}`}
           >

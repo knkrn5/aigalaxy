@@ -34,6 +34,8 @@
 
   --shadow-primary: #00000029;
 
+  --ring-primary: #3b82f6;
+
   --interactive-bg-primary-hover: var(--color-neutral-300);
   --interactive-bg-secondary-hover: var(--color-neutral-50);
 }
@@ -53,6 +55,8 @@
   --border-secondary: var(--color-neutral-600);
 
   /* --shadow-primary: 0 4px 10px rgba(0, 0, 0, 0.2); */
+
+  --ring-primary: #d59b25;
 
   --interactive-bg-primary-hover: var(--color-neutral-700);
   --interactive-bg-secondary-hover: var(--color-neutral-950);
@@ -115,6 +119,10 @@
 
   .shadow-primary {
     box-shadow: var(--shadow-primary);
+  }
+
+  .ring-primary {
+    --tw-ring-color: var(--ring-primary);
   }
 
   .hover-bg-primary:hover {

@@ -12,6 +12,8 @@ import { IoAddSharp } from "react-icons/io5";
 import RoundsSelector from "../../components/userInputs/RoundsSelector";
 import ChatFooter from "../../components/userInputs/ChatFooter";
 import SendButton from "../../components/userInputs/sendButton";
+import RoundTypeSelector from "../../components/userInputs/RoundTypeSelector";
+
 
 
 
@@ -77,27 +79,14 @@ export default function ChatInput({
     }
   }, [InputValue]);
 
-  const toolButtons = [
-    { title: "Search", icon: IoAddSharp },
-    { title: "Shuffle", icon: IoIosSend },
-    { title: "Idea", icon: IoIosSend },
-  ];
+
 
   return (
     <div className=" relative w-[95%] md:max-w-200 mx-auto">
       <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] grid-rows-[auto_auto] gap-2 p-2 rounded-4xl bg-tertiary border border-secondary">
-        <div className="bg-primary rounded-2xl">
-          {toolButtons.map(({ title, icon: Icon }) => (
-            <button
-              key={title}
-              type="button"
-              title={title}
-              className="bg-primary border border-secondary rounded-2xl p-1"
-            >
-              <Icon size={24} className="p-1 text-primary hover:scale-105" />
-            </button>
-          ))}
-        </div>
+
+        {/* Round Type Selector */}
+        <RoundTypeSelector />
 
 
         <div className="col-start-1 col-end-4 row-start-1 row-end-2">
