@@ -61,10 +61,7 @@ export default function ChatInput({
 
   return (
     <div className=" relative w-[95%] md:max-w-200 mx-auto">
-      <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] grid-rows-[auto_auto] gap-2 p-2 rounded-4xl bg-tertiary border border-secondary">
-
-        {/* Round Type Selector */}
-        <RoundTypeSelector />
+      <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] grid-rows-[auto_auto] gap-2 pt-1 pb-1 px-1 rounded-4xl bg-tertiary border border-secondary">
 
 
         <div className="col-start-1 col-end-4 row-start-1 row-end-2">
@@ -99,6 +96,12 @@ export default function ChatInput({
           )}
         </div>
 
+        {/* Round Type Selector */}
+        <RoundTypeSelector />
+
+        {/* Rounds Selector */}
+        <RoundsSelector />
+
         {/* send button */}
         <SendButton
           isProResponding={isProResponding}
@@ -108,9 +111,6 @@ export default function ChatInput({
           InputValue={InputValue}
           debateTitle={debateTitle}
         />
-
-        {/* Rounds Selector */}
-        <RoundsSelector />
       </div>
 
       {/* Footer */}

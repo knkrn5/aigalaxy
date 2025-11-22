@@ -4,7 +4,7 @@ import type { Models } from "../types";
 type Persona = "isDebatable" | "titleGenerator";
 
 
-const API_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:4000";
+const API_URL = import.meta.env.VITE_BACKEND_URL
 
 export async function chatDirectRes(userInput: string, persona: Persona, llmModel: Models): Promise<string> {
     try {

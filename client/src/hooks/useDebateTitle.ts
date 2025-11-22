@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { chatDirectRes } from "../utils/chatDirectRes";
 import { addDebate } from "../utils/indexedDb";
+import toast from 'react-hot-toast';
+
 
 export function useDebateTitle(debateId: string) {
   const [debateTitle, setDebateTitle] = useState<string>("Untitled");
@@ -10,6 +12,11 @@ export function useDebateTitle(debateId: string) {
       return debateTitle;
     }
 
+    const toastId = toast.loading("Validating debate Topic", {
+      position: 'bottom-center',
+      className: 'bg-red-500',
+    });
+
     try {
       const isDebateable = await chatDirectRes(
         userInput,
@@ -18,9 +25,15 @@ export function useDebateTitle(debateId: string) {
       );
 
       if (!isDebateable) {
-        console.log("Topic is not debateable");
+        toast.error("Topic is not debateable", {
+          id: toastId,
+        });
         return null;
       }
+
+      toast.success("Topic is debateable", {
+        id: toastId,
+      });
 
       const title = await chatDirectRes(
         userInput,
@@ -33,6 +46,7 @@ export function useDebateTitle(debateId: string) {
       return title;
     } catch (error) {
       console.error("Error validating debate title:", error);
+      toast.error("Error validating debate Topic", { id: toastId });
       return null;
     }
   };

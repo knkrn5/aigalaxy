@@ -9,7 +9,7 @@ export default function RoundsSelector() {
   const [showRounds, setShowRounds] = useState<boolean>(false);
 
   return (
-    <div className="[grid-area:2/2/3/3] relative flex justify-center items-center">
+    <div className="relative flex justify-center items-center">
       <button
         type="button"
         title="select rounds"
@@ -23,9 +23,8 @@ export default function RoundsSelector() {
         />
       </button>
       <div
-        className={`absolute bottom-full flex flex-col ${
-          showRounds ? "scale-100" : "scale-0"
-        } origin-bottom transition-transform duration-200`}
+        className={`absolute bottom-full flex flex-col ${showRounds ? "scale-100" : "scale-0"
+          } origin-bottom transition-transform duration-200`}
       >
         {[1, 2, 3].map((round) => (
           <button
@@ -35,11 +34,10 @@ export default function RoundsSelector() {
               dispatch(setMaxRounds(round as 1 | 2 | 3));
               setShowRounds(false);
             }}
-            className={`${
-              maxRounds === round
+            className={`${maxRounds === round
                 ? "bg-secondary"
                 : "bg-primary text-gray-700 hover:bg-gray-400"
-            } px-3 py-1 rounded-full cursor-pointer`}
+              } px-3 py-1 rounded-full cursor-pointer`}
             title={`Set Max Rounds to ${round}`}
           >
             {round}

@@ -9,10 +9,14 @@ import AppAccessDenied from "./firewall/appAccess/appAccessDenied";
 import AppAccessLogin from "./firewall/appAccess/appAccessLogin";
 import PageNotFound from "./pages/pageNotFound/pageNotFound";
 import DebatePage from "./pages/aiDebate/DebatePage";
-import NewChat from "./pages/aiDebate/newDebate";
+import NewDebate from "./pages/aiDebate/newDebate";
 
 import { Provider } from "react-redux";
 import { store } from "./stores/store";
+import ErrorBoundary from "./components/ErrorBoundary/ErrorBoundary";
+
+import { Toaster } from 'react-hot-toast';
+
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 
@@ -99,22 +103,48 @@ function App() {
   }
 
   return (
-    <Provider store={store}>
-      <Routes>
-        <Route path="/" element={<HomeLayout />}>
-          <Route element={<AiDebatePage />}>
-            <Route index element={<NewChat />} />
-            <Route path="ai-debate/:debateId" element={<DebatePage />} />
+    <ErrorBoundary>
+      <Provider store={store}>
+        <Toaster
+          position="top-right"
+          reverseOrder={false}
+          toastOptions={{
+            success: {
+              style: {
+                border: '1px solid green',
+                boxShadow: '0 0 10px 1px green',
+              },
+            },
+            error: {
+              style: {
+                border: '1px solid red',
+                boxShadow: '0 0 10px 1px red',
+              },
+            },
+          }}
+          containerStyle={{
+            top: 50,
+            left: 20,
+            bottom: 120,
+            right: 20,
+          }}
+        />
+        <Routes>
+          <Route path="/" element={<HomeLayout />}>
+            <Route element={<AiDebatePage />}>
+              <Route index element={<NewDebate />} />
+              <Route path="ai-debate/:debateId" element={<DebatePage />} />
+            </Route>
+
+            <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
           </Route>
 
           <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
-        </Route>
-
-        <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
-        {/* Catch-all route*/}
-        <Route path="*" element={<PageNotFound />} />
-      </Routes>
-    </Provider>
+          {/* Catch-all route*/}
+          <Route path="*" element={<PageNotFound />} />
+        </Routes>
+      </Provider>
+    </ErrorBoundary>
   );
 }
 
