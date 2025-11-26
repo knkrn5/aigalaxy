@@ -27,8 +27,12 @@ export default function ChatInput({
   const textAreaRef = useRef<HTMLTextAreaElement | null>(null);
 
   const handleSend = () => {
-    handleGetAIResponse(InputValue);
-    setInputValue("");
+    if (isProResponding || isConResponding) {
+      stopStreaming();
+    } else {
+      handleGetAIResponse(InputValue);
+      setInputValue("");
+    }
   };
 
   // useEffect(() => {
@@ -85,6 +89,7 @@ export default function ChatInput({
                   InputValue.trim()
                 ) {
                   e.preventDefault();
+                  console.log("entered clicked in chatinput")
                   handleSend();
                 }
               }}
@@ -106,7 +111,6 @@ export default function ChatInput({
         <SendButton
           isProResponding={isProResponding}
           isConResponding={isConResponding}
-          stopStreaming={stopStreaming}
           handleSend={handleSend}
           InputValue={InputValue}
           debateTitle={debateTitle}

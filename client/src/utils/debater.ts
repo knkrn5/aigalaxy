@@ -42,6 +42,16 @@ export async function debater({
   }
 
   let fullResponse = "";
+  const role = persona === "proDebater" ? "user" : "assistant";
+
+  // Helper to save message and update state
+  /* const saveAndUpdateMessage = async (content: string): Promise<Message[]> => {
+    const newMessage = createMessage(role, model, content);
+    baseHistory = [...baseHistory, newMessage];
+    setMessages((prev) => [...prev, newMessage]);
+    await saveMessages(debateId, newMessage);
+    return baseHistory;
+  }; */
 
   try {
     const response = await fetch(`${API_URL}/aichats/aidebate-res-manu`, {
@@ -59,8 +69,10 @@ export async function debater({
     });
 
     if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
+      const errrorData = await response.json().catch(() => null);
+      throw new Error(`HTTP error! status: ${response.status}: ${errrorData?.detail}`);
     }
+
 
     const reader = response.body?.getReader();
     const decoder = new TextDecoder("utf-8");
@@ -71,64 +83,55 @@ export async function debater({
       return baseHistory;
     }
 
-    fullResponse = await readStream({
+    function resAccumulator(chunk: string) {
+      fullResponse += chunk;
+      setCurrentMsg(fullResponse);
+    }
+
+    await readStream({
       reader,
       decoder,
       controller,
-      onChunk: () => { },
+      onChunk: resAccumulator,
       setIsLoading: setIsResponding,
-      setCurrentMessage: setCurrentMsg,
     });
 
-    // Check if stream was aborted
-    const wasAborted = controller.signal.aborted;
 
-    // Save message if we have content (whether aborted or not)
-    if (fullResponse.trim()) {
-      const role = persona === "proDebater" ? "user" : "assistant";
+    if (fullResponse.trim() && !controller.signal.aborted) {
       const newMessage = createMessage(role, model, fullResponse);
       baseHistory = [...baseHistory, newMessage];
       setMessages((prev) => [...prev, newMessage]);
       await saveMessages(debateId, newMessage);
-      console.log(
-        `Message saved (aborted: ${wasAborted}):`,
-        abortControllerRef.current?.signal.reason,
-        fullResponse.substring(0, 50) + "..."
-      );
     }
 
     return baseHistory;
-  } catch (error) {
+  } catch (error: unknown) {
     const err = error as Error;
-    console.log("Error in debater:", err.name);
+    console.log("Error in debater:", err.name, err.message);
 
     if (err.name === "AbortError") {
       console.log(`Fetch aborted in ${persona} response`);
 
-      // When aborted, readStream should have returned the accumulated response
-      // The fullResponse should already contain the accumulated data from readStream
       if (fullResponse.trim()) {
-        const role = persona === "proDebater" ? "user" : "assistant";
         const newMessage = createMessage(role, model, fullResponse);
         baseHistory = [...baseHistory, newMessage];
         setMessages((prev) => [...prev, newMessage]);
         await saveMessages(debateId, newMessage);
-        console.log(
-          "Aborted message saved:",
-          fullResponse.substring(0, 50) + "..."
-        );
+
+        return baseHistory;
       } else {
-        // If fullResponse is empty, the stream was aborted before any data arrived
-        console.warn("No accumulated response found when stream was aborted");
+        const newMessage = createMessage(role, model, "Stream Aborted by User");
+        // baseHistory = [...baseHistory, newMessage];
+        setMessages((prev) => [...prev, newMessage]);
+        await saveMessages(debateId, newMessage);
+
       }
-    } else {
-      console.error("Error fetching AI response:", err);
     }
 
-    return baseHistory;
+    throw err;
+
   } finally {
     setIsResponding(false);
-    // Clear the current message after we've saved it (or if there's nothing to save)
     setCurrentMsg("");
   }
 }

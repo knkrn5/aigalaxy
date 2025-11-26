@@ -20,9 +20,8 @@ export default function ChatHistory({
       {allItems.map((item) => (
         <div
           key={item.debateId}
-          className={`group flex items-center justify-between rounded-xl hover-bg-primary transition-all duration-300 ${
-            debateId === item.debateId && "bg-primary"
-          }`}
+          className={`group flex items-center justify-between rounded-xl hover-bg-primary transition-all duration-300 ${debateId === item.debateId && "bg-primary"
+            }`}
         >
           <button
             type="button"
@@ -41,9 +40,8 @@ export default function ChatHistory({
           <button
             type="button"
             title="more"
-            className={`shrink-0 p-1 rounded-full cursor-pointer group-hover:block hover-bg-secondary ${
-              debateId === item.debateId ? "block" : "hidden"
-            }`}
+            className={`shrink-0 p-1 rounded-full cursor-pointer group-hover:block hover-bg-secondary ${debateId === item.debateId ? "block" : "hidden"
+              }`}
           >
             <IoMdMore size={20} />
           </button>

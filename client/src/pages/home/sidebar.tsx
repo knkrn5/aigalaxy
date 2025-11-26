@@ -19,8 +19,9 @@ export default function Sidebar({
 
   useEffect(() => {
     getAllDebates().then((values) => {
-      console.log("keys value", values);
-      setAllItems(values);
+      console.log("do forget to remove this filter logic");
+      const filteredValues = values.filter((item => item.debateTitle && typeof item.debateTitle === "string" && item.debateTitle.trim() !== ""));
+      setAllItems(filteredValues);
     });
   }, []);
 
@@ -51,9 +52,8 @@ export default function Sidebar({
 
   return (
     <div
-      className={`flex flex-col h-full text-primary ${
-        IsSidebarOpen ? "bg-secondary" : "bg-primary cursor-ew-resize"
-      } border-r-2 border-primary`}
+      className={`flex flex-col h-full text-primary ${IsSidebarOpen ? "bg-secondary" : "bg-primary cursor-ew-resize"
+        } border-r-2 border-primary`}
       onClick={handleSidebarClick}
       onKeyDown={handleSidebarKeyDown}
       {...(!IsSidebarOpen && {
@@ -77,9 +77,8 @@ export default function Sidebar({
 
       {/* Other sidebar middle Contents*/}
       <section
-        className={`flex-1 px-1 overflow-y-auto ${
-          IsSidebarOpen ? "opacity-100" : "opacity-0"
-        }`}
+        className={`flex-1 px-1 overflow-y-auto ${IsSidebarOpen ? "opacity-100" : "opacity-0"
+          }`}
       >
         {/*Chat History */}
         <ChatHistory IsSidebarOpen={IsSidebarOpen} allItems={allItems} />

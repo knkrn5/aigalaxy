@@ -37,7 +37,7 @@ export function useDebateManager(debateId: string) {
   const handleGetAIResponse = async (userInput: string) => {
     try {
       const title = await validateAndSetTitle(userInput);
-      if (!title || !title.trim() || title === "Untitled") {
+      if (!title?.trim() || title === "Untitled") {
         return;
       }
 
@@ -45,7 +45,7 @@ export function useDebateManager(debateId: string) {
 
       await runDebateRounds(title, messages);
     } catch (error) {
-      console.error("Error in debate flow:", error);
+      console.error("Error in debate manager:", error);
     }
   };
 

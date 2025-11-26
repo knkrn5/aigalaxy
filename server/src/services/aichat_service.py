@@ -2,6 +2,7 @@ from openai import OpenAI
 import os
 import asyncio
 from fastapi import Request
+from openai import NotFoundError, OpenAIError
 
 
 client = OpenAI(
@@ -51,6 +52,14 @@ class aichatservice:
         ]
 
         try:
+            # Double comfirmation for topic validity
+            if len(chat_history) == 0:
+                isDebatetable = aichatservice.ai_chat_direct(
+                    topic, "qwen/qwen3-coder-480b-a35b-instruct", [], "isDebatable"
+                )
+                if isDebatetable.strip().lower() == "false":
+                    raise ValueError("The provided topic is not debatable.")
+
             completion = client.chat.completions.create(
                 model=model,
                 messages=messages,
@@ -76,12 +85,24 @@ class aichatservice:
         except asyncio.CancelledError:
             print("Stream cancelled by client")
             yield "data: [STREAM_CANCELLED]\n\n"
+        except ValueError as e:
+            # error_msg = json.dumps({"error": True, "status": 400, "detail": str(e)})
+            yield f"data: [VALUE_ERROR: {str(e)}]\n\n"
+        except NotFoundError as e:
+            # error_msg = json.dumps({"error": True, "status": 404, "detail": str(e)})
+            yield f"data: [NOT_FOUND_ERROR: {str(e)}]\n\n"
+        # except RateLimitError as e:
+        # error_msg = json.dumps({"error": True, "status": 429, "detail": "Rate limit exceeded"})
+        # yield f"data: {error_msg}\n\n"
+        except OpenAIError as e:
+            # error_msg = json.dumps({"error": True, "status": 502, "detail": str(e)})
+            yield f"data: [OPENAI_ERROR: {str(e)}]\n\n"
         except Exception as e:
             print(f"Error occurred: {str(e)}")
             yield f"data: [ERROR: {str(e)}]\n\n"
 
     @staticmethod
-    def aichatAuto(question: str, model: str):
+    def ai_chat_auto(question: str, model: str):
         if not question:
             raise ValueError("Question cannot be empty")
 
@@ -104,7 +125,7 @@ class aichatservice:
         yield "data: [DONE]\n\n"
 
     @staticmethod
-    def aichatDirect(
+    def ai_chat_direct(
         question: str,
         model: str,
         history: list[dict[str, str]],
@@ -130,5 +151,7 @@ class aichatservice:
             presence_penalty=0,
             stream=False,
         )
+
+        print("usage", completion.usage, end=" ")
 
         return completion.choices[0].message.content

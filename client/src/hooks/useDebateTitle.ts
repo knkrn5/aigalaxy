@@ -24,7 +24,7 @@ export function useDebateTitle(debateId: string) {
         "qwen/qwen3-coder-480b-a35b-instruct"
       );
 
-      if (!isDebateable) {
+      if (isDebateable.trim() === "false") {
         toast.error("Topic is not debateable", {
           id: toastId,
         });
@@ -44,9 +44,15 @@ export function useDebateTitle(debateId: string) {
       setDebateTitle(title);
       await addDebate(debateId, title);
       return title;
-    } catch (error) {
-      console.error("Error validating debate title:", error);
-      toast.error("Error validating debate Topic", { id: toastId });
+    } catch (error: unknown) {
+
+      const errMsg = error instanceof Error ? error.message : "Unknown error in validating debate title";
+
+      toast.error(errMsg, {
+        id: toastId,
+        duration: 4000
+      });
+
       return null;
     }
   };

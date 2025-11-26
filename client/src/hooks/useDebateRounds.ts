@@ -2,6 +2,8 @@ import { useRef } from "react";
 import { proDebater } from "../utils/proDebater";
 import { conDebater } from "../utils/conDebater";
 import type { Models, Message } from "../types";
+import toast from "react-hot-toast";
+
 
 interface UseDebateRoundsOptions {
   API_URL: string;
@@ -84,6 +86,10 @@ export function useDebateRounds({
         }
         latestMessages = conResponse;
       }
+    } catch (error: unknown) {
+      const err = error instanceof Error ? error.message : "Unexpected error occurred in Debate Rounds";
+      toast.error(err);
+      console.log("error in runDebateRounds", error)
     } finally {
       // Clean up the controller reference when done
       if (abortControllerRef.current === controller) {

@@ -6,7 +6,6 @@ interface StreamReaderOptions {
   controller: AbortController;
   onChunk: (chunk: string) => void;
   setIsLoading: Dispatch<SetStateAction<boolean>>;
-  setCurrentMessage: Dispatch<SetStateAction<string>>;
 }
 
 export async function readStream({
@@ -15,9 +14,7 @@ export async function readStream({
   controller,
   onChunk,
   setIsLoading,
-  setCurrentMessage,
-}: StreamReaderOptions): Promise<string> {
-  let fullResponse = "";
+}: StreamReaderOptions): Promise<void> {
 
   try {
     // Continue reading until done or aborted
@@ -37,8 +34,12 @@ export async function readStream({
       for (const line of lines) {
         if (line.startsWith("data: ")) {
           const message = line.replace(/^data: /, "");
-          fullResponse += message;
-          setCurrentMessage(fullResponse);
+
+          if (message.includes("ERROR")) {
+            console.log("found error", message)
+            throw new Error(message);
+          }
+          // Returning chunk to the caller via this callback
           onChunk(message);
         }
       }
@@ -46,19 +47,13 @@ export async function readStream({
   } catch (error) {
     const err = error as Error;
     if (err.name === "AbortError") {
-      // When aborted, we still want to return the accumulated response
-      // The fullResponse should already contain all chunks processed so far
-      console.log("Stream reading aborted, returning accumulated response");
-    } else {
-      console.error("Error reading stream:", err);
+      throw err;
     }
+
+    throw err;
+
   } finally {
     setIsLoading(false);
-    // Don't clear the message here - let the caller decide when to clear it
-    // This ensures the partial message is available when stream is aborted
   }
-
-  // Always return the accumulated response, even if aborted
-  return fullResponse;
 }
 

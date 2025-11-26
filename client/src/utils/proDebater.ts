@@ -18,6 +18,7 @@ export async function proDebater(props: ProDebaterProps): Promise<Message[]> {
   return debater({
     ...props,
     model: props.proDebaterModel,
+    // model: "qwen/qwen3-coder-480b-a35b-instructs",
     persona: "proDebater",
     setIsResponding: props.setIsProResponding,
     setCurrentMsg: props.setCurrentProMsg,
