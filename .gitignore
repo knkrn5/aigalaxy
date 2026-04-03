@@ -1,0 +1,35 @@
+# Logs
+logs
+*.log
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+
+
+#python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Environment variables
+.env
+.env.production
+.env.local
+.env.dev
+.env.test
+
+# Build directories
+build
+
+# py-Packages
+.venv/
+
+#other
+tests/
+assets/

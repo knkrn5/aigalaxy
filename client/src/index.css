@@ -1,0 +1,158 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bitcount+Grid+Double:wght@100..900&family=Oswald:wght@200..700&display=swap");
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@utility tab-* {
+  tab-size: --value(--tab-size- *);
+}
+
+@theme {
+  --breakpoint-xs: 30rem;
+
+  --font-Oswald: "Oswald", sans-serif;
+  --font-Bitcount-Grid-Double: "Bitcount Grid Double", "system-ui";
+  --font-Archivo-Black: "Archivo Black", sans-serif;
+}
+
+:root {
+  --breakpoint-xs: 30rem;
+
+  --bg-primary: var(--color-neutral-100);
+  --bg-primary-inverted: #212121;
+  --bg-secondary: #fff;
+  --bg-tertiary: var(--color-neutral-300);
+
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+
+  --text-placeholder-primary: var(--color-gray-500);
+
+  --border-primary: #a9a9a9;
+  --border-secondary: var(--color-neutral-400);
+
+  --shadow-primary: #00000029;
+
+  --ring-primary: #3b82f6;
+
+  --interactive-bg-primary-hover: var(--color-neutral-300);
+  --interactive-bg-secondary-hover: var(--color-neutral-50);
+
+  --hover-text-primary: #000000;
+}
+
+.dark {
+  --bg-primary: #212121;
+  --bg-primary-inverted: #f5f5f5;
+  --bg-secondary: var(--color-neutral-900);
+  --bg-tertiary: var(--color-neutral-700);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #9ca3af;
+
+  --text-placeholder-primary: var(--color-gray-400);
+
+  --border-primary: #3a3838;
+  --border-secondary: var(--color-neutral-600);
+
+  /* --shadow-primary: 0 4px 10px rgba(0, 0, 0, 0.2); */
+
+  --ring-primary: #d59b25;
+
+  --interactive-bg-primary-hover: var(--color-neutral-700);
+  --interactive-bg-secondary-hover: var(--color-neutral-950);
+
+  --hover-text-primary: #ffffff;
+
+  --interactive-bg-primary-press: #fff0;
+  --interactive-bg-primary-inactive: #fff0;
+  --interactive-label-accent-selected: #99ceff;
+  --interactive-shadow-primary-hover: #000000;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+  }
+
+  ::-webkit-scrollbar {
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: var(--bg-secondary);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--bg-tertiary);
+    border-radius: 0.25rem;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--border-primary);
+  }
+}
+
+@layer utilities {
+  .bg-primary {
+    background-color: var(--bg-primary);
+  }
+  .bg-primary-inverted {
+    background-color: var(--bg-primary-inverted);
+  }
+  .bg-secondary {
+    background-color: var(--bg-secondary);
+  }
+  .bg-tertiary {
+    background-color: var(--bg-tertiary);
+  }
+
+  .text-primary {
+    color: var(--text-primary);
+  }
+  .text-secondary {
+    color: var(--text-secondary);
+  }
+
+  .text-placeholder::placeholder {
+    color: var(--text-placeholder-primary);
+  }
+
+  .border-primary {
+    border-color: var(--border-primary);
+  }
+  .border-secondary {
+    border-color: var(--border-secondary);
+  }
+
+  .shadow-primary {
+    box-shadow: var(--shadow-primary);
+  }
+
+  .ring-primary {
+    --tw-ring-color: var(--ring-primary);
+  }
+
+  .hover-bg-primary:hover {
+    background-color: var(--interactive-bg-primary-hover);
+  }
+  /* .hover-bg-primary:active {
+    background-color: var(--interactive-bg-primary-press);
+  } */
+  .hover-bg-secondary:hover {
+    background-color: var(--interactive-bg-secondary-hover);
+  }
+
+  .hover-text-primary:hover {
+    color: var(--hover-text-primary);
+  }
+}
+
+@layer components {
+  .btn-upgrade {
+    @apply px-1 text-sm text-blue-500 font-bold border-2 border-blue-400 dark:border-blue-950 rounded-2xl cursor-pointer transition-colors;
+  }
+
+  .group:hover .btn-upgrade {
+    background-color: var(--bg-primary);
+  }
+}

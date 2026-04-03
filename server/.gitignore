@@ -1,0 +1,10 @@
+#folders
+node_modules/
+dist/
+public/
+logs/
+tests/
+
+
+#environment variables
+.env

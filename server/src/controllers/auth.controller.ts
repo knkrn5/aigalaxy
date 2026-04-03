@@ -1,0 +1,111 @@
+import mongoose from 'mongoose';
+import { AuthService } from '../services/auth.service.js';
+import type { Request, Response, NextFunction } from 'express';
+
+export class AuthController {
+  static async register(req: Request, res: Response, next: NextFunction) {
+    try {
+      const userdata = req.body;
+      const result = await AuthService.register(userdata);
+      return res.status(result.statusCode).json(result.message);
+    } catch (err) {
+      if (err && typeof err === 'object' && 'code' in err && typeof err.code === 'number') {
+        if (err.code === 121) {
+          // console.dir(err, { depth: null });
+
+          let errMsg: string = 'Validation error: Invalid input';
+
+          const e = err as {
+            errInfo?: {
+              details?: {
+                schemaRulesNotSatisfied: Array<{
+                  operatorName: string;
+                  missingProperties?: string[];
+                  propertiesNotSatisfied?: Array<{
+                    propertyName: string;
+                    description: string;
+                    details: unknown;
+                  }>;
+                }>;
+              };
+            };
+          };
+
+          for (const rule of e.errInfo?.details?.schemaRulesNotSatisfied ?? []) {
+            if (rule.operatorName === 'required') {
+              const missingProp = rule.missingProperties ? rule.missingProperties.join(', ') : 'unknown';
+              errMsg = `Validation error: Missing required field(s): ${missingProp}`;
+              break;
+            }
+
+            if (rule.operatorName === 'properties') {
+              for (const prop of rule.propertiesNotSatisfied ?? []) {
+                if (prop.propertyName) {
+                  errMsg = `Validation error: Field "${prop.propertyName}" ${prop.description}`;
+                }
+                break;
+              }
+            }
+          }
+
+          return res.status(400).json(errMsg);
+        }
+
+        if (err.code === 11000) {
+          const e = err as {
+            keyPattern?: Record<string, number>;
+            keyValue?: Record<string, unknown>;
+          };
+
+          const field = Object.keys(e.keyPattern ?? {})[0];
+          const value = field ? e.keyValue?.[field] : undefined;
+
+          const msg =
+            field && value !== undefined ? `${field} "${String(value)}" already exists` : 'Duplicate key error';
+          return res.status(409).json(msg);
+        }
+      }
+
+      next(err);
+    }
+  }
+
+  static async login(req: Request, res: Response, next: NextFunction) {
+    try {
+      const { email, password } = req.body;
+      console.log(email, password);
+
+      const result = await AuthService.login(email, password);
+
+      if (result.success) {
+        res.cookie('sessionId', result.data, {
+          signed: true,
+          maxAge: 10 * 1000 * 60 * 5, // 5 mins
+          secure: true,
+          httpOnly: true,
+          sameSite: 'none'
+        });
+      }
+
+      return res.status(result.statusCode).json(result.message);
+    } catch (err) {
+      console.log(err instanceof mongoose.Error.ValidationError);
+      next(err);
+    }
+  }
+
+  static async update(req: Request, res: Response, next: NextFunction) {
+    try {
+      const userdata = req.body;
+      const result = await AuthService.update(userdata);
+      return res.status(result.statusCode).json(result.message);
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  static async logout(req: Request, res: Response) {
+    res.clearCookie('token');
+    return res.status(200).json({ message: 'logout successful' });
+  }
+}
