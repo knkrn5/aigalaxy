@@ -42,7 +42,8 @@ export default function DebatePage() {
         )}
 
         {/* Typing Loading Animation */}
-        {((isProResponding && !currentProMsg) || (isConResponding && !currentConMsg)) && (
+        {((isProResponding && (!currentProMsg.reasoning || !currentProMsg.content)) ||
+          (isConResponding && (!currentConMsg.reasoning || !currentConMsg.content))) && (
           <TypingIndicator debater={isProResponding ? "user" : "assistant"} />
         )}
       </div>

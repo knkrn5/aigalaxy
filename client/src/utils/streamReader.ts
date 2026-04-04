@@ -6,7 +6,7 @@ interface StreamReaderOptions {
   res: Response;
   controller: AbortController;
   onChunk: (chunk: { type: "reasoning" | "content"; value: string }) => void;
-  setIsLoading: Dispatch<SetStateAction<boolean>>;
+  // setIsLoading: Dispatch<SetStateAction<boolean>>;
 }
 
 export async function readStream({
@@ -15,7 +15,7 @@ export async function readStream({
   res,
   controller,
   onChunk,
-  setIsLoading,
+  // setIsLoading,
 }: StreamReaderOptions): Promise<void> {
   try {
     // Continue reading until done or aborted
@@ -56,7 +56,7 @@ export async function readStream({
       for (const line of lines) {
         if (!line) continue;
 
-        const match = line.match(/^(CONTENT|REASONING): (.*)$/);
+        const match = /^(CONTENT|REASONING): (.*)$/.exec(line);
         if (!match) continue;
 
         const [, type, message] = match;
@@ -81,6 +81,6 @@ export async function readStream({
 
     throw err;
   } finally {
-    setIsLoading(false);
+    // setIsLoading(false);
   }
 }

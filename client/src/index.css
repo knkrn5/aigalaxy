@@ -5,7 +5,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @utility tab-* {
-  tab-size: --value(--tab-size- *);
+  tab-size: --value(--tab-size-*);
 }
 
 @theme {
@@ -65,10 +65,10 @@
 
   --hover-text-primary: #ffffff;
 
-  --interactive-bg-primary-press: #fff0;
+  /* --interactive-bg-primary-press: #fff0;
   --interactive-bg-primary-inactive: #fff0;
   --interactive-label-accent-selected: #99ceff;
-  --interactive-shadow-primary-hover: #000000;
+  --interactive-shadow-primary-hover: #000000; */
 }
 
 @layer base {
@@ -154,5 +154,24 @@
 
   .group:hover .btn-upgrade {
     background-color: var(--bg-primary);
+    @variant dark {
+      @variant hover {
+        background: black;
+      }
+    }
+  }
+
+  .msg-bubble {
+    /* @apply text-white; */
+    color: var(--text-primary);
+    border: 1px solid var(--border-secondary);
+  }
+  .msg-bubble2 {
+    @apply bg-linear-to-t from-neutral-200 from-10% via-white via-90% to-neutral-300 dark:from-neutral-800 dark:from-10% dark:via-black dark:via-90% dark:to-neutral-800;
+    color: var(--text-primary);
+    border: 1px solid var(--border-secondary);
   }
 }
+
+/* ? "bg-linear-to-br from-blue-600 to-purple-700 text-white"
+                    : "bg-gray-800 border-gray-700 text-gray-100 w-full" */

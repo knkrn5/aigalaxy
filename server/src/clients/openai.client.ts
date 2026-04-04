@@ -97,7 +97,7 @@ export async function* openaiClientLlm(
       // )
       .map((msg) => ({
         role: msg.role,
-        content: msg.content,
+        content: msg.fullMsg.content,
       }));
 
     const messages: any[] = [

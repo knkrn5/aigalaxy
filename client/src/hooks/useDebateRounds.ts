@@ -75,7 +75,6 @@ export function useDebateRounds({
           abortControllerRef,
         });
 
-        // Check if aborted after con debater
         if (controller.signal.aborted) {
           break;
         }

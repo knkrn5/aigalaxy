@@ -54,6 +54,8 @@ export async function debater({
     return baseHistory;
   }; */
 
+  console.log("debateHistroy", debateHistory)
+
   try {
     const response = await fetch(`${SERVER_URL}/ai/askai`, {
       method: "POST",
@@ -106,7 +108,7 @@ export async function debater({
       res: response,
       controller,
       onChunk: resAccumulator,
-      setIsLoading: setIsResponding,
+      // setIsLoading: setIsResponding,
     });
 
     if (fullContent.trim() && !controller.signal.aborted) {
@@ -141,7 +143,7 @@ export async function debater({
 
     throw err;
   } finally {
-    setIsResponding(false);
-    setCurrentMsg({ reasoning: "", content: "" });
+    // setIsResponding(false);
+    // setCurrentMsg({ reasoning: "", content: "" });
   }
 }
