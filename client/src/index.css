@@ -36,8 +36,8 @@
 
   --ring-primary: #3b82f6;
 
-  --interactive-bg-primary-hover: var(--color-neutral-300);
-  --interactive-bg-secondary-hover: var(--color-neutral-50);
+  --bg-primary-hover: var(--color-neutral-300);
+  --bg-secondary-hover: var(--color-neutral-50);
 
   --hover-text-primary: #000000;
 }
@@ -60,8 +60,8 @@
 
   --ring-primary: #d59b25;
 
-  --interactive-bg-primary-hover: var(--color-neutral-700);
-  --interactive-bg-secondary-hover: var(--color-neutral-950);
+  --bg-primary-hover: var(--color-neutral-700);
+  --bg-secondary-hover: var(--color-neutral-950);
 
   --hover-text-primary: #ffffff;
 
@@ -133,13 +133,22 @@
   }
 
   .hover-bg-primary:hover {
-    background-color: var(--interactive-bg-primary-hover);
+    background-color: var(--bg-primary-hover);
   }
   /* .hover-bg-primary:active {
-    background-color: var(--interactive-bg-primary-press);
+    background-color: var(--bg-primary-press);
   } */
   .hover-bg-secondary:hover {
-    background-color: var(--interactive-bg-secondary-hover);
+    @variant hover {
+      background-color: var(--bg-secondary);
+    }
+  }
+
+  .hover-bg-tertiary {
+    @variant hover {
+      background-color: var(--bg-tertiary);
+      transition: background-color 0.3s ease;
+    }
   }
 
   .hover-text-primary:hover {
@@ -148,6 +157,10 @@
 }
 
 @layer components {
+  .init-button {
+    @apply cursor-pointer;
+  }
+
   .btn-upgrade {
     @apply px-1 text-sm text-blue-500 font-bold border-2 border-blue-400 dark:border-blue-950 rounded-2xl cursor-pointer transition-colors;
   }

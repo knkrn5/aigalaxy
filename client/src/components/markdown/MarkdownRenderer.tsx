@@ -3,17 +3,17 @@ import remarkGfm from "remark-gfm";
 import { CustomComponents } from "./MarkdownComponents";
 
 interface MarkdownRendererProps {
-  content: string;
+  message: string;
   className?: string;
 }
 
-export default function MarkdownRenderer({ content, className = "" }: Readonly<MarkdownRendererProps>) {
+export default function MarkdownRenderer({ message, className = "" }: Readonly<MarkdownRendererProps>) {
   return (
     <div
       className={`prose prose-md prose-pre:p-0 prose-hr:my-3 dark:prose-invert ${className}`}
     >
       <ReactMarkdown remarkPlugins={[remarkGfm]} components={CustomComponents}>
-        {content}
+        {message}
       </ReactMarkdown>
     </div>
   );

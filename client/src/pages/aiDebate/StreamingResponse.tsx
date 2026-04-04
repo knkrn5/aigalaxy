@@ -34,11 +34,11 @@ export default function StreamingResponse({
             <IoIosArrowDropdown className={``} />
           </button>
           <MarkdownRenderer
-            content={currentAssistantMessage.reasoning}
+            message={currentAssistantMessage.reasoning}
             className="bg-orange-600 h-10 overflow-y-auto"
           />
         </div>
-        <MarkdownRenderer content={currentAssistantMessage.content} />
+        <MarkdownRenderer message={currentAssistantMessage.content} />
       </div>
     </div>
   );

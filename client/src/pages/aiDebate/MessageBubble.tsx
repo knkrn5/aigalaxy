@@ -29,11 +29,7 @@ export default function MessageBubble({
             <div className={`flex flex-col max-w-[90%]`}>
               {/* Message Bubble */}
               <div
-                className={`relative rounded-t-2xl px-4 py-3 ${
-                  message.role === "user"
-                    ? "msg-bubble"
-                    : "msg-bubble2"
-                }`}
+                className={`relative rounded-t-2xl px-4 py-3 ${message.role === "user" ? "msg-bubble" : "msg-bubble2"}`}
               >
                 {/* Avatar */}
                 <MessageAvatar
@@ -45,19 +41,22 @@ export default function MessageBubble({
                   <div>
                     <button
                       onClick={() => toggleReasoning(message.id)}
-                      className={`flex bg-gray-500 p-1 rounded-xl justify-between items-center gap-2 text-gray-300 hover:text-gray-100 transition-opacity `}
+                      className={`flex hover-bg-tertiary p-1 rounded-lg justify-between items-center gap-2 text-primary font-Archivo-Black font-extrabold transition-opacity cursor-pointer`}
                     >
-                      {isExpanded ? "Show Less" : "Show More"}
-                      <IoIosArrowDropdown className={`${isExpanded ? "rotate-180" : ""}`} />
+                      {isExpanded ? "Hide Reasoning" : "Show Reasoning"}
+                      <IoIosArrowDropdown
+                        size={20}
+                        className={`transition-transform duration-300 ease-in-out ${isExpanded ? "rotate-180" : ""}`}
+                      />
                     </button>
                     <MarkdownRenderer
-                      content={message.fullMsg.reasoning}
-                      className={`bg-yellow-900 text-gray-100 overflow-hidden ${isExpanded ? "h-fit" : "h-10"}`}
+                      message={message.fullMsg.reasoning}
+                      className={`bg-yellow-900 text-gray-100 overflow-hidden ${isExpanded ? "h-80 overflow-y-auto" : "hidden"}`}
                     />
                   </div>
                 )}
 
-                <MarkdownRenderer content={message.fullMsg.content} />
+                <MarkdownRenderer message={message.fullMsg.content} />
               </div>
 
               {/* Message Footer */}
