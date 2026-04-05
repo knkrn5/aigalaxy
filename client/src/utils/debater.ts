@@ -143,7 +143,7 @@ export async function debater({
 
     throw err;
   } finally {
-    // setIsResponding(false);
-    // setCurrentMsg({ reasoning: "", content: "" });
+    setIsResponding(false);
+    setCurrentMsg({ reasoning: "", content: "" });
   }
 }

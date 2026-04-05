@@ -9,7 +9,8 @@ export interface ModelState {
 
 const initialState: ModelState = {
   maxRounds: 1,
-  proDebaterModel: "gpt-oss-120b",
+  // proDebaterModel: "qwen-coder-inst2",
+  proDebaterModel: "stepfun",
   conDebaterModel: "Kimi-K2.5",
 };
 

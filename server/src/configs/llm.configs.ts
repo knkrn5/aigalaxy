@@ -192,6 +192,7 @@ export class LlmConfigs {
       multimodal: false,
     },
     venice: {
+      //not working
       model: "cognitivecomputations/dolphin-mistral-24b-venice-edition:free",
       provider: "or",
       reasoning: {
@@ -200,6 +201,7 @@ export class LlmConfigs {
       multimodal: false,
     },
     hermes: {
+      //not working
       model: "nousresearch/hermes-3-llama-3.1-405b:free",
       provider: "or",
       reasoning: {

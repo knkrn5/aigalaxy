@@ -51,7 +51,11 @@ export default function MessageBubble({
                     </button>
                     <MarkdownRenderer
                       message={message.fullMsg.reasoning}
-                      className={`bg-yellow-900 text-gray-100 overflow-hidden ${isExpanded ? "h-80 overflow-y-auto" : "hidden"}`}
+                      className={`italic font-mono pl-5 mt-2 border-l-2 border-secondary origin-top transform-gpu transition-[max-height,opacity,transform] duration-300 ease-in-out ${
+                        isExpanded
+                          ? "max-h-80 overflow-y-auto opacity-100 scale-y-100"
+                          : "max-h-0 overflow-hidden opacity-0 scale-y-95 pointer-events-none"
+                      }`}
                     />
                   </div>
                 )}

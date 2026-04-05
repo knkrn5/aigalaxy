@@ -86,3 +86,4 @@ hf1();
 // AuthenticationError: 401 "Invalid username or password." // for invalid api key
 // BadRequestError: 400 Request body field 'messages' is of type 'string', expected 'http.ChatCompletionMessage' // for invalid messages format
 // Note: If you encounter out-of-memory (OOM) issues, consider reducing the context length to a shorter value, such as 32,768.
+// stack: 'PayloadTooLargeError: request entity too large\n' +
