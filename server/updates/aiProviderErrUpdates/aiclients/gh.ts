@@ -31,3 +31,6 @@ export async function main() {
 main().catch((err) => {
   console.error("The sample encountered an error:", err);
 });
+
+// APIError gh: 413 Request body too large for o3 model. Max size: 4000 tokens.
+// Bad Request gh: 400 Unsupported parameter: 'max_tokens' is not supported with this model. Use 'max_completion_tokens' instead.

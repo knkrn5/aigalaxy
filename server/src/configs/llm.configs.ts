@@ -1,6 +1,6 @@
 import { EnvConfig } from "./env.config.js";
 
-type LlmProviders = "nvidia" | "or" | "hf";
+type LlmProviders = "nvidia" | "or" | "hf" | "gh";
 
 type ReasoningConfig =
   | {
@@ -34,17 +34,21 @@ export class LlmConfigs {
 
   private static readonly llmProvidersAuthConfigs: LlmProvidersAuthConfigsType = {
     nvidia: {
-      apiKey: EnvConfig.NV_API_KEY,
+      apiKey: EnvConfig.envs.NV_API_KEY,
       baseUrl: "https://integrate.api.nvidia.com/v1",
       // baseUrl: "https://nim.api.nvidia.com/v1",
     },
     or: {
-      apiKey: EnvConfig.OR_API_KEY,
+      apiKey: EnvConfig.envs.OR_API_KEY,
       baseUrl: "https://openrouter.ai/api/v1",
     },
     hf: {
-      apiKey: EnvConfig.HF_API_KEY,
+      apiKey: EnvConfig.envs.HF_API_KEY,
       baseUrl: "https://router.huggingface.co/v1",
+    },
+    gh: {
+      apiKey: EnvConfig.envs.GH_API_KEY,
+      baseUrl: "https://models.github.ai/inference",
     },
   };
 
@@ -275,6 +279,24 @@ export class LlmConfigs {
         isSupported: false,
       },
       multimodal: true,
+    },
+    "o3": {
+      model: "openai/o3",
+      provider: "gh",
+      reasoning: {
+        isSupported: false,
+      },
+      multimodal: true,
+      // contextWindow: 4000,
+    },
+    "o4-mini": {
+      model: "openai/o4-mini",
+      provider: "gh",
+      reasoning: {
+        isSupported: false,
+      },
+      multimodal: true,
+      // contextWindow: 4000,
     },
   };
 

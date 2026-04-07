@@ -11,9 +11,9 @@ const initialState: ModelState = {
   maxRounds: 1,
   // for future test use llama, mistral
   // proDebaterModel: "gemma4",
-  proDebaterModel: "llama",
+  proDebaterModel: "o3",
   // conDebaterModel: "seed-oss-inst",
-  conDebaterModel: "mistral",
+  conDebaterModel: "o4-mini",
 };
 
 const debateSlice = createSlice({
