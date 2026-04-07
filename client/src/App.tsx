@@ -16,15 +16,12 @@ import { store } from "./stores/store";
 import ErrorBoundary from "./components/ErrorBoundary/ErrorBoundary";
 
 import { Toaster } from "react-hot-toast";
+import Register from "./pages/auth/Register";
 
 const BACKEND_URL = import.meta.env.VITE_SERVER_URL;
 
 //helper function for lazy loading routes
-const LazyRoute = ({
-  Component,
-}: {
-  Component: React.LazyExoticComponent<React.FC>;
-}) => (
+const LazyRoute = ({ Component }: { Component: React.LazyExoticComponent<React.FC> }) => (
   <Suspense fallback={<Loading type="full-page" />}>
     <Component />
   </Suspense>
@@ -135,10 +132,9 @@ function App() {
               <Route path="ai-debate/:debateId" element={<DebatePage />} />
             </Route>
 
-            <Route
-              path="about-us"
-              element={<LazyRoute Component={AboutUs} />}
-            />
+            <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
+
+            <Route path="register" element={<Register />} />
           </Route>
 
           <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />

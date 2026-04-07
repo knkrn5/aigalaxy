@@ -3,7 +3,7 @@ import { TbLayoutSidebarLeftExpandFilled } from "react-icons/tb";
 import { LuGhost } from "react-icons/lu";
 import { FaGhost } from "react-icons/fa6";
 import { useState } from "react";
-
+import { Link } from "react-router";
 
 export default function Header({
   IsSidebarOpen,
@@ -14,9 +14,7 @@ export default function Header({
   toggleSidebar: () => void;
   isSmallScreen: boolean;
 }>) {
-  const [IsPrivateModeEnable, setIsPrivateModeEnable] =
-    useState<boolean>(false);
-
+  const [IsPrivateModeEnable, setIsPrivateModeEnable] = useState<boolean>(false);
 
   return (
     <header className="relative bg-primary backdrop-blur-xl border-b-2 border-primary">
@@ -45,28 +43,22 @@ export default function Header({
                 setIsPrivateModeEnable(!IsPrivateModeEnable);
               }}
             >
-              {IsPrivateModeEnable ? (
-                <FaGhost size={28} className="p-1" />
-              ) : (
-                <LuGhost size={28} className="p-1" />
-              )}
+              {IsPrivateModeEnable ? <FaGhost size={28} className="p-1" /> : <LuGhost size={28} className="p-1" />}
             </button>
           </div>
 
           {/* Header actions */}
           <div className="flex items-center gap-4">
             <ThemeToggle />
-            <button
+            <Link
+              // to="/auth/register"
+              to="/register"
               type="button"
               className="px-4 py-1 font-Oswald rounded-xl bg-tertiary border-b border-secondary text-primary hover-bg-secondary hover:scale-105 shadow-md shadow-black transition-transform cursor-pointer"
               title="Login to your account"
-              onClick={() => {
-                // Handle login action
-                alert("coming soon");
-              }}
             >
               Sign Up
-            </button>
+            </Link>
           </div>
         </div>
       </div>

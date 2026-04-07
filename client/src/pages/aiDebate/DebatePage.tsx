@@ -30,7 +30,7 @@ export default function DebatePage() {
   useAutoScroll({
     containerRef: homeContainerRef,
     dependencies: [debateId, isLoadingFromDb],
-    smooth: !isLoadingFromDb && !isProResponding && !isConResponding,
+    smooth: false,
     threshold: 0,
   });
 
