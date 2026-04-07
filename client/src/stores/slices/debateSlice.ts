@@ -3,17 +3,19 @@ import type { Models } from "../../types";
 
 export interface ModelState {
   maxRounds: 1 | 2 | 3;
+  nonStreamResModel: string;
   proDebaterModel: Models;
   conDebaterModel: Models;
 }
 
 const initialState: ModelState = {
   maxRounds: 1,
+  nonStreamResModel: "gemma",
   // for future test use llama, mistral
   // proDebaterModel: "gemma4",
-  proDebaterModel: "o3",
+  proDebaterModel: "llama",
   // conDebaterModel: "seed-oss-inst",
-  conDebaterModel: "o4-mini",
+  conDebaterModel: "mistral",
 };
 
 const debateSlice = createSlice({

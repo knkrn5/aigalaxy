@@ -3,7 +3,7 @@ import MarkdownRenderer from "../../components/markdown/MarkdownRenderer";
 import MessageAvatar from "../../components/markdown/MessageAvatar";
 import type { CurrentMsgState } from "../../types";
 import { useEffect, useRef, useState } from "react";
-import { useAutoScroll } from "../../hooks/useAutoScroll";
+import { useAutoScroll } from "../../hooks/autoScrollHooks/useAutoScroll";
 
 export default function StreamingResponse({
   debater,

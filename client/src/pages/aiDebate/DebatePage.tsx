@@ -4,7 +4,7 @@ import TypingIndicator from "./TypingIndicator";
 import { useParams } from "react-router";
 import { useAiDebateContext } from "../../contexts/AiDebateContext";
 import { useDebateData } from "../../hooks/useDebateData";
-import { useAutoScroll } from "../../hooks/useAutoScroll";
+import { useAutoScroll } from "../../hooks/autoScrollHooks/useAutoScroll";
 
 export default function DebatePage() {
   const { debateId } = useParams<{ debateId: string }>();

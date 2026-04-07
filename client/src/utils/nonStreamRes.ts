@@ -12,11 +12,11 @@ function parseBoolean(booleanStr: string): boolean {
   throw new Error("Invalid boolean string");
 }
 
-export async function nonStreamRes(userInput: string, persona: Persona, llm: Models): Promise<string> {
+export async function nonStreamRes(userInput: string, persona: Persona, llm: string): Promise<string> {
   try {
     const response = await axios.post(`${SERVER_URL}/ai/askai`, {
       topic: userInput,
-      llm: "gemma",
+      llm: llm,
       // history: [],
       persona,
       stream: false,
