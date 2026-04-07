@@ -36,6 +36,7 @@ export class LlmConfigs {
     nvidia: {
       apiKey: EnvConfig.NV_API_KEY,
       baseUrl: "https://integrate.api.nvidia.com/v1",
+      // baseUrl: "https://nim.api.nvidia.com/v1",
     },
     or: {
       apiKey: EnvConfig.OR_API_KEY,
@@ -48,6 +49,7 @@ export class LlmConfigs {
   };
 
   private static readonly llmConfigs: Record<string, LlmConfigType> = {
+    //Input tokens + Output tokens ≤ Model context limit
     //other models
     // qwen/qwen3.5-397b-a17b
     //Qwen/Qwen3.5-35B-A3B:fastest
@@ -59,6 +61,17 @@ export class LlmConfigs {
       provider: "nvidia",
       reasoning: {
         isSupported: false,
+      },
+      multimodal: true,
+    },
+    gemma4: {
+      model: "google/gemma-4-31b-it",
+      provider: "nvidia",
+      reasoning: {
+        isSupported: true,
+        responseField: "reasoning_content",
+        configKey: "chat_template_kwargs",
+        configValue: { enable_thinking: true },
       },
       multimodal: true,
     },
@@ -148,8 +161,9 @@ export class LlmConfigs {
       multimodal: false,
     },
     "qwen-coder-inst2": {
-      model: "Qwen/Qwen3-Coder-30B-A3B-Instruct:fastest",
-      provider: "hf",
+      // model: "Qwen/Qwen3-Coder-30B-A3B-Instruct:fastest",
+      model: "Qwen/Qwen2.5-Coder-32B-Instruct",
+      provider: "nvidia",
       reasoning: {
         isSupported: false,
       },
@@ -211,7 +225,7 @@ export class LlmConfigs {
       multimodal: false,
     },
     "qwen-inst": {
-      model: "qwen/qwen3-next-80b-a3b-instruct",
+      model: "qwen/qwen2.5-coder-32b-instruct",
       provider: "nvidia",
       reasoning: {
         isSupported: false,

@@ -128,7 +128,7 @@ export async function* openaiClientLlm(
       messages: alteredMsgs,
       temperature: 1,
       top_p: 0.01,
-      max_tokens: 8192,
+      max_tokens: 1024,
       // reasoning_budget: 16384,
       // reasoning_effort: "high",
       // response_format: "streaming",

@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useRef } from "react";
 import { useNavigate } from "react-router";
 import type { Message, CurrentMsgState } from "../types";
 import { useDebateTitle } from "./useDebateTitle";
@@ -20,6 +20,8 @@ export function useDebateManager(debateId: string) {
     reasoning: "",
     content: "",
   });
+
+  const homeContainerRef = useRef<HTMLDivElement>(null);
 
   const { maxRounds, proDebaterModel, conDebaterModel } = useAppSelector((state) => state.debate);
 
@@ -62,6 +64,7 @@ export function useDebateManager(debateId: string) {
       currentConMsg,
       setMessages,
       setDebateTitle,
+      homeContainerRef,
     }),
     [messages, isProResponding, isConResponding, currentProMsg, currentConMsg, setDebateTitle],
   );
@@ -78,5 +81,6 @@ export function useDebateManager(debateId: string) {
     handleGetAIResponse,
     stopStreaming,
     contextValue,
+    homeContainerRef,
   };
 }

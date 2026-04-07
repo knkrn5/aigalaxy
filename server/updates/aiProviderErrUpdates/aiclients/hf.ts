@@ -37,7 +37,7 @@ export async function hf1(llmConfig?: LlmConfigType, question?: string, image_b6
   try {
     const chatCompletion = await client.chat.completions.create({
       // model: llmConfig.model,
-      model: "moonshotai/Kimi-K2.5:fastest",
+      model: "google/gemma-4-31B-it:fastest",
       messages: [
         {
           role: "system",
@@ -86,4 +86,4 @@ hf1();
 // AuthenticationError: 401 "Invalid username or password." // for invalid api key
 // BadRequestError: 400 Request body field 'messages' is of type 'string', expected 'http.ChatCompletionMessage' // for invalid messages format
 // Note: If you encounter out-of-memory (OOM) issues, consider reducing the context length to a shorter value, such as 32,768.
-// stack: 'PayloadTooLargeError: request entity too large\n' +
+// APIError hf: 402 "You have depleted your monthly included credits. Purchase pre-paid credits to continue using Inference Providers. Alternatively, subscribe to PRO to get 20x more included usage."

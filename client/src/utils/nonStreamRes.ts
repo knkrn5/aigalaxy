@@ -16,7 +16,7 @@ export async function nonStreamRes(userInput: string, persona: Persona, llm: Mod
   try {
     const response = await axios.post(`${SERVER_URL}/ai/askai`, {
       topic: userInput,
-      llm: "qwen-coder-inst2",
+      llm: "gemma",
       // history: [],
       persona,
       stream: false,
@@ -26,7 +26,7 @@ export async function nonStreamRes(userInput: string, persona: Persona, llm: Mod
     const data = response.data.replace(/^CONTENT: /, "");
     // const parsedBoolean = parseBoolean(data);
 
-    console.log("nonStreamRes parsed boolean", data);
+    console.log("nonStreamRes  res", data);
     return data;
   } catch (error) {
     if (axios.isAxiosError(error)) {

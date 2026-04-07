@@ -2,6 +2,7 @@ import ChatInput from "./Input";
 import { Outlet, useParams } from "react-router";
 import { AiDebateContext } from "../../contexts/AiDebateContext";
 import { useDebateManager } from "../../hooks/useDebateManager";
+import { useRef } from "react";
 
 export default function AiDebatePage() {
   let { debateId } = useParams<{ debateId: string }>();
@@ -16,13 +17,14 @@ export default function AiDebatePage() {
     handleGetAIResponse,
     stopStreaming,
     contextValue,
+    homeContainerRef,
   } = useDebateManager(debateId);
 
   return (
     <AiDebateContext.Provider value={contextValue}>
-      <div className="h-full w-full  grid grid-rows-[1fr_auto]  ">
+      <div className="border-2 border-blue-500 h-full w-full  grid grid-rows-[1fr_auto]  ">
         {/* Chat Messages Area */}
-        <div className="grid-rows-1 h-full overflow-y-auto p-2 sm:p-4 space-y-4">
+        <div ref={homeContainerRef} className="grid-rows-1 h-full overflow-y-auto p-2 sm:p-4 space-y-4">
           <Outlet />
         </div>
 

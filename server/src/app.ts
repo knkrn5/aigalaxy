@@ -60,7 +60,7 @@ app.use((req, res, next) => {
     next();
   }
 });
-app.use(express.json());
+app.use(express.json({ limit: "2mb" }));
 app.use(cookieParser('karan@12345'));
 
 // app.use((req, res, next) => {
@@ -128,10 +128,10 @@ app.use('/files', filesRouter);
 app.use('/ai', aiRouter);
 
 app.use(async (err: unknown, req: Request, res: Response, next: NextFunction) => {
-  // console.error('error middleware', err);
+  console.error('error middleware', err);
 
   const ne = normalizeError(err);
-  console.log('normalised err', ne);
+  // console.log('normalised err', ne);
 
   const errorDetails = {
     request: {

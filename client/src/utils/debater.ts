@@ -54,8 +54,6 @@ export async function debater({
     return baseHistory;
   }; */
 
-  console.log("debateHistroy", debateHistory)
-
   try {
     const response = await fetch(`${SERVER_URL}/ai/askai`, {
       method: "POST",

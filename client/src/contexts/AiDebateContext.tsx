@@ -11,13 +11,13 @@ export interface AiDebateContextType {
   messages: Message[];
   setMessages: React.Dispatch<React.SetStateAction<Message[]>>;
   setDebateTitle: React.Dispatch<React.SetStateAction<string>>;
+  homeContainerRef: React.RefObject<HTMLDivElement | null>;
 }
 
 export const AiDebateContext = createContext<AiDebateContextType | null>(null);
 
 export const useAiDebateContext = () => {
   const context = useContext(AiDebateContext);
-  if (!context)
-    throw new Error("useAiDebateContext must be used within Provider");
+  if (!context) throw new Error("useAiDebateContext must be used within Provider");
   return context;
 };

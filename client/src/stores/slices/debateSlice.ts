@@ -9,9 +9,11 @@ export interface ModelState {
 
 const initialState: ModelState = {
   maxRounds: 1,
-  // proDebaterModel: "qwen-coder-inst2",
-  proDebaterModel: "stepfun",
-  conDebaterModel: "Kimi-K2.5",
+  // for future test use llama, mistral
+  // proDebaterModel: "gemma4",
+  proDebaterModel: "llama",
+  // conDebaterModel: "seed-oss-inst",
+  conDebaterModel: "mistral",
 };
 
 const debateSlice = createSlice({
