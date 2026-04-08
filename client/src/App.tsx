@@ -1,3 +1,4 @@
+import "../src/api/axios";
 import { Routes, Route } from "react-router";
 import React, { useState, useEffect, lazy, Suspense } from "react";
 import MainLayout from "./pages/layout/MainLayout";
@@ -17,6 +18,7 @@ import ErrorBoundary from "./components/ErrorBoundary/ErrorBoundary";
 
 import { Toaster } from "react-hot-toast";
 import Register from "./pages/auth/Register";
+import Login from "./pages/auth/Login";
 
 const BACKEND_URL = import.meta.env.VITE_SERVER_URL;
 
@@ -135,6 +137,7 @@ function App() {
             <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
 
             <Route path="register" element={<Register />} />
+            <Route path="login" element={<Login />} />
           </Route>
 
           <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />

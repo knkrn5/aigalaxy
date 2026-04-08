@@ -1,93 +1,112 @@
 // @ts-ignore
-import { connectDb, closeDb } from '../clients/mongodb.ts';
+import { connectDb, closeDb } from "../clients/mongodb.ts";
 
-const dbName = 'expense';
+const dbName = "auth";
 
 const db = await connectDb(dbName);
 
 const jsonSchemas = [
   {
-    collName: 'mem',
+    collName: "users",
     jsonSchema: {
       $jsonSchema: {
-        required: ['_id', 'firstName', 'age', 'address'],
+        required: ["_id", "firstName", "email", "role", "password"],
         additionalProperties: false,
         properties: {
           _id: {
-            bsonType: 'objectId'
+            bsonType: "objectId",
           },
           firstName: {
-            bsonType: 'string',
+            bsonType: "string",
             minLength: 2,
-            description: 'first name must be a string and at least 2 characters long'
+            description: "first name must be a string and at least 2 characters long",
           },
           lastName: {
-            bsonType: 'string',
-            description: 'last name must be a string and is required'
+            bsonType: "string",
+            description: "last name must be a string and is required",
           },
           email: {
-            bsonType: 'string',
-            description: 'email must be a string and is required'
+            bsonType: "string",
+            description: "email must be a string and is required",
           },
-          age: {
-            bsonType: 'int',
-            description: 'age must be a number and is required'
+          role: {
+            bsonType: "string",
+            enum: ["super_admin", "admin", "user"],
+            description: "must be one of: super_admin, admin, user",
           },
-          address: {
-            required: ['city', 'pincode'],
-            additionalProperties: false,
-            properties: {
-              city: {
-                bsonType: 'string',
-                description: 'city must be a string and is required'
-              },
-              pincode: {
-                bsonType: 'int',
-                description: 'pincode must be a number and is required'
-              }
-            }
-          }
-        }
-      }
-    }
-  }
+          password: {
+            bsonType: "string",
+            description: "password is required and must be a string",
+          },
+          hobbies: {
+            bsonType: "array",
+            items: {
+              bsonType: "string",
+            },
+          },
+          // address: {
+          //   required: ["city", "pincode"],
+          //   additionalProperties: false,
+          //   properties: {
+          //     city: {
+          //       bsonType: "string",
+          //       description: "city must be a string and is required",
+          //     },
+          //     pincode: {
+          //       bsonType: "int",
+          //       description: "pincode must be a number and is required",
+          //     },
+          //   },
+          // },
+          createdAt: {
+            bsonType: "date",
+          },
+          updatedAt: {
+            bsonType: "date",
+          },
+          __v: {
+            bsonType: "int",
+          },
+        },
+      },
+    },
+  },
 ];
 
 const createCollWithSchema = async (
   colName: string,
   jsonSchema: object,
-  va: string = 'error',
-  vl: string = 'strict'
+  va: string = "error",
+  vl: string = "strict",
 ) => {
   const docs = await db.command({
     collMod: colName,
     validator: jsonSchema,
     validationAction: va,
-    validationLevel: vl
+    validationLevel: vl,
   });
   return docs;
 };
 
-const updateCollSchema = async (collName: string, va: string = 'error', vl: string = 'strict') => {
+const updateCollSchema = async (collName: string, va: string = "error", vl: string = "strict") => {
   const col = db.collection(collName);
   const options = await col.options();
 
   const schema = options?.validator?.$jsonSchema;
-  //   console.log(inspect(schema, { depth: null, colors: true, compact: false }));
-  console.dir(schema, { depth: null, colors: true });
+  // console.dir(schema, { depth: null, colors: true });
 
   //update properties of schema
-  schema.required.push('email');
+  schema.required.pop("age");
   schema.properties.email = {
-    bsonType: 'string',
-    description: 'email must be a string and is required'
+    bsonType: "string",
+    description: "email must be a string and is required",
   };
 
   await db.command({
     collMod: collName,
     validator: schema,
     validationAction: va,
-    validationLevel: vl
+    validationLevel: vl,
   });
 };
 

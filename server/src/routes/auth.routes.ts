@@ -42,9 +42,9 @@ const upload = multer({
 
 const router = Router();
 
-router.post('/login', upload.none(), AuthController.login);
+router.post('/login', AuthController.login);
 
-router.post('/regis', upload.array('file'), AuthController.register);
+router.post('/register', AuthController.register);
 
 router.put('/update', upload.none(), AuthController.update);
 

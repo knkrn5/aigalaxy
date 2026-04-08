@@ -46,7 +46,6 @@ export class AIController {
         }
 
         abortController.abort();
-        console.log("Client disconnected, aborting AI generation.");
       };
 
       // console.log("Controller Llm selected:", llm);
@@ -62,24 +61,6 @@ export class AIController {
       // if (result instanceof ApiResponse) {
       //   return res.status(result.statusCode).json(result.data);
       // }
-
-      req.on("aborted", () => {
-        console.log("request abort by client");
-        stopGeneration();
-        return res.end("Request aborted by client");
-      });
-
-      res.on("close", () => {
-        console.log("response closed");
-      });
-
-      res.on("finish", () => {
-        console.log("response finished");
-      });
-
-      res.on("error", (err) => {
-        console.log("response error", err);
-      });
 
       const firstResult = await result.next();
 
@@ -100,13 +81,10 @@ export class AIController {
         Connection: "keep-alive",
       });
 
-      // console.log('headers sent');
-
       res.write(firstResult.value);
 
       for await (const chunk of result) {
         if (res.destroyed) {
-          console.log("Client disconnected, stopping the response stream.");
           stopGeneration();
           break;
         }
@@ -116,9 +94,6 @@ export class AIController {
 
       res.end();
     } catch (err) {
-      // console.log('ai error msg', (err as Error).message);
-      // throw new Error(`AIController askai failed: ${(err as Error).message}`, { cause: "caused by ai controller" });
-      // res.status(500).json({ error: 'Error processing AI response' });
       next(err);
     }
   }

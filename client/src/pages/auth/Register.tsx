@@ -1,24 +1,37 @@
 import React, { useState } from "react";
+import { Link } from "react-router";
+import axios from "axios";
+import { globalAxios } from "../../api/axios";
 
 export default function Register() {
   const [userData, setUserData] = useState({
     firstName: "",
     lastName: "",
     email: "",
-    password: ""
+    password: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Register:", userData);
-    // TODO: Add registration logic here
+
+    try {
+      console.log("Register:", userData);
+      const res = await globalAxios.post("/auth/register", userData);
+
+      console.log(await res.data);
+    } catch (err) {
+      if (axios.isAxiosError(err)) {
+        console.log(err.response?.data);
+      }
+      console.log("err from regis", err);
+    }
   };
 
   const arr = [
-    { key: "firstName", label: "First Name", type: "text" },
+    { key: "firstName", label: "First Name", type: "text", required: true },
     { key: "lastName", label: "Last Name", type: "text" },
-    { key: "email", label: "Email", type: "email" },
-    { key: "password", label: "Password", type: "password" },
+    { key: "email", label: "Email", type: "email", required: true },
+    { key: "password", label: "Password", type: "password", required: true },
   ];
 
   return (
@@ -28,20 +41,19 @@ export default function Register() {
 
         <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {arr.map((item, index) => (
-            <div
-              key={item.key}
-              className={index >= 2 ? "md:col-span-2" : ""}
-            >
-              <label className="block mb-2 text-sm font-medium text-gray-300">
+            <div key={item.key} className={index >= 2 ? "md:col-span-2" : ""}>
+              <label
+                className={`block mb-2 text-sm font-medium text-gray-300 ${item.required && "after:text-red-500 after:ml-0.5 after:content-['*']"}`}
+              >
                 {item.label}
               </label>
               <input
                 type={item.type}
                 value={userData[item.key as keyof typeof userData]}
-                onChange={(e) => setUserData({...userData, [item.key]: e.target.value})}
+                onChange={(e) => setUserData({ ...userData, [item.key]: e.target.value })}
                 placeholder={`Enter your ${item.label.toLowerCase()}`}
                 className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-blue-500"
-                required
+                // required
               />
             </div>
           ))}
@@ -58,9 +70,9 @@ export default function Register() {
         {/* Sign In Link */}
         <p className="mt-4 text-center text-sm text-gray-400">
           Already have an account?{" "}
-          <a href="/auth/login" className="text-blue-500 hover:text-blue-400">
+          <Link to="/login" className="text-blue-500 hover:text-blue-400">
             Sign In
-          </a>
+          </Link>
         </p>
       </div>
     </div>

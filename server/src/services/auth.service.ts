@@ -6,10 +6,9 @@ import bcrypt from 'bcrypt';
 export class AuthService {
   static async register(userdata) {
     const data = await userModel.create({
-      firstName: userdata.Name,
-      email: userdata.Email,
-      age: userdata.Age,
-      password: userdata.Password
+      firstName: userdata.firstName,
+      email: userdata.email,
+      password: userdata.password
     });
 
     return new ApiResponse(200, true, 'User registered successfully', data);

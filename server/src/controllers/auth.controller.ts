@@ -6,6 +6,7 @@ export class AuthController {
   static async register(req: Request, res: Response, next: NextFunction) {
     try {
       const userdata = req.body;
+      console.log("userdata", userdata)
       const result = await AuthService.register(userdata);
       return res.status(result.statusCode).json(result.message);
     } catch (err) {
@@ -80,7 +81,7 @@ export class AuthController {
       if (result.success) {
         res.cookie('sessionId', result.data, {
           signed: true,
-          maxAge: 10 * 1000 * 60 * 5, // 5 mins
+          maxAge: 10 * 1000 * 60 * 5,
           secure: true,
           httpOnly: true,
           sameSite: 'none'
