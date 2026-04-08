@@ -19,6 +19,7 @@ import ErrorBoundary from "./components/ErrorBoundary/ErrorBoundary";
 import { Toaster } from "react-hot-toast";
 import Register from "./pages/auth/Register";
 import Login from "./pages/auth/Login";
+import AuthLayout from "./pages/auth/AuthLayout";
 
 const BACKEND_URL = import.meta.env.VITE_SERVER_URL;
 
@@ -136,8 +137,10 @@ function App() {
 
             <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
 
-            <Route path="register" element={<Register />} />
-            <Route path="login" element={<Login />} />
+            <Route element={<AuthLayout />}>
+              <Route path="register" element={<Register />} />
+              <Route path="login" element={<Login />} />
+            </Route>
           </Route>
 
           <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
