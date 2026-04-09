@@ -46,7 +46,7 @@ const userSchema = new mongoose.Schema(
       default: "user",
       validate: {
         validator: function (v: string) {
-          if (v === "admin" || v === "super_admin") {
+          if (v !== "user") {
             return false;
           }
           return true;

@@ -25,6 +25,6 @@ export class AccountService {
 
     const data = await userModel.findOne({ email: sessionData.email });
 
-    return new ApiResponse(200, true, "Account details retrieved successfully", { email: sessionData.email, data });
+    return new ApiResponse(200, true, "Account details retrieved successfully", data);
   }
 }

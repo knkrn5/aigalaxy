@@ -46,7 +46,7 @@ export default function AuthLayout() {
         withCredentials: true,
       });
 
-      console.log(res.data.email);
+      console.log(res.data);
       setMsg(`Logged in as ${res.data.email}`);
     } catch (err) {
       console.log("Error fetching profile:", err);
