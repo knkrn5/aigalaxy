@@ -83,11 +83,18 @@ export class AIController {
 
       res.write(firstResult.value);
 
+      const fullMsg = {
+        fullReasoning: "",
+        fullContent: "",
+      };
+
       for await (const chunk of result) {
         if (res.destroyed) {
           stopGeneration();
           break;
         }
+
+       
 
         res.write(chunk);
       }

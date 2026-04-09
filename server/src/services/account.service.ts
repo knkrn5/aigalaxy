@@ -23,7 +23,7 @@ export class AccountService {
       return new ApiResponse(401, false, "Session expired", null);
     }
 
-    const data = await userModel.findOne({ email: sessionData.email });
+    const data = await userModel.findById(sessionData.userId);
 
     return new ApiResponse(200, true, "Account details retrieved successfully", data);
   }

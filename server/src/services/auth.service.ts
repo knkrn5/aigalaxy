@@ -27,8 +27,8 @@ export class AuthService {
       return new ApiResponse(401, false, 'Invalid  password', null);
     }
 
-    const cookiedata: { email: string; exp: string } = {
-      email: email,
+    const cookiedata: { userId: string; exp: string } = {
+      userId: user.id,
       exp: Math.floor(Date.now() / 1000 + 60 * 5).toString(16)
     };
 

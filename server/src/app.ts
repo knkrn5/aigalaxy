@@ -6,7 +6,8 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import { aiRouter } from "./routes/ai.routes.js";
 import authrouter from "./routes/auth.routes.js";
-import accountRouter from "./routes/account.routes.js";
+import { accountRouter } from "./routes/account.routes.js";
+
 
 import { filesRouter } from "./routes/files.routes.js";
 import { connectMongoDb } from "./clients/mongoose.js";
@@ -18,6 +19,7 @@ import { sessions } from "./middlewares/session.js";
 import { FilesManager } from "./utils/filesManager.js";
 import { AppError } from "./dtos/appError.js";
 import { normalizeError } from "./utils/errorNormalizer.js";
+import { debateRouter } from "./routes/debate.route.js";
 
 const app = express();
 
@@ -97,6 +99,7 @@ app.use("/auth", authrouter);
 app.use("/files", filesRouter);
 app.use("/ai", aiRouter);
 app.use("/account", accountRouter);
+app.use("/debate", debateRouter);
 
 app.use(async (err: unknown, req: Request, res: Response, next: NextFunction) => {
   console.error("error middleware", err);

@@ -1,0 +1,10 @@
+import { Router } from "express";
+import { DebateController } from "../controllers/debate.controller.js";
+
+const router = Router();
+
+router.post("/save-title", DebateController.saveDebateTitle);
+router.post("/save-msg", DebateController.saveDebateMsg);
+
+
+export { router as debateRouter };

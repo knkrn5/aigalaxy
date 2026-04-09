@@ -1,8 +1,9 @@
 import { Router } from "express";
 import { AccountController } from "../controllers/account.controller.js";
+import { sessionMiddleware } from "../middlewares/session.js";
 
 const router = Router();
 
-router.get("/profile", AccountController.getAccountDetails);
+router.get("/profile", sessionMiddleware, AccountController.getAccountDetails);
 
-export default router;
+export { router as accountRouter };

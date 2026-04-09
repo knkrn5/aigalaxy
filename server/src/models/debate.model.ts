@@ -11,8 +11,9 @@ const debateTitleSchema = new mongoose.Schema(
     debateId: {
       type: mongoose.Schema.Types.UUID,
       required: true,
+      unique: true,
     },
-    debateTile: {
+    debateTitle: {
       type: string,
       required: [true, "Debate title is required"],
     },
