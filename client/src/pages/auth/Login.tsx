@@ -3,21 +3,19 @@ import { Link } from "react-router";
 import { globalAxios } from "../../api/axios";
 import axios from "axios";
 import { useAuthContext } from "../../contexts/AuthContext";
-import { toast } from "react-hot-toast";
 export default function Login() {
   const [userData, setUserData] = useState({
     email: "",
     password: "",
   });
 
-  const { authToaster } = useAuthContext();
+  const { authToaster, refetchProfile } = useAuthContext();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     try {
       // console.log("Login:", userData);
-      authToaster("Login unsuccessful", "error");
 
       const res = await globalAxios.post("/auth/login", userData, {
         withCredentials: true,
@@ -25,7 +23,12 @@ export default function Login() {
 
       console.log(await res.data);
       authToaster(res.data.message || "Login successful", "success");
-      // toast.success(res.data.message || "Login successful");
+      // Refetch profile to update AuthLayout with logged-in user info
+      if (refetchProfile) {
+        setTimeout(() => {
+          refetchProfile();
+        }, 100);
+      }
     } catch (err) {
       if (axios.isAxiosError(err)) {
         console.log(err.response?.data);

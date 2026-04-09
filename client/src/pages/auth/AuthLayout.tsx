@@ -1,8 +1,9 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Outlet } from "react-router";
 import { AuthContext } from "../../contexts/AuthContext";
 import toast, { Toaster } from "react-hot-toast";
 import type { status } from "../../contexts/AuthContext";
+import { globalAxios } from "../../api/axios";
 
 function authToaster(message: string, status?: status) {
   switch (status) {
@@ -37,11 +38,30 @@ function authToaster(message: string, status?: status) {
 }
 
 export default function AuthLayout() {
-  //   const [msg, setMsg] = useState("");
+  const [msg, setMsg] = useState("");
+
+  async function getProfile() {
+    try {
+      const res = await globalAxios.get("/account/profile", {
+        withCredentials: true,
+      });
+
+      console.log(res.data.email);
+      setMsg(`Logged in as ${res.data.email}`);
+    } catch (err) {
+      console.log("Error fetching profile:", err);
+      setMsg("Not logged in");
+    }
+  }
+
+  useEffect(() => {
+    getProfile();
+  }, []);
 
   const authContextValue = useMemo(
     () => ({
       authToaster,
+      refetchProfile: getProfile,
     }),
     [],
   );
@@ -85,14 +105,13 @@ export default function AuthLayout() {
                 backgroundColor: "red",
                 color: "white",
                 minWidth: "max-content",
-                // whiteSpace: "nowrap",
-                // fontWeight: "bold",
                 border: "1px solid red",
                 boxShadow: "0 0 10px 1px #4f1714",
               },
             },
           }}
         />
+        <p className="p-2 bg-amber-400">{msg}</p>
       </div>
     </AuthContext.Provider>
   );

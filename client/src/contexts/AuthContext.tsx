@@ -4,6 +4,7 @@ export type status = "success" | "error" | "info" | "warn";
 
 export interface AuthContextType {
   authToaster: (message: string, status?: status) => void;
+  refetchProfile?: () => Promise<void>;
 }
 
 export const AuthContext = createContext<AuthContextType | null>(null);

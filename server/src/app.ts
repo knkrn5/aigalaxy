@@ -1,28 +1,29 @@
-import './configs/env.config.js';
-import express from 'express';
+import "./configs/env.config.js";
+import express from "express";
 // import { envConfig } from "./configs/env.config.js";
-import type { Request, Response, NextFunction } from 'express';
-import cors from 'cors';
-import cookieParser from 'cookie-parser';
-import { aiRouter } from './routes/ai.routes.js';
-import authrouter from './routes/auth.routes.js';
+import type { Request, Response, NextFunction } from "express";
+import cors from "cors";
+import cookieParser from "cookie-parser";
+import { aiRouter } from "./routes/ai.routes.js";
+import authrouter from "./routes/auth.routes.js";
+import accountRouter from "./routes/account.routes.js";
 
-import { filesRouter } from './routes/files.routes.js';
-import { connectMongoDb } from './clients/mongoose.js';
-import mongoose from 'mongoose';
-import { userModel } from './models/user.model.js';
-import crypto from 'crypto';
-import jwt from './utils/customJwt.js';
-import { sessions } from './middlewares/session.js';
-import { FilesManager } from './utils/filesManager.js';
-import { AppError } from './dtos/appError.js';
-import { normalizeError } from './utils/errorNormalizer.js';
+import { filesRouter } from "./routes/files.routes.js";
+import { connectMongoDb } from "./clients/mongoose.js";
+import mongoose from "mongoose";
+import { userModel } from "./models/user.model.js";
+import crypto from "crypto";
+import jwt from "./utils/customJwt.js";
+import { sessions } from "./middlewares/session.js";
+import { FilesManager } from "./utils/filesManager.js";
+import { AppError } from "./dtos/appError.js";
+import { normalizeError } from "./utils/errorNormalizer.js";
 
 const app = express();
 
 const PORT = process.env.PORT || 3000;
 
-await connectMongoDb('auth');
+await connectMongoDb("auth");
 
 /* const con = mongoose.connection.useDb('auth');
 // con.name
@@ -40,20 +41,20 @@ declare global {
 }
 
 const allowedOrigins = [
-  'http://localhost:5173',
-  'http://localhost:5174',
-  'http://127.0.0.1:5173',
-  'http://127.0.0.10:5173'
+  "http://localhost:5173",
+  "http://localhost:5174",
+  "http://127.0.0.1:5173",
+  "http://127.0.0.10:5173",
 ];
 
-app.disable('x-powered-by');
+app.disable("x-powered-by");
 app.use((req, res, next) => {
   if (req.headers.origin && allowedOrigins.includes(req.headers.origin)) {
     const corsOptions = {
       origin: req.headers.origin,
-      methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
-      exposedHeaders: ['test'],
-      credentials: true
+      methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
+      exposedHeaders: ["test"],
+      credentials: true,
     };
     cors(corsOptions)(req, res, next);
   } else {
@@ -61,7 +62,7 @@ app.use((req, res, next) => {
   }
 });
 app.use(express.json({ limit: "2mb" }));
-app.use(cookieParser('karan@12345'));
+app.use(cookieParser("karan@12345"));
 
 // app.use((req, res, next) => {
 //     console.log(req.query)
@@ -69,9 +70,9 @@ app.use(cookieParser('karan@12345'));
 // });
 
 app.use((req, res, next) => {
-  const fullUrl = `${req.protocol}://${req.get('host')}${req.originalUrl}`;
+  const fullUrl = `${req.protocol}://${req.get("host")}${req.originalUrl}`;
   req.fullUrl = fullUrl;
-  console.log('Full URL:', fullUrl);
+  console.log("Full URL:", fullUrl);
   next();
   // next(new Error('test error', {cause: 'testing error cause'}));
   // next('plain text error');
@@ -79,56 +80,26 @@ app.use((req, res, next) => {
   // next([1, 2, 3]);
 });
 
-app.use('/test', (req, res, next) => {
-  console.log('middleware ran for test route');
+app.use("/test", (req, res, next) => {
+  console.log("middleware ran for test route");
   next();
 });
 
-app.get('/', async (req, res, next) => {
-  let { sessionId } = req.signedCookies;
+app.get("/", async (req, res, next) => {
   try {
-    if (!sessionId) {
-      res.status(401).json({ error: 'Unauthorized' });
-      return;
-    }
-
-    console.log('sessionid: ', sessionId);
-    console.log('sessions data', sessions);
-
-    // const sessionEntry = sessions.find((s) => Object.prototype.hasOwnProperty.call(s, sessionId.trim()));
-    // const sessionData = sessionEntry?.[sessionId.trim()];
-
-    const sessionData = sessions.find((s) => s[sessionId])?.[sessionId];
-
-    console.log('specific session data', sessionData);
-
-    if (!sessionData) {
-      res.status(401).json({ error: 'Unauthorized session data not found' });
-      return;
-    }
-    // token = JSON.parse(Buffer.from(token, 'base64url').toString('utf-8'));
-
-    if (parseInt(sessionData.exp, 16) <= Math.floor(Date.now() / 1000)) {
-      res.clearCookie('sessionId');
-      res.status(401).json({ error: 'Session expired' });
-      return;
-    }
-
-    // const data = await req.db.collection('members').findOne();
-    const data = await userModel.findOne({ email: sessionData.email });
-
-    res.json({ email: sessionData.email, data });
+    res.json("server ok");
   } catch (e) {
     next(e);
   }
 });
 
-app.use('/auth', authrouter);
-app.use('/files', filesRouter);
-app.use('/ai', aiRouter);
+app.use("/auth", authrouter);
+app.use("/files", filesRouter);
+app.use("/ai", aiRouter);
+app.use("/account", accountRouter);
 
 app.use(async (err: unknown, req: Request, res: Response, next: NextFunction) => {
-  console.error('error middleware', err);
+  console.error("error middleware", err);
 
   const ne = normalizeError(err);
   // console.log('normalised err', ne);
@@ -139,12 +110,12 @@ app.use(async (err: unknown, req: Request, res: Response, next: NextFunction) =>
       path: req.originalUrl,
       fullUrl: req.fullUrl,
       ip: req.ip,
-      userAgent: req.get('user-agent') || null
+      userAgent: req.get("user-agent") || null,
     },
-    errDetails: ne
+    errDetails: ne,
   };
 
-  await FilesManager.writeAfile(errorDetails, ['logs', 'error.log']);
+  await FilesManager.writeAfile(errorDetails, ["logs", "error.log"]);
 
   if (res.headersSent) {
     return next(err);
@@ -153,20 +124,20 @@ app.use(async (err: unknown, req: Request, res: Response, next: NextFunction) =>
   return res.status(ne.statusCode).json(ne.message);
 });
 
-app.get('/health', (req, res) => {
-  res.status(200).send('OK');
+app.get("/health", (req, res) => {
+  res.status(200).send("OK");
 });
 
-app.get('/r', (req, res) => {
+app.get("/r", (req, res) => {
   // res.writeHead(301, { Location: '/health' });
   // res.end();
-  res.redirect(301, '/health');
+  res.redirect(301, "/health");
 });
 
 //======================================================
 
 //nested routing
-app.get('/blog/:blogid/comment/:commentid', (req, res) => {
+app.get("/blog/:blogid/comment/:commentid", (req, res) => {
   const { blogid, commentid } = req.params;
   res.send(`Blog ID: ${blogid}, Comment ID: ${commentid}`);
 });
@@ -177,7 +148,7 @@ app.get(/^\/(\d)$/, (req, res) => {
   res.send(`Matched single digit: ${digit}`);
 });
 
-app.get(['/dir', '/fol'], (req, res) => {
+app.get(["/dir", "/fol"], (req, res) => {
   const type = req.params[0];
   // res.send(`Matched word: ${type}`);
   res.json({ data: true });

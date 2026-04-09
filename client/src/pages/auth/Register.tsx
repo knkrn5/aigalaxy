@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router";
 import axios from "axios";
 import { globalAxios } from "../../api/axios";
+import { useAuthContext } from "../../contexts/AuthContext";
 
 export default function Register() {
   const [userData, setUserData] = useState({
@@ -11,6 +12,8 @@ export default function Register() {
     password: "",
   });
 
+  const { authToaster } = useAuthContext();
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -19,9 +22,11 @@ export default function Register() {
       const res = await globalAxios.post("/auth/register", userData);
 
       console.log(await res.data);
+      authToaster(res.data.message || "Registration successful", "success");
     } catch (err) {
       if (axios.isAxiosError(err)) {
         console.log(err.response?.data);
+        authToaster(err.response?.data || "An error occurred", "error");
       }
       console.log("err from regis", err);
     }
