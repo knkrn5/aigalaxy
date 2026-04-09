@@ -3,6 +3,8 @@ import { saveMessages } from "./indexedDb";
 import { readStream } from "./streamReader";
 import { createMessage } from "./messageBuilder";
 import type { Models, Message, CurrentMsgState } from "../types";
+import { saveDebateMsgs } from "./saveDebateInDb";
+
 
 export type Persona = "proDebater" | "conDebater";
 
@@ -114,6 +116,7 @@ export async function debater({
       baseHistory = [...baseHistory, newMessage];
       setMessages((prev) => [...prev, newMessage]);
       await saveMessages(debateId, newMessage);
+      await saveDebateMsgs(debateId, newMessage);
     }
 
     return baseHistory;
@@ -129,13 +132,14 @@ export async function debater({
         baseHistory = [...baseHistory, newMessage];
         setMessages((prev) => [...prev, newMessage]);
         await saveMessages(debateId, newMessage);
-
+        await saveDebateMsgs(debateId, newMessage);
         return baseHistory;
       } else {
         const newMessage = createMessage(role, llm, { reasoning: "", content: "Stream Aborted by User" });
         // baseHistory = [...baseHistory, newMessage];
         setMessages((prev) => [...prev, newMessage]);
         await saveMessages(debateId, newMessage);
+        await saveDebateMsgs(debateId, newMessage);
       }
     }
 

@@ -3,6 +3,8 @@ import { nonStreamRes } from "../utils/nonStreamRes";
 import { addDebate } from "../utils/indexedDb";
 import toast from "react-hot-toast";
 import { useAppSelector } from "../stores/hook";
+import { saveDebateTitle } from "../utils/saveDebateInDb";
+
 
 export function useDebateTitle(debateId: string) {
   const [debateTitle, setDebateTitle] = useState<string>("Untitled");
@@ -37,6 +39,7 @@ export function useDebateTitle(debateId: string) {
 
       setDebateTitle(title);
       await addDebate(debateId, title);
+      await saveDebateTitle(debateId, title);
       return title;
     } catch (error: unknown) {
       const errMsg = error instanceof Error ? error.message : "Unknown error in validating debate title";

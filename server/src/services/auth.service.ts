@@ -29,7 +29,7 @@ export class AuthService {
 
     const cookiedata: { userId: string; exp: string } = {
       userId: user.id,
-      exp: Math.floor(Date.now() / 1000 + 60 * 5).toString(16)
+      exp: Math.floor(Date.now() / 1000 + 60 * 60).toString(16)
     };
 
     // const cookiebase64url = Buffer.from(JSON.stringify(cookiedata)).toString('base64url')

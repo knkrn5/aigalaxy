@@ -2,7 +2,7 @@ import { AccountService } from "../services/account.service.js";
 
 export class AccountController {
   static async getAccountDetails(req, res, next) {
-    let { userId } = req.sessionData;
+    const { userId } = req.sessionData;
 
     try {
       const result = await AccountService.getAccountDetails(userId);

@@ -3,7 +3,8 @@ import { DebateService } from "../services/debate.service.js";
 export class DebateController {
   static async saveDebateTitle(req, res, next) {
     try {
-      const { userId, debateId, debateTitle } = req.body;
+      const { userId } = req.sessionData;
+      const { debateId, debateTitle } = req.body;
       const result = await DebateService.saveDebateTitle(userId, debateId, debateTitle);
       res.status(result.statusCode).json(result.data);
     } catch (err) {
@@ -11,9 +12,10 @@ export class DebateController {
     }
   }
 
-    static async saveDebateMsg(req, res, next) {
+  static async saveDebateMsg(req, res, next) {
     try {
-      const { userId, debateId, debateMsgs } = req.body;
+      const { userId } = req.sessionData;
+      const { debateId, debateMsgs } = req.body;
       const result = await DebateService.saveDebateMsg(userId, debateId, debateMsgs);
       res.status(result.statusCode).json(result.data);
     } catch (err) {
