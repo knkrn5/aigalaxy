@@ -2,10 +2,10 @@ import { AccountService } from "../services/account.service.js";
 
 export class AccountController {
   static async getAccountDetails(req, res, next) {
-    let { sessionId } = req.signedCookies;
+    let { userId } = req.sessionData;
 
     try {
-      const result = await AccountService.getAccountDetails(sessionId);
+      const result = await AccountService.getAccountDetails(userId);
 
       if (!result.success) {
         res.clearCookie("sessionId");
