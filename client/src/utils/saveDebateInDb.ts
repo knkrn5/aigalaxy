@@ -30,10 +30,9 @@ export async function getDebateTitle(): Promise<any[]> {
   }
 }
 
-
 export async function getDebateMsgs(debateId: string): Promise<any[]> {
   try {
-    const res = await globalAxios.get(`/debate/msgs?debateId=${debateId}`, { withCredentials: true });
+    const res = await globalAxios.get(`/debate/msgs/${debateId}`, { withCredentials: true });
     console.log("Messages retrieved:", res.data);
     return res.data;
   } catch (err) {

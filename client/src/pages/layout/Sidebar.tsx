@@ -4,6 +4,7 @@ import SidebarHeader from "../../components/sidebarComponents/SidebarHeader";
 import SidebarNavigation from "../../components/sidebarComponents/SidebarNavigation";
 import DebateHistory from "../../components/sidebarComponents/DebateHistory";
 import SidebarFooter from "../../components/sidebarComponents/SidebarFooter";
+import { getDebateTitle } from "../../utils/saveDebateInDb";
 
 export default function Sidebar({
   IsSidebarOpen,
@@ -18,7 +19,7 @@ export default function Sidebar({
   const sideBarHeaderRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    getAllDebates().then((values) => {
+    getDebateTitle().then((values) => {
       console.log("do forget to remove this filter logic");
       const filteredValues = values.filter((item => item.debateTitle && typeof item.debateTitle === "string" && item.debateTitle.trim() !== ""));
       setAllItems(filteredValues);

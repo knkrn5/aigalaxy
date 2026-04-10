@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { getAllDebates, getMessages } from "../utils/indexedDb";
+
 import type { Message } from "../types";
+import { getDebateTitle, getDebateMsgs } from "../utils/saveDebateInDb";
 
 interface UseDebateDataOptions {
   debateId: string | undefined;
@@ -8,11 +10,7 @@ interface UseDebateDataOptions {
   setDebateTitle: React.Dispatch<React.SetStateAction<string>>;
 }
 
-export function useDebateData({
-  debateId,
-  setMessages,
-  setDebateTitle,
-}: UseDebateDataOptions) {
+export function useDebateData({ debateId, setMessages, setDebateTitle }: UseDebateDataOptions) {
   const [isLoadingFromDb, setIsLoadingFromDb] = useState<boolean>(true);
 
   useEffect(() => {
@@ -28,7 +26,8 @@ export function useDebateData({
 
       async function getMessagesFromDb(debateId: string) {
         try {
-          const msgs = await getMessages(debateId);
+          // const msgs = await getMessages(debateId);
+          const msgs = await getDebateMsgs(debateId);
           if (!cancelled) {
             setMessages(msgs);
           }
@@ -39,20 +38,19 @@ export function useDebateData({
 
       async function getDebateTitleFromDb(debateId: string) {
         try {
-          const allDebates = await getAllDebates();
+          // const allDebates = await getAllDebates();
+          const allDebates = await getDebateTitle();
           const debate = allDebates.find((d) => d.debateId === debateId);
           if (debate && !cancelled) {
             setDebateTitle(debate.debateTitle);
           }
+          console.log("debate titles from indexDB", debate);
         } catch (error) {
           console.error("Error loading debate title from IndexedDB:", error);
         }
       }
 
-      await Promise.all([
-        getMessagesFromDb(debateId),
-        getDebateTitleFromDb(debateId),
-      ]);
+      await Promise.all([getMessagesFromDb(debateId), getDebateTitleFromDb(debateId)]);
 
       if (!cancelled) {
         setIsLoadingFromDb(false);
@@ -66,4 +64,3 @@ export function useDebateData({
 
   return { isLoadingFromDb };
 }
-
