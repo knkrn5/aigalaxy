@@ -24,6 +24,9 @@
   --bg-secondary: #fff;
   --bg-tertiary: var(--color-neutral-300);
 
+  --bg-linear-primary: linear-gradient(to top, var(--color-neutral-200) 10%, #fff 90%, var(--color-neutral-300));
+  /* --bg-radial-primary: radial-gradient(circle at top left, var(--color-neutral-200), var(--color-neutral-300)); */
+
   --text-primary: #111827;
   --text-secondary: #6b7280;
 
@@ -36,8 +39,8 @@
 
   --ring-primary: #3b82f6;
 
-  --bg-primary-hover: var(--color-neutral-300);
-  --bg-secondary-hover: var(--color-neutral-50);
+  --hover-bg-primary: var(--color-neutral-300);
+  /* --hover-bg-secondary: var(--color-neutral-50); */
 
   --hover-text-primary: #000000;
 }
@@ -47,6 +50,9 @@
   --bg-primary-inverted: #f5f5f5;
   --bg-secondary: var(--color-neutral-900);
   --bg-tertiary: var(--color-neutral-700);
+
+  --bg-linear-primary: linear-gradient(to top, var(--color-neutral-800) 10%, #000 90%, var(--color-neutral-800));
+  /* --bg-radial-primary: radial-gradient(circle at top left, var(--color-neutral-800), var(--color-neutral-800)); */
 
   --text-primary: #f1f5f9;
   --text-secondary: #9ca3af;
@@ -60,8 +66,8 @@
 
   --ring-primary: #d59b25;
 
-  --bg-primary-hover: var(--color-neutral-700);
-  --bg-secondary-hover: var(--color-neutral-950);
+  --hover-bg-primary: var(--color-neutral-700);
+  /* --hover-bg-secondary: var(--color-neutral-950); */
 
   --hover-text-primary: #ffffff;
 
@@ -133,7 +139,7 @@
   }
 
   .hover-bg-primary:hover {
-    background-color: var(--bg-primary-hover);
+    background-color: var(--hover-bg-primary);
   }
   /* .hover-bg-primary:active {
     background-color: var(--bg-primary-press);
@@ -153,6 +159,10 @@
 
   .hover-text-primary:hover {
     color: var(--hover-text-primary);
+  }
+
+  .bg-linear-primary {
+    background-image: var(--bg-linear-primary);
   }
 }
 
@@ -176,7 +186,7 @@
 
   .msg-bubble {
     /* @apply text-white; */
-    color: var(--text-primary);
+    color: var(--textprimary);
     border: 1px solid var(--border-secondary);
   }
   .msg-bubble2 {
@@ -184,7 +194,9 @@
     color: var(--text-primary);
     border: 1px solid var(--border-secondary);
   }
-}
 
-/* ? "bg-linear-to-br from-blue-600 to-purple-700 text-white"
-                    : "bg-gray-800 border-gray-700 text-gray-100 w-full" */
+  .bg-radial-primary {
+    /* @apply from-white to-zinc-900 to-75% */
+    @apply bg-radial from-neutral-300 to-neutral-100 dark:from-neutral-800 from-40% dark:to-neutral-900;
+  }
+}

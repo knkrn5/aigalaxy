@@ -68,50 +68,52 @@ export default function AuthLayout() {
 
   return (
     <AuthContext.Provider value={authContextValue}>
-      <div className="flex flex-col items-center justify-center min-h-screen bg-gray-900">
-        <Outlet />
-        <Toaster
-          toasterId="authToast"
-          containerStyle={{
-            position: "relative",
-          }}
-          toastOptions={{
-            className: "",
-            style: {
-              minWidth: "max-content",
-              animation: "slideInRight 0.5s, fadeOut 0.5s 2.5s",
-            },
-            success: {
-              iconTheme: {
-                primary: "white",
-                secondary: "#50b322",
-              },
+      <div className="p-4 flex flex-col items-center justify-center min-h-screen bg-radial-primary ">
+        <div className="w-full max-w-md p-7 bg-secondary text-primary rounded-3xl shadow-lg">
+          <Outlet />
+          <Toaster
+            toasterId="authToast"
+            containerStyle={{
+              position: "relative",
+            }}
+            toastOptions={{
+              className: "",
               style: {
-                backgroundColor: "#50b322",
-                color: "white",
                 minWidth: "max-content",
-                // whiteSpace: "nowrap",
-                // fontWeight: "bold",
-                border: "1px solid green",
-                boxShadow: "0 0 10px 1px #264f14",
+                animation: "slideInRight 0.5s, fadeOut 0.5s 2.5s",
               },
-            },
-            error: {
-              iconTheme: {
-                primary: "white",
-                secondary: "red",
+              success: {
+                iconTheme: {
+                  primary: "white",
+                  secondary: "#50b322",
+                },
+                style: {
+                  backgroundColor: "#50b322",
+                  color: "white",
+                  minWidth: "max-content",
+                  // whiteSpace: "nowrap",
+                  // fontWeight: "bold",
+                  border: "1px solid green",
+                  boxShadow: "0 0 10px 1px #264f14",
+                },
               },
-              style: {
-                backgroundColor: "red",
-                color: "white",
-                minWidth: "max-content",
-                border: "1px solid red",
-                boxShadow: "0 0 10px 1px #4f1714",
+              error: {
+                iconTheme: {
+                  primary: "white",
+                  secondary: "red",
+                },
+                style: {
+                  backgroundColor: "red",
+                  color: "white",
+                  minWidth: "max-content",
+                  border: "1px solid red",
+                  boxShadow: "0 0 10px 1px #4f1714",
+                },
               },
-            },
-          }}
-        />
-        <p className="p-2 bg-amber-400">{msg}</p>
+            }}
+          />
+        </div>
+        <p className="p-2 mt-4 bg-amber-400">{msg}</p>
       </div>
     </AuthContext.Provider>
   );

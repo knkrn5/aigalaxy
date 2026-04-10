@@ -40,7 +40,7 @@ export default function Register() {
   ];
 
   return (
-    <div className="w-full max-w-md p-8 bg-gray-800 rounded-lg shadow-lg">
+    <>
       <h2 className="mb-6 text-2xl font-bold text-white">Create your account</h2>
 
       <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -56,7 +56,7 @@ export default function Register() {
               value={userData[item.key as keyof typeof userData]}
               onChange={(e) => setUserData({ ...userData, [item.key]: e.target.value })}
               placeholder={`Enter your ${item.label.toLowerCase()}`}
-              className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-blue-500"
+              className="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-blue-500"
               // required
             />
           </div>
@@ -78,6 +78,6 @@ export default function Register() {
           Sign In
         </Link>
       </p>
-    </div>
+    </>
   );
 }
