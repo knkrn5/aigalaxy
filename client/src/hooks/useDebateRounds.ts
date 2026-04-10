@@ -45,7 +45,7 @@ export function useDebateRounds({
           break;
         }
 
-       /*  const proResponse = await proDebater({
+        const proResponse = await proDebater({
           SERVER_URL,
           proDebaterModel,
           debateId,
@@ -61,7 +61,7 @@ export function useDebateRounds({
         if (controller.signal.aborted) {
           break;
         }
-        latestMessages = proResponse; */
+        latestMessages = proResponse;
 
         const conResponse = await conDebater({
           SERVER_URL,

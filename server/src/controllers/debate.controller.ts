@@ -15,8 +15,29 @@ export class DebateController {
   static async saveDebateMsg(req, res, next) {
     try {
       const { userId } = req.sessionData;
-      const { debateId, debateMsgs } = req.body;
-      const result = await DebateService.saveDebateMsg(userId, debateId, debateMsgs);
+      const { debateId, debateMsg } = req.body;
+      const result = await DebateService.saveDebateMsg(userId, debateId, debateMsg);
+      res.status(result.statusCode).json(result.data);
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  static async getDebateTitles(req, res, next) {
+    try {
+      const { userId } = req.sessionData;
+      const result = await DebateService.getDebateTitles(userId);
+      res.status(result.statusCode).json(result.data);
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  static async getDebateMsgs(req, res, next) {
+    try {
+      const { userId } = req.sessionData;
+      const { debateId } = req.params;
+      const result = await DebateService.getDebateMsgs(userId, debateId);
       res.status(result.statusCode).json(result.data);
     } catch (err) {
       next(err);

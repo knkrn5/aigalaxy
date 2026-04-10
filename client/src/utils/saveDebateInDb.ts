@@ -10,11 +10,34 @@ export async function saveDebateTitle(debateId: string, debateTitle: string) {
   }
 }
 
-export async function saveDebateMsgs(debateId: string, debateMsgs: Message) {
+export async function saveDebateMsgs(debateId: string, debateMsg: Message) {
   try {
-    const res = await globalAxios.post("/debate/save-msg", { debateId, debateMsgs }, { withCredentials: true });
+    const res = await globalAxios.post("/debate/save-msg", { debateId, debateMsg }, { withCredentials: true });
     console.log("Messages saved:", res.data);
   } catch (err) {
     console.log("Error saving messages:", err);
+  }
+}
+
+export async function getDebateTitle(): Promise<any[]> {
+  try {
+    const res = await globalAxios.get("/debate/titles", { withCredentials: true });
+    console.log("Debate title retrieved:", res.data);
+    return res.data;
+  } catch (err) {
+    console.log("Error retrieving debate title:", err);
+    return [];
+  }
+}
+
+
+export async function getDebateMsgs(debateId: string): Promise<any[]> {
+  try {
+    const res = await globalAxios.get(`/debate/msgs?debateId=${debateId}`, { withCredentials: true });
+    console.log("Messages retrieved:", res.data);
+    return res.data;
+  } catch (err) {
+    console.log("Error retrieving messages:", err);
+    return [];
   }
 }

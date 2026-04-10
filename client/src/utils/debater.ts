@@ -5,7 +5,6 @@ import { createMessage } from "./messageBuilder";
 import type { Models, Message, CurrentMsgState } from "../types";
 import { saveDebateMsgs } from "./saveDebateInDb";
 
-
 export type Persona = "proDebater" | "conDebater";
 
 interface DebaterProps {
@@ -48,13 +47,14 @@ export async function debater({
   const role = persona === "proDebater" ? "user" : "assistant";
 
   // Helper to save message and update state
-  /* const saveAndUpdateMessage = async (content: string): Promise<Message[]> => {
-    const newMessage = createMessage(role, model, content);
+  const saveAndUpdateMessage = async (content: CurrentMsgState): Promise<Message[]> => {
+    const newMessage = createMessage(role, llm, content);
     baseHistory = [...baseHistory, newMessage];
     setMessages((prev) => [...prev, newMessage]);
     await saveMessages(debateId, newMessage);
+    await saveDebateMsgs(debateId, newMessage);
     return baseHistory;
-  }; */
+  };
 
   try {
     const response = await fetch(`${SERVER_URL}/ai/askai`, {
@@ -112,11 +112,12 @@ export async function debater({
     });
 
     if (fullContent.trim() && !controller.signal.aborted) {
-      const newMessage = createMessage(role, llm, { reasoning: fullReasoning, content: fullContent });
-      baseHistory = [...baseHistory, newMessage];
-      setMessages((prev) => [...prev, newMessage]);
-      await saveMessages(debateId, newMessage);
-      await saveDebateMsgs(debateId, newMessage);
+      // const newMessage = createMessage(role, llm, { reasoning: fullReasoning, content: fullContent });
+      // baseHistory = [...baseHistory, newMessage];
+      // setMessages((prev) => [...prev, newMessage]);
+      // await saveMessages(debateId, newMessage);
+      // await saveDebateMsgs(debateId, newMessage);
+      await saveAndUpdateMessage({ reasoning: fullReasoning, content: fullContent });
     }
 
     return baseHistory;
@@ -128,18 +129,21 @@ export async function debater({
       console.log(`Fetch aborted in ${persona} response`);
 
       if (fullContent.trim()) {
-        const newMessage = createMessage(role, llm, { reasoning: fullReasoning, content: fullContent });
-        baseHistory = [...baseHistory, newMessage];
-        setMessages((prev) => [...prev, newMessage]);
-        await saveMessages(debateId, newMessage);
-        await saveDebateMsgs(debateId, newMessage);
-        return baseHistory;
-      } else {
-        const newMessage = createMessage(role, llm, { reasoning: "", content: "Stream Aborted by User" });
+        // const newMessage = createMessage(role, llm, { reasoning: fullReasoning, content: fullContent });
         // baseHistory = [...baseHistory, newMessage];
-        setMessages((prev) => [...prev, newMessage]);
-        await saveMessages(debateId, newMessage);
-        await saveDebateMsgs(debateId, newMessage);
+        // setMessages((prev) => [...prev, newMessage]);
+        // await saveMessages(debateId, newMessage);
+        // await saveDebateMsgs(debateId, newMessage);
+        const messages = await saveAndUpdateMessage({ reasoning: fullReasoning, content: fullContent });
+        return messages;
+      } else {
+        // const newMessage = createMessage(role, llm, { reasoning: "", content: "Stream Aborted by User" });
+        // baseHistory = [...baseHistory, newMessage];
+        // setMessages((prev) => [...prev, newMessage]);
+        // await saveMessages(debateId, newMessage);
+        // await saveDebateMsgs(debateId, newMessage);
+        const messages = await saveAndUpdateMessage({ reasoning: "", content: "Stream Aborted by User" });
+        return messages;
       }
     }
 

@@ -15,15 +15,38 @@ export class DebateService {
     return new ApiResponse(200, true, "Debate title saved successfully", savedDebateTitle);
   }
 
-  static async saveDebateMsg(userId: string, debateId: string, debateMsgs: any[]) {
-    const debateMsgDocument = new debateModel({
-      userId: userId,
-      debateId: debateId,
-      debateMsgs: debateMsgs,
-    });
+  static async saveDebateMsg(userId: string, debateId: string, debateMsg: object) {
+    const savedDebateMsg = await debateModel.findOneAndUpdate(
+      { userId, debateId },
+      {
+        // $setOnInsert: { userId, debateId },
+        $push: { debateMsgs: debateMsg },
+      },
+      {
+        new: true,
+        upsert: true,
+      },
+    );
 
-    const savedDebateMsg = await debateMsgDocument.save();
     console.log("Saved Debate Msg:", savedDebateMsg);
     return new ApiResponse(200, true, "Debate msg saved successfully", savedDebateMsg);
+  }
+
+  static async getDebateTitles(userId: string) {
+    const debateTitles = await debateTitleModel
+      .find({ userId }, { debateId: 1, debateTitle: 1, _id: 0 })
+      .sort({ updatedAt: -1 });
+
+    return new ApiResponse(200, true, "Debate titles retrieved successfully", debateTitles);
+  }
+
+  static async getDebateMsgs(userId: string, debateId: string) {
+    const debate = await debateModel.findOne({ userId, debateId }, { debateMsgs: 1, _id: 0 });
+
+    if (!debate) {
+      return new ApiResponse(404, false, "Debate not found", null);
+    }
+
+    return new ApiResponse(200, true, "Debate msgs retrieved successfully", debate.debateMsgs);
   }
 }

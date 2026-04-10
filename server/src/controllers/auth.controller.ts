@@ -1,20 +1,20 @@
-import mongoose from 'mongoose';
-import { AuthService } from '../services/auth.service.js';
-import type { Request, Response, NextFunction } from 'express';
+import mongoose from "mongoose";
+import { AuthService } from "../services/auth.service.js";
+import type { Request, Response, NextFunction } from "express";
 
 export class AuthController {
   static async register(req: Request, res: Response, next: NextFunction) {
     try {
       const userdata = req.body;
-      console.log("userdata", userdata)
+      console.log("userdata", userdata);
       const result = await AuthService.register(userdata);
       return res.status(result.statusCode).json(result.message);
     } catch (err) {
-      if (err && typeof err === 'object' && 'code' in err && typeof err.code === 'number') {
+      if (err && typeof err === "object" && "code" in err && typeof err.code === "number") {
         if (err.code === 121) {
           // console.dir(err, { depth: null });
 
-          let errMsg: string = 'Validation error: Invalid input';
+          let errMsg: string = "Validation error: Invalid input";
 
           const e = err as {
             errInfo?: {
@@ -33,13 +33,13 @@ export class AuthController {
           };
 
           for (const rule of e.errInfo?.details?.schemaRulesNotSatisfied ?? []) {
-            if (rule.operatorName === 'required') {
-              const missingProp = rule.missingProperties ? rule.missingProperties.join(', ') : 'unknown';
+            if (rule.operatorName === "required") {
+              const missingProp = rule.missingProperties ? rule.missingProperties.join(", ") : "unknown";
               errMsg = `Validation error: Missing required field(s): ${missingProp}`;
               break;
             }
 
-            if (rule.operatorName === 'properties') {
+            if (rule.operatorName === "properties") {
               for (const prop of rule.propertiesNotSatisfied ?? []) {
                 if (prop.propertyName) {
                   errMsg = `Validation error: Field "${prop.propertyName}" ${prop.description}`;
@@ -62,7 +62,7 @@ export class AuthController {
           const value = field ? e.keyValue?.[field] : undefined;
 
           const msg =
-            field && value !== undefined ? `${field} "${String(value)}" already exists` : 'Duplicate key error';
+            field && value !== undefined ? `${field} "${String(value)}" already exists` : "Duplicate key error";
           return res.status(409).json(msg);
         }
       }
@@ -78,13 +78,15 @@ export class AuthController {
 
       const result = await AuthService.login(email, password);
 
+      const isProduction = process.env.NODE_ENV;
+
       if (result.success) {
-        res.cookie('sessionId', result.data, {
+        res.cookie("sessionId", result.data, {
           signed: true,
-          maxAge: 10 * 1000 * 60 * 5,
-          secure: true,
+          maxAge: 10 * 1000 * 60 * 60,
+          secure: !!isProduction,
           httpOnly: true,
-          sameSite: 'none'
+          sameSite: isProduction ? "none" : "lax",
         });
       }
 
@@ -106,7 +108,7 @@ export class AuthController {
   }
 
   static async logout(req: Request, res: Response) {
-    res.clearCookie('token');
-    return res.status(200).json({ message: 'logout successful' });
+    res.clearCookie("token");
+    return res.status(200).json({ message: "logout successful" });
   }
 }
