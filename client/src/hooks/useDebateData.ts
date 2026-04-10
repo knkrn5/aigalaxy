@@ -44,7 +44,6 @@ export function useDebateData({ debateId, setMessages, setDebateTitle }: UseDeba
           if (debate && !cancelled) {
             setDebateTitle(debate.debateTitle);
           }
-          console.log("debate titles from indexDB", debate);
         } catch (error) {
           console.error("Error loading debate title from IndexedDB:", error);
         }

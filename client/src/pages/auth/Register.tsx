@@ -22,7 +22,7 @@ export default function Register() {
       const res = await globalAxios.post("/auth/register", userData);
 
       console.log(await res.data);
-      authToaster(res.data.message || "Registration successful", "success");
+      authToaster(res.data || "Registration successful", "success");
     } catch (err) {
       if (axios.isAxiosError(err)) {
         console.log(err.response?.data);

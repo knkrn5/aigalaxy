@@ -38,7 +38,7 @@ export function useDebateTitle(debateId: string) {
       const title = await nonStreamRes(userInput, "titleGenerator", nonStreamResModel);
 
       setDebateTitle(title);
-      await addDebate(debateId, title);
+      // await addDebate(debateId, title);
       await saveDebateTitle(debateId, title);
       return title;
     } catch (error: unknown) {

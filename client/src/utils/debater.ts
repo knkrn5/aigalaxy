@@ -51,7 +51,7 @@ export async function debater({
     const newMessage = createMessage(role, llm, content);
     baseHistory = [...baseHistory, newMessage];
     setMessages((prev) => [...prev, newMessage]);
-    await saveMessages(debateId, newMessage);
+    // await saveMessages(debateId, newMessage);
     await saveDebateMsgs(debateId, newMessage);
     return baseHistory;
   };
