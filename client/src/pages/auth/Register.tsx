@@ -5,6 +5,7 @@ import { globalAxios } from "../../api/axios";
 import { useAuthContext } from "../../contexts/AuthContext";
 import { type InputFieldProps, InputFieldComponent } from "../../components/InputFieldComponent";
 import { FaEye, FaEyeSlash, FaRegEye, FaRegEyeSlash } from "react-icons/fa";
+import { validateEmail, validatePassword } from "../../utils/inputFeildValitor";
 
 export default function Register() {
   const actionFunctionTask = (field: InputFieldProps, fieldKey: string): InputFieldProps => {
@@ -69,9 +70,7 @@ export default function Register() {
       required: true,
       value: "",
       err: "",
-      action: {
-        hasAction: false,
-      },
+      action: { hasAction: false },
     },
     {
       key: "password",
@@ -107,12 +106,56 @@ export default function Register() {
 
   const { authToaster } = useAuthContext();
 
+  const validateRegisterInputs = () => {
+    let hasError = false;
+
+    const updatedRegisterFieldsAfterValidation = registerInputFields.map((field) => {
+      if (field.key === "email") {
+        const emailError = validateEmail(field.value);
+        if (emailError) hasError = true;
+        return { ...field, err: emailError || "" };
+      }
+
+      if (field.key === "password") {
+        const passwordError = validatePassword(field.value);
+        if (passwordError) hasError = true;
+        return { ...field, err: passwordError || "" };
+      }
+
+      if (field.required) {
+        if (!field.value.trim()) {
+          hasError = true;
+          return { ...field, err: `${field.label} is required` };
+        }
+      }
+
+      return field;
+    });
+
+    setRegisterInputFields(updatedRegisterFieldsAfterValidation);
+    return hasError;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const userData = registerInputFields.reduce((acc, field) => {
-      return { ...acc, [field.key]: field.value };
-    }, {});
+    if (validateRegisterInputs()) {
+      return;
+    }
+
+    const userData = registerInputFields.reduce(
+      (acc, field) => {
+        return { ...acc, [field.key]: field.value.trim() };
+      },
+      {} as Record<string, string>,
+    );
+
+    if (userData.password !== userData.confirmPassword) {
+      setRegisterInputFields((prev) =>
+        prev.map((field) => (field.key === "confirmPassword" ? { ...field, err: "Passwords did not match" } : field)),
+      );
+      return;
+    }
 
     try {
       console.log("Register:", userData);

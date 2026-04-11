@@ -57,7 +57,7 @@ export default function Login() {
   const validateLoginInputs = () => {
     let hasError = false;
 
-    const updatedFieldsAfterValidation = loginInputFields.map((field) => {
+    const updatedLoginFieldsAfterValidation = loginInputFields.map((field) => {
       if (field.key === "email") {
         const emailError = validateEmail(field.value);
         if (emailError) hasError = true;
@@ -73,7 +73,7 @@ export default function Login() {
       return field;
     });
 
-    setLoginInputFields(updatedFieldsAfterValidation);
+    setLoginInputFields(updatedLoginFieldsAfterValidation);
     return hasError;
   };
 
@@ -84,7 +84,12 @@ export default function Login() {
       return;
     }
 
-    const userData = loginInputFields.reduce((acc, field) => ({ ...acc, [field.key]: field.value }), {});
+    const userData = loginInputFields.reduce(
+      (acc, field) => {
+        return { ...acc, [field.key]: field.value.trim() };
+      },
+      {} as Record<string, string>,
+    );
 
     try {
       const res = await globalAxios.post("/auth/login", userData, {
