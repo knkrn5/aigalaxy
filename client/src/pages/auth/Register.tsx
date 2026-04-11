@@ -3,52 +3,66 @@ import { Link } from "react-router";
 import axios from "axios";
 import { globalAxios } from "../../api/axios";
 import { useAuthContext } from "../../contexts/AuthContext";
-import {
-  type InputFieldProps,
-  type fullInputFieldProps,
-  InputFieldComponent,
-} from "../../components/InputFieldComponent";
+import { type InputFields, InputFieldComponent } from "../../components/InputFieldComponent";
 import { FaEye, FaEyeSlash, FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 import { validateEmail, validatePassword } from "../../utils/inputFieldValitor";
 
 export default function Register() {
-  const actionFunctionTask = (field: InputFieldProps, fieldKey: string): InputFieldProps => {
-    if (field.key !== fieldKey || !field.action?.hasAction) {
-      return field;
-    }
-
+  const togglePasswordField = (fieldKey: string): void => {
     if (fieldKey === "password") {
-      return {
-        ...field,
-        type: field.type === "password" ? "text" : "password",
-        action: {
-          ...field.action,
-          actionIcon: field.type === "password" ? FaRegEyeSlash : FaRegEye,
-          actionTitle: field.type === "password" ? "Hide Password" : "Show Password",
-        },
-      };
-    } else if (fieldKey === "confirmPassword") {
-      return {
-        ...field,
-        type: field.type === "password" ? "text" : "password",
-        action: {
-          ...field.action,
-          actionIcon: field.type === "password" ? FaEyeSlash : FaEye,
-          actionTitle: field.type === "password" ? "Hide Confirm Password" : "Show Confirm Password",
-        },
-      };
-    } else if (fieldKey === "email") {
-      console.log("email logic here");
+      setRegisterInputFields((prev) => {
+        const passwordField = prev.password;
+
+        if (!passwordField.action?.hasAction) {
+          return prev;
+        }
+
+        const isHidden = passwordField.type === "password";
+
+        return {
+          ...prev,
+          password: {
+            ...passwordField,
+            type: isHidden ? "text" : "password",
+            action: {
+              hasAction: true,
+              actionFunction: passwordField.action.actionFunction,
+              actionIcon: isHidden ? FaRegEyeSlash : FaRegEye,
+              actionTitle: isHidden ? "Hide Password" : "Show Password",
+            },
+          },
+        };
+      });
     }
 
-    return field;
+    if (fieldKey === "confirmPassword") {
+      setRegisterInputFields((prev) => {
+        const confirmPasswordField = prev.confirmPassword;
+
+        if (!confirmPasswordField.action?.hasAction) {
+          return prev;
+        }
+
+        const isHidden = confirmPasswordField.type === "password";
+
+        return {
+          ...prev,
+          confirmPassword: {
+            ...confirmPasswordField,
+            type: isHidden ? "text" : "password",
+            action: {
+              hasAction: true,
+              actionFunction: confirmPasswordField.action.actionFunction,
+              actionIcon: isHidden ? FaEyeSlash : FaEye,
+              actionTitle: isHidden ? "Hide Confirm Password" : "Show Confirm Password",
+            },
+          },
+        };
+      });
+    }
   };
 
-  const handleFieldAction = (fieldKey: string) => {
-    setRegisterInputFields((prev) => prev.map((field) => actionFunctionTask(field, fieldKey)));
-  };
-
-  const [registerInputFields, setRegisterInputFields] = useState<fullInputFieldProps>({
+  const [registerInputFields, setRegisterInputFields] = useState<InputFields>({
     firstName: {
       key: "firstName",
       label: "First Name",
@@ -87,7 +101,7 @@ export default function Register() {
         hasAction: true,
         actionIcon: FaRegEye,
         actionTitle: "Show Password",
-        actionFunction: () => handleFieldAction("password"),
+        actionFunction: () => togglePasswordField("password"),
       },
     },
     confirmPassword: {
@@ -101,9 +115,7 @@ export default function Register() {
         hasAction: true,
         actionIcon: FaEye,
         actionTitle: "Show Confirm Password",
-        // actionFunction: (): void =>
-        //   setRegisterInputFields((prev) => prev.map((field) => togglePasswordField(field, "confirmPassword"))),
-        actionFunction: () => handleFieldAction("confirmPassword"),
+        actionFunction: () => togglePasswordField("confirmPassword"),
       },
     },
   });
@@ -119,13 +131,9 @@ export default function Register() {
 
         if (field.key === "email") {
           err = validateEmail(field.value) || "";
-        }
-
-        if (field.key === "password") {
+        } else if (field.key === "password") {
           err = validatePassword(field.value) || "";
-        }
-
-        if (field.required && !field.value.trim()) {
+        } else if (field.required && !field.value.trim()) {
           err = `${field.label} is required`;
         }
 
@@ -142,7 +150,6 @@ export default function Register() {
     );
 
     setRegisterInputFields(updatedRegisterFields);
-
     return hasError;
   };
 

@@ -1,7 +1,7 @@
 import React from "react";
 import type { IconType } from "react-icons";
 
-type BaseField = {
+type InputFieldBase = {
   key: string;
   label: string;
   type: string;
@@ -10,26 +10,26 @@ type BaseField = {
   err: string;
 };
 
-export type InputFieldProps =
-  | (BaseField & {
-      action: {
-        hasAction: true;
-        actionIcon: IconType;
-        actionTitle: string;
-        actionFunction: () => void;
-      };
-    })
-  | (BaseField & {
-      action?: {
-        hasAction: false;
-      };
-    });
+type InputFieldActionEnabled = {
+  hasAction: true;
+  actionIcon: IconType;
+  actionTitle: string;
+  actionFunction: () => void;
+};
 
-export type fullInputFieldProps = Record<string, InputFieldProps>;
+type InputFieldActionDisabled = {
+  hasAction: false;
+};
+
+type InputField =
+  | (InputFieldBase & { action: InputFieldActionEnabled })
+  | (InputFieldBase & { action?: InputFieldActionDisabled });
+
+export type InputFields = Record<string, InputField>;
 
 export function InputFieldComponent(
-  inputField: InputFieldProps,
-  setInputFields: React.Dispatch<React.SetStateAction<fullInputFieldProps>>,
+  inputField: InputField,
+  setInputFields: React.Dispatch<React.SetStateAction<InputFields>>,
 ) {
   return (
     <>

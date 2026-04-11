@@ -3,15 +3,37 @@ import { Link } from "react-router";
 import { globalAxios } from "../../api/axios";
 import axios from "axios";
 import { useAuthContext } from "../../contexts/AuthContext";
-import { validateEmail, validatePassword } from "../../utils/inputFieldValitor";
+import { validateEmail } from "../../utils/inputFieldValitor";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
-import {
-  type InputFieldProps,
-  type fullInputFieldProps,
-  InputFieldComponent,
-} from "../../components/InputFieldComponent";
+import { type InputFields, InputFieldComponent } from "../../components/InputFieldComponent";
 
 export default function Login() {
+  const [loginInputFields, setLoginInputFields] = useState<InputFields>({
+    email: {
+      key: "email",
+      label: "Email",
+      type: "text",
+      required: true,
+      value: "",
+      err: "",
+      action: { hasAction: false },
+    },
+    password: {
+      key: "password",
+      label: "Password",
+      type: "password",
+      required: true,
+      value: "",
+      err: "",
+      action: {
+        hasAction: true,
+        actionIcon: FaRegEye,
+        actionTitle: "Show Password",
+        actionFunction: () => togglePasswordField("password"),
+      },
+    },
+  });
+
   const togglePasswordField = (fieldKey: string): void => {
     if (fieldKey === "password") {
       setLoginInputFields((prev) => {
@@ -40,32 +62,6 @@ export default function Login() {
     }
   };
 
-  const [loginInputFields, setLoginInputFields] = useState<fullInputFieldProps>({
-    email: {
-      key: "email",
-      label: "Email",
-      type: "text",
-      required: true,
-      value: "",
-      err: "",
-      action: { hasAction: false },
-    },
-    password: {
-      key: "password",
-      label: "Password",
-      type: "password",
-      required: true,
-      value: "",
-      err: "",
-      action: {
-        hasAction: true,
-        actionIcon: FaRegEye,
-        actionTitle: "Show Password",
-        actionFunction: () => togglePasswordField("password"),
-      },
-    },
-  });
-
   const { authToaster, refetchProfile } = useAuthContext();
 
   const validateLoginInputs = () => {
@@ -77,9 +73,7 @@ export default function Login() {
 
         if (field.key === "email") {
           err = validateEmail(field.value) || "";
-        }
-
-        if (field.required && !field.value.trim()) {
+        } else if (field.required && !field.value.trim()) {
           err = `${field.label} is required`;
         }
 
@@ -96,7 +90,6 @@ export default function Login() {
     );
 
     setLoginInputFields(updatedloginFields);
-
     return hasError;
   };
 
