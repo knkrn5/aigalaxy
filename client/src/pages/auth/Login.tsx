@@ -5,10 +5,26 @@ import axios from "axios";
 import { useAuthContext } from "../../contexts/AuthContext";
 import { validateEmail, validatePassword } from "../../utils/inputFeildValitor";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
-import { IoIosMail } from "react-icons/io";
+import { type InputFieldProps, InputFieldComponent } from "../../components/InputFieldComponent";
 
 export default function Login() {
-  const [loginInputFields, setLoginInputFields] = useState([
+  const togglePasswordField = (field: InputFieldProps): InputFieldProps => {
+    if (field.key !== "password" || !field.action?.hasAction) {
+      return field;
+    }
+
+    return {
+      ...field,
+      type: field.type === "password" ? "text" : "password",
+      action: {
+        ...field.action,
+        actionIcon: field.type === "password" ? FaRegEyeSlash : FaRegEye,
+        actionTitle: field.type === "password" ? "Hide Password" : "Show Password",
+      },
+    };
+  };
+
+  const [loginInputFields, setLoginInputFields] = useState<InputFieldProps[]>([
     {
       key: "email",
       label: "Email",
@@ -16,7 +32,7 @@ export default function Login() {
       required: true,
       value: "",
       err: "",
-      action: { hasAction: true, actionIcon: IoIosMail, actionTitle: "", actionFunciton: () => {} },
+      action: { hasAction: false },
     },
     {
       key: "password",
@@ -30,21 +46,7 @@ export default function Login() {
         actionIcon: FaRegEye,
         actionTitle: "Show Password",
         actionFunciton: () => {
-          setLoginInputFields((prev) =>
-            prev.map((field) =>
-              field.key === "password"
-                ? {
-                    ...field,
-                    type: field.type === "password" ? "text" : "password",
-                    action: {
-                      ...field.action,
-                      actionIcon: field.type === "password" ? FaRegEyeSlash : FaRegEye,
-                      actionTitle: field.type === "password" ? "Hide Password" : "Show Password",
-                    },
-                  }
-                : field,
-            ),
-          );
+          setLoginInputFields((prev) => prev.map(togglePasswordField));
         },
       },
     },
@@ -55,26 +57,23 @@ export default function Login() {
   const validateLoginInputs = () => {
     let hasError = false;
 
-    const emailError = validateEmail(loginInputFields.find((field) => field.key === "email")?.value || "");
-    if (emailError) {
-      setLoginInputFields((prev) =>
-        prev.map((field) => (field.key === "email" ? { ...field, err: emailError } : field)),
-      );
-      hasError = true;
-    } else {
-      setLoginInputFields((prev) => prev.map((field) => (field.key === "email" ? { ...field, err: "" } : field)));
-    }
+    const updatedFieldsAfterValidation = loginInputFields.map((field) => {
+      if (field.key === "email") {
+        const emailError = validateEmail(field.value);
+        if (emailError) hasError = true;
+        return { ...field, err: emailError || "" };
+      }
 
-    const passwordError = validatePassword(loginInputFields.find((field) => field.key === "password")?.value || "");
-    if (passwordError) {
-      setLoginInputFields((prev) =>
-        prev.map((field) => (field.key === "password" ? { ...field, err: passwordError } : field)),
-      );
-      hasError = true;
-    } else {
-      setLoginInputFields((prev) => prev.map((field) => (field.key === "password" ? { ...field, err: "" } : field)));
-    }
+      if (field.key === "password") {
+        const passwordError = validatePassword(field.value);
+        if (passwordError) hasError = true;
+        return { ...field, err: passwordError || "" };
+      }
 
+      return field;
+    });
+
+    setLoginInputFields(updatedFieldsAfterValidation);
     return hasError;
   };
 
@@ -115,43 +114,45 @@ export default function Login() {
 
       {/* Divider */}
       <div className="flex items-center my-4">
-        <hr className="grow border-gray-300 dark:border-gray-600" />
-        <span className="px-2 text-sm text-gray-500 dark:text-gray-400">login</span>
-        <hr className="grow border-gray-300 dark:border-gray-600" />
+        <hr className="grow border-secondary" />
+        <span className="px-2 text-sm">login</span>
+        <hr className="grow border-secondary" />
       </div>
 
       <form onSubmit={handleSubmit} className="gap-4 space-y-4 ">
         {loginInputFields.map((item, index) => (
           <div key={index}>
-            <div className="flex justify-between">
+            {/* <div className="flex justify-between">
               <label
                 className={`block mt-2 text-sm font-medium ${item.required && "after:ml-0.5 after:text-red-500 after:content-['*']"}`}
               >
                 {item.label}
               </label>
-              {item.action.hasAction && (
+              {item.action?.hasAction && (
                 <button
                   type="button"
                   title={item.action.actionTitle}
                   onClick={item.action.actionFunciton}
-                  className="ml-2 text-sm cursor-pointer"
+                  className="ml-2 text-sm text-primary cursor-pointer"
                 >
-                  <item.action.actionIcon color="white" className="" />
+                  <item.action.actionIcon size={15} />
                 </button>
               )}
             </div>
             <input
               type={item.type}
-              value={loginInputFields.find((field) => field.key === item.key)?.value || ""}
+              // value={loginInputFields.find((field) => field.key === item.key)?.value || ""}
+              value={item.value}
               onChange={(e) => {
                 setLoginInputFields((prev) =>
                   prev.map((field) => (field.key === item.key ? { ...field, value: e.target.value, err: "" } : field)),
                 );
               }}
               placeholder={`Enter your ${item.label.toLowerCase()}`}
-              className={`w-full px-4 py-2 bg-primary border border-secondary rounded-lg text-white placeholder-gray-500 outline-none focus:ring-0 focus:border-blue-500 ${item.err ? "border-red-500" : ""}`}
+              className={`w-full px-4 py-2 bg-primary border rounded-lg placeholder-gray-500 focus:outline-none ring-0 focus:border-blue-500 ${item.err ? "border-red-500" : "border-secondary"}`}
             />
-            {item.err && <p className="mt-1 text-sm text-red-500">{item.err}</p>}
+            {item.err && <p className="mt-1 text-sm text-red-500">{item.err}</p>} */}
+            {InputFieldComponent(item, setLoginInputFields)}
           </div>
         ))}
 
@@ -166,7 +167,7 @@ export default function Login() {
 
       {/* Sign In Link */}
       <div className="flex flex-col items-center mt-4">
-        <p className=" text-sm text-gray-600 dark:text-gray-400">
+        <p className=" text-sm text-secondary">
           Don't have an account?{" "}
           <Link to="/register" className="text-blue-500 dark:text-blue-400 hover:underline">
             Sign up
@@ -174,7 +175,7 @@ export default function Login() {
         </p>
         <button
           type="button"
-          className="mt-2 text font-bold  text-gray-600 dark:text-gray-400 hover:underline duration-300 transition-transform cursor-pointer"
+          className="mt-2 text font-bold  text-secondary hover:underline duration-300 transition-transform cursor-pointer"
           onClick={() => {
             // navigate("/reset-password");
           }}

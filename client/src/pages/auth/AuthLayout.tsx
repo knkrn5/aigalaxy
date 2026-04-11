@@ -39,6 +39,7 @@ function authToaster(message: string, status?: status) {
 
 export default function AuthLayout() {
   const [msg, setMsg] = useState("");
+  const [isVisible, setIsVisible] = useState<boolean>(false);
 
   async function getProfile() {
     try {
@@ -58,6 +59,13 @@ export default function AuthLayout() {
     getProfile();
   }, []);
 
+  useEffect(() => {
+    setIsVisible(false);
+    setTimeout(() => {
+      setIsVisible(true);
+    }, 10);
+  }, []);
+
   const authContextValue = useMemo(
     () => ({
       authToaster,
@@ -69,7 +77,11 @@ export default function AuthLayout() {
   return (
     <AuthContext.Provider value={authContextValue}>
       <div className="p-4 flex flex-col items-center justify-center min-h-screen bg-radial-primary ">
-        <div className="w-full max-w-md p-7 bg-secondary text-primary rounded-3xl shadow-lg">
+        <div
+          className={`w-full max-w-md p-7 bg-secondary text-primary rounded-3xl shadow-primary ${
+            isVisible ? "opacity-100 scale-100" : "opacity-0 scale-90"
+          } transition-transform duration-500 ease-out`}
+        >
           <Outlet />
           <Toaster
             toasterId="authToast"
