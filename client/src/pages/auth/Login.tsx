@@ -45,7 +45,7 @@ export default function Login() {
         hasAction: true,
         actionIcon: FaRegEye,
         actionTitle: "Show Password",
-        actionFunciton: () => {
+        actionFunction: () => {
           setLoginInputFields((prev) => prev.map(togglePasswordField));
         },
       },
@@ -121,39 +121,7 @@ export default function Login() {
 
       <form onSubmit={handleSubmit} className="gap-4 space-y-4 ">
         {loginInputFields.map((item, index) => (
-          <div key={index}>
-            {/* <div className="flex justify-between">
-              <label
-                className={`block mt-2 text-sm font-medium ${item.required && "after:ml-0.5 after:text-red-500 after:content-['*']"}`}
-              >
-                {item.label}
-              </label>
-              {item.action?.hasAction && (
-                <button
-                  type="button"
-                  title={item.action.actionTitle}
-                  onClick={item.action.actionFunciton}
-                  className="ml-2 text-sm text-primary cursor-pointer"
-                >
-                  <item.action.actionIcon size={15} />
-                </button>
-              )}
-            </div>
-            <input
-              type={item.type}
-              // value={loginInputFields.find((field) => field.key === item.key)?.value || ""}
-              value={item.value}
-              onChange={(e) => {
-                setLoginInputFields((prev) =>
-                  prev.map((field) => (field.key === item.key ? { ...field, value: e.target.value, err: "" } : field)),
-                );
-              }}
-              placeholder={`Enter your ${item.label.toLowerCase()}`}
-              className={`w-full px-4 py-2 bg-primary border rounded-lg placeholder-gray-500 focus:outline-none ring-0 focus:border-blue-500 ${item.err ? "border-red-500" : "border-secondary"}`}
-            />
-            {item.err && <p className="mt-1 text-sm text-red-500">{item.err}</p>} */}
-            {InputFieldComponent(item, setLoginInputFields)}
-          </div>
+          <div key={index}>{InputFieldComponent(item, setLoginInputFields)}</div>
         ))}
 
         {/* Submit Button */}

@@ -1,4 +1,5 @@
 import React from "react";
+import type { IconType } from "react-icons";
 
 type BaseField = {
   key: string;
@@ -13,9 +14,9 @@ export type InputFieldProps =
   | (BaseField & {
       action: {
         hasAction: true;
-        actionIcon: React.ElementType;
+        actionIcon: IconType;
         actionTitle: string;
-        actionFunciton: () => void;
+        actionFunction: () => void;
       };
     })
   | (BaseField & {
@@ -23,48 +24,6 @@ export type InputFieldProps =
         hasAction: false;
       };
     });
-
-// const arr = [
-//   {
-//     key: "email",
-//     label: "Email",
-//     type: "text",
-//     required: true,
-//     value: "",
-//     err: "",
-//     action: { hasAction: true, actionIcon: IoIosMail, actionTitle: "", actionFunciton: () => {} },
-//   },
-//   {
-//     key: "password",
-//     label: "Password",
-//     type: "password",
-//     required: true,
-//     value: "",
-//     err: "",
-//     action: {
-//       hasAction: true,
-//       actionIcon: FaRegEye,
-//       actionTitle: "Show Password",
-//       actionFunciton: () => {
-//         setLoginInputFields((prev) =>
-//           prev.map((field) =>
-//             field.key === "password"
-//               ? {
-//                   ...field,
-//                   type: field.type === "password" ? "text" : "password",
-//                   action: {
-//                     ...field.action,
-//                     actionIcon: field.type === "password" ? FaRegEyeSlash : FaRegEye,
-//                     actionTitle: field.type === "password" ? "Hide Password" : "Show Password",
-//                   },
-//                 }
-//               : field,
-//           ),
-//         );
-//       },
-//     },
-//   },
-// ];
 
 export function InputFieldComponent(
   inputField: InputFieldProps,
@@ -82,7 +41,7 @@ export function InputFieldComponent(
           <button
             type="button"
             title={inputField.action.actionTitle}
-            onClick={inputField.action.actionFunciton}
+            onClick={inputField.action.actionFunction}
             className="ml-2 text-sm text-primary cursor-pointer"
           >
             <inputField.action.actionIcon size={15} />
@@ -98,7 +57,7 @@ export function InputFieldComponent(
           );
         }}
         placeholder={`Enter your ${inputField.label.toLowerCase()}`}
-        className={`w-full px-4 py-2 bg-primary border rounded-lg placeholder-gray-500 focus:outline-none ring-0 focus:border-blue-500 ${inputField.err ? "border-red-500" : "border-secondary"}`}
+        className={`w-full px-4 py-2 bg-primary border rounded-lg placeholder-gray-500 focus:outline-none ring-0 focus:border-blue-500 ${inputField.err ? "border-red-500" : "border-primary"}`}
       />
       {inputField.err && <p className="mt-1 text-sm text-red-500">{inputField.err}</p>}
     </>
