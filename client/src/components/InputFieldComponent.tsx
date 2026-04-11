@@ -25,9 +25,11 @@ export type InputFieldProps =
       };
     });
 
+export type fullInputFieldProps = Record<string, InputFieldProps>;
+
 export function InputFieldComponent(
   inputField: InputFieldProps,
-  setInputFields: React.Dispatch<React.SetStateAction<InputFieldProps[]>>,
+  setInputFields: React.Dispatch<React.SetStateAction<fullInputFieldProps>>,
 ) {
   return (
     <>
@@ -52,9 +54,14 @@ export function InputFieldComponent(
         type={inputField.type}
         value={inputField.value}
         onChange={(e) => {
-          setInputFields((prev) =>
-            prev.map((field) => (field.key === inputField.key ? { ...field, value: e.target.value, err: "" } : field)),
-          );
+          setInputFields((prev) => ({
+            ...prev,
+            [inputField.key]: {
+              ...prev[inputField.key],
+              value: e.target.value,
+              err: "",
+            },
+          }));
         }}
         placeholder={`Enter your ${inputField.label.toLowerCase()}`}
         className={`w-full px-4 py-2 bg-primary border rounded-lg placeholder-gray-500 focus:outline-none ring-0 focus:border-blue-500 ${inputField.err ? "border-red-500" : "border-primary"}`}

@@ -3,29 +3,45 @@ import { Link } from "react-router";
 import { globalAxios } from "../../api/axios";
 import axios from "axios";
 import { useAuthContext } from "../../contexts/AuthContext";
-import { validateEmail, validatePassword } from "../../utils/inputFeildValitor";
+import { validateEmail, validatePassword } from "../../utils/inputFieldValitor";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
-import { type InputFieldProps, InputFieldComponent } from "../../components/InputFieldComponent";
+import {
+  type InputFieldProps,
+  type fullInputFieldProps,
+  InputFieldComponent,
+} from "../../components/InputFieldComponent";
 
 export default function Login() {
-  const togglePasswordField = (field: InputFieldProps): InputFieldProps => {
-    if (field.key !== "password" || !field.action?.hasAction) {
-      return field;
-    }
+  const togglePasswordField = (fieldKey: string): void => {
+    if (fieldKey === "password") {
+      setLoginInputFields((prev) => {
+        const passwordField = prev.password;
 
-    return {
-      ...field,
-      type: field.type === "password" ? "text" : "password",
-      action: {
-        ...field.action,
-        actionIcon: field.type === "password" ? FaRegEyeSlash : FaRegEye,
-        actionTitle: field.type === "password" ? "Hide Password" : "Show Password",
-      },
-    };
+        if (!passwordField.action?.hasAction) {
+          return prev;
+        }
+
+        const isHidden = passwordField.type === "password";
+
+        return {
+          ...prev,
+          password: {
+            ...passwordField,
+            type: isHidden ? "text" : "password",
+            action: {
+              hasAction: true,
+              actionFunction: passwordField.action.actionFunction,
+              actionIcon: isHidden ? FaRegEyeSlash : FaRegEye,
+              actionTitle: isHidden ? "Hide Password" : "Show Password",
+            },
+          },
+        };
+      });
+    }
   };
 
-  const [loginInputFields, setLoginInputFields] = useState<InputFieldProps[]>([
-    {
+  const [loginInputFields, setLoginInputFields] = useState<fullInputFieldProps>({
+    email: {
       key: "email",
       label: "Email",
       type: "text",
@@ -34,7 +50,7 @@ export default function Login() {
       err: "",
       action: { hasAction: false },
     },
-    {
+    password: {
       key: "password",
       label: "Password",
       type: "password",
@@ -45,35 +61,42 @@ export default function Login() {
         hasAction: true,
         actionIcon: FaRegEye,
         actionTitle: "Show Password",
-        actionFunction: () => {
-          setLoginInputFields((prev) => prev.map(togglePasswordField));
-        },
+        actionFunction: () => togglePasswordField("password"),
       },
     },
-  ]);
+  });
 
   const { authToaster, refetchProfile } = useAuthContext();
 
   const validateLoginInputs = () => {
     let hasError = false;
 
-    const updatedLoginFieldsAfterValidation = loginInputFields.map((field) => {
-      if (field.key === "email") {
-        const emailError = validateEmail(field.value);
-        if (emailError) hasError = true;
-        return { ...field, err: emailError || "" };
-      }
+    const updatedloginFields = Object.entries(loginInputFields).reduce(
+      (acc, [key, field]) => {
+        let err = "";
 
-      if (field.key === "password") {
-        const passwordError = validatePassword(field.value);
-        if (passwordError) hasError = true;
-        return { ...field, err: passwordError || "" };
-      }
+        if (field.key === "email") {
+          err = validateEmail(field.value) || "";
+        }
 
-      return field;
-    });
+        if (field.required && !field.value.trim()) {
+          err = `${field.label} is required`;
+        }
 
-    setLoginInputFields(updatedLoginFieldsAfterValidation);
+        if (err) hasError = true;
+
+        acc[key] = {
+          ...field,
+          err,
+        };
+
+        return acc;
+      },
+      {} as typeof loginInputFields,
+    );
+
+    setLoginInputFields(updatedloginFields);
+
     return hasError;
   };
 
@@ -84,12 +107,10 @@ export default function Login() {
       return;
     }
 
-    const userData = loginInputFields.reduce(
-      (acc, field) => {
-        return { ...acc, [field.key]: field.value.trim() };
-      },
-      {} as Record<string, string>,
-    );
+    const userData = {
+      email: loginInputFields.email.value.trim(),
+      password: loginInputFields.password.value.trim(),
+    };
 
     try {
       const res = await globalAxios.post("/auth/login", userData, {
@@ -125,8 +146,8 @@ export default function Login() {
       </div>
 
       <form onSubmit={handleSubmit} className="gap-4 space-y-4 ">
-        {loginInputFields.map((item, index) => (
-          <div key={index}>{InputFieldComponent(item, setLoginInputFields)}</div>
+        {Object.entries(loginInputFields).map(([key, value]) => (
+          <div key={key}>{InputFieldComponent(value, setLoginInputFields)}</div>
         ))}
 
         {/* Submit Button */}

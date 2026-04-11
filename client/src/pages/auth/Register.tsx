@@ -3,9 +3,13 @@ import { Link } from "react-router";
 import axios from "axios";
 import { globalAxios } from "../../api/axios";
 import { useAuthContext } from "../../contexts/AuthContext";
-import { type InputFieldProps, InputFieldComponent } from "../../components/InputFieldComponent";
+import {
+  type InputFieldProps,
+  type fullInputFieldProps,
+  InputFieldComponent,
+} from "../../components/InputFieldComponent";
 import { FaEye, FaEyeSlash, FaRegEye, FaRegEyeSlash } from "react-icons/fa";
-import { validateEmail, validatePassword } from "../../utils/inputFeildValitor";
+import { validateEmail, validatePassword } from "../../utils/inputFieldValitor";
 
 export default function Register() {
   const actionFunctionTask = (field: InputFieldProps, fieldKey: string): InputFieldProps => {
@@ -44,8 +48,8 @@ export default function Register() {
     setRegisterInputFields((prev) => prev.map((field) => actionFunctionTask(field, fieldKey)));
   };
 
-  const [registerInputFields, setRegisterInputFields] = useState<InputFieldProps[]>([
-    {
+  const [registerInputFields, setRegisterInputFields] = useState<fullInputFieldProps>({
+    firstName: {
       key: "firstName",
       label: "First Name",
       type: "text",
@@ -54,7 +58,7 @@ export default function Register() {
       err: "",
       action: { hasAction: false },
     },
-    {
+    lastName: {
       key: "lastName",
       label: "Last Name",
       type: "text",
@@ -63,16 +67,16 @@ export default function Register() {
       err: "",
       action: { hasAction: false },
     },
-    {
+    email: {
       key: "email",
       label: "Email",
-      type: "email",
+      type: "text",
       required: true,
       value: "",
       err: "",
       action: { hasAction: false },
     },
-    {
+    password: {
       key: "password",
       label: "Password",
       type: "password",
@@ -86,7 +90,7 @@ export default function Register() {
         actionFunction: () => handleFieldAction("password"),
       },
     },
-    {
+    confirmPassword: {
       key: "confirmPassword",
       label: "Confirm Password",
       type: "password",
@@ -102,37 +106,43 @@ export default function Register() {
         actionFunction: () => handleFieldAction("confirmPassword"),
       },
     },
-  ]);
+  });
 
   const { authToaster } = useAuthContext();
 
   const validateRegisterInputs = () => {
     let hasError = false;
 
-    const updatedRegisterFieldsAfterValidation = registerInputFields.map((field) => {
-      if (field.key === "email") {
-        const emailError = validateEmail(field.value);
-        if (emailError) hasError = true;
-        return { ...field, err: emailError || "" };
-      }
+    const updatedRegisterFields = Object.entries(registerInputFields).reduce(
+      (acc, [key, field]) => {
+        let err = "";
 
-      if (field.key === "password") {
-        const passwordError = validatePassword(field.value);
-        if (passwordError) hasError = true;
-        return { ...field, err: passwordError || "" };
-      }
-
-      if (field.required) {
-        if (!field.value.trim()) {
-          hasError = true;
-          return { ...field, err: `${field.label} is required` };
+        if (field.key === "email") {
+          err = validateEmail(field.value) || "";
         }
-      }
 
-      return field;
-    });
+        if (field.key === "password") {
+          err = validatePassword(field.value) || "";
+        }
 
-    setRegisterInputFields(updatedRegisterFieldsAfterValidation);
+        if (field.required && !field.value.trim()) {
+          err = `${field.label} is required`;
+        }
+
+        if (err) hasError = true;
+
+        acc[key] = {
+          ...field,
+          err,
+        };
+
+        return acc;
+      },
+      {} as typeof registerInputFields,
+    );
+
+    setRegisterInputFields(updatedRegisterFields);
+
     return hasError;
   };
 
@@ -143,17 +153,22 @@ export default function Register() {
       return;
     }
 
-    const userData = registerInputFields.reduce(
-      (acc, field) => {
-        return { ...acc, [field.key]: field.value.trim() };
-      },
-      {} as Record<string, string>,
-    );
+    const userData = {
+      firstName: registerInputFields.firstName.value.trim(),
+      lastName: registerInputFields.lastName.value.trim(),
+      email: registerInputFields.email.value.trim(),
+      password: registerInputFields.password.value.trim(),
+      confirmPassword: registerInputFields.confirmPassword.value.trim(),
+    };
 
     if (userData.password !== userData.confirmPassword) {
-      setRegisterInputFields((prev) =>
-        prev.map((field) => (field.key === "confirmPassword" ? { ...field, err: "Passwords did not match" } : field)),
-      );
+      setRegisterInputFields((prev) => ({
+        ...prev,
+        confirmPassword: {
+          ...prev.confirmPassword,
+          err: "Passwords did not match",
+        },
+      }));
       return;
     }
 
@@ -188,16 +203,16 @@ export default function Register() {
       </div>
 
       <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {registerInputFields.map((item, index) => (
-          <div key={item.key} className={index >= 2 ? "md:col-span-2" : ""}>
-            {InputFieldComponent(item, setRegisterInputFields)}
+        {Object.entries(registerInputFields).map(([key, value], index) => (
+          <div key={key} className={index >= 2 ? "md:col-span-2" : ""}>
+            {InputFieldComponent(value, setRegisterInputFields)}
           </div>
         ))}
 
         {/* Submit Button */}
         <button
           type="submit"
-          className="md:col-span-2 py-2 mt-2 font-semibold bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors"
+          className="md:col-span-2 py-2 mt-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors"
         >
           Register
         </button>
