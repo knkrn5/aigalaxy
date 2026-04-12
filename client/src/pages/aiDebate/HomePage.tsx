@@ -22,7 +22,7 @@ export default function AiDebatePage() {
 
   return (
     <AiDebateContext.Provider value={contextValue}>
-      <div className="border-2 border-blue-500 h-full w-full  grid grid-rows-[1fr_auto]  ">
+      <div className="h-full w-full  grid grid-rows-[1fr_auto]  ">
         {/* Chat Messages Area */}
         <div ref={homeContainerRef} className="grid-rows-1 h-full overflow-y-auto p-2 sm:p-4 space-y-4">
           <Outlet />

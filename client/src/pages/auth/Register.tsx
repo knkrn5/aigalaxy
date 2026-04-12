@@ -64,7 +64,7 @@ export default function Register() {
     },
   });
 
-  const togglePasswordField = (fieldKey: string): void => {
+  const handleActionFunction = (fieldKey: string): void => {
     if (fieldKey === "password" || fieldKey === "confirmPassword") {
       setRegisterInputFields((prev) => {
         const currentFieldValue = prev[fieldKey];
@@ -189,7 +189,7 @@ export default function Register() {
             <InputFieldComponent
               inputField={value}
               setInputFields={setRegisterInputFields}
-              actionFunction={togglePasswordField}
+              actionFunction={handleActionFunction}
             />
           </div>
         ))}

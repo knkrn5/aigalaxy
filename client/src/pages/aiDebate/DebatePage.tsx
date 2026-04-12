@@ -39,7 +39,7 @@ export default function DebatePage() {
 
   return (
     // {/* Chat Messages Area */}
-    <div className="border-2 border-yellow-500 relative flex flex-col w-full md:max-w-200  mx-auto p-2 sm:p-4 space-y-4 ">
+    <div className="relative flex flex-col w-full md:max-w-200  mx-auto p-2 sm:p-4 space-y-4 ">
       {/* Message Bubbles */}
       <MessageBubble messages={messages} />
 

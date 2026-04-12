@@ -5,6 +5,7 @@ import axios from "axios";
 import { useAuthContext } from "../../contexts/AuthContext";
 import { validateEmail } from "../../utils/inputFieldValitor";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
+import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import { type InputFields, InputFieldComponent } from "../../components/InputFieldComponent";
 
 export default function Login() {
@@ -33,7 +34,9 @@ export default function Login() {
     },
   });
 
-  const togglePasswordField = (fieldKey: string): void => {
+  const [loginStates, setLoginStates] = useState({ isLoginningIn: false });
+
+  const handleActionFunction = (fieldKey: string): void => {
     if (fieldKey === "password") {
       setLoginInputFields((prev) => {
         const passwordField = prev.password;
@@ -103,6 +106,8 @@ export default function Login() {
       password: loginInputFields.password.value.trim(),
     };
 
+    setLoginStates({ isLoginningIn: true });
+
     try {
       const res = await globalAxios.post("/auth/login", userData, {
         withCredentials: true,
@@ -122,6 +127,8 @@ export default function Login() {
         authToaster(err.response?.data?.message || "An error occurred", "error");
       }
       console.log("err from login", err);
+    } finally {
+      setLoginStates({ isLoginningIn: false });
     }
   };
 
@@ -142,7 +149,7 @@ export default function Login() {
             <InputFieldComponent
               inputField={value}
               setInputFields={setLoginInputFields}
-              actionFunction={togglePasswordField}
+              actionFunction={handleActionFunction}
             />
           </div>
         ))}
@@ -150,9 +157,21 @@ export default function Login() {
         {/* Submit Button */}
         <button
           type="submit"
-          className="init-button w-full py-2 mt-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors"
+          disabled={loginStates.isLoginningIn}
+          className="init-button flex justify-center items-center gap-2 w-full py-2 mt-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors"
         >
-          Sign In
+          {loginStates.isLoginningIn ? (
+            <>
+              <AiOutlineLoading3Quarters 
+                className="animate-spin" 
+                stroke="currentColor" 
+                strokeWidth="40" 
+              />
+              Signing In...
+            </>
+          ) : (
+            "Sign In"
+          )}
         </button>
       </form>
 
@@ -161,7 +180,7 @@ export default function Login() {
         <p className=" text-sm text-secondary">
           Don't have an account?{" "}
           <Link to="/register" className="text-blue-500 dark:text-blue-400 hover:underline">
-            Sign up
+            Sign Up
           </Link>
         </p>
         <button
