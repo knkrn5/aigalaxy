@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Outlet } from "react-router";
 import Header from "../../components/header/header";
-import Sidebar from "./Sidebar";
+import Sidebar from "./sidebar/Sidebar";
 import { RiSidebarFoldFill } from "react-icons/ri";
 
 export default function MainLayout() {

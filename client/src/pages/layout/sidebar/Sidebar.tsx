@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { getAllDebates } from "../../utils/indexedDb";
-import SidebarHeader from "../../components/sidebarComponents/SidebarHeader";
-import SidebarNavigation from "../../components/sidebarComponents/SidebarNavigation";
-import DebateHistory from "../../components/sidebarComponents/DebateHistory";
-import SidebarFooter from "../../components/sidebarComponents/SidebarFooter";
-import { getDebateTitle } from "../../utils/saveDebateInDb";
+import { getAllDebates } from "../../../utils/indexedDb";
+import SidebarHeader from "./SidebarHeader";
+import SidebarNavigation from "./SidebarNavigation";
+import DebateHistory from "./DebateHistory";
+import SidebarFooter from "./SidebarFooter";
+import { getDebateTitle } from "../../../utils/saveDebateInDb";
 
 export default function Sidebar({
   IsSidebarOpen,
