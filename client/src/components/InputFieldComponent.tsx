@@ -14,7 +14,6 @@ type InputFieldActionEnabled = {
   hasAction: true;
   actionIcon: IconType;
   actionTitle: string;
-  actionFunction: () => void;
 };
 
 type InputFieldActionDisabled = {
@@ -27,10 +26,15 @@ type InputField =
 
 export type InputFields = Record<string, InputField>;
 
-export function InputFieldComponent(
-  inputField: InputField,
-  setInputFields: React.Dispatch<React.SetStateAction<InputFields>>,
-) {
+export function InputFieldComponent({
+  inputField,
+  setInputFields,
+  actionFunction,
+}: {
+  readonly inputField: InputField;
+  readonly setInputFields: React.Dispatch<React.SetStateAction<InputFields>>;
+  readonly actionFunction?: (fieldKey: string) => void;
+}) {
   return (
     <>
       <div className="flex justify-between">
@@ -43,7 +47,7 @@ export function InputFieldComponent(
           <button
             type="button"
             title={inputField.action.actionTitle}
-            onClick={inputField.action.actionFunction}
+            onClick={() => actionFunction?.(inputField.key)}
             className="ml-2 text-sm text-primary cursor-pointer"
           >
             <inputField.action.actionIcon size={15} />

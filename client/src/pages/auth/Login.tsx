@@ -29,7 +29,6 @@ export default function Login() {
         hasAction: true,
         actionIcon: FaRegEye,
         actionTitle: "Show Password",
-        actionFunction: () => togglePasswordField("password"),
       },
     },
   });
@@ -52,7 +51,6 @@ export default function Login() {
             type: isHidden ? "text" : "password",
             action: {
               hasAction: true,
-              actionFunction: passwordField.action.actionFunction,
               actionIcon: isHidden ? FaRegEyeSlash : FaRegEye,
               actionTitle: isHidden ? "Hide Password" : "Show Password",
             },
@@ -140,7 +138,13 @@ export default function Login() {
 
       <form onSubmit={handleSubmit} className="gap-4 space-y-4 ">
         {Object.entries(loginInputFields).map(([key, value]) => (
-          <div key={key}>{InputFieldComponent(value, setLoginInputFields)}</div>
+          <div key={key}>
+            <InputFieldComponent
+              inputField={value}
+              setInputFields={setLoginInputFields}
+              actionFunction={togglePasswordField}
+            />
+          </div>
         ))}
 
         {/* Submit Button */}

@@ -18,7 +18,7 @@ export default function ThemeToggle() {
     const prefersDark =
       localStorage.theme === "dark" ||
       (!localStorage.theme &&
-        window.matchMedia("(prefers-color-scheme: dark)").matches);
+        globalThis.matchMedia("(prefers-color-scheme: dark)").matches);
 
     updateTheme(prefersDark);
   }, []);

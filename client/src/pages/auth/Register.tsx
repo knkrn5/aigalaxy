@@ -8,60 +8,6 @@ import { FaEye, FaEyeSlash, FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 import { validateEmail, validatePassword } from "../../utils/inputFieldValitor";
 
 export default function Register() {
-  const togglePasswordField = (fieldKey: string): void => {
-    if (fieldKey === "password") {
-      setRegisterInputFields((prev) => {
-        const passwordField = prev.password;
-
-        if (!passwordField.action?.hasAction) {
-          return prev;
-        }
-
-        const isHidden = passwordField.type === "password";
-
-        return {
-          ...prev,
-          password: {
-            ...passwordField,
-            type: isHidden ? "text" : "password",
-            action: {
-              hasAction: true,
-              actionFunction: passwordField.action.actionFunction,
-              actionIcon: isHidden ? FaRegEyeSlash : FaRegEye,
-              actionTitle: isHidden ? "Hide Password" : "Show Password",
-            },
-          },
-        };
-      });
-    }
-
-    if (fieldKey === "confirmPassword") {
-      setRegisterInputFields((prev) => {
-        const confirmPasswordField = prev.confirmPassword;
-
-        if (!confirmPasswordField.action?.hasAction) {
-          return prev;
-        }
-
-        const isHidden = confirmPasswordField.type === "password";
-
-        return {
-          ...prev,
-          confirmPassword: {
-            ...confirmPasswordField,
-            type: isHidden ? "text" : "password",
-            action: {
-              hasAction: true,
-              actionFunction: confirmPasswordField.action.actionFunction,
-              actionIcon: isHidden ? FaEyeSlash : FaEye,
-              actionTitle: isHidden ? "Hide Confirm Password" : "Show Confirm Password",
-            },
-          },
-        };
-      });
-    }
-  };
-
   const [registerInputFields, setRegisterInputFields] = useState<InputFields>({
     firstName: {
       key: "firstName",
@@ -101,7 +47,6 @@ export default function Register() {
         hasAction: true,
         actionIcon: FaRegEye,
         actionTitle: "Show Password",
-        actionFunction: () => togglePasswordField("password"),
       },
     },
     confirmPassword: {
@@ -115,10 +60,48 @@ export default function Register() {
         hasAction: true,
         actionIcon: FaEye,
         actionTitle: "Show Confirm Password",
-        actionFunction: () => togglePasswordField("confirmPassword"),
       },
     },
   });
+
+  const togglePasswordField = (fieldKey: string): void => {
+    if (fieldKey === "password" || fieldKey === "confirmPassword") {
+      setRegisterInputFields((prev) => {
+        const currentFieldValue = prev[fieldKey];
+
+        if (!currentFieldValue.action?.hasAction) {
+          return prev;
+        }
+
+        const isHidden = currentFieldValue.type === "password";
+
+        return {
+          ...prev,
+          [fieldKey]: {
+            ...currentFieldValue,
+            type: isHidden ? "text" : "password",
+            action: {
+              hasAction: true,
+              actionIcon: isHidden
+                ? fieldKey === "password"
+                  ? FaRegEyeSlash
+                  : FaEyeSlash
+                : fieldKey === "password"
+                  ? FaRegEye
+                  : FaEye,
+              actionTitle: isHidden
+                ? fieldKey === "password"
+                  ? "Hide Password"
+                  : "Hide Confirm Password"
+                : fieldKey === "password"
+                  ? "Show Password"
+                  : "Show Confirm Password",
+            },
+          },
+        };
+      });
+    }
+  };
 
   const { authToaster } = useAuthContext();
 
@@ -133,6 +116,10 @@ export default function Register() {
           err = validateEmail(field.value) || "";
         } else if (field.key === "password") {
           err = validatePassword(field.value) || "";
+        } else if (field.key === "confirmPassword" && field.value) {
+          if (field.value !== registerInputFields.password.value) {
+            err = "Passwords do not match";
+          }
         } else if (field.required && !field.value.trim()) {
           err = `${field.label} is required`;
         }
@@ -156,9 +143,9 @@ export default function Register() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (validateRegisterInputs()) {
-      return;
-    }
+    // validate inputs
+    const hasErrors = validateRegisterInputs();
+    if (hasErrors) return;
 
     const userData = {
       firstName: registerInputFields.firstName.value.trim(),
@@ -167,17 +154,6 @@ export default function Register() {
       password: registerInputFields.password.value.trim(),
       confirmPassword: registerInputFields.confirmPassword.value.trim(),
     };
-
-    if (userData.password !== userData.confirmPassword) {
-      setRegisterInputFields((prev) => ({
-        ...prev,
-        confirmPassword: {
-          ...prev.confirmPassword,
-          err: "Passwords did not match",
-        },
-      }));
-      return;
-    }
 
     try {
       console.log("Register:", userData);
@@ -198,12 +174,10 @@ export default function Register() {
     <>
       {/* Heading */}
       <h2 className="text-center text-2xl font-extrabold text-gray-800 dark:text-white mb-2">Create your account</h2>
-      {/* <p className="text-center text-gray-500 dark:text-gray-400 mb-6">Please fill in the details to get started.</p> */}
 
       {/* Divider */}
       <div className="flex items-center my-4">
         <hr className="grow border-gray-300 dark:border-gray-600" />
-        {/* <span className="px-2 text-sm text-gray-500 dark:text-gray-400">Details</span> */}
         <p className="px-2 text-sm text-gray-500 dark:text-gray-400">Please fill in the details to get started.</p>
 
         <hr className="grow border-gray-300 dark:border-gray-600" />
@@ -212,7 +186,11 @@ export default function Register() {
       <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {Object.entries(registerInputFields).map(([key, value], index) => (
           <div key={key} className={index >= 2 ? "md:col-span-2" : ""}>
-            {InputFieldComponent(value, setRegisterInputFields)}
+            <InputFieldComponent
+              inputField={value}
+              setInputFields={setRegisterInputFields}
+              actionFunction={togglePasswordField}
+            />
           </div>
         ))}
 
