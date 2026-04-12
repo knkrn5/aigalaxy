@@ -7,8 +7,7 @@ import { RiSidebarFoldFill } from "react-icons/ri";
 export default function MainLayout() {
   const [IsSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
   const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth < 768);
-  const [IsCustomizationOpen, setIsCustomizationOpen] =
-    useState<boolean>(false);
+  const [IsCustomizationOpen, setIsCustomizationOpen] = useState<boolean>(false);
 
   const toggleSidebar = () => {
     setIsSidebarOpen(!IsSidebarOpen);
@@ -33,26 +32,16 @@ export default function MainLayout() {
       {/* left-sidebar */}
       <aside
         className={`h-dvh ${
-          isSmallScreen &&
-          `fixed top-0  max-md:w-70  z-10 ${
-            IsSidebarOpen ? "translate-x-0 " : "-translate-x-full "
-          }`
+          isSmallScreen && `fixed top-0  max-md:w-70  z-10 ${IsSidebarOpen ? "translate-x-0 " : "-translate-x-full "}`
         } transition-transform duration-300 ease-in-out`}
       >
-        <Sidebar
-          IsSidebarOpen={IsSidebarOpen}
-          setIsSidebarOpen={setIsSidebarOpen}
-        />
+        <Sidebar IsSidebarOpen={IsSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} />
       </aside>
 
       {/* Main content area with header, content */}
       <div className="relative grid grid-rows-[auto_1fr] h-dvh">
         <div>
-          <Header
-            toggleSidebar={toggleSidebar}
-            IsSidebarOpen={IsSidebarOpen}
-            isSmallScreen={isSmallScreen}
-          />
+          <Header toggleSidebar={toggleSidebar} IsSidebarOpen={IsSidebarOpen} isSmallScreen={isSmallScreen} />
         </div>
 
         {/* Middle Content */}

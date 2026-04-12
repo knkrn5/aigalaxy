@@ -5,15 +5,13 @@ interface SidebarHeaderProps {
   setIsSidebarOpen: (value: boolean) => void;
 }
 
-export default function SidebarHeader({
-  IsSidebarOpen,
-  setIsSidebarOpen,
-}: Readonly<SidebarHeaderProps>) {
+export default function SidebarHeader({ IsSidebarOpen, setIsSidebarOpen }: Readonly<SidebarHeaderProps>) {
   return (
     <div className="flex items-center justify-between px-2 py-1 border-b border-primary">
       <div
-        className={`flex items-center transition-all duration-300 overflow-hidden ${IsSidebarOpen ? "opacity-100 w-auto" : "opacity-0 w-0"
-          }`}
+        className={`flex items-center transition-transform duration-300 overflow-hidden ${
+          IsSidebarOpen ? "opacity-100 w-auto" : "opacity-0 w-0"
+        }`}
       >
         {/* light favicon */}
         <img
@@ -22,9 +20,7 @@ export default function SidebarHeader({
           className="w-7 h-7 rounded-full dark:content-[url('/favicon/brandLogo-b.svg')]"
         />
 
-        <h1 className="text-2xl pl-2 font-extrabold font-Archivo-Black whitespace-nowrap">
-          AI Debate
-        </h1>
+        <h1 className="text-2xl pl-2 font-extrabold font-Archivo-Black whitespace-nowrap">AI Debate</h1>
       </div>
 
       <button
@@ -33,12 +29,8 @@ export default function SidebarHeader({
         className="p-1 text-primary rounded-lg hover-bg-primary border-b border-secondary shadow-md shadow-black transition-transform duration-300 cursor-ew-resize"
         onClick={() => setIsSidebarOpen(!IsSidebarOpen)}
       >
-        <TbLayoutSidebarLeftExpandFilled
-          size={24}
-          className={`${IsSidebarOpen ? "scale-x-[-1]" : ""}`}
-        />
+        <TbLayoutSidebarLeftExpandFilled size={24} className={`${IsSidebarOpen ? "scale-x-[-1]" : ""}`} />
       </button>
     </div>
   );
 }
-

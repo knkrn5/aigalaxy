@@ -1,12 +1,13 @@
 import { FaUserCircle } from "react-icons/fa";
+import { useAppSelector } from "../../../stores/hook";
 
 interface SidebarFooterProps {
   IsSidebarOpen: boolean;
 }
 
-export default function SidebarFooter({
-  IsSidebarOpen,
-}: Readonly<SidebarFooterProps>) {
+export default function SidebarFooter({ IsSidebarOpen }: Readonly<SidebarFooterProps>) {
+  const user = useAppSelector((state) => state.user);
+
   return (
     <div className="flex text-primary justify-center p-1 border-t border-primary flex-shrink-0">
       <div className="flex items-center gap-2 w-full px-2 py-2 rounded-2xl transition-all duration-300 cursor-pointer overflow-hidden hover-bg-primary">
@@ -17,8 +18,8 @@ export default function SidebarFooter({
           }`}
         >
           <div className="whitespace-nowrap">
-            <p className="text-sm font-extrabold">Guest</p>
-            <p className="text-xs font-Oswald text-gray-500">Free Trial</p>
+            <p className="text-sm font-extrabold">{user.firstName || "Guest"}</p>
+            <p className="text-xs font-Oswald text-gray-500">{user.email || "No email"}</p>
           </div>
           <span className="px-1 text-sm font-bold border-2 border-blue-400 dark:border-blue-950 rounded-2xl bg-blue-500 text-white">
             V0.1
@@ -28,4 +29,3 @@ export default function SidebarFooter({
     </div>
   );
 }
-

@@ -5,6 +5,9 @@ import toast, { Toaster } from "react-hot-toast";
 import type { status } from "../../contexts/AuthContext";
 import { globalAxios } from "../../api/axios";
 
+import { useAppDispatch } from "../../stores/hook";
+import { setUserInfo } from "../../stores/slices/userSlice";
+
 function authToaster(message: string, status?: status) {
   switch (status) {
     case "success":
@@ -41,6 +44,8 @@ export default function AuthLayout() {
   const [msg, setMsg] = useState("");
   const [isVisible, setIsVisible] = useState<boolean>(false);
 
+  const dispatch = useAppDispatch();
+
   async function getProfile() {
     try {
       const res = await globalAxios.get("/account/profile", {
@@ -49,6 +54,13 @@ export default function AuthLayout() {
 
       console.log(res.data);
       setMsg(`Logged in as ${res.data.email}`);
+      
+      // Load user data into Redux here!
+      dispatch(setUserInfo({ 
+        firstName: res.data.firstName || "", 
+        lastName: res.data.lastName || "", 
+        email: res.data.email || "" 
+      }));
     } catch (err) {
       console.log("Error fetching profile:", err);
       setMsg("Not logged in");
@@ -125,7 +137,6 @@ export default function AuthLayout() {
             }}
           />
         </div>
-        <p className="p-2 mt-4 bg-amber-400">{msg}</p>
       </div>
     </AuthContext.Provider>
   );

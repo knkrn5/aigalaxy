@@ -187,6 +187,10 @@
     }
   }
 
+  /* .init-transition {
+    @apply transition-transform duration-300;
+  } */
+
   .msg-bubble {
     color: var(--textprimary);
     border: 1px solid var(--border-secondary);

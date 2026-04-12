@@ -43,8 +43,8 @@ export default function SidebarNavigation({
           to={item.path}
           title={item.name}
           className={({ isActive }) =>
-            `flex items-center gap-4 px-1 py-2 hover-bg-primary border-b border-primary rounded-xl overflow-hidden transition-all duration-300 ${
-              isActive && "bg-neutral-300 dark:bg-neutral-700"
+            `flex items-center gap-4 px-1 py-2 hover-bg-primary border-b border-primary rounded-xl overflow-hidden transition-transform duration-300 ${
+              isActive && "bg-tertiary"
             }`
           }
           style={{ animationDelay: `${index * 0.1}s` }}
