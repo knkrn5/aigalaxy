@@ -10,7 +10,7 @@ export default function SidebarFooter({ IsSidebarOpen }: Readonly<SidebarFooterP
 
   return (
     <div className="flex text-primary justify-center p-1 border-t border-primary flex-shrink-0">
-      <div className="flex items-center gap-2 w-full px-2 py-2 rounded-2xl transition-all duration-300 cursor-pointer overflow-hidden hover-bg-primary">
+      <div className="flex items-center gap-2 w-full px-2 py-2 rounded-2xl transition-transform duration-300 cursor-pointer overflow-hidden hover-bg-primary">
         <FaUserCircle size={28} className="mr-1 flex-shrink-0" />
         <div
           className={`flex items-center justify-between w-full transition-opacity duration-300 ${

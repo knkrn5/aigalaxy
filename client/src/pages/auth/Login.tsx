@@ -63,7 +63,7 @@ export default function Login() {
     }
   };
 
-  const { authToaster, refetchProfile } = useAuthContext();
+  const { authToaster } = useAuthContext();
 
   const validateLoginInputs = () => {
     let hasError = false;
@@ -115,12 +115,6 @@ export default function Login() {
 
       console.log(await res.data);
       authToaster(res.data.message || "Login successful", "success");
-      // Refetch profile to update AuthLayout with logged-in user info
-      if (refetchProfile) {
-        setTimeout(() => {
-          refetchProfile();
-        }, 100);
-      }
     } catch (err) {
       if (axios.isAxiosError(err)) {
         console.log(err.response?.data);
@@ -162,11 +156,7 @@ export default function Login() {
         >
           {loginStates.isLoginningIn ? (
             <>
-              <AiOutlineLoading3Quarters 
-                className="animate-spin" 
-                stroke="currentColor" 
-                strokeWidth="40" 
-              />
+              <AiOutlineLoading3Quarters className="animate-spin" stroke="currentColor" strokeWidth="40" />
               Signing In...
             </>
           ) : (

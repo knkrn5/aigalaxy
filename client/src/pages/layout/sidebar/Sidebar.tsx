@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { getAllDebates } from "../../../utils/indexedDb";
 import SidebarHeader from "./SidebarHeader";
 import SidebarNavigation from "./SidebarNavigation";
 import DebateHistory from "./DebateHistory";
@@ -49,14 +48,12 @@ export default function Sidebar({
     }
   };
 
-  // const isCollapsed = !IsSidebarOpen;
-
   return (
     <div
       className={`flex flex-col h-full text-primary ${IsSidebarOpen ? "bg-secondary" : "bg-primary cursor-ew-resize"
         } border-r-2 border-primary`}
-      onClick={handleSidebarClick}
-      onKeyDown={handleSidebarKeyDown}
+      onClick={IsSidebarOpen ? undefined : handleSidebarClick}
+      onKeyDown={IsSidebarOpen ? undefined : handleSidebarKeyDown}
       {...(!IsSidebarOpen && {
         role: "button",
         tabIndex: 0,

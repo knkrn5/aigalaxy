@@ -51,7 +51,6 @@ export default function Header({
           <div className="flex items-center gap-4">
             <ThemeToggle />
             <Link
-              // to="/auth/register"
               to="/register"
               type="button"
               className="px-4 py-1 font-Oswald rounded-xl bg-tertiary border-b border-secondary text-primary hover-bg-secondary hover:scale-105 shadow-md shadow-black transition-transform cursor-pointer"

@@ -3,6 +3,10 @@ import { AuthService } from "../services/auth.service.js";
 import type { Request, Response, NextFunction } from "express";
 
 export class AuthController {
+  private constructor() {}
+
+  private static readonly isProduction = process.env.NODE_ENV === "production";
+
   static async register(req: Request, res: Response, next: NextFunction) {
     try {
       const userdata = req.body;
@@ -78,15 +82,13 @@ export class AuthController {
 
       const result = await AuthService.login(email, password);
 
-      const isProduction = process.env.NODE_ENV;
-
       if (result.success) {
         res.cookie("sessionId", result.data, {
           signed: true,
           maxAge: 10 * 1000 * 60 * 60,
-          secure: !!isProduction,
+          secure: AuthController.isProduction,
           httpOnly: true,
-          sameSite: isProduction ? "none" : "lax",
+          sameSite: AuthController.isProduction ? "none" : "lax",
         });
       }
 
@@ -108,7 +110,17 @@ export class AuthController {
   }
 
   static async logout(req: Request, res: Response) {
-    res.clearCookie("token");
-    return res.status(200).json({ message: "logout successful" });
+    const { sessionId } = req.signedCookies as { sessionId: string };
+
+    const result = await AuthService.logout(sessionId);
+
+    res.clearCookie("sessionId", {
+      signed: true,
+      secure: AuthController.isProduction,
+      httpOnly: true,
+      sameSite: AuthController.isProduction ? "none" : "lax",
+    });
+
+    return res.status(result.statusCode).json(result.message);
   }
 }

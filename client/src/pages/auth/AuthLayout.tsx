@@ -41,35 +41,32 @@ function authToaster(message: string, status?: status) {
 }
 
 export default function AuthLayout() {
-  const [msg, setMsg] = useState("");
   const [isVisible, setIsVisible] = useState<boolean>(false);
 
   const dispatch = useAppDispatch();
 
-  async function getProfile() {
-    try {
-      const res = await globalAxios.get("/account/profile", {
-        withCredentials: true,
-      });
+  // async function getProfile() {
+  //   try {
+  //     const res = await globalAxios.get("/account/profile", {
+  //       withCredentials: true,
+  //     });
 
-      console.log(res.data);
-      setMsg(`Logged in as ${res.data.email}`);
+  //     console.log(res.data);
       
-      // Load user data into Redux here!
-      dispatch(setUserInfo({ 
-        firstName: res.data.firstName || "", 
-        lastName: res.data.lastName || "", 
-        email: res.data.email || "" 
-      }));
-    } catch (err) {
-      console.log("Error fetching profile:", err);
-      setMsg("Not logged in");
-    }
-  }
+  //     // Load user data into Redux here!
+  //     dispatch(setUserInfo({ 
+  //       firstName: res.data.firstName || "", 
+  //       lastName: res.data.lastName || "", 
+  //       email: res.data.email || "" 
+  //     }));
+  //   } catch (err) {
+  //     console.log("Error fetching profile:", err);
+  //   }
+  // }
 
-  useEffect(() => {
-    getProfile();
-  }, []);
+  // useEffect(() => {
+  //   getProfile();
+  // }, []);
 
   useEffect(() => {
     setIsVisible(false);
@@ -81,7 +78,6 @@ export default function AuthLayout() {
   const authContextValue = useMemo(
     () => ({
       authToaster,
-      refetchProfile: getProfile,
     }),
     [],
   );
