@@ -1,5 +1,5 @@
 import { ApiResponse } from "../dtos/apiResponse.js";
-import { sessions } from "../middlewares/session.js";
+import { sessionsData } from "../middlewares/session.js";
 import { userModel } from "../models/user.model.js";
 import { deleteSessionById } from "../middlewares/session.js";
 
@@ -38,7 +38,7 @@ export class AuthService {
     // ;
 
     const sessionId = crypto.randomUUID();
-    sessions.push({ [sessionId]: cookiedata });
+    sessionsData.set(sessionId, cookiedata);
 
     return new ApiResponse(200, true, "login successfull", sessionId);
   }

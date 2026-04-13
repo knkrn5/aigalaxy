@@ -15,7 +15,6 @@ import mongoose from "mongoose";
 import { userModel } from "./models/user.model.js";
 import crypto from "crypto";
 import jwt from "./utils/customJwt.js";
-import { sessions } from "./middlewares/session.js";
 import { FilesManager } from "./utils/filesManager.js";
 import { AppError } from "./dtos/appError.js";
 import { normalizeError } from "./utils/errorNormalizer.js";

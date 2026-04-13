@@ -8,16 +8,18 @@ export interface SessionData {
   exp: string;
 }
 
-type SessionRecord = Record<string, SessionData>;
+export const sessionsData = new Map<string, SessionData>();
 
-export const sessions: SessionRecord[] = [];
+export const doesSessionExist = (sessionId: string): boolean => {
+  return sessionsData.has(sessionId);
+};
 
-export const deleteSessionById = (sessionId: string): void => {
-  const sessionIndex = sessions.findIndex((session) => session[sessionId]);
+export const getSessionDataById = (sessionId: string) => {
+  return sessionsData.get(sessionId);
+};
 
-  if (sessionIndex >= 0) {
-    sessions.splice(sessionIndex, 1);
-  }
+export const deleteSessionById = (sessionId: string) => {
+  return sessionsData.delete(sessionId);
 };
 
 export const sessionMiddleware = (req: Request, res: Response, next: NextFunction) => {
@@ -33,8 +35,13 @@ export const sessionMiddleware = (req: Request, res: Response, next: NextFunctio
     return res.status(400).json("Bad Request: Invalid sessionId format");
   }
 
+  // const doesSessionExist = doesSessionExist(sessionId);
+  // if (!doesSessionExist) {
+  //   return res.status(401).json("Unauthorized: Session not found");
+  // }
+
   try {
-    const sessionData = sessions.find((s) => s[sessionId])?.[sessionId];
+    const sessionData = getSessionDataById(sessionId);
 
     if (!sessionData) {
       deleteSessionById(sessionId);
