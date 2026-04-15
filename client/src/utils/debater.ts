@@ -58,6 +58,7 @@ export async function debater({
 
   try {
     const response = await fetch(`${SERVER_URL}/ai/askai`, {
+      credentials: "include",
       method: "POST",
       headers: {
         "Content-Type": "application/json",

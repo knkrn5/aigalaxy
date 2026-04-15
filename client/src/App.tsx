@@ -1,8 +1,8 @@
 import "../src/api/axios";
-import { Routes, Route } from "react-router";
+import { createBrowserRouter, createRoutesFromElements, RouterProvider, Route } from "react-router";
 import React, { useState, useEffect, lazy, Suspense } from "react";
 import MainLayout from "./pages/layout/MainLayout";
-import AiDebatePage from "./pages/aiDebate/HomePage";
+import AiDebatePage from "./pages/aiDebate/MainPage";
 const AboutUs = lazy(() => import("./pages/aboutUs/aboutus"));
 import axios from "axios";
 import Loading from "./components/ui/loading";
@@ -23,7 +23,6 @@ import AuthLayout from "./pages/auth/AuthLayout";
 import { useAuthCheck } from "./hooks/useAuthCheck";
 import { authLoader } from "./pages/auth/authLoader";
 
-
 const BACKEND_URL = import.meta.env.VITE_SERVER_URL;
 
 //helper function for lazy loading routes
@@ -31,6 +30,30 @@ const LazyRoute = ({ Component }: { Component: React.LazyExoticComponent<React.F
   <Suspense fallback={<Loading type="full-page" />}>
     <Component />
   </Suspense>
+);
+
+const router = createBrowserRouter(
+  createRoutesFromElements(
+    <>
+      <Route path="/" element={<MainLayout />}>
+        <Route element={<AiDebatePage />}>
+          <Route index element={<NewDebate />} />
+          <Route path="ai-debate/:debateId" loader={() => authLoader("/login")} element={<DebatePage />} />
+        </Route>
+
+        <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
+
+        <Route element={<AuthLayout />}>
+          <Route path="register" element={<Register />} />
+          <Route path="login" element={<Login />} />
+        </Route>
+      </Route>
+
+      <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
+      {/* Catch-all route*/}
+      <Route path="*" element={<PageNotFound />} />
+    </>,
+  ),
 );
 
 function App() {
@@ -49,13 +72,11 @@ function App() {
     //   .then((response) => {
     //     const appPass = response.data.trim().toLowerCase();
     //     setAppPassword(appPass);
-
     //     if (appPassInSS && appPassInSS === appPass) {
     //       setIsAuthenticated(true);
     //       setIsLoading(false);
     //       return;
     //     }
-
     //     // If not authenticated, show the login form
     //     setShowAuthLogin(true);
     //     setIsLoading(false);
@@ -65,7 +86,6 @@ function App() {
     //     setIsLoading(false);
     //     setShowAuthLogin(true);
     //   });
-
     // axios
     //   .get("/account/profile", {
     //     withCredentials: true,
@@ -79,7 +99,7 @@ function App() {
     //   });
   }, [appPassInSS]);
 
-  const handleAuthentication = (password: string) => {
+  /* const handleAuthentication = (password: string) => {
     setAuthLoading(true);
     setAuthError("");
 
@@ -96,7 +116,7 @@ function App() {
         setShowAuthLogin(false);
       }
     }, 1000);
-  };
+  }; */
 
   // if (isLoading) {
   //   return <Loading type="full-page" message="Initializing Galaxy..." />;
@@ -143,25 +163,7 @@ function App() {
             right: 20,
           }}
         />
-        <Routes>
-          <Route path="/" element={<MainLayout />}>
-            <Route element={<AiDebatePage />}>
-              <Route index element={<NewDebate />} />
-              <Route path="ai-debate/:debateId" loader={authLoader} element={<DebatePage />} />
-            </Route>
-
-            <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
-
-            <Route element={<AuthLayout />}>
-              <Route path="register" element={<Register />} />
-              <Route path="login" element={<Login />} />
-            </Route>
-          </Route>
-
-          <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
-          {/* Catch-all route*/}
-          <Route path="*" element={<PageNotFound />} />
-        </Routes>
+        <RouterProvider router={router} />
       </Provider>
     </ErrorBoundary>
   );

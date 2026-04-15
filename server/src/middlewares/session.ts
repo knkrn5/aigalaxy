@@ -27,6 +27,7 @@ export const sessionMiddleware = (req: Request, res: Response, next: NextFunctio
   const isProduction = process.env.NODE_ENV === "production";
 
   if (!sessionId) {
+    res.setHeader("x-token-expired", "true");
     return res.status(401).json("Unauthorized: No session");
   }
 
@@ -44,7 +45,7 @@ export const sessionMiddleware = (req: Request, res: Response, next: NextFunctio
     const sessionData = getSessionDataById(sessionId);
 
     if (!sessionData) {
-      deleteSessionById(sessionId);
+      res.setHeader("x-token-expired", "true");
       res.clearCookie("sessionId", {
         signed: true,
         secure: isProduction,
@@ -56,6 +57,8 @@ export const sessionMiddleware = (req: Request, res: Response, next: NextFunctio
 
     if (Number.parseInt(sessionData.exp, 16) <= Math.floor(Date.now() / 1000)) {
       deleteSessionById(sessionId);
+
+      res.setHeader("x-token-expired", "true");
       res.clearCookie("sessionId", {
         signed: true,
         secure: isProduction,
@@ -65,6 +68,7 @@ export const sessionMiddleware = (req: Request, res: Response, next: NextFunctio
       return res.status(401).json("Unauthorized: Session expired");
     }
 
+    // res.setHeader("x-token-expired", "false");
     req.sessionData = sessionData;
 
     next();

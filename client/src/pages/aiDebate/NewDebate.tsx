@@ -8,7 +8,7 @@ export default function NewChat() {
   useEffect(() => {
     setDebateTitle("");
     setMessages([]);
-  }, [setMessages, setDebateTitle]);
+  }, []);
 
   return (
     <div className="flex items-end justify-center h-1/2">

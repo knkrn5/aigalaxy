@@ -113,28 +113,24 @@ export default function Login() {
     setLoginStates({ isLoginningIn: true });
 
     try {
-      const res = await globalAxios.post("/auth/login", userData, {
+      const res = await globalAxios.post("/auth/login", userData);
+
+      /*     const profileRes = await globalAxios.get("/account/profile", {
         withCredentials: true,
       });
 
-      const profileRes = await globalAxios.get("/account/profile", {
-        withCredentials: true,
-      });
+      dispatch(
+        setUserInfo({
+          firstName: profileRes.data.firstName || "",
+          lastName: profileRes.data.lastName || "",
+          email: profileRes.data.email || "",
+        }),
+      ); */
 
-      // dispatch(
-      //   setUserInfo({
-      //     firstName: profileRes.data.firstName || "",
-      //     lastName: profileRes.data.lastName || "",
-      //     email: profileRes.data.email || "",
-      //   }),
-      // );
-
-      console.log(res.data);
-      const rres = await globalAxios.get("/r");
-      console.log("redirct res", rres);
+      // console.log(res.data);
 
       authToaster(res.data.message || "Login successful", "success");
-      // navigate("/");
+      navigate("/");
       // globalThis.location.href = "/";
     } catch (err) {
       if (axios.isAxiosError(err)) {

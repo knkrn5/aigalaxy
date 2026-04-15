@@ -18,6 +18,7 @@ import { FilesManager } from "./utils/filesManager.js";
 import { AppError } from "./dtos/appError.js";
 import { normalizeError } from "./utils/errorNormalizer.js";
 import { debateRouter } from "./routes/debate.route.js";
+import { sessionMiddleware } from "./middlewares/session.js";
 
 const app = express();
 
@@ -57,7 +58,7 @@ app.use((req, res, next) => {
     const corsOptions = {
       origin: req.headers.origin,
       methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
-      exposedHeaders: ["test"],
+      exposedHeaders: ["x-token-expired", "x-login-success"],
       credentials: true,
     };
     cors(corsOptions)(req, res, next);
@@ -99,9 +100,9 @@ app.get("/", async (req, res, next) => {
 
 app.use("/auth", authrouter);
 app.use("/files", filesRouter);
-app.use("/ai", aiRouter);
+app.use("/ai", sessionMiddleware, aiRouter);
 app.use("/account", accountRouter);
-app.use("/debate", debateRouter);
+app.use("/debate", sessionMiddleware, debateRouter);
 
 app.use(async (err: unknown, req: Request, res: Response, next: NextFunction) => {
   console.error("error middleware", err);

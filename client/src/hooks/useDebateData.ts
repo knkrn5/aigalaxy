@@ -12,6 +12,7 @@ interface UseDebateDataOptions {
 
 export function useDebateData({ debateId, setMessages, setDebateTitle }: UseDebateDataOptions) {
   const [isLoadingFromDb, setIsLoadingFromDb] = useState<boolean>(true);
+  const [debateTitles, setDebateTitles] = useState<Array<{ debateId: string; debateTitle: string }>>([]);
 
   useEffect(() => {
     if (!debateId) {
@@ -39,8 +40,9 @@ export function useDebateData({ debateId, setMessages, setDebateTitle }: UseDeba
       async function getDebateTitleFromDb(debateId: string) {
         try {
           // const allDebates = await getAllDebates();
-          const allDebates = await getDebateTitle();
-          const debate = allDebates.find((d) => d.debateId === debateId);
+          const debateTilesData = await getDebateTitle();
+          setDebateTitles(debateTilesData);
+          const debate = debateTilesData.find((d) => d.debateId === debateId);
           if (debate && !cancelled) {
             setDebateTitle(debate.debateTitle);
           }
@@ -61,5 +63,5 @@ export function useDebateData({ debateId, setMessages, setDebateTitle }: UseDeba
     };
   }, [debateId, setDebateTitle, setMessages]);
 
-  return { isLoadingFromDb };
+  return { isLoadingFromDb, debateTitles };
 }

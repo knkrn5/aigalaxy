@@ -83,6 +83,7 @@ export class AuthController {
       const result = await AuthService.login(email, password);
 
       if (result.success) {
+        res.setHeader("x-login-success", "true");
         res.cookie("sessionId", result.data, {
           signed: true,
           maxAge: 10 * 1000 * 60 * 60,

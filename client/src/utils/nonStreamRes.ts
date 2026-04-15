@@ -1,6 +1,7 @@
 // import axios from "axios";
 import axios from "axios";
 import type { Models } from "../types";
+import { globalAxios } from "../api/axios";
 
 type Persona = "isDebatable" | "titleGenerator";
 
@@ -14,7 +15,7 @@ function parseBoolean(booleanStr: string): boolean {
 
 export async function nonStreamRes(userInput: string, persona: Persona, llm: string): Promise<string> {
   try {
-    const response = await axios.post(`${SERVER_URL}/ai/askai`, {
+    const response = await globalAxios.post("/ai/askai", {
       topic: userInput,
       llm: llm,
       // history: [],

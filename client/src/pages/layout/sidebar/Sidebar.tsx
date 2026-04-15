@@ -4,6 +4,7 @@ import SidebarNavigation from "./SidebarNavigation";
 import DebateHistory from "./DebateHistory";
 import SidebarFooter from "./SidebarFooter";
 import { getDebateTitle } from "../../../utils/saveDebateInDb";
+import { useDebateTitlesData } from "../../../hooks/useDebateTilesData";
 
 export default function Sidebar({
   IsSidebarOpen,
@@ -12,18 +13,19 @@ export default function Sidebar({
   IsSidebarOpen: boolean;
   setIsSidebarOpen: (value: boolean) => void;
 }>) {
-  const [allItems, setAllItems] = useState<
-    Array<{ debateId: string; debateTitle: string }>
-  >([]);
+  // const [allItems, setAllItems] = useState<
+  //   Array<{ debateId: string; debateTitle: string }>
+  // >([]);
   const sideBarHeaderRef = useRef<HTMLDivElement>(null);
+  const { debateTitles } = useDebateTitlesData();
 
-  useEffect(() => {
-    getDebateTitle().then((values) => {
-      console.log("do forget to remove this filter logic");
-      const filteredValues = values.filter((item => item.debateTitle && typeof item.debateTitle === "string" && item.debateTitle.trim() !== ""));
-      setAllItems(filteredValues);
-    });
-  }, []);
+  // useEffect(() => {
+  //   getDebateTitle().then((values) => {
+  //     console.log("do forget to remove this filter logic");
+  //     const filteredValues = values.filter((item => item.debateTitle && typeof item.debateTitle === "string" && item.debateTitle.trim() !== ""));
+  //     setAllItems(filteredValues);
+  //   });
+  // }, []);
 
   const handleSidebarClick = (e: React.MouseEvent<HTMLDivElement>) => {
     e.stopPropagation();
@@ -79,7 +81,7 @@ export default function Sidebar({
           }`}
       >
         {/*Debate History */}
-        <DebateHistory IsSidebarOpen={IsSidebarOpen} allItems={allItems} />
+        <DebateHistory IsSidebarOpen={IsSidebarOpen} allItems={debateTitles} />
       </section>
 
       {/* sidebar footer */}
