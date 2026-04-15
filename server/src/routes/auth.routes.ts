@@ -46,7 +46,7 @@ const router = Router();
 router.post("/login", AuthController.login);
 router.post("/register", AuthController.register);
 router.put("/update", upload.none(), AuthController.update);
-router.post("/logout", AuthController.logout);
+router.get("/logout", AuthController.logout);
 router.get("/is-authenticated", sessionMiddleware, AuthController.isAuthenticated);
 
 export default router;

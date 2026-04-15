@@ -73,13 +73,11 @@ export async function debater({
     });
 
     if (!response.ok) {
+      console.log("token expired for debater", response.headers?.get("x-token-expired"));
+
       // const errrorData = await response.json().catch(() => null);
       const errRes = await response.json();
-      console.log("err data in debater", errRes);
       throw new Error(errRes);
-      // throw new Error(
-      //   `HTTP error! status: ${response.status}: ${errrorData?.detail}`,
-      // );
     }
 
     // console.dir(response.body);

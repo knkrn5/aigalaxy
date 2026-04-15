@@ -38,7 +38,7 @@ const router = createBrowserRouter(
       <Route path="/" element={<MainLayout />}>
         <Route element={<AiDebatePage />}>
           <Route index element={<NewDebate />} />
-          <Route path="ai-debate/:debateId" loader={() => authLoader("/login")} element={<DebatePage />} />
+          <Route path="ai-debate/:debateId" element={<DebatePage />} />
         </Route>
 
         <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />

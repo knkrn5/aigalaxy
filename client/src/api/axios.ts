@@ -11,25 +11,29 @@ export const globalAxios = axios.create({
 
 globalAxios.interceptors.response.use(
   async (response) => {
-    // Example: assuming this response contains user profile
-    const data = response.data;
-
     console.log("response header", response.headers);
     const isLoginSuccess = response.headers?.["x-login-success"] === "true";
+    try {
+      if (isLoginSuccess) {
+        // Base axios won't trigger globalAxios interceptors
+        const profileRes = await axios.get(`${SERVER_URL}/account/profile`, {
+          withCredentials: true,
+        });
 
-    if (isLoginSuccess) {
-      // Base axios won't trigger globalAxios interceptors
-      const profileRes = await globalAxios.get("/account/profile", {
-        withCredentials: true,
-      });
+        store.dispatch(
+          setUserInfo({
+            firstName: profileRes.data.firstName || "",
+            lastName: profileRes.data.lastName || "",
+            email: profileRes.data.email || "",
+          }),
+        );
+      }
+    } catch (err) {
+      console.error("Failed to fetch user profile after login:", err);
 
-      store.dispatch(
-        setUserInfo({
-          firstName: profileRes.data.firstName || "",
-          lastName: profileRes.data.lastName || "",
-          email: profileRes.data.email || "",
-        }),
-      );
+      // Optional: If fetching the profile is strictly required for a valid login state,
+      // you might want to dispatch clearUserInfo() so the app knows the user isn't fully loaded.
+      // store.dispatch(clearUserInfo());
     }
 
     // if (data?.firstName || data?.email) {
@@ -51,13 +55,17 @@ globalAxios.interceptors.response.use(
     console.log(headers);
 
     // Example: read a specific header
-    const tokenExpired = headers?.["x-token-expired"];
+    const tokenExpired = headers?.["x-token-expired"] === "true";
 
     console.log("Token expired reason from backend:", tokenExpired);
 
-    if (axios.isAxiosError(error) && error.response?.status === 401) {
+    if (tokenExpired) {
       store.dispatch(clearUserInfo());
     }
+
+    /*  if (axios.isAxiosError(error) && error.response?.status === 401) {
+      store.dispatch(clearUserInfo());
+    } */
 
     return Promise.reject(error);
   },

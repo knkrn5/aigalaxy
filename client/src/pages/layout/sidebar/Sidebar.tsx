@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import SidebarHeader from "./SidebarHeader";
 import SidebarNavigation from "./SidebarNavigation";
 import DebateHistory from "./DebateHistory";
@@ -16,23 +16,19 @@ export default function Sidebar({
   // const [allItems, setAllItems] = useState<
   //   Array<{ debateId: string; debateTitle: string }>
   // >([]);
-  const sideBarHeaderRef = useRef<HTMLDivElement>(null);
   const { debateTitles } = useDebateTitlesData();
 
   // useEffect(() => {
   //   getDebateTitle().then((values) => {
   //     console.log("do forget to remove this filter logic");
-  //     const filteredValues = values.filter((item => item.debateTitle && typeof item.debateTitle === "string" && item.debateTitle.trim() !== ""));
+  //     const filteredValues = values.filter((item => item.debateTitle && typeof item.debateTitle === "string" && item.debateTitle.trim() !== "");
   //     setAllItems(filteredValues);
   //   });
   // }, []);
 
   const handleSidebarClick = (e: React.MouseEvent<HTMLDivElement>) => {
     e.stopPropagation();
-    if (
-      !IsSidebarOpen &&
-      !sideBarHeaderRef.current?.contains(e.target as Node)
-    ) {
+    if (!IsSidebarOpen) {
       setIsSidebarOpen(true);
     }
   };
@@ -41,10 +37,7 @@ export default function Sidebar({
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
       e.stopPropagation();
-      if (
-        !IsSidebarOpen &&
-        !sideBarHeaderRef.current?.contains(e.target as Node)
-      ) {
+      if (!IsSidebarOpen) {
         setIsSidebarOpen(true);
       }
     }
@@ -52,8 +45,9 @@ export default function Sidebar({
 
   return (
     <div
-      className={`flex flex-col h-full text-primary ${IsSidebarOpen ? "bg-secondary" : "bg-primary cursor-ew-resize"
-        } border-r-2 border-primary`}
+      className={`flex flex-col h-full text-primary ${
+        IsSidebarOpen ? "bg-secondary" : "bg-primary cursor-ew-resize"
+      } border-r-2 border-primary`}
       onClick={IsSidebarOpen ? undefined : handleSidebarClick}
       onKeyDown={IsSidebarOpen ? undefined : handleSidebarKeyDown}
       {...(!IsSidebarOpen && {
@@ -62,30 +56,26 @@ export default function Sidebar({
         "aria-label": "Click to expand sidebar",
       })}
     >
-      {/* sidebar header */}
-      <div ref={sideBarHeaderRef}>
-        <SidebarHeader
-          IsSidebarOpen={IsSidebarOpen}
-          setIsSidebarOpen={setIsSidebarOpen}
-        />
+      {/* sidebar header - Clicks here won't trigger the sidebar to open */}
+      <div>
+        <SidebarHeader IsSidebarOpen={IsSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} />
       </div>
 
-      {/* navigation items */}
-      <div ref={sideBarHeaderRef}>
+      {/* navigation items - Clicks here won't trigger the sidebar to open */}
+      <div>
         <SidebarNavigation IsSidebarOpen={IsSidebarOpen} />
       </div>
 
       {/* Other sidebar middle Contents*/}
-      <section
-        className={`flex-1 px-1 overflow-y-auto ${IsSidebarOpen ? "opacity-100" : "opacity-0"
-          }`}
-      >
+      <section className={`flex-1 px-1 overflow-y-auto ${IsSidebarOpen ? "opacity-100" : "opacity-0"}`}>
         {/*Debate History */}
         <DebateHistory IsSidebarOpen={IsSidebarOpen} allItems={debateTitles} />
       </section>
 
-      {/* sidebar footer */}
-      <SidebarFooter IsSidebarOpen={IsSidebarOpen} />
+      {/* sidebar footer - Clicks here won't trigger the sidebar to open */}
+      <div>
+        <SidebarFooter IsSidebarOpen={IsSidebarOpen} />
+      </div>
     </div>
   );
 }

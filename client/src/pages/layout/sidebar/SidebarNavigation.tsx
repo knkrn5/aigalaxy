@@ -8,10 +8,7 @@ interface SidebarNavigationProps {
   IsSidebarOpen: boolean;
 }
 
-export default function SidebarNavigation({
-  IsSidebarOpen,
-}: Readonly<SidebarNavigationProps>) {
-
+export default function SidebarNavigation({ IsSidebarOpen }: Readonly<SidebarNavigationProps>) {
   const navigationItems = [
     {
       name: "New Debate",
@@ -39,6 +36,8 @@ export default function SidebarNavigation({
     <nav className="p-1 mb-5 flex-shrink-0">
       {navigationItems.map((item, index) => (
         <NavLink
+          onClick={(e) => e.stopPropagation()}
+          onKeyDown={(e) => e.stopPropagation()}
           key={item.path}
           to={item.path}
           title={item.name}
@@ -64,4 +63,3 @@ export default function SidebarNavigation({
     </nav>
   );
 }
-
