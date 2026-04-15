@@ -115,6 +115,8 @@ export class AuthController {
 
     const result = await AuthService.logout(sessionId);
 
+    res.setHeader("x-logout-success", "true");
+
     res.clearCookie("sessionId", {
       signed: true,
       secure: AuthController.isProduction,

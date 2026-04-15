@@ -13,6 +13,9 @@ globalAxios.interceptors.response.use(
   async (response) => {
     console.log("response header", response.headers);
     const isLoginSuccess = response.headers?.["x-login-success"] === "true";
+
+    const isLogoutSuccess = response.headers?.["x-logout-success"] === "true";
+
     try {
       if (isLoginSuccess) {
         // Base axios won't trigger globalAxios interceptors
@@ -27,6 +30,10 @@ globalAxios.interceptors.response.use(
             email: profileRes.data.email || "",
           }),
         );
+      }
+
+      if (isLogoutSuccess) {
+        store.dispatch(clearUserInfo());
       }
     } catch (err) {
       console.error("Failed to fetch user profile after login:", err);

@@ -1,7 +1,7 @@
 import "../src/api/axios";
 import { createBrowserRouter, createRoutesFromElements, RouterProvider, Route } from "react-router";
 import React, { useState, useEffect, lazy, Suspense } from "react";
-import MainLayout from "./pages/layout/MainLayout";
+import MainLayout from "./layout/MainLayout";
 import AiDebatePage from "./pages/aiDebate/MainPage";
 const AboutUs = lazy(() => import("./pages/aboutUs/aboutus"));
 import axios from "axios";

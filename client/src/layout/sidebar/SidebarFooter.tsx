@@ -1,6 +1,6 @@
 import { FaUserCircle } from "react-icons/fa";
-import { useAppSelector } from "../../../stores/hook";
-import Profile from "../../profile/Profile";
+import { useAppSelector } from "../../stores/hook";
+import Profile from "../../pages/profile/SideBarFooterMenu";
 import { useState } from "react";
 
 interface SidebarFooterProps {
@@ -8,16 +8,17 @@ interface SidebarFooterProps {
 }
 
 export default function SidebarFooter({ IsSidebarOpen }: Readonly<SidebarFooterProps>) {
-  const [isFooterMenuOpen, setisFooterMenuOpen] = useState<boolean>(false);
+  const [isSidebarFooterMenuOpen, setisSidebarFooterMenuOpen] = useState<boolean>(false);
   const user = useAppSelector((state) => state.user);
 
   return (
     <div className="flex text-primary justify-center p-1 border-t border-primary shrink-0">
       <button
         className="flex items-center gap-2 w-full px-2 py-2 rounded-2xl transition-transform duration-300 cursor-pointer overflow-hidden hover-bg-primary"
+        onKeyDown={(e) => e.stopPropagation()}
         onClick={(e) => {
           e.stopPropagation();
-          setisFooterMenuOpen((prev) => !prev);
+          setisSidebarFooterMenuOpen((prev) => !prev);
         }}
       >
         <FaUserCircle size={28} className="mr-1 shrink-0" />
@@ -35,7 +36,7 @@ export default function SidebarFooter({ IsSidebarOpen }: Readonly<SidebarFooterP
           </span>
         </div>
       </button>
-      {isFooterMenuOpen && <Profile />}
+      {isSidebarFooterMenuOpen && <Profile />}
     </div>
   );
 }

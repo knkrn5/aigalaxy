@@ -3,8 +3,8 @@ import SidebarHeader from "./SidebarHeader";
 import SidebarNavigation from "./SidebarNavigation";
 import DebateHistory from "./DebateHistory";
 import SidebarFooter from "./SidebarFooter";
-import { getDebateTitle } from "../../../utils/saveDebateInDb";
-import { useDebateTitlesData } from "../../../hooks/useDebateTilesData";
+import { getDebateTitle } from "../../utils/saveDebateInDb";
+import { useDebateTitlesData } from "../../hooks/useDebateTilesData";
 
 export default function Sidebar({
   IsSidebarOpen,
