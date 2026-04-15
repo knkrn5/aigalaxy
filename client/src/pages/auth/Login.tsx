@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { globalAxios } from "../../api/axios";
 import axios from "axios";
 import { useAuthContext } from "../../contexts/AuthContext";
@@ -7,6 +7,8 @@ import { validateEmail } from "../../utils/inputFieldValitor";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import { type InputFields, InputFieldComponent } from "../../components/InputFieldComponent";
+import { useAppDispatch } from "../../stores/hook";
+import { setUserInfo } from "../../stores/slices/userSlice";
 
 export default function Login() {
   const [loginInputFields, setLoginInputFields] = useState<InputFields>({
@@ -35,6 +37,8 @@ export default function Login() {
   });
 
   const [loginStates, setLoginStates] = useState({ isLoginningIn: false });
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
 
   const handleActionFunction = (fieldKey: string): void => {
     if (fieldKey === "password") {
@@ -113,8 +117,25 @@ export default function Login() {
         withCredentials: true,
       });
 
-      console.log(await res.data);
+      const profileRes = await globalAxios.get("/account/profile", {
+        withCredentials: true,
+      });
+
+      // dispatch(
+      //   setUserInfo({
+      //     firstName: profileRes.data.firstName || "",
+      //     lastName: profileRes.data.lastName || "",
+      //     email: profileRes.data.email || "",
+      //   }),
+      // );
+
+      console.log(res.data);
+      const rres = await globalAxios.get("/r");
+      console.log("redirct res", rres);
+
       authToaster(res.data.message || "Login successful", "success");
+      // navigate("/");
+      // globalThis.location.href = "/";
     } catch (err) {
       if (axios.isAxiosError(err)) {
         console.log(err.response?.data);

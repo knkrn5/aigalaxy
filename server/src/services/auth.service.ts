@@ -68,4 +68,12 @@ export class AuthService {
     }
     return new ApiResponse(400, false, "Invalid session ID", null);
   }
+
+  static async isAuthenticated(userId: string): Promise<ApiResponse> {
+    if (!userId) {
+      return new ApiResponse(400, false, "User ID is required", null);
+    }
+
+    return new ApiResponse(200, true, "User is authenticated", null);
+  }
 }

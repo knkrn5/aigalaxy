@@ -13,7 +13,7 @@ const initialState: ModelState = {
   nonStreamResModel: "gemma",
   // for future test use llama, mistral
   // proDebaterModel: "gemma4",
-  proDebaterModel: "llama",
+  proDebaterModel: "gpt-oss-20b",
   // conDebaterModel: "seed-oss-inst",
   conDebaterModel: "mistral",
 };

@@ -123,4 +123,11 @@ export class AuthController {
 
     return res.status(result.statusCode).json(result.message);
   }
+
+  static async isAuthenticated(req: Request, res: Response) {
+    const { userId } = req.sessionData;
+    const result = await AuthService.isAuthenticated(userId);
+
+    return res.status(result.statusCode).json(result.message);
+  }
 }

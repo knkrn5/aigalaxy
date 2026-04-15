@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAppDispatch } from "../stores/hook";
-import { setUserInfo } from "../stores/slices/userSlice";
+import { clearUserInfo, setUserInfo } from "../stores/slices/userSlice";
 import { globalAxios } from "../api/axios";
 
 export const useAuthCheck = () => {
@@ -8,28 +8,45 @@ export const useAuthCheck = () => {
 
   const dispatch = useAppDispatch();
 
-  const checkAuth = async () => {
-    try {
-      const res = await globalAxios.get("/account/profile", {
-        withCredentials: true,
-      });
+  useEffect(() => {
+    let isMounted = true;
 
-      console.log(res.data);
+    const checkAuth = async () => {
+        console.log("auth check called")
+      try {
+        const res = await globalAxios.get("/account/profile", {
+          withCredentials: true,
+        });
 
-      // Load user data into Redux here!
-      dispatch(
-        setUserInfo({
-          firstName: res.data.firstName || "",
-          lastName: res.data.lastName || "",
-          email: res.data.email || "",
-        }),
-      );
-    } catch (err) {
-      console.log("Error fetching profile:", err);
-    }
-  };
+        if (!isMounted) {
+          return;
+        }
 
-  checkAuth();
+        setIsAuth(true);
+        dispatch(
+          setUserInfo({
+            firstName: res.data.firstName || "",
+            lastName: res.data.lastName || "",
+            email: res.data.email || "",
+          }),
+        );
+      } catch (err) {
+        if (!isMounted) {
+          return;
+        }
+
+        setIsAuth(false);
+        dispatch(clearUserInfo());
+        console.log("Error fetching profile:", err);
+      }
+    };
+
+    checkAuth();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [dispatch]);
 
   return isAuth;
 };

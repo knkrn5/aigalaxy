@@ -3,8 +3,11 @@ import { Outlet } from "react-router";
 import Header from "../../components/header/header";
 import Sidebar from "./sidebar/Sidebar";
 import { RiSidebarFoldFill } from "react-icons/ri";
+import { useAuthCheck } from "../../hooks/useAuthCheck";
 
 export default function MainLayout() {
+  useAuthCheck();
+
   const [IsSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
   const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth < 768);
   const [IsCustomizationOpen, setIsCustomizationOpen] = useState<boolean>(false);
@@ -53,7 +56,7 @@ export default function MainLayout() {
       {/* Customization right-Sidebar */}
       <div
         className={`fixed bg-secondary ${
-          !IsCustomizationOpen ? "w-0" : "w-60"
+          IsCustomizationOpen ? "w-60" : "w-0"
         } h-[calc(100vh-42px)] z-10 bottom-0 right-0 border-l-2 border-primary transition-[width]  duration-300 `}
       >
         {/* Customization Menu Button */}

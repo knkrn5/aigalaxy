@@ -20,6 +20,9 @@ import { Toaster } from "react-hot-toast";
 import Register from "./pages/auth/Register";
 import Login from "./pages/auth/Login";
 import AuthLayout from "./pages/auth/AuthLayout";
+import { useAuthCheck } from "./hooks/useAuthCheck";
+import { authLoader } from "./pages/auth/authLoader";
+
 
 const BACKEND_URL = import.meta.env.VITE_SERVER_URL;
 
@@ -41,27 +44,39 @@ function App() {
   const appPassInSS = sessionStorage.getItem("appPassInSS");
 
   useEffect(() => {
-    axios
-      .get(`${BACKEND_URL}/envvar/get-app-pass`)
-      .then((response) => {
-        const appPass = response.data.trim().toLowerCase();
-        setAppPassword(appPass);
+    // axios
+    //   .get(`${BACKEND_URL}/envvar/get-app-pass`)
+    //   .then((response) => {
+    //     const appPass = response.data.trim().toLowerCase();
+    //     setAppPassword(appPass);
 
-        if (appPassInSS && appPassInSS === appPass) {
-          setIsAuthenticated(true);
-          setIsLoading(false);
-          return;
-        }
+    //     if (appPassInSS && appPassInSS === appPass) {
+    //       setIsAuthenticated(true);
+    //       setIsLoading(false);
+    //       return;
+    //     }
 
-        // If not authenticated, show the login form
-        setShowAuthLogin(true);
-        setIsLoading(false);
-      })
-      .catch((error) => {
-        console.error("Error fetching app password:", error);
-        setIsLoading(false);
-        setShowAuthLogin(true);
-      });
+    //     // If not authenticated, show the login form
+    //     setShowAuthLogin(true);
+    //     setIsLoading(false);
+    //   })
+    //   .catch((error) => {
+    //     console.error("Error fetching app password:", error);
+    //     setIsLoading(false);
+    //     setShowAuthLogin(true);
+    //   });
+
+    // axios
+    //   .get("/account/profile", {
+    //     withCredentials: true,
+    //   })
+    //   .then((res) => {console.log(res.data)})
+    //   .catch((err) => {
+    //     console.log("User not authenticated, showing auth login", err);
+    //   })
+    //   .finally(() => {
+    //     setIsLoading(false);
+    //   });
   }, [appPassInSS]);
 
   const handleAuthentication = (password: string) => {
@@ -83,9 +98,9 @@ function App() {
     }, 1000);
   };
 
-  if (isLoading) {
-    return <Loading type="full-page" message="Initializing Galaxy..." />;
-  }
+  // if (isLoading) {
+  //   return <Loading type="full-page" message="Initializing Galaxy..." />;
+  // }
 
   /*   if (showAuthLogin && !isAuthenticated) {
     return (
@@ -132,7 +147,7 @@ function App() {
           <Route path="/" element={<MainLayout />}>
             <Route element={<AiDebatePage />}>
               <Route index element={<NewDebate />} />
-              <Route path="ai-debate/:debateId" element={<DebatePage />} />
+              <Route path="ai-debate/:debateId" loader={authLoader} element={<DebatePage />} />
             </Route>
 
             <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />

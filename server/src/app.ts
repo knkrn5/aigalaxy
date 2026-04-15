@@ -8,7 +8,6 @@ import { aiRouter } from "./routes/ai.routes.js";
 import authrouter from "./routes/auth.routes.js";
 import { accountRouter } from "./routes/account.routes.js";
 
-
 import { filesRouter } from "./routes/files.routes.js";
 import { connectMongoDb } from "./clients/mongoose.js";
 import mongoose from "mongoose";
@@ -37,6 +36,10 @@ declare global {
     interface Request {
       // db: typeof db;
       fullUrl: string;
+      sessionData: {
+        userId: string;
+        exp: string;
+      };
     }
   }
 }

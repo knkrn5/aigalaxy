@@ -1,17 +1,40 @@
-// const obj = {
-//   name: "John",
-//   namesetter(n: string) {
-//     this.name = n;
-//   },
-// };
+const sessionsData = new Map<string, object>();
 
-// console.log(obj.name)
-// obj.namesetter("Doe");
-// console.log(obj.name)
+sessionsData.set("id1", {
+  userId: "64a1f0c2e4b0f8a1b2c3d4e5",
+  createdAt: new Date(),
+});
 
-
-const obj = {
-  value: 10,
-  getValue: () => obj.value
+export const doesSessionExist = (sessionId: string): boolean => {
+  return sessionsData.has(sessionId);
 };
-console.log(obj.getValue());
+
+export const getSessionDataById = (sessionId: string) => {
+  return sessionsData.get(sessionId);
+};
+
+export const deleteSessionById = (sessionId: string) => {
+  return sessionsData.delete(sessionId);
+};
+
+// export const sessionMiddleware = (req, res, next) => {
+//   const { sessionId } = req.signedCookies as { sessionId?: string };
+
+//   if (!sessionId) {
+//     return res.status(401).json("Unauthorized: No session");
+//   }
+
+//   const sessionData = getSessionDataById(sessionId);
+
+//   if (!sessionData) {
+//     return res.status(401).json("Unauthorized: Session data not found");
+//   }
+
+//   req.sessionData = sessionData;
+
+//   next();
+// }
+
+console.log(doesSessionExist("id1"));
+console.log(getSessionDataById("id1"));
+console.log(deleteSessionById("id1"));
