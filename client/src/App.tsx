@@ -20,7 +20,7 @@ import { Toaster } from "react-hot-toast";
 import Register from "./pages/auth/Register";
 import Login from "./pages/auth/Login";
 import AuthLayout from "./pages/auth/AuthLayout";
-import { useAuthCheck } from "./hooks/useAuthCheck";
+// import { useAuthCheck } from "./hooks/useAuthCheck";
 import { authLoader } from "./pages/auth/authLoader";
 
 const BACKEND_URL = import.meta.env.VITE_SERVER_URL;

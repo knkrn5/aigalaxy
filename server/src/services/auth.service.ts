@@ -1,22 +1,46 @@
 import { ApiResponse } from "../dtos/apiResponse.js";
-import { sessionsData } from "../middlewares/session.js";
+import { type SessionDatatype, sessionsData } from "../middlewares/session.js";
 import { userModel } from "../models/user.model.js";
-import { deleteSessionById } from "../middlewares/session.js";
+import { getSessionDataById, deleteSessionById } from "../middlewares/session.js";
+import { debateModel, debateTitleModel } from "../models/debate.model.js";
+import { de } from "zod/v4/locales";
+import { Types } from "mongoose";
 
 export class AuthService {
   private constructor() {}
 
-  static async register(userdata) {
+  static async register(userdata, oldSessionId: string) {
+    // if (oldSessionId) {
+    const sessionData = getSessionDataById(oldSessionId);
+    //   console.log("sessionData from login service", sessionData);
+
+    //   if (sessionData?.userId) {
+    //     await debateTitleModel.updateMany({ userId: sessionData.userId }, { userId: user.id });
+    //     await debateModel.updateMany({ userId: sessionData.userId }, { userId: user.id });
+    //   }
+
+    //   deleteSessionById(oldSessionId);
+    //   // return new ApiResponse(401, false, "Already logged in", oldSessionId);
+    // }
+
+    // const data = await userModel.create({
+    //   _id: sessionData?.userId ?  sessionData.userId : new Types.ObjectId(),
+    //   firstName: userdata.firstName,
+    //   email: userdata.email,
+    //   password: userdata.password,
+    // });
+
+    console.log("session data from service register", sessionData);
+
     const data = await userModel.create({
-      firstName: userdata.firstName,
-      email: userdata.email,
-      password: userdata.password,
+      ...userdata,
+      _id: sessionData?.userId ? sessionData.userId : new Types.ObjectId(),
     });
 
     return new ApiResponse(200, true, "User registered successfully", data);
   }
 
-  static async login(email, password): Promise<ApiResponse> {
+  static async login(email, password, oldSessionId): Promise<ApiResponse> {
     const user = await userModel.findOne({ email });
 
     if (!user) {
@@ -29,8 +53,24 @@ export class AuthService {
       return new ApiResponse(401, false, "Invalid  password", null);
     }
 
-    const cookiedata: { userId: string; exp: string } = {
+    if (oldSessionId) {
+      const sessionData = getSessionDataById(oldSessionId);
+      console.log("sessionData from login service", sessionData);
+
+      if (sessionData?.userId) {
+        await debateTitleModel.updateMany({ userId: sessionData.userId }, { userId: user.id });
+        await debateModel.updateMany({ userId: sessionData.userId }, { userId: user.id });
+      }
+
+      deleteSessionById(oldSessionId);
+      // return new ApiResponse(401, false, "Already logged in", oldSessionId);
+    }
+
+    // return new ApiResponse(401, false, "loggin not allowed test", oldSessionId);
+
+    const cookiedata: SessionDatatype = {
       userId: user.id,
+      isGuestUser: false,
       exp: Math.floor(Date.now() / 1000 + 60 * 60).toString(16),
     };
 

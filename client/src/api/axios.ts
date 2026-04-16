@@ -43,15 +43,7 @@ globalAxios.interceptors.response.use(
       // store.dispatch(clearUserInfo());
     }
 
-    // if (data?.firstName || data?.email) {
-    //   store.dispatch(
-    //     setUserInfo({
-    //       firstName: data.firstName || "",
-    //       lastName: data.lastName || "",
-    //       email: data.email || "",
-    //     }),
-    //   );
-    // }
+   
 
     return response;
   },

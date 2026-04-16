@@ -1,5 +1,4 @@
 import mongoose from "mongoose";
-import { string } from "zod";
 
 const debateTitleSchema = new mongoose.Schema(
   {
@@ -14,7 +13,7 @@ const debateTitleSchema = new mongoose.Schema(
       unique: true,
     },
     debateTitle: {
-      type: string,
+      type: String,
       required: [true, "Debate title is required"],
     },
   },

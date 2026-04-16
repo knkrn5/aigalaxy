@@ -12,18 +12,18 @@ function authToaster(message: string, status?: status) {
   switch (status) {
     case "success":
       toast.success(message, {
-        toasterId: "authToast",
+        toasterId: "authToaster",
       });
       break;
     case "error":
       toast.error(message, {
-        toasterId: "authToast",
+        toasterId: "authToaster",
       });
       break;
     case "info":
       toast(message, {
         icon: "🛈",
-        toasterId: "authToast",
+        toasterId: "authToaster",
         style: {
           backgroundColor: "#3b82f6",
           color: "white",
@@ -35,7 +35,7 @@ function authToaster(message: string, status?: status) {
       break;
     default:
       toast(message, {
-        toasterId: "authToast",
+        toasterId: "authToaster",
       });
   }
 }
@@ -52,12 +52,12 @@ export default function AuthLayout() {
   //     });
 
   //     console.log(res.data);
-      
+
   //     // Load user data into Redux here!
-  //     dispatch(setUserInfo({ 
-  //       firstName: res.data.firstName || "", 
-  //       lastName: res.data.lastName || "", 
-  //       email: res.data.email || "" 
+  //     dispatch(setUserInfo({
+  //       firstName: res.data.firstName || "",
+  //       lastName: res.data.lastName || "",
+  //       email: res.data.email || ""
   //     }));
   //   } catch (err) {
   //     console.log("Error fetching profile:", err);
@@ -73,6 +73,11 @@ export default function AuthLayout() {
     setTimeout(() => {
       setIsVisible(true);
     }, 10);
+
+    return () => {
+      toast.dismiss("authToaster"); // Dismisses all active toasts gracefully
+      // toast.remove(toastId); // Use this instead if you want them removed instantly without animation
+    };
   }, []);
 
   const authContextValue = useMemo(
@@ -92,7 +97,7 @@ export default function AuthLayout() {
         >
           <Outlet />
           <Toaster
-            toasterId="authToast"
+            toasterId="authToaster"
             containerStyle={{
               position: "relative",
             }}

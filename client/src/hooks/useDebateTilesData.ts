@@ -19,7 +19,7 @@ export function useDebateTitlesData() {
   const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated);
 
   useEffect(() => {
-    let cancelled = false;
+    // let cancelled = false;
 
     (async () => {
       setIsLoadingFromDb(true);
@@ -38,14 +38,14 @@ export function useDebateTitlesData() {
 
       await getDebateTitleFromDb();
 
-      if (!cancelled) {
-        setIsLoadingFromDb(false);
-      }
+      // if (!cancelled) {
+      //   setIsLoadingFromDb(false);
+      // }
     })();
 
-    return () => {
-      cancelled = true;
-    };
+    // return () => {
+    //   cancelled = true;
+    // };
   }, [isAuthenticated]);
 
   return { isLoadingFromDb, debateTitles };

@@ -1,6 +1,6 @@
 import { FaUserCircle } from "react-icons/fa";
 import { useAppSelector } from "../../stores/hook";
-import Profile from "../../pages/profile/SideBarFooterMenu";
+import Profile from "./SideBarFooterMenu";
 import { useState } from "react";
 
 interface SidebarFooterProps {

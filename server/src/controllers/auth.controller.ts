@@ -9,9 +9,11 @@ export class AuthController {
 
   static async register(req: Request, res: Response, next: NextFunction) {
     try {
+      const { sessionId } = req.signedCookies as { sessionId: string };
       const userdata = req.body;
-      console.log("userdata", userdata);
-      const result = await AuthService.register(userdata);
+
+      const result = await AuthService.register(userdata, sessionId);
+
       return res.status(result.statusCode).json(result.message);
     } catch (err) {
       if (err && typeof err === "object" && "code" in err && typeof err.code === "number") {
@@ -77,10 +79,14 @@ export class AuthController {
 
   static async login(req: Request, res: Response, next: NextFunction) {
     try {
+      const { sessionId } = req.signedCookies as { sessionId: string };
+
+      console.log("sessionId from controll login", sessionId);
+
       const { email, password } = req.body;
       console.log(email, password);
 
-      const result = await AuthService.login(email, password);
+      const result = await AuthService.login(email, password, sessionId);
 
       if (result.success) {
         res.setHeader("x-login-success", "true");
@@ -95,7 +101,6 @@ export class AuthController {
 
       return res.status(result.statusCode).json(result.message);
     } catch (err) {
-      console.log(err instanceof mongoose.Error.ValidationError);
       next(err);
     }
   }
@@ -110,27 +115,35 @@ export class AuthController {
     }
   }
 
-  static async logout(req: Request, res: Response) {
-    const { sessionId } = req.signedCookies as { sessionId: string };
+  static async logout(req: Request, res: Response, next: NextFunction) {
+    try {
+      const { sessionId } = req.signedCookies as { sessionId: string };
 
-    const result = await AuthService.logout(sessionId);
+      const result = await AuthService.logout(sessionId);
 
-    res.setHeader("x-logout-success", "true");
+      res.setHeader("x-logout-success", "true");
 
-    res.clearCookie("sessionId", {
-      signed: true,
-      secure: AuthController.isProduction,
-      httpOnly: true,
-      sameSite: AuthController.isProduction ? "none" : "lax",
-    });
+      res.clearCookie("sessionId", {
+        signed: true,
+        secure: AuthController.isProduction,
+        httpOnly: true,
+        sameSite: AuthController.isProduction ? "none" : "lax",
+      });
 
-    return res.status(result.statusCode).json(result.message);
+      return res.status(result.statusCode).json(result.message);
+    } catch (err) {
+      next(err);
+    }
   }
 
-  static async isAuthenticated(req: Request, res: Response) {
-    const { userId } = req.sessionData;
-    const result = await AuthService.isAuthenticated(userId);
+  static async isAuthenticated(req: Request, res: Response, next: NextFunction) {
+    try {
+      const { userId } = req.sessionData;
+      const result = await AuthService.isAuthenticated(userId);
 
-    return res.status(result.statusCode).json(result.message);
+      return res.status(result.statusCode).json(result.message);
+    } catch (err) {
+      next(err);
+    }
   }
 }

@@ -19,6 +19,8 @@ import { AppError } from "./dtos/appError.js";
 import { normalizeError } from "./utils/errorNormalizer.js";
 import { debateRouter } from "./routes/debate.route.js";
 import { sessionMiddleware } from "./middlewares/session.js";
+import { initGuestSessionMiddleware } from "./middlewares/initGuestSession.js";
+
 
 const app = express();
 
@@ -41,6 +43,7 @@ declare global {
         userId: string;
         exp: string;
       };
+      isGuestUser: boolean;
     }
   }
 }
@@ -100,7 +103,7 @@ app.get("/", async (req, res, next) => {
 
 app.use("/auth", authrouter);
 app.use("/files", filesRouter);
-app.use("/ai", sessionMiddleware, aiRouter);
+app.use("/ai", initGuestSessionMiddleware, sessionMiddleware, aiRouter);
 app.use("/account", accountRouter);
 app.use("/debate", sessionMiddleware, debateRouter);
 

@@ -3,12 +3,13 @@ import { z } from "zod";
 
 const SessionIdSchema = z.uuid();
 
-export interface SessionData {
+export interface SessionDatatype {
   userId: string;
+  isGuestUser: boolean;
   exp: string;
 }
 
-export const sessionsData = new Map<string, SessionData>();
+export const sessionsData = new Map<string, SessionDatatype>();
 
 export const doesSessionExist = (sessionId: string): boolean => {
   return sessionsData.has(sessionId);
@@ -68,7 +69,9 @@ export const sessionMiddleware = (req: Request, res: Response, next: NextFunctio
       return res.status(401).json("Unauthorized: Session expired");
     }
 
-    // res.setHeader("x-token-expired", "false");
+    console.log("session data from middleware", sessionData);
+
+    req.isGuestUser = sessionData.isGuestUser;
     req.sessionData = sessionData;
 
     next();

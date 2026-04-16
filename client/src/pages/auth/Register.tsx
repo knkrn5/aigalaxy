@@ -152,7 +152,6 @@ export default function Register() {
       lastName: registerInputFields.lastName.value.trim(),
       email: registerInputFields.email.value.trim(),
       password: registerInputFields.password.value.trim(),
-      confirmPassword: registerInputFields.confirmPassword.value.trim(),
     };
 
     try {

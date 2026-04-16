@@ -3,6 +3,8 @@ import { getAllDebates, getMessages } from "../utils/indexedDb";
 
 import type { Message } from "../types";
 import { getDebateTitle, getDebateMsgs } from "../utils/saveDebateInDb";
+import { useAppSelector } from "../stores/hook";
+import { useDebateTitlesData } from "./useDebateTilesData";
 
 interface UseDebateDataOptions {
   debateId: string | undefined;
@@ -12,8 +14,24 @@ interface UseDebateDataOptions {
 
 export function useDebateData({ debateId, setMessages, setDebateTitle }: UseDebateDataOptions) {
   const [isLoadingFromDb, setIsLoadingFromDb] = useState<boolean>(true);
-  const [debateTitles, setDebateTitles] = useState<Array<{ debateId: string; debateTitle: string }>>([]);
+  // const [debateTitles, setDebateTitles] = useState<Array<{ debateId: string; debateTitle: string }>>([]);
 
+  const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated);
+
+  const { debateTitles } = useDebateTitlesData();
+
+  // Handle setting the Debate Title
+  useEffect(() => {
+    if (!debateId || debateTitles.length === 0) return;
+
+    const debate = debateTitles.find((d) => d.debateId === debateId);
+    if (debate) {
+      setDebateTitle(debate.debateTitle);
+    }
+  }, [debateId, debateTitles, setDebateTitle]);
+
+  
+  // Handle loading Messages from DB
   useEffect(() => {
     if (!debateId) {
       setIsLoadingFromDb(false);
@@ -25,43 +43,24 @@ export function useDebateData({ debateId, setMessages, setDebateTitle }: UseDeba
     (async () => {
       setIsLoadingFromDb(true);
 
-      async function getMessagesFromDb(debateId: string) {
-        try {
-          // const msgs = await getMessages(debateId);
-          const msgs = await getDebateMsgs(debateId);
-          if (!cancelled) {
-            setMessages(msgs);
-          }
-        } catch (error) {
-          console.error("Error loading messages from IndexedDB:", error);
+      try {
+        const msgs = await getDebateMsgs(debateId);
+        if (!cancelled) {
+          setMessages(msgs);
+          setIsLoadingFromDb(false);
         }
-      }
-
-      async function getDebateTitleFromDb(debateId: string) {
-        try {
-          // const allDebates = await getAllDebates();
-          const debateTilesData = await getDebateTitle();
-          setDebateTitles(debateTilesData);
-          const debate = debateTilesData.find((d) => d.debateId === debateId);
-          if (debate && !cancelled) {
-            setDebateTitle(debate.debateTitle);
-          }
-        } catch (error) {
-          console.error("Error loading debate title from IndexedDB:", error);
+      } catch (error) {
+        console.error("Error loading messages from IndexedDB:", error);
+        if (!cancelled) {
+          setIsLoadingFromDb(false);
         }
-      }
-
-      await Promise.all([getMessagesFromDb(debateId), getDebateTitleFromDb(debateId)]);
-
-      if (!cancelled) {
-        setIsLoadingFromDb(false);
       }
     })();
 
     return () => {
       cancelled = true;
     };
-  }, [debateId, setDebateTitle, setMessages]);
+  }, [debateId, setMessages, isAuthenticated]); // No debateTitles here! So it won't fetch messages twice.
 
   return { isLoadingFromDb, debateTitles };
 }
