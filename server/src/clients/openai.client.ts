@@ -9,6 +9,7 @@ import {
 } from "openai";
 import { AppError } from "../dtos/appError.js";
 import type { fullLlmConfigType } from "../configs/llm.configs.js";
+import { fi } from "zod/locales";
 
 export type ExtractedFile =
   | {
@@ -23,6 +24,19 @@ export type ExtractedFile =
       type: string;
       video_url: { url: string };
     }[];
+
+type openaiClientReturntype =
+  | {
+      type: "reasoning" | "content";
+      value: string;
+    }
+  | {
+      type: "fullMsg";
+      value: {
+        reasoning: string;
+        content: string;
+      };
+    };
 
 const openaiClientCache = new Map<string, OpenAI>();
 
@@ -56,15 +70,20 @@ export async function* openaiClientLlm(
   fullLlmConfig: fullLlmConfigType,
   topic: string,
   personaPrompt: string,
-  stream: boolean = true,
+  stream: boolean,
   history: any[],
+  signal: AbortSignal,
   files?: ExtractedFile,
-  signal?: AbortSignal,
-) {
+): AsyncGenerator<openaiClientReturntype, void, unknown> {
   try {
     // console.log('full model config', fullLlmConfig);
 
     const openaiClient = getOpenaiClient(fullLlmConfig.apiKey, fullLlmConfig.baseUrl);
+
+    const fullMsg = {
+      reasoning: "",
+      content: "",
+    };
 
     /*   const content: Array<any> = [];
 
@@ -146,9 +165,12 @@ export async function* openaiClientLlm(
 
       for await (const chunk of completion) {
         //extra check in race condition to avoid yielding after abort
-        if (signal?.aborted) {
+
+        if (signal.aborted) {
+          console.log("stream is aborted in for loop");
           completion.controller.abort();
-          return;
+          // return;
+          break;
         }
 
         // console.log(chunk.choices[0]?.delta);
@@ -156,13 +178,24 @@ export async function* openaiClientLlm(
         if (fullLlmConfig.reasoning.isSupported) {
           const reasoning = chunk.choices[0]?.delta?.[fullLlmConfig.reasoning.responseField];
           // if (reasoning) process.stdout.write(reasoning);
-          if (reasoning) yield `REASONING: ${reasoning}\n\n`;
+          // if (reasoning) yield `REASONING: ${reasoning}\n\n`;
+          if (reasoning) {
+            fullMsg.reasoning += reasoning;
+            yield { type: "reasoning", value: reasoning };
+          }
         }
 
         const content = chunk.choices[0]?.delta?.content;
         // if (content) process.stdout.write(content);
-        if (content) yield `CONTENT: ${content}\n\n`;
+        // if (content) yield `CONTENT: ${content}\n\n`;
+        if (content) {
+          fullMsg.content += content;
+          yield { type: "content", value: content };
+        }
       }
+
+      console.log("full msg after for loop in client");
+      yield { type: "fullMsg", value: fullMsg };
     } else {
       const completion = await openaiClient.chat.completions.create(
         {
@@ -173,9 +206,14 @@ export async function* openaiClientLlm(
       );
 
       const completionContent = completion.choices[0]?.message?.content ?? "";
+      // const completionContent2 = completion.choices[0]?.message?.reasoning ?? "";
       // process.stdout.write(`content: ${completionContent}`);
-      yield `CONTENT: ${completionContent}`;
+      // yield `CONTENT: ${completionContent}`;
+      yield { type: "fullMsg", value: { reasoning: "", content: completionContent } };
     }
+
+    console.log("full msg afte if-else in client", fullMsg);
+    // yield { type: "fullMsg", value: fullMsg };
   } catch (err: any) {
     // console.log(err);
 
@@ -267,4 +305,9 @@ export async function* openaiClientLlm(
 
     throw err;
   }
+  // finally {
+  //   console.log("full msg from openaiclient", fullMsg);
+  //   // yield { type: "fullMsg", value: fullMsg };
+  //   // return;
+  // }
 }

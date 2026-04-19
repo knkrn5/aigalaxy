@@ -5,6 +5,7 @@ import type { Message } from "../types";
 import { getDebateTitle, getDebateMsgs } from "../utils/saveDebateInDb";
 import { useAppSelector } from "../stores/hook";
 import { useSelector } from "react-redux";
+import { useAiDebateContext } from "../contexts/AiDebateContext";
 
 // interface UseDebateDataOptions {
 //   debateId: string | undefined;

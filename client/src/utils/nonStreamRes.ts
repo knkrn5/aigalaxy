@@ -24,11 +24,12 @@ export async function nonStreamRes(userInput: string, persona: Persona, llm: str
       // files: [],
     });
 
-    const data = response.data.replace(/^CONTENT: /, "");
+    const data = response.data;
     // const parsedBoolean = parseBoolean(data);
 
-    console.log("nonStreamRes  res", data);
-    return data;
+    console.log("nonStreamRes res", data);
+
+    return data.value.content;
   } catch (error) {
     if (axios.isAxiosError(error)) {
       console.error("Axios error in nonStreamRes:", error.response?.data || error.message);

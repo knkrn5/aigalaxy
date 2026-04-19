@@ -11,7 +11,6 @@ export const globalAxios = axios.create({
 
 globalAxios.interceptors.response.use(
   async (response) => {
-    console.log("response header", response.headers);
     const isLoginSuccess = response.headers?.["x-login-success"] === "true";
 
     const isLogoutSuccess = response.headers?.["x-logout-success"] === "true";
@@ -43,10 +42,9 @@ globalAxios.interceptors.response.use(
       // store.dispatch(clearUserInfo());
     }
 
-   
-
     return response;
   },
+
   (error) => {
     const status = error.response?.status;
     const headers = error.response?.headers;

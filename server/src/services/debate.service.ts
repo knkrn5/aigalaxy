@@ -10,7 +10,7 @@ export class DebateService {
     });
 
     const savedDebateTitle = await debateTitleDocument.save();
-    console.log("Saved Debate Title:", savedDebateTitle);
+    // console.log("Saved Debate Title:", savedDebateTitle);
 
     return new ApiResponse(200, true, "Debate title saved successfully", savedDebateTitle);
   }
@@ -23,12 +23,12 @@ export class DebateService {
         $push: { debateMsgs: debateMsg },
       },
       {
-        new: true,
+        returnDocument: "after",
         upsert: true,
       },
     );
 
-    console.log("Saved Debate Msg:", savedDebateMsg);
+    // console.log("Saved Debate Msg:", savedDebateMsg);
     return new ApiResponse(200, true, "Debate msg saved successfully", savedDebateMsg);
   }
 

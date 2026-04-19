@@ -80,7 +80,6 @@ export class LlmConfigs {
       multimodal: true,
     },
     mistral: {
-      // here the nvidia gives error for extra arg
       model: "mistralai/mistral-small-4-119b-2603",
       provider: "nvidia",
       reasoning: {
@@ -273,7 +272,7 @@ export class LlmConfigs {
       multimodal: false,
     },
     "phi-inst": {
-      model: "microsoft/phi-4-multimodal-instruct",
+      model: "microsoft/phi-4-mini-instruct",
       provider: "nvidia",
       reasoning: {
         isSupported: false,

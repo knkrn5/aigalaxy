@@ -8,6 +8,15 @@ import { validateAskAiBody } from "../validators/validators.js";
 export class AIController {
   private constructor() {}
 
+  // static async init(req: Request, res: Response, next: NextFunction) {
+  //   try {
+  //     const result = AIService.init();
+  //     res.status(result.statusCode).json(result.data);
+  //   } catch (err) {
+  //     next(err);
+  //   }
+  // }
+
   static async getAllLlms(req: Request, res: Response, next: NextFunction) {
     try {
       const result = AIService.getAllLlms();
@@ -81,25 +90,21 @@ export class AIController {
         Connection: "keep-alive",
       });
 
-      res.write(firstResult.value);
-
-      const fullMsg = {
-        fullReasoning: "",
-        fullContent: "",
-      };
+      // res.write(firstResult.value);
+      res.write(JSON.stringify(firstResult.value) + "\n");
 
       for await (const chunk of result) {
         if (res.destroyed) {
           stopGeneration();
-          break;
+          // break;
         }
 
-       
-
-        res.write(chunk);
+        // res.write(JSON.stringify(chunk));
+        res.write(JSON.stringify(chunk) + "\n");
       }
 
       res.end();
+      console.log("ai end msg from controller");
     } catch (err) {
       next(err);
     }

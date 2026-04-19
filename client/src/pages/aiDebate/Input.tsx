@@ -3,6 +3,11 @@ import RoundsSelector from "../../components/inputComponents/RoundsSelector";
 import ChatFooter from "../../components/inputComponents/InputFooter";
 import SendButton from "../../components/inputComponents/SendButton";
 import RoundTypeSelector from "../../components/inputComponents/RoundTypeSelector";
+import { useAppSelector } from "../../stores/hook";
+import { DebaterSelector } from "../../components/inputComponents/DebaterSelector";
+
+
+
 interface ChatInputProps {
   // isFetching?: boolean;
   isProResponding: boolean;
@@ -22,6 +27,7 @@ export default function ChatInput({
   debateTitle,
 }: Readonly<ChatInputProps>) {
   const [InputValue, setInputValue] = useState<string>("");
+  const { roundType } = useAppSelector((state) => state.debate);
   // const [placeholder, setPlaceholder] = useState("Ask Anything...");
 
   const textAreaRef = useRef<HTMLTextAreaElement | null>(null);
@@ -30,7 +36,12 @@ export default function ChatInput({
     if (isProResponding || isConResponding) {
       stopStreaming();
     } else {
-      handleGetAIResponse(InputValue);
+      const trimmedInput = InputValue.trim();
+      if (roundType === "withUserInput" && !trimmedInput) {
+        return;
+      }
+
+      handleGetAIResponse(trimmedInput);
       setInputValue("");
     }
   };
@@ -65,43 +76,44 @@ export default function ChatInput({
     <div className=" relative w-[95%] md:max-w-200 mx-auto">
       <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] grid-rows-[auto_auto] gap-2 pt-1 pb-1 px-1 rounded-4xl bg-tertiary border border-secondary">
         <div className="col-start-1 col-end-4 row-start-1 row-end-2">
-          {debateTitle ? (
+          {debateTitle && (
             <div
               className={`text-center text-sm text-primary font-extrabold bg-primary p-2 rounded-t-3xl  rounded-b-md `}
             >
               {debateTitle}
             </div>
-          ) : (
-            <textarea
-              ref={textAreaRef}
-              value={InputValue}
-              onChange={(e) => setInputValue(e.target.value)}
-              onKeyDown={(e) => {
-                if (
-                  e.key === "Enter" &&
-                  !e.shiftKey &&
-                  !isProResponding &&
-                  !isConResponding &&
-                  InputValue.trim()
-                ) {
-                  e.preventDefault();
-                  console.log("entered clicked in chatinput");
-                  handleSend();
-                }
-              }}
-              placeholder="Type your argument here..."
-              className="w-full max-h-40 px-4 py-2 rounded-md text-primary text-placeholder focus:outline-none resize-none"
-              disabled={isProResponding || isConResponding}
-              rows={1}
-            />
           )}
+
+          <textarea
+            ref={textAreaRef}
+            value={InputValue}
+            onChange={(e) => setInputValue(e.target.value)}
+            onKeyDown={(e) => {
+              const canSendOnEnter =
+                roundType === "withUserInput" ? !!InputValue.trim() : !!(InputValue.trim() || debateTitle);
+
+              if (e.key === "Enter" && !e.shiftKey && !isProResponding && !isConResponding && canSendOnEnter) {
+                e.preventDefault();
+                handleSend();
+              }
+            }}
+            placeholder={
+              roundType === "withUserInput"
+                ? "Type your argument here..."
+                : "Type an opening topic or press Enter for next turn..."
+            }
+            className="w-full max-h-40 px-4 py-2 rounded-md text-primary text-placeholder focus:outline-none resize-none"
+            disabled={isProResponding || isConResponding}
+            rows={1}
+          />
         </div>
 
         {/* Round Type Selector */}
         <RoundTypeSelector />
 
         {/* Rounds Selector */}
-        <RoundsSelector />
+        {/* <RoundsSelector /> */}
+        <DebaterSelector />
 
         {/* send button */}
         <SendButton
@@ -110,6 +122,7 @@ export default function ChatInput({
           handleSend={handleSend}
           InputValue={InputValue}
           debateTitle={debateTitle}
+          roundType={roundType}
         />
       </div>
 

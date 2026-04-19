@@ -50,10 +50,12 @@ export async function readStream({
         break;
       }
 
-      const decodedChunk = new TextDecoder("utf-8").decode(chunk);
-      const lines = decodedChunk.split("\n\n");
+      // console.log("chunk in client", chunk);
 
-      for (const line of lines) {
+      const decodedChunk = new TextDecoder("utf-8").decode(chunk);
+      const lines = decodedChunk.split("\n");
+
+      /* for (const line of lines) {
         if (!line) continue;
 
         const match = /^(CONTENT|REASONING): (.*)$/.exec(line);
@@ -70,6 +72,15 @@ export async function readStream({
           type: type.toLowerCase() as "reasoning" | "content",
           value: message,
         });
+      } */
+
+      // const lines = incomingData.split("\n");
+      for (const line of lines) {
+        if (line) {
+          const chunk = JSON.parse(line);
+          // console.log(chunk)
+          onChunk(chunk);
+        }
       }
       // }
     }

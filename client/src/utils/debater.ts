@@ -46,6 +46,8 @@ export async function debater({
   let fullReasoning = "";
   const role = persona === "proDebater" ? "user" : "assistant";
 
+  console.log("current persona", persona);
+
   // Helper to save message and update state
   const saveAndUpdateMessage = async (content: CurrentMsgState): Promise<Message[]> => {
     const newMessage = createMessage(role, llm, content);

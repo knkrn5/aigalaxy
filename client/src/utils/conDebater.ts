@@ -12,7 +12,6 @@ export async function conDebater(props: ConDebaterProps): Promise<Message[]> {
   return debater({
     ...props,
     llm: props.conDebaterModel,
-    // model: "meta/llama-3.3-70b-instructs",
     persona: "conDebater",
     setIsResponding: props.setIsConResponding,
     setCurrentMsg: props.setCurrentConMsg,
