@@ -1,8 +1,8 @@
 import { useState } from "react";
-import MarkdownRenderer from "../../components/markdown/MarkdownRenderer";
-import MessageAvatar from "../../components/markdown/MessageAvatar";
+import MarkdownRenderer from "../../components/MsgComponents/MarkdownRenderer";
+import MessageAvatar from "../../components/MsgComponents/MessageAvatar";
 import type { Message } from "../../types";
-import MessageFooter from "../../components/markdown/MessageFooter";
+import MessageFooter from "../../components/MsgComponents/MessageFooter";
 import { IoIosArrowDropdown } from "react-icons/io";
 
 export default function MessageBubble({

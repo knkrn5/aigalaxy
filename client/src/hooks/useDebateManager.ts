@@ -23,7 +23,7 @@ export function useDebateManager(debateId: string) {
 
   const homeContainerRef = useRef<HTMLDivElement>(null);
 
-  const { maxRounds, proDebaterModel, conDebaterModel, roundType } = useAppSelector((state) => state.debate);
+  const { maxRounds, proDebaterModel, conDebaterModel, roundMode } = useAppSelector((state) => state.debate);
   const { debateTitle, setDebateTitle, validateAndSetTitle } = useDebateTitle(debateId);
 
   const { runDebateRounds, stopStreaming } = useDebateRounds({
@@ -42,7 +42,7 @@ export function useDebateManager(debateId: string) {
   const handleGetAIResponse = async (userInput: string) => {
     try {
       const trimmedInput = userInput.trim();
-      if (roundType === "withUser" && !trimmedInput) {
+      if (roundMode === "withUser" && !trimmedInput) {
         return;
       }
 
@@ -58,7 +58,7 @@ export function useDebateManager(debateId: string) {
         debateTitle: title,
         initialMessages: messages,
         userInput: trimmedInput,
-        roundType,
+        roundMode,
       });
     } catch (error) {
       console.error("Error in debate manager:", error);

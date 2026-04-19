@@ -17,4 +17,4 @@ type thinkingModels = "openai/gpt-oss-20b" | "openai/gpt-oss-120b" | "qwen/qwen3
 export type allModels = Models | thinkingModels;
 
 
-export type RoundType = "oneByOne" | "inRound" | "withUser";
+export type RoundModeType = "oneByOne" | "inRound" | "withUser";

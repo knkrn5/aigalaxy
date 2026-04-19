@@ -1,4 +1,4 @@
-import ChatInput from "./Input";
+import ChatInput from "./MsgInput";
 import { Outlet, useParams } from "react-router";
 import { AiDebateContext } from "../../contexts/AiDebateContext";
 import { useDebateManager } from "../../hooks/useDebateManager";

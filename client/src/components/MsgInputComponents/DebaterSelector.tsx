@@ -20,10 +20,10 @@ export function DebaterSelector() {
   }, [messages]);
 
   return (
-    <div className="relative flex justify-center items-center">
+    <div className={`relative flex justify-center items-center`}>
       <button
         type="button"
-        title={nextPersona === "proDebater" ? "Show Pro Debaters" : "Show Con Debaters"}
+        title={nextPersona === "proDebater" ? "Pro Debaters" : "Con Debaters"}
         onClick={handleTogle}
         className={`relative w-14 h-6 rounded-full cursor-pointer transition-colors duration-300 ${
           nextPersona === "proDebater" ? "bg-green-500" : "bg-gray-300"

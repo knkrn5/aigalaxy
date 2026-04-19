@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import RoundsSelector from "../../components/inputComponents/RoundsSelector";
-import ChatFooter from "../../components/inputComponents/InputFooter";
-import SendButton from "../../components/inputComponents/SendButton";
-import RoundTypeSelector from "../../components/inputComponents/RoundTypeSelector";
+import RoundsSelector from "../../components/MsgInputComponents/RoundsSelector";
+import ChatFooter from "../../components/MsgInputComponents/InputFooter";
+import SendButton from "../../components/MsgInputComponents/SendButton";
+import RoundTypeSelector from "../../components/MsgInputComponents/RoundTypeSelector";
 import { useAppSelector } from "../../stores/hook";
-import { DebaterSelector } from "../../components/inputComponents/DebaterSelector";
-
-
+import { DebaterSelector } from "../../components/MsgInputComponents/DebaterSelector";
 
 interface ChatInputProps {
   // isFetching?: boolean;
@@ -27,7 +25,7 @@ export default function ChatInput({
   debateTitle,
 }: Readonly<ChatInputProps>) {
   const [InputValue, setInputValue] = useState<string>("");
-  const { roundType } = useAppSelector((state) => state.debate);
+  const { roundMode } = useAppSelector((state) => state.debate);
   // const [placeholder, setPlaceholder] = useState("Ask Anything...");
 
   const textAreaRef = useRef<HTMLTextAreaElement | null>(null);
@@ -37,7 +35,7 @@ export default function ChatInput({
       stopStreaming();
     } else {
       const trimmedInput = InputValue.trim();
-      if (roundType === "withUserInput" && !trimmedInput) {
+      if (roundMode === "withUser" && !trimmedInput) {
         return;
       }
 
@@ -90,7 +88,7 @@ export default function ChatInput({
             onChange={(e) => setInputValue(e.target.value)}
             onKeyDown={(e) => {
               const canSendOnEnter =
-                roundType === "withUserInput" ? !!InputValue.trim() : !!(InputValue.trim() || debateTitle);
+                roundMode === "withUser" ? !!InputValue.trim() : !!(InputValue.trim() || debateTitle);
 
               if (e.key === "Enter" && !e.shiftKey && !isProResponding && !isConResponding && canSendOnEnter) {
                 e.preventDefault();
@@ -98,7 +96,7 @@ export default function ChatInput({
               }
             }}
             placeholder={
-              roundType === "withUserInput"
+              roundMode === "withUser"
                 ? "Type your argument here..."
                 : "Type an opening topic or press Enter for next turn..."
             }
@@ -122,7 +120,7 @@ export default function ChatInput({
           handleSend={handleSend}
           InputValue={InputValue}
           debateTitle={debateTitle}
-          roundType={roundType}
+          roundMode={roundMode}
         />
       </div>
 

@@ -1,6 +1,6 @@
 import { IoIosArrowDropdown } from "react-icons/io";
-import MarkdownRenderer from "../../components/markdown/MarkdownRenderer";
-import MessageAvatar from "../../components/markdown/MessageAvatar";
+import MarkdownRenderer from "../../components/MsgComponents/MarkdownRenderer";
+import MessageAvatar from "../../components/MsgComponents/MessageAvatar";
 import type { CurrentMsgState } from "../../types";
 import { useEffect, useRef, useState } from "react";
 import { useAutoScroll } from "../../hooks/autoScrollHooks/useAutoScroll";

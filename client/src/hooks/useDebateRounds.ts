@@ -1,7 +1,5 @@
 import { useRef } from "react";
-import { proDebater } from "../utils/proDebater";
-import { conDebater } from "../utils/conDebater";
-import type { Models, Message, CurrentMsgState, RoundType } from "../types";
+import type { Models, Message, CurrentMsgState, RoundModeType } from "../types";
 import toast from "react-hot-toast";
 import { createMessage } from "../utils/messageBuilder";
 import { saveDebateMsgs } from "../utils/saveDebateInDb";
@@ -35,7 +33,6 @@ export function useDebateRounds({
   setCurrentConMsg,
 }: UseDebateRoundsOptions) {
   const abortControllerRef = useRef<AbortController | null>(null);
-  // const nextPersonaRef = useRef<"proDebater" | "conDebater">("proDebater");
   const { nextPersona } = useAppSelector((state) => state.debate);
   const dispatch = useAppDispatch();
 
@@ -43,12 +40,12 @@ export function useDebateRounds({
     debateTitle,
     initialMessages,
     userInput,
-    roundType,
+    roundMode,
   }: {
     debateTitle: string;
     initialMessages: Message[];
     userInput: string;
-    roundType: RoundType;
+    roundMode: RoundModeType;
   }): Promise<void> => {
     const controller = new AbortController();
     abortControllerRef.current = controller;
@@ -57,7 +54,7 @@ export function useDebateRounds({
     let currentPersona = nextPersona;
 
     try {
-      if (roundType === "withUser" && userInput.trim()) {
+      if (roundMode === "withUser" && userInput.trim()) {
         const role = currentPersona === "proDebater" ? "user" : "assistant";
 
         const userMessage = createMessage(role, "You", {
@@ -73,40 +70,7 @@ export function useDebateRounds({
         await saveDebateMsgs(debateId, userMessage);
       }
 
-      if (roundType === "withUser") {
-        // if (nextPersona === "proDebater") {
-        //   await proDebater({
-        //     SERVER_URL,
-        //     proDebaterModel,
-        //     debateId,
-        //     debateTitle,
-        //     debateHistory: latestMessages,
-        //     setMessages,
-        //     setIsProResponding,
-        //     setCurrentProMsg,
-        //     abortControllerRef,
-        //   });
-
-        //   nextPersona = "conDebater";
-        //   return;
-        // }
-
-        // if (nextPersona === "conDebater") {
-        //   await conDebater({
-        //     SERVER_URL,
-        //     conDebaterModel,
-        //     debateId,
-        //     debateTitle,
-        //     debateHistory: latestMessages,
-        //     setMessages,
-        //     setIsConResponding,
-        //     setCurrentConMsg,
-        //     abortControllerRef,
-        //   });
-        //   nextPersona = "proDebater";
-        //   return;
-        // }
-
+      if (roundMode === "withUser") {
         await debater({
           SERVER_URL,
           llm: currentPersona === "proDebater" ? proDebaterModel : conDebaterModel,
@@ -125,37 +89,7 @@ export function useDebateRounds({
         return;
       }
 
-      if (roundType === "oneByOne") {
-        /* if (nextPersona === "proDebater") {
-          await proDebater({
-            SERVER_URL,
-            proDebaterModel,
-            debateId,
-            debateTitle,
-            debateHistory: latestMessages,
-            setMessages,
-            setIsProResponding,
-            setCurrentProMsg,
-            abortControllerRef,
-          });
-          nextPersona = "conDebater";
-          return;
-        }
-
-        await conDebater({
-          SERVER_URL,
-          conDebaterModel,
-          debateId,
-          debateTitle,
-          debateHistory: latestMessages,
-          setMessages,
-          setIsConResponding,
-          setCurrentConMsg,
-          abortControllerRef,
-        });
-        nextPersona = "proDebater";
-        return; */
-
+      if (roundMode === "oneByOne") {
         await debater({
           SERVER_URL,
           llm: currentPersona === "proDebater" ? proDebaterModel : conDebaterModel,
@@ -176,46 +110,11 @@ export function useDebateRounds({
 
       const totalRounds = maxRounds * 2;
       for (let i = 0; i < totalRounds; i++) {
-        // Check if aborted before starting each round
+        // Checking if aborted before starting each round
         if (controller.signal.aborted) {
           console.log("Debate rounds aborted by user");
           break;
         }
-
-        // const proResponse = await proDebater({
-        //   SERVER_URL,
-        //   proDebaterModel,
-        //   debateId,
-        //   debateTitle,
-        //   debateHistory: latestMessages,
-        //   setMessages,
-        //   setIsProResponding,
-        //   setCurrentProMsg,
-        //   abortControllerRef,
-        // });
-
-        // // Check if aborted after pro debater
-        // if (controller.signal.aborted) {
-        //   break;
-        // }
-        // latestMessages = proResponse;
-
-        // const conResponse = await conDebater({
-        //   SERVER_URL,
-        //   conDebaterModel,
-        //   debateId,
-        //   debateTitle,
-        //   debateHistory: latestMessages,
-        //   setMessages,
-        //   setIsConResponding,
-        //   setCurrentConMsg,
-        //   abortControllerRef,
-        // });
-
-        // if (controller.signal.aborted) {
-        //   break;
-        // }
-        // latestMessages = conResponse;
 
         const DebaterResponse = await debater({
           SERVER_URL,
@@ -255,8 +154,7 @@ export function useDebateRounds({
     console.log("Stopping stream...");
     if (abortControllerRef.current) {
       abortControllerRef.current.abort("User stopped streaming");
-      // Don't set to null here - let runDebateRounds clean it up
-      // This ensures the abort signal is preserved
+      // Don't set to null here - let runDebateRounds clean it up  // This ensures the abort signal is preserved
     }
     setIsProResponding(false);
     setIsConResponding(false);
