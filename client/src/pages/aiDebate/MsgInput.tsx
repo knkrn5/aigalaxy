@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import RoundsSelector from "../../components/MsgInputComponents/RoundsSelector";
-import ChatFooter from "../../components/MsgInputComponents/InputFooter";
+import { MsgInputFooter } from "../../components/MsgInputComponents/MsgInputFooter";
 import SendButton from "../../components/MsgInputComponents/SendButton";
-import RoundTypeSelector from "../../components/MsgInputComponents/RoundTypeSelector";
+import RoundTypeSelector from "../../components/MsgInputComponents/RoundModeSelector";
 import { useAppSelector } from "../../stores/hook";
 import { DebaterSelector } from "../../components/MsgInputComponents/DebaterSelector";
 
@@ -29,6 +28,7 @@ export default function ChatInput({
   // const [placeholder, setPlaceholder] = useState("Ask Anything...");
 
   const textAreaRef = useRef<HTMLTextAreaElement | null>(null);
+  const hideTextBox = (roundMode !== "withUser" && debateTitle.trim()) || false;
 
   const handleSend = () => {
     if (isProResponding || isConResponding) {
@@ -96,11 +96,9 @@ export default function ChatInput({
               }
             }}
             placeholder={
-              roundMode === "withUser"
-                ? "Type your argument here..."
-                : "Type an opening topic or press Enter for next turn..."
+              roundMode === "withUser" ? "Type your argument here..." : "Type an opening topic for debate..."
             }
-            className="w-full max-h-40 px-4 py-2 rounded-md text-primary text-placeholder focus:outline-none resize-none"
+            className={`w-full max-h-40 px-4 py-2 rounded-md text-primary text-placeholder focus:outline-none resize-none ${hideTextBox ? "hidden" : ""}`}
             disabled={isProResponding || isConResponding}
             rows={1}
           />
@@ -109,8 +107,7 @@ export default function ChatInput({
         {/* Round Type Selector */}
         <RoundTypeSelector />
 
-        {/* Rounds Selector */}
-        {/* <RoundsSelector /> */}
+        {/* Debater Selector */}
         <DebaterSelector />
 
         {/* send button */}
@@ -125,7 +122,7 @@ export default function ChatInput({
       </div>
 
       {/* Footer */}
-      <ChatFooter />
+      <MsgInputFooter />
     </div>
   );
 }

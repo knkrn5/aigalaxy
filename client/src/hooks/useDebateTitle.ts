@@ -5,9 +5,8 @@ import toast from "react-hot-toast";
 import { useAppSelector } from "../stores/hook";
 import { saveDebateTitle } from "../utils/saveDebateInDb";
 
-
 export function useDebateTitle(debateId: string) {
-  const [debateTitle, setDebateTitle] = useState<string>("Untitled");
+  const [debateTitle, setDebateTitle] = useState<string>("");
 
   const { nonStreamResModel } = useAppSelector((state) => state.debate);
 

@@ -1,4 +1,4 @@
-import { useState } from "react";
+/* import { useState } from "react";
 import { FaCaretUp } from "react-icons/fa";
 import { useAppDispatch, useAppSelector } from "../../stores/hook";
 import { setMaxRounds } from "../../stores/slices/debateSlice";
@@ -48,3 +48,4 @@ export default function RoundsSelector() {
   );
 }
 
+ */

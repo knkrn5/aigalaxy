@@ -67,6 +67,7 @@ export class LlmConfigs {
         isSupported: false,
       },
       multimodal: true,
+      // contextWindow: 4000,
     },
     gemma4: {
       model: "google/gemma-4-31b-it",
@@ -78,6 +79,7 @@ export class LlmConfigs {
         configValue: { enable_thinking: true },
       },
       multimodal: true,
+      // contextWindow: 4000,
     },
     mistral: {
       model: "mistralai/mistral-small-4-119b-2603",
@@ -279,7 +281,7 @@ export class LlmConfigs {
       },
       multimodal: true,
     },
-    "o3": {
+    o3: {
       model: "openai/o3",
       provider: "gh",
       reasoning: {

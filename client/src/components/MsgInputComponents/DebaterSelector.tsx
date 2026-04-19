@@ -23,9 +23,11 @@ export function DebaterSelector() {
     <div className={`relative flex justify-center items-center`}>
       <button
         type="button"
-        title={nextPersona === "proDebater" ? "Pro Debaters" : "Con Debaters"}
+        // title={nextPersona === "proDebater" ? "Reply as Pro Debaters" : "Reply as Con Debaters"}
+        title={`Reply as ${nextPersona}`}
+        // disabled={messages.length === 0}
         onClick={handleTogle}
-        className={`relative w-14 h-6 rounded-full cursor-pointer transition-colors duration-300 ${
+        className={`init-button relative w-14 h-6 rounded-full transition-colors duration-300 ${
           nextPersona === "proDebater" ? "bg-green-500" : "bg-gray-300"
         }`}
       >
