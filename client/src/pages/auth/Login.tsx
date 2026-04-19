@@ -7,7 +7,7 @@ import { validateEmail } from "../../utils/inputFieldValitor";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import { type InputFields, InputFieldComponent } from "../../components/InputFieldComponent";
-import { useAppDispatch } from "../../stores/hook";
+import { useAppDispatch } from "../../stores/storeHook";
 import { setUserInfo } from "../../stores/slices/userSlice";
 
 export default function Login() {

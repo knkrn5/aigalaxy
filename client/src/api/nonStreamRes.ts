@@ -1,7 +1,7 @@
 // import axios from "axios";
 import axios from "axios";
 import type { Models } from "../types";
-import { globalAxios } from "../api/axios";
+import { globalAxios } from "./axios";
 
 type Persona = "isDebatable" | "titleGenerator";
 

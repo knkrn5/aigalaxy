@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useAppDispatch, useAppSelector } from "../../stores/hook";
+import { useAppDispatch, useAppSelector } from "../../stores/storeHook";
 import { setNextPersona } from "../../stores/slices/debateSlice";
 import { useAiDebateContext } from "../../contexts/AiDebateContext";
 

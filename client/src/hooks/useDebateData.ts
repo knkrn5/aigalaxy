@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { getAllDebates, getMessages } from "../utils/indexedDb";
 
 import type { Message } from "../types";
-import { getDebateTitle, getDebateMsgs } from "../utils/saveDebateInDb";
-import { useAppSelector } from "../stores/hook";
+import { getDebateTitle, getDebateMsgs } from "../api/saveDebateInDb";
+import { useAppSelector } from "../stores/storeHook";
 import { useDebateTitlesData } from "./useDebateTilesData";
 
 interface UseDebateDataOptions {

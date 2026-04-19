@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { MsgInputFooter } from "../../components/MsgInputComponents/MsgInputFooter";
 import SendButton from "../../components/MsgInputComponents/SendButton";
 import RoundTypeSelector from "../../components/MsgInputComponents/RoundModeSelector";
-import { useAppSelector } from "../../stores/hook";
+import { useAppSelector } from "../../stores/storeHook";
 import { DebaterSelector } from "../../components/MsgInputComponents/DebaterSelector";
 
 interface ChatInputProps {

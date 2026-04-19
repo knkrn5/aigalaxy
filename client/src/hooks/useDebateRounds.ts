@@ -2,9 +2,9 @@ import { useRef } from "react";
 import type { Models, Message, CurrentMsgState, RoundModeType } from "../types";
 import toast from "react-hot-toast";
 import { createMessage } from "../utils/messageBuilder";
-import { saveDebateMsgs } from "../utils/saveDebateInDb";
-import { debater } from "../utils/debater";
-import { useAppDispatch, useAppSelector } from "../stores/hook";
+import { saveDebateMsgs } from "../api/saveDebateInDb";
+import { debater } from "../api/debater/debater";
+import { useAppDispatch, useAppSelector } from "../stores/storeHook";
 import { setNextPersona } from "../stores/slices/debateSlice";
 
 interface UseDebateRoundsOptions {

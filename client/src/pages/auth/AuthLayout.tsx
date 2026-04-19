@@ -5,7 +5,7 @@ import toast, { Toaster } from "react-hot-toast";
 import type { status } from "../../contexts/AuthContext";
 import { globalAxios } from "../../api/axios";
 
-import { useAppDispatch } from "../../stores/hook";
+import { useAppDispatch } from "../../stores/storeHook";
 import { setUserInfo } from "../../stores/slices/userSlice";
 
 function authToaster(message: string, status?: status) {

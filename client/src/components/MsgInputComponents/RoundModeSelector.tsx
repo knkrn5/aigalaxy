@@ -1,6 +1,6 @@
 import { IoChatbubbleSharp, IoChatbubbles } from "react-icons/io5";
 import { TiMessageTyping } from "react-icons/ti";
-import { useAppDispatch, useAppSelector } from "../../stores/hook";
+import { useAppDispatch, useAppSelector } from "../../stores/storeHook";
 import { setRoundMode } from "../../stores/slices/debateSlice";
 import type { RoundModeType } from "../../types";
 import { useEffect } from "react";

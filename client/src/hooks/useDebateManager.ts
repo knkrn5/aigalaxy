@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 import type { Message, CurrentMsgState } from "../types";
 import { useDebateTitle } from "./useDebateTitle";
 import { useDebateRounds } from "./useDebateRounds";
-import { useAppSelector } from "../stores/hook";
+import { useAppSelector } from "../stores/storeHook";
 
 const SERVER_URL = import.meta.env.VITE_SERVER_URL;
 

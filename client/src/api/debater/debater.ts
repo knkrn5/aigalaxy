@@ -1,9 +1,9 @@
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { saveMessages } from "./indexedDb";
+import { saveMessages } from "../../utils/indexedDb";
 import { readStream } from "./streamReader";
-import { createMessage } from "./messageBuilder";
-import type { Models, Message, CurrentMsgState } from "../types";
-import { saveDebateMsgs } from "./saveDebateInDb";
+import { createMessage } from "../../utils/messageBuilder";
+import type { Models, Message, CurrentMsgState } from "../../types";
+import { saveDebateMsgs } from "../saveDebateInDb";
 
 export type Persona = "proDebater" | "conDebater";
 

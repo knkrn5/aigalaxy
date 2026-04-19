@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { nonStreamRes } from "../utils/nonStreamRes";
+import { nonStreamRes } from "../api/nonStreamRes";
 import { addDebate } from "../utils/indexedDb";
 import toast from "react-hot-toast";
-import { useAppSelector } from "../stores/hook";
-import { saveDebateTitle } from "../utils/saveDebateInDb";
+import { useAppSelector } from "../stores/storeHook";
+import { saveDebateTitle } from "../api/saveDebateInDb";
 
 export function useDebateTitle(debateId: string) {
   const [debateTitle, setDebateTitle] = useState<string>("");

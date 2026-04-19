@@ -1,5 +1,5 @@
 import { FaUserCircle } from "react-icons/fa";
-import { useAppSelector } from "../../stores/hook";
+import { useAppSelector } from "../../stores/storeHook";
 import Profile from "./SideBarFooterMenu";
 import { useState } from "react";
 
