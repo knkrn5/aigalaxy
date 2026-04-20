@@ -16,7 +16,7 @@ export default function Sidebar({
   // const [allItems, setAllItems] = useState<
   //   Array<{ debateId: string; debateTitle: string }>
   // >([]);
-  const { debateTitles } = useDebateTitlesData();
+  // const { debateTitles } = useDebateTitlesData();
 
   // useEffect(() => {
   //   getDebateTitle().then((values) => {
@@ -69,7 +69,7 @@ export default function Sidebar({
       {/* Other sidebar middle Contents*/}
       <section className={`flex-1 px-1 overflow-y-auto ${IsSidebarOpen ? "opacity-100" : "opacity-0"}`}>
         {/*Debate History */}
-        <DebateHistory IsSidebarOpen={IsSidebarOpen} allItems={debateTitles} />
+        <DebateHistory IsSidebarOpen={IsSidebarOpen} />
       </section>
 
       {/* sidebar footer - Clicks here won't trigger the sidebar to open */}

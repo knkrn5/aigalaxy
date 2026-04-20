@@ -16,8 +16,8 @@ const initialState: ModelState = {
   nextPersona: "proDebater",
   nonStreamResModel: "gemma",
   // for future test use llama, mistral
-  proDebaterModel: "mistral",
-  // proDebaterModel: "o3",
+  // proDebaterModel: "mistral",
+  proDebaterModel: "gpt-oss-20b",
   // conDebaterModel: "seed-oss-inst",
   conDebaterModel: "mistral",
 };

@@ -2,7 +2,7 @@ import MessageBubble from "./MessageBubble";
 import StreamingResponse from "./StreamingResponse";
 import TypingIndicator from "./TypingIndicator";
 import { useParams } from "react-router";
-import { useAiDebateContext } from "../../contexts/AiDebateContext";
+import { useAiDebateContext } from "../../contexts/DebateContext";
 import { useDebateData } from "../../hooks/useDebateData";
 import { useAutoScroll } from "../../hooks/autoScrollHooks/useAutoScroll";
 

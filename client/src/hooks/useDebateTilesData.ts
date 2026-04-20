@@ -5,7 +5,7 @@ import type { Message } from "../types";
 import { getDebateTitle, getDebateMsgs } from "../api/saveDebateInDb";
 import { useAppSelector } from "../stores/storeHook";
 import { useSelector } from "react-redux";
-import { useAiDebateContext } from "../contexts/AiDebateContext";
+import { useAiDebateContext } from "../contexts/DebateContext";
 
 // interface UseDebateDataOptions {
 //   debateId: string | undefined;
@@ -14,7 +14,7 @@ import { useAiDebateContext } from "../contexts/AiDebateContext";
 // }
 
 export function useDebateTitlesData() {
-  const [isLoadingFromDb, setIsLoadingFromDb] = useState<boolean>(true);
+  const [isFetchTitles, setIsFetchTitles] = useState<boolean>(true);
   const [debateTitles, setDebateTitles] = useState<Array<{ debateId: string; debateTitle: string }>>([]);
 
   const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated);
@@ -23,17 +23,19 @@ export function useDebateTitlesData() {
     // let cancelled = false;
 
     (async () => {
-      setIsLoadingFromDb(true);
+      setIsFetchTitles(true);
 
       async function getDebateTitleFromDb() {
         try {
-          setIsLoadingFromDb(false);
+          // setIsFetchTitles(false);
 
           // const allDebates = await getAllDebates();
           const debateTilesData = await getDebateTitle();
           setDebateTitles(debateTilesData);
         } catch (error) {
           console.error("Error loading debate title from DB:", error);
+        } finally {
+          setIsFetchTitles(false);
         }
       }
 
@@ -49,5 +51,5 @@ export function useDebateTitlesData() {
     // };
   }, [isAuthenticated]);
 
-  return { isLoadingFromDb, debateTitles };
+  return { isFetchTitles, debateTitles };
 }

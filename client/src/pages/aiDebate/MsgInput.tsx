@@ -5,7 +5,7 @@ import RoundTypeSelector from "../../components/MsgInputComponents/RoundModeSele
 import { useAppSelector } from "../../stores/storeHook";
 import { DebaterSelector } from "../../components/MsgInputComponents/DebaterSelector";
 
-interface ChatInputProps {
+interface MsgInputProps {
   // isFetching?: boolean;
   isProResponding: boolean;
   isConResponding: boolean;
@@ -15,14 +15,14 @@ interface ChatInputProps {
   debateTitle: string;
 }
 
-export default function ChatInput({
+export function MsgInput({
   // isFetching,
   isProResponding,
   isConResponding,
   handleGetAIResponse,
   stopStreaming,
   debateTitle,
-}: Readonly<ChatInputProps>) {
+}: Readonly<MsgInputProps>) {
   const [InputValue, setInputValue] = useState<string>("");
   const { roundMode } = useAppSelector((state) => state.debate);
   // const [placeholder, setPlaceholder] = useState("Ask Anything...");
@@ -72,8 +72,8 @@ export default function ChatInput({
 
   return (
     <div className=" relative w-[95%] md:max-w-200 mx-auto">
-      <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] grid-rows-[auto_auto] gap-2 pt-1 pb-1 px-1 rounded-4xl bg-tertiary border border-secondary">
-        <div className="col-start-1 col-end-4 row-start-1 row-end-2">
+      <div className="grid grid-rows-[auto_auto] gap-2 pt-1 pb-0.5 px-1 rounded-4xl bg-tertiary border border-secondary">
+        <div className="">
           {debateTitle && (
             <div
               className={`text-center text-sm text-primary font-extrabold bg-primary p-2 rounded-t-3xl  rounded-b-md `}
@@ -104,21 +104,23 @@ export default function ChatInput({
           />
         </div>
 
-        {/* Round Type Selector */}
-        <RoundTypeSelector />
+        <div className="flex justify-between">
+          {/* Round Type Selector */}
+          <RoundTypeSelector />
 
-        {/* Debater Selector */}
-        <DebaterSelector />
+          {/* Debater Selector */}
+          <DebaterSelector />
 
-        {/* send button */}
-        <SendButton
-          isProResponding={isProResponding}
-          isConResponding={isConResponding}
-          handleSend={handleSend}
-          InputValue={InputValue}
-          debateTitle={debateTitle}
-          roundMode={roundMode}
-        />
+          {/* send button */}
+          <SendButton
+            isProResponding={isProResponding}
+            isConResponding={isConResponding}
+            handleSend={handleSend}
+            InputValue={InputValue}
+            debateTitle={debateTitle}
+            roundMode={roundMode}
+          />
+        </div>
       </div>
 
       {/* Footer */}

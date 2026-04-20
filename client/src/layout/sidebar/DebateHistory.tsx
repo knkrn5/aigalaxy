@@ -1,20 +1,22 @@
 import { useNavigate, useParams } from "react-router";
 import { IoMdMore } from "react-icons/io";
+import { useDebateTitlesData } from "../../hooks/useDebateTilesData";
 
 interface ChatHistoryProps {
   IsSidebarOpen: boolean;
-  allItems: Array<{ debateId: string; debateTitle: string }>;
 }
 
-export default function DebateHistory({ IsSidebarOpen, allItems }: Readonly<ChatHistoryProps>) {
+export default function DebateHistory({ IsSidebarOpen }: Readonly<ChatHistoryProps>) {
   const navigate = useNavigate();
   const { debateId } = useParams();
+
+  const { debateTitles } = useDebateTitlesData();
 
   if (!IsSidebarOpen) return null;
 
   return (
     <>
-      {allItems.map((item) => (
+      {debateTitles.map((item) => (
         <div
           key={item.debateId}
           className={`group flex items-center justify-between rounded-xl hover-bg-primary transition-transform duration-300 ${

@@ -42,8 +42,9 @@ export async function debater({
     throw new Error("AbortController not initialized");
   }
 
-  let fullContent = "";
-  let fullReasoning = "";
+  // let fullContent = "";
+  // let fullReasoning = "";
+  let fullMsg: CurrentMsgState = { reasoning: "", content: "" };
   const role = persona === "proDebater" ? "user" : "assistant";
 
   console.log("current persona", persona);
@@ -94,13 +95,20 @@ export async function debater({
     // }
 
     function resAccumulator(chunk: { type: "reasoning" | "content"; value: string }) {
-      if (chunk.type === "reasoning") {
-        fullReasoning += chunk.value;
-        setCurrentMsg((prev) => ({ ...prev, reasoning: fullReasoning }));
-      } else if (chunk.type === "content") {
-        fullContent += chunk.value;
-        setCurrentMsg((prev) => ({ ...prev, content: fullContent }));
-      }
+      // if (chunk.type === "reasoning") {
+      //   fullMsg.reasoning += chunk.value;
+      //   setCurrentMsg((prev) => ({ ...prev, ...fullMsg }));
+      // } else if (chunk.type === "content") {
+      //   fullMsg.content += chunk.value;
+      //   setCurrentMsg((prev) => ({ ...prev, ...fullMsg }));
+      // }
+
+      fullMsg[chunk.type] += chunk.value;
+
+      setCurrentMsg((prev) => ({
+        ...prev,
+        ...fullMsg,
+      }));
     }
 
     await readStream({
@@ -112,13 +120,13 @@ export async function debater({
       // setIsLoading: setIsResponding,
     });
 
-    if (fullContent.trim() && !controller.signal.aborted) {
-      // const newMessage = createMessage(role, llm, { reasoning: fullReasoning, content: fullContent });
+    if (fullMsg.content.trim() && !controller.signal.aborted) {
+      // const newMessage = createMessage(role, llm, { reasoning: fullMsg.reasoning, content: fullMsg.content });
       // baseHistory = [...baseHistory, newMessage];
       // setMessages((prev) => [...prev, newMessage]);
       // await saveMessages(debateId, newMessage);
       // await saveDebateMsgs(debateId, newMessage);
-      await saveAndUpdateMessage({ reasoning: fullReasoning, content: fullContent });
+      await saveAndUpdateMessage(fullMsg);
     }
 
     return baseHistory;
@@ -129,13 +137,13 @@ export async function debater({
     if (err.name === "AbortError") {
       console.log(`Fetch aborted in ${persona} response`);
 
-      if (fullContent.trim()) {
-        // const newMessage = createMessage(role, llm, { reasoning: fullReasoning, content: fullContent });
+      if (fullMsg.content.trim()) {
+        // const newMessage = createMessage(role, llm, { reasoning: fullMsg.reasoning, content: fullMsg.content });
         // baseHistory = [...baseHistory, newMessage];
         // setMessages((prev) => [...prev, newMessage]);
         // await saveMessages(debateId, newMessage);
         // await saveDebateMsgs(debateId, newMessage);
-        const messages = await saveAndUpdateMessage({ reasoning: fullReasoning, content: fullContent });
+        const messages = await saveAndUpdateMessage(fullMsg);
         return messages;
       } else {
         // const newMessage = createMessage(role, llm, { reasoning: "", content: "Stream Aborted by User" });

@@ -1,6 +1,6 @@
-import ChatInput from "./MsgInput";
+import {MsgInput} from "./MsgInput";
 import { Outlet, useParams } from "react-router";
-import { AiDebateContext } from "../../contexts/AiDebateContext";
+import { AiDebateContext } from "../../contexts/DebateContext";
 import { useDebateManager } from "../../hooks/useDebateManager";
 import { useRef } from "react";
 
@@ -29,7 +29,7 @@ export default function AiDebatePage() {
         </div>
 
         {/* Input Area */}
-        <ChatInput
+        <MsgInput
           debateId={debateId}
           isProResponding={isProResponding}
           isConResponding={isConResponding}

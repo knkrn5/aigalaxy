@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "../../stores/storeHook";
 import { setNextPersona } from "../../stores/slices/debateSlice";
-import { useAiDebateContext } from "../../contexts/AiDebateContext";
+import { useAiDebateContext } from "../../contexts/DebateContext";
 
 export function DebaterSelector() {
   const { messages } = useAiDebateContext();
