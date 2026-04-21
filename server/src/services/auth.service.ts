@@ -3,7 +3,6 @@ import { type SessionDatatype, sessionsData } from "../middlewares/session.js";
 import { userModel } from "../models/user.model.js";
 import { getSessionDataById, deleteSessionById } from "../middlewares/session.js";
 import { debateModel, debateTitleModel } from "../models/debate.model.js";
-import { de } from "zod/v4/locales";
 import { Types } from "mongoose";
 
 export class AuthService {
