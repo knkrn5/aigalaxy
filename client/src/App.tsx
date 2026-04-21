@@ -22,34 +22,34 @@ import Login from "./pages/auth/Login";
 import AuthLayout from "./pages/auth/AuthLayout";
 // import { useAuthCheck } from "./hooks/useAuthCheck";
 import { routeGuard } from "./pages/auth/routeGuard";
-import BrandLoadingPage from "./components/MainLoadingPage";
+import BrandLoadingPage from "./components/BrandLoadingPage";
 
 const BACKEND_URL = import.meta.env.VITE_SERVER_URL;
 
 //helper function for lazy loading routes
 const LazyRoute = ({ Component }: { Component: React.LazyExoticComponent<React.FC> }) => (
-  <Suspense fallback={<Loading type="full-page" />}>
+  // <Suspense fallback={<Loading type="full-page" />}>
+  <Suspense fallback={<BrandLoadingPage />}>
     <Component />
   </Suspense>
 );
 
-const FullPageLoader = () => <Loading type="full-page" />;
+// const FullPageLoader = () => <Loading type="full-page" />;
 
 const router = createBrowserRouter(
   createRoutesFromElements(
     <>
-      <Route path="/" HydrateFallback={FullPageLoader} element={<MainLayout />}>
-        <Route element={<AiDebatePage />}>
-          {/* <Route index element={<NewDebate />} /> */}
-          <Route index element={<BrandLoadingPage />} />
-          <Route path="ai-debate/:debateId" loader={() => routeGuard("protected", "/login")} element={<DebatePage />} />
+      <Route path="/" element={<MainLayout />}>
+        <Route element={<AiDebatePage />} HydrateFallback={BrandLoadingPage}>
+          <Route index element={<NewDebate />} />
+          <Route path="ai-debate/:debateId" loader={() => routeGuard("mixed", "/login")} element={<DebatePage />} />
         </Route>
 
         <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
 
-        <Route element={<AuthLayout />}>
+        <Route element={<AuthLayout />} loader={() => routeGuard("public", "/")} HydrateFallback={BrandLoadingPage}>
           <Route path="register" element={<Register />} />
-          <Route path="login" loader={() => routeGuard("auth", "/")} element={<Login />} />
+          <Route path="login" element={<Login />} />
         </Route>
       </Route>
 

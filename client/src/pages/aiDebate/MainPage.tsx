@@ -28,7 +28,7 @@ export default function AiDebatePage() {
           <Outlet />
         </div>
 
-        {/* Input Area */}
+        {/* Msg Input Area */}
         <MsgInput
           debateId={debateId}
           isProResponding={isProResponding}

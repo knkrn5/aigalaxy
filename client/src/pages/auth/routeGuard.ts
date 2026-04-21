@@ -5,51 +5,54 @@ import { store } from "../../stores/store";
 
 const BACKEND_URL = import.meta.env.VITE_SERVER_URL || "";
 
-export async function routeGuard(type: "protected" | "auth", redirectTo: string) {
-  const res = await fetch(`${BACKEND_URL}/auth/is-authenticated`, {
-    credentials: "include",
-  });
+export async function routeGuard(type: "protected" | "public" | "mixed", redirectTo: string) {
+  try {
+    const res = await fetch(`${BACKEND_URL}/auth/is-authenticated`, {
+      credentials: "include",
+    });
 
-  // const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated);
+    // console.log("res from authenticaiton", await res.json());
 
-  const { user } = store.getState();
+    const data = await res.json();
 
-  // if (type === "protected" && !user.isAuthenticated) throw redirect(redirectTo);
+    // const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated);
 
-  // if (type === "auth" && user.isAuthenticated) throw redirect(redirectTo);
+    // const { user } = store.getState();
 
-  // if (!isAuthenticated) {
-  //   throw redirect(onFailPath);
-  // }
+    // if (type === "protected" && !user.isAuthenticated) throw redirect(redirectTo);
 
-  // if (res.status === 401) {
-  //   throw redirect("/login");
-  // }
+    // if (type === "auth" && user.isAuthenticated) throw redirect(redirectTo);
 
-  if (type === "protected" && !res.ok) {
-    throw redirect(redirectTo);
+    // if (!isAuthenticated) {
+    //   throw redirect(onFailPath);
+    // }
+
+    // if (res.status === 401) {
+    //   throw redirect("/login");
+    // }
+
+    if (type === "mixed" && (data === "notAuthenticated")) {
+      throw redirect(redirectTo);
+    }
+
+    if (type === "public" && (data === "authenticated")) {
+      throw redirect(redirectTo);
+    }
+
+    // Handle potentially non-JSON responses gracefully
+    // const contentType = res.headers.get("content-type");
+    // console.log("content type", contentType);
+    // if (contentType && contentType.includes("application/json")) {
+    // return res.json();
+    // }
+
+    return null;
+  } catch (err) {
+    //Re-throw react-router redirect responses so they can be handled by the router
+    if (err instanceof Response && err.status >= 300 && err.status < 400) {
+      throw err;
+    }
+    console.error("Error in routeGuard:", err);
+    // throw redirect(redirectTo);
   }
-
-  if (type === "auth" && res.ok) {
-    throw redirect(redirectTo);
-  }
-
-  // Handle potentially non-JSON responses gracefully
-  // const contentType = res.headers.get("content-type");
-  // console.log("content type", contentType);
-  // if (contentType && contentType.includes("application/json")) {
-  // return res.json();
-  // }
-
-  return null;
 }
-
-// export async function authLoader() {
-//   const res = await globalAxios.get("/auth/is-authenticated");
-
-//   // if (res.status === 401) {
-//   //   throw redirect("/login");
-//   // }
-
-//   return null;
-// }

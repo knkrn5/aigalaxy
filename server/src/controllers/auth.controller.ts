@@ -139,9 +139,12 @@ export class AuthController {
   static async isAuthenticated(req: Request, res: Response, next: NextFunction) {
     try {
       const { userId } = req.sessionData;
+      const isGuestUser = req.isGuestUser;
+
+      // console.log("isGuestuser", isGuestUser, userId);
       const result = await AuthService.isAuthenticated(userId);
 
-      return res.status(result.statusCode).json(result.message);
+      return res.status(result.statusCode).json(result.data);
     } catch (err) {
       next(err);
     }

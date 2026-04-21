@@ -110,9 +110,14 @@ export class AuthService {
 
   static async isAuthenticated(userId: string): Promise<ApiResponse> {
     if (!userId) {
-      return new ApiResponse(400, false, "User ID is required", null);
+      return new ApiResponse(400, false, "User Id is missing", "notAuthenticated");
     }
 
-    return new ApiResponse(200, true, "User is authenticated", null);
+    const doesUserExist = await userModel.exists({ _id: userId });
+    if (!doesUserExist) {
+      return new ApiResponse(200, true, "User is a guest", "guestUser");
+    }
+
+    return new ApiResponse(200, true, "User is authenticated", "authenticated");
   }
 }
