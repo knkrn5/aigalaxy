@@ -1,4 +1,4 @@
-import {MsgInput} from "./MsgInput";
+import { MsgInput } from "./MsgInput";
 import { Outlet, useParams } from "react-router";
 import { AiDebateContext } from "../../contexts/DebateContext";
 import { useDebateManager } from "../../hooks/useDebateManager";
@@ -10,7 +10,7 @@ export default function AiDebatePage() {
     debateId = crypto.randomUUID();
   }
 
-  console.log("debateId", debateId)
+  console.log("debateId", debateId);
 
   const {
     isProResponding,

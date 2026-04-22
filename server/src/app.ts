@@ -20,7 +20,7 @@ import { normalizeError } from "./utils/errorNormalizer.js";
 import { debateRouter } from "./routes/debate.route.js";
 import { sessionMiddleware } from "./middlewares/session.js";
 import { initGuestSessionMiddleware } from "./middlewares/initGuestSession.js";
-
+import { sessionModel } from "./models/sessionModel.js";
 
 const app = express();
 
@@ -28,16 +28,12 @@ const PORT = process.env.PORT || 3000;
 
 await connectMongoDb("auth");
 
-/* const con = mongoose.connection.useDb('auth');
-// con.name
-
-console.log(con.name); */
-// console.log(mongoose.connection.name);
+// const data = await sessionModel.create({});
+// console.log("session data", data, data.id);
 
 declare global {
   namespace Express {
     interface Request {
-      // db: typeof db;
       fullUrl: string;
       sessionData: {
         userId: string;

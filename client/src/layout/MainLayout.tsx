@@ -26,6 +26,12 @@ export default function MainLayout() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      console.log("visible");
+    }
+  });
+
   return (
     <div
       className={`grid grid-cols-1 ${

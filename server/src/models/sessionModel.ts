@@ -1,27 +1,20 @@
-// import mongoose from "mongoose";
+import mongoose from "mongoose";
 
-// const sessionSchema = new mongoose.Schema(
-//   {
-//     userId: {
-//       type: mongoose.Schema.Types.ObjectId,
-//       required: true,
-//     },
-//     debateId: {
-//       type: mongoose.Schema.Types.UUID,
-//       required: true,
-//       ref: "DebateTitle",
-//     },
-//     debateTitle: {
-//       type: String,
-//       required: [true, "Debate title is required"],
-//     },
-//     debateMsgs: {
-//       type: [mongoose.Schema.Types.Mixed],
-//     },
-//   },
-//   {
-//     timestamps: true,
-//   },
-// );
+const sessionSchema = new mongoose.Schema(
+  {
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      default: () => new mongoose.Types.ObjectId(),
+      required: true,
+    },
+    exp: {
+      type: String,
+      default: () => Math.floor(Date.now() / 1000 + 60 * 60).toString(16),
+    },
+  },
+  {
+    timestamps: true,
+  },
+);
 
-// export const sessionModel = mongoose.model("Session", sessionSchema);
+export const sessionModel = mongoose.model("Session", sessionSchema);

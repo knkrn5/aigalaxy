@@ -14,7 +14,7 @@ const initialState: ModelState = {
   maxRounds: 1,
   roundMode: "oneByOne",
   nextPersona: "proDebater",
-  nonStreamResModel: "phi-inst",
+  nonStreamResModel: "gemma",
   // for future test use llama, mistral
   // proDebaterModel: "mistral",
   proDebaterModel: "gpt-oss-20b",
@@ -44,6 +44,7 @@ const debateSlice = createSlice({
   },
 });
 
-export const { setMaxRounds, setRoundMode, setNextPersona, setProDebaterModel, setConDebaterModel } = debateSlice.actions;
+export const { setMaxRounds, setRoundMode, setNextPersona, setProDebaterModel, setConDebaterModel } =
+  debateSlice.actions;
 
 export default debateSlice.reducer;

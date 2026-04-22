@@ -1,8 +1,9 @@
 import mongoose, { Types } from "mongoose";
 import { sessionsData } from "./session.js";
-import {type SessionDatatype} from "./session.js";
+import { type SessionDatatype } from "./session.js";
+import { sessionModel } from "../models/sessionModel.js";
 
-export const initGuestSessionMiddleware = (req, res, next) => {
+export const initGuestSessionMiddleware = async (req, res, next) => {
   const { sessionId } = req.signedCookies as { sessionId?: string };
   const isProduction = process.env.NODE_ENV === "production";
 
@@ -18,12 +19,17 @@ export const initGuestSessionMiddleware = (req, res, next) => {
 
   try {
     if (!sessionId) {
+      const createSessionData = await sessionModel.create({});
       const guestSessionData: SessionDatatype = {
-        userId: new Types.ObjectId().toString(),
+        userId: createSessionData.userId.toString(),
         isGuestUser: true,
-        exp: Math.floor(Date.now() / 1000 + 60 * 60).toString(16),
+        exp: createSessionData.exp,
       };
       const newSessionId = crypto.randomUUID();
+      // await sessionModel.create({
+      //   userId: guestSessionData.userId,
+      // });
+
       sessionsData.set(newSessionId, guestSessionData);
 
       res.cookie("sessionId", newSessionId, {

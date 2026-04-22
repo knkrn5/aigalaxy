@@ -3,39 +3,35 @@ import { type SessionDatatype, sessionsData } from "../middlewares/session.js";
 import { userModel } from "../models/user.model.js";
 import { getSessionDataById, deleteSessionById } from "../middlewares/session.js";
 import { debateModel, debateTitleModel } from "../models/debate.model.js";
-import { Types } from "mongoose";
+import mongoose, { Types } from "mongoose";
+import { sessionModel } from "../models/sessionModel.js";
 
 export class AuthService {
   private constructor() {}
 
   static async register(userdata, oldSessionId: string) {
-    // if (oldSessionId) {
     const sessionData = getSessionDataById(oldSessionId);
-    //   console.log("sessionData from login service", sessionData);
+    const userId = sessionData?.userId ? sessionData.userId : new Types.ObjectId();
 
-    //   if (sessionData?.userId) {
-    //     await debateTitleModel.updateMany({ userId: sessionData.userId }, { userId: user.id });
-    //     await debateModel.updateMany({ userId: sessionData.userId }, { userId: user.id });
-    //   }
+    if (sessionData?.userId) {
+      const session = await mongoose.startSession();
+      session.startTransaction();
 
-    //   deleteSessionById(oldSessionId);
-    //   // return new ApiResponse(401, false, "Already logged in", oldSessionId);
-    // }
+      try {
+        const [data] = await userModel.create([{ ...userdata, _id: userId }], { session });
+        await sessionModel.deleteOne({ userId }, { session });
 
-    // const data = await userModel.create({
-    //   _id: sessionData?.userId ?  sessionData.userId : new Types.ObjectId(),
-    //   firstName: userdata.firstName,
-    //   email: userdata.email,
-    //   password: userdata.password,
-    // });
+        await session.commitTransaction();
+        return new ApiResponse(200, true, "User registered successfully", data);
+      } catch (err) {
+        await session.abortTransaction();
+        throw err;
+      } finally {
+        session.endSession();
+      }
+    }
 
-    console.log("session data from service register", sessionData);
-
-    const data = await userModel.create({
-      ...userdata,
-      _id: sessionData?.userId ? sessionData.userId : new Types.ObjectId(),
-    });
-
+    const data = await userModel.create({ ...userdata, _id: userId });
     return new ApiResponse(200, true, "User registered successfully", data);
   }
 
@@ -46,7 +42,6 @@ export class AuthService {
       return new ApiResponse(401, false, "Invalid email or password", null);
     }
 
-    // const match = await bcrypt.compare(password, user.password);
     const match = await user.comparePassword(password);
     if (!match) {
       return new ApiResponse(401, false, "Invalid  password", null);
@@ -57,15 +52,26 @@ export class AuthService {
       console.log("sessionData from login service", sessionData);
 
       if (sessionData?.userId) {
-        await debateTitleModel.updateMany({ userId: sessionData.userId }, { userId: user.id });
-        await debateModel.updateMany({ userId: sessionData.userId }, { userId: user.id });
+        const session = await mongoose.startSession();
+        session.startTransaction();
+
+        try {
+          await debateTitleModel.updateMany({ userId: sessionData.userId }, { userId: user.id }, { session });
+          await debateModel.updateMany({ userId: sessionData.userId }, { userId: user.id }, { session });
+          await sessionModel.deleteOne({ userId: sessionData.userId }, { session });
+
+          await session.commitTransaction();
+        } catch (err) {
+          await session.abortTransaction();
+          throw err;
+        } finally {
+          session.endSession();
+        }
       }
 
       deleteSessionById(oldSessionId);
       // return new ApiResponse(401, false, "Already logged in", oldSessionId);
     }
-
-    // return new ApiResponse(401, false, "loggin not allowed test", oldSessionId);
 
     const cookiedata: SessionDatatype = {
       userId: user.id,
@@ -73,13 +79,10 @@ export class AuthService {
       exp: Math.floor(Date.now() / 1000 + 60 * 60).toString(16),
     };
 
-    // const cookiebase64url = Buffer.from(JSON.stringify(cookiedata)).toString('base64url')
-    // ;
+    const newSessionId = crypto.randomUUID();
+    sessionsData.set(newSessionId, cookiedata);
 
-    const sessionId = crypto.randomUUID();
-    sessionsData.set(sessionId, cookiedata);
-
-    return new ApiResponse(200, true, "login successfull", sessionId);
+    return new ApiResponse(200, true, "login successfull", newSessionId);
   }
 
   static async update(userdata): Promise<ApiResponse> {
