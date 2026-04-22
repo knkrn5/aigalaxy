@@ -14,7 +14,7 @@ const initialState: ModelState = {
   maxRounds: 1,
   roundMode: "oneByOne",
   nextPersona: "proDebater",
-  nonStreamResModel: "gemma",
+  nonStreamResModel: "phi-inst",
   // for future test use llama, mistral
   // proDebaterModel: "mistral",
   proDebaterModel: "gpt-oss-20b",

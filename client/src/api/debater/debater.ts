@@ -42,8 +42,6 @@ export async function debater({
     throw new Error("AbortController not initialized");
   }
 
-  // let fullContent = "";
-  // let fullReasoning = "";
   let fullMsg: CurrentMsgState = { reasoning: "", content: "" };
   const role = persona === "proDebater" ? "user" : "assistant";
 

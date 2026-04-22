@@ -11,7 +11,7 @@ const roundModes = [
   { title: "With User Input", icon: TiMessageTyping, roundMode: "withUser" as RoundModeType },
 ];
 
-export default function RoundTypeSelector() {
+export function RoundModeSelector() {
   const dispatch = useAppDispatch();
 
   const { roundMode: selectedRoundMode } = useAppSelector((state) => state.debate);

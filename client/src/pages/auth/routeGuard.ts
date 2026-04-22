@@ -2,6 +2,7 @@ import { redirect } from "react-router";
 import { globalAxios } from "../../api/axios";
 import { useAppSelector } from "../../stores/storeHook";
 import { store } from "../../stores/store";
+import { clearUserInfo } from "../../stores/slices/userSlice";
 
 const BACKEND_URL = import.meta.env.VITE_SERVER_URL || "";
 
@@ -11,9 +12,11 @@ export async function routeGuard(type: "protected" | "public" | "mixed", redirec
       credentials: "include",
     });
 
-    // console.log("res from authenticaiton", await res.json());
-
+    const isTokenExpired = res.headers.get("x-token-expired") === "true";
     const data = await res.json();
+
+    console.log("res from routeGuard", data);
+    console.log("token expiration from routegrard", isTokenExpired);
 
     // const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated);
 
@@ -31,11 +34,16 @@ export async function routeGuard(type: "protected" | "public" | "mixed", redirec
     //   throw redirect("/login");
     // }
 
-    if (type === "mixed" && (data === "notAuthenticated")) {
+    // if (isTokenExpired) {
+    //   // store.dispatch(clearUserInfo());
+    //   throw redirect("/");
+    // }
+
+    if (type === "mixed" && data !== "guestUser" && data !== "authenticated") {
       throw redirect(redirectTo);
     }
 
-    if (type === "public" && (data === "authenticated")) {
+    if (type === "public" && data === "authenticated") {
       throw redirect(redirectTo);
     }
 

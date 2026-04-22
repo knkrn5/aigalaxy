@@ -1,5 +1,6 @@
 import mongoose, { Types } from "mongoose";
 import { sessionsData } from "./session.js";
+import {type SessionDatatype} from "./session.js";
 
 export const initGuestSessionMiddleware = (req, res, next) => {
   const { sessionId } = req.signedCookies as { sessionId?: string };
@@ -17,8 +18,9 @@ export const initGuestSessionMiddleware = (req, res, next) => {
 
   try {
     if (!sessionId) {
-      const guestSessionData: { userId: string; exp: string } = {
+      const guestSessionData: SessionDatatype = {
         userId: new Types.ObjectId().toString(),
+        isGuestUser: true,
         exp: Math.floor(Date.now() / 1000 + 60 * 60).toString(16),
       };
       const newSessionId = crypto.randomUUID();
@@ -42,7 +44,7 @@ export const initGuestSessionMiddleware = (req, res, next) => {
   }
 };
 
-function isGuestUser(res, req, next) {
-  const { sessionId } = req.signedCookies as { sessionId?: string };
-  const isProduction = process.env.NODE_ENV === "production";
-}
+// function isGuestUser(res, req, next) {
+//   const { sessionId } = req.signedCookies as { sessionId?: string };
+//   const isProduction = process.env.NODE_ENV === "production";
+// }

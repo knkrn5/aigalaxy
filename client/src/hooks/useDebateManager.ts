@@ -1,5 +1,5 @@
 import { useState, useMemo, useRef } from "react";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import type { Message, CurrentMsgState } from "../types";
 import { useDebateTitle } from "./useDebateTitle";
 import { useDebateRounds } from "./useDebateRounds";
@@ -9,6 +9,7 @@ const SERVER_URL = import.meta.env.VITE_SERVER_URL;
 
 export function useDebateManager(debateId: string) {
   const navigate = useNavigate();
+  const location = useLocation();
   const [messages, setMessages] = useState<Message[]>([]);
   const [isProResponding, setIsProResponding] = useState<boolean>(false);
   const [isConResponding, setIsConResponding] = useState<boolean>(false);
@@ -25,7 +26,6 @@ export function useDebateManager(debateId: string) {
 
   const { maxRounds, proDebaterModel, conDebaterModel, roundMode } = useAppSelector((state) => state.debate);
   const { debateTitle, setDebateTitle, validateAndSetTitle } = useDebateTitle(debateId);
-
   const { runDebateRounds, stopStreaming } = useDebateRounds({
     SERVER_URL,
     proDebaterModel,
@@ -52,7 +52,10 @@ export function useDebateManager(debateId: string) {
         return;
       }
 
-      navigate(`/ai-debate/${debateId}`);
+      const targetPath = `/ai-debate/${debateId}`;
+      if (location.pathname !== targetPath) {
+        navigate(targetPath);
+      }
 
       await runDebateRounds({
         debateTitle: title,

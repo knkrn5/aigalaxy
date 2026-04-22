@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { MsgInputFooter } from "../../components/MsgInputComponents/MsgInputFooter";
 import SendButton from "../../components/MsgInputComponents/SendButton";
-import RoundTypeSelector from "../../components/MsgInputComponents/RoundModeSelector";
+import { RoundModeSelector } from "../../components/MsgInputComponents/RoundModeSelector";
 import { useAppSelector } from "../../stores/storeHook";
 import { DebaterSelector } from "../../components/MsgInputComponents/DebaterSelector";
 
 interface MsgInputProps {
-  // isFetching?: boolean;
   isProResponding: boolean;
   isConResponding: boolean;
   handleGetAIResponse: (message: string) => void;
@@ -105,8 +104,8 @@ export function MsgInput({
         </div>
 
         <div className="flex justify-between">
-          {/* Round Type Selector */}
-          <RoundTypeSelector />
+          {/* Round Mode Selector */}
+          <RoundModeSelector />
 
           {/* Debater Selector */}
           <DebaterSelector />

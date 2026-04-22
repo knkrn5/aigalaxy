@@ -108,15 +108,23 @@ export class AuthService {
     return new ApiResponse(400, false, "Invalid session ID", null);
   }
 
-  static async isAuthenticated(userId: string): Promise<ApiResponse> {
-    if (!userId) {
-      return new ApiResponse(400, false, "User Id is missing", "notAuthenticated");
-    }
+  static async isAuthenticated(sessionId: string): Promise<ApiResponse> {
+    const sessionData = getSessionDataById(sessionId);
 
-    const doesUserExist = await userModel.exists({ _id: userId });
-    if (!doesUserExist) {
+    // const userId = sessionData?.userId;
+
+    // if (!userId) {
+    //   return new ApiResponse(400, false, "User Id is missing", "notAuthenticated");
+    // }
+
+    if (sessionData?.isGuestUser) {
       return new ApiResponse(200, true, "User is a guest", "guestUser");
     }
+
+    // const doesUserExist = await userModel.exists({ _id: userId });
+    // if (!doesUserExist) {
+    //   return new ApiResponse(200, true, "User is a guest", "guestUser");
+    // }
 
     return new ApiResponse(200, true, "User is authenticated", "authenticated");
   }

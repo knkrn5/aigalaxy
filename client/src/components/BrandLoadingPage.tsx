@@ -3,8 +3,6 @@ import { AiOutlineLoading3Quarters } from "react-icons/ai";
 export default function BrandLoadingPage() {
   const theme = localStorage.getItem("theme") || "light";
 
-  console.log(theme);
-
   return (
     <div className="flex flex-col justify-center items-center h-full bg-radial-primary">
       <img

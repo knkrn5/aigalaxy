@@ -1,24 +1,6 @@
-// const profirst = true
- //  (function pro() {
-  //   console.log("pro")
-  //  })();
+const location = useLocation();
 
-  //  (function con(){
-  //   console.log("con")
-  //  })();
-  
-function test(profirst: boolean) {
- 
-
-  function pro() {
-    console.log("pro");
-  }
-
-  function con() {
-    console.log("con");
-  }
-
-  profirst ? (pro(), con()) : (con(), pro());
+const targetPath = `/ai-debate/${debateId}`;
+if (location.pathname !== targetPath) {
+  navigate(targetPath);
 }
-
-console.log(test(false));

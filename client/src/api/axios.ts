@@ -52,11 +52,11 @@ globalAxios.interceptors.response.use(
     console.log(headers);
 
     // Example: read a specific header
-    const tokenExpired = headers?.["x-token-expired"] === "true";
+    const isTokenExpired = headers?.["x-token-expired"] === "true";
 
-    console.log("Token expired reason from backend:", tokenExpired);
+    console.log("Token expired reason from backend:", isTokenExpired);
 
-    if (tokenExpired) {
+    if (isTokenExpired) {
       store.dispatch(clearUserInfo());
     }
 
