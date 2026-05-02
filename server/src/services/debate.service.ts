@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import { ApiResponse } from "../dtos/apiResponse.js";
 import { debateModel, debateTitleModel } from "../models/debate.model.js";
 
@@ -48,5 +49,28 @@ export class DebateService {
     }
 
     return new ApiResponse(200, true, "Debate msgs retrieved successfully", debate.debateMsgs);
+  }
+
+  static async deleteDebate(userId: string, debateId: string) {
+    const session = await mongoose.startSession();
+    session.startTransaction();
+
+    try {
+      const deletedTitle = await debateTitleModel.findOneAndDelete({ userId, debateId }, { session });
+      if (!deletedTitle) {
+        await session.abortTransaction();
+        return new ApiResponse(404, false, "Debate not found", null);
+      }
+
+      await debateModel.findOneAndDelete({ userId, debateId }, { session });
+
+      await session.commitTransaction();
+      return new ApiResponse(200, true, "Debate deleted successfully", null);
+    } catch (error) {
+      await session.abortTransaction();
+      throw error;
+    } finally {
+      session.endSession();
+    }
   }
 }

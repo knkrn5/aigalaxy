@@ -5,6 +5,7 @@ const envSchema = z.object({
   NV_API_KEY: z.string().nonempty("Nvidia_API_KEY is required"),
   HF_API_KEY: z.string().nonempty("HuggingFace_API_KEY is required"),
   GH_API_KEY: z.string().nonempty("Github_Model_API_KEY is required"),
+  MONGO_DB_URL: z.string().nonempty("MONGO_DB_URL is required"),
 });
 
 export class EnvConfig {

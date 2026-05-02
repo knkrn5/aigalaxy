@@ -1,9 +1,7 @@
 import mongoose from 'mongoose';
+import { EnvConfig } from '../configs/env.config.js';
 
-const url = process.env.MONGO_DB;
-if (!url) {
-  throw new Error('MONGO_DB environment variable is not set');
-}
+const url = EnvConfig.envs.MONGO_DB_URL;
 
 export async function connectMongoDb(dbName: string) {
   if (!dbName) throw new Error('Database name is required');

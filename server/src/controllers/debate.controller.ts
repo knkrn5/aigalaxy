@@ -1,7 +1,8 @@
+import type { Request, Response, NextFunction } from "express";
 import { DebateService } from "../services/debate.service.js";
 
 export class DebateController {
-  static async saveDebateTitle(req, res, next) {
+  static async saveDebateTitle(req: Request, res: Response, next: NextFunction) {
     try {
       const { userId } = req.sessionData;
       const { debateId, debateTitle } = req.body;
@@ -12,7 +13,7 @@ export class DebateController {
     }
   }
 
-  static async saveDebateMsg(req, res, next) {
+  static async saveDebateMsg(req: Request, res: Response, next: NextFunction) {
     try {
       const { userId } = req.sessionData;
       const { debateId, debateMsg } = req.body;
@@ -23,7 +24,7 @@ export class DebateController {
     }
   }
 
-  static async getDebateTitles(req, res, next) {
+  static async getDebateTitles(req: Request, res: Response, next: NextFunction) {
     try {
       const { userId } = req.sessionData;
       const result = await DebateService.getDebateTitles(userId);
@@ -33,12 +34,23 @@ export class DebateController {
     }
   }
 
-  static async getDebateMsgs(req, res, next) {
+  static async getDebateMsgs(req: Request, res: Response, next: NextFunction) {
     try {
       const { userId } = req.sessionData;
-      const { debateId } = req.params;
+      const { debateId } = req.params as { debateId: string };
       const result = await DebateService.getDebateMsgs(userId, debateId);
       res.status(result.statusCode).json(result.data);
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  static async deleteDebate(req: Request, res: Response, next: NextFunction) {
+    try {
+      const { userId } = req.sessionData;
+      const { debateId } = req.params as { debateId: string };
+      const result = await DebateService.deleteDebate(userId, debateId);
+      res.status(result.statusCode).json(result.message);
     } catch (err) {
       next(err);
     }
