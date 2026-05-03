@@ -1,5 +1,11 @@
-import React from "react";
 import { globalAxios } from "../../api/axios";
+import { MdLogout } from "react-icons/md";
+import { FaUser } from "react-icons/fa";
+import { IoIosHelpCircle } from "react-icons/io";
+import { IoMdSettings } from "react-icons/io";
+import { DropdownButtons } from "../../components/DropdownButtons";
+
+
 
 export default function Profile() {
   async function handleLogout() {
@@ -12,11 +18,55 @@ export default function Profile() {
     }
   }
 
+  const buttons = [
+    {
+      icon: <MdLogout size={20} />,
+      label: "Logout",
+      onClick: handleLogout,
+    },
+    {
+      icon: <FaUser size={20} />,
+      label: "Profile",
+      onClick: () => {
+        // Handle profile click
+        console.log("Profile clicked");
+      },
+    },
+    {
+      icon: <IoMdSettings size={20} />,
+      label: "Settings",
+      onClick: () => {
+        // Handle settings click
+        console.log("Settings clicked");
+      },
+    },
+    {
+      icon: <IoIosHelpCircle size={20} />,
+      label: "Help",
+      onClick: () => {
+        // Handle help click
+        console.log("Help clicked");
+      },
+    }
+  ];
+
   return (
-    <div className="absolute bottom-15 left-1 z-10 p-2 bg-red-500 rounded-2xl">
-      <button className="init-button" onClick={handleLogout}>
+    <div className="absolute w-55 bottom-15 left-1 z-10 bg-tertiary rounded-2xl">
+      {/* <button className="init-button" onClick={handleLogout}>
         Logout
-      </button>
+      </button> */}
+      {/* {buttons.map((button, index) => (
+        <button
+          key={index}
+          className="init-button w-full flex items-center p-2 gap-2 rounded-xl hover-bg-secondary transition-colors"
+          onClick={button.onClick}
+        >
+          {button.icon}
+          {button.label}
+        </button>
+      ))} */}
+
+      <DropdownButtons dropdownButtons={buttons} />
     </div>
   );
 }

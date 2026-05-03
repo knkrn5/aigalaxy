@@ -56,23 +56,23 @@ export default function Sidebar({
         "aria-label": "Click to expand sidebar",
       })}
     >
-      {/* sidebar header - Clicks here won't trigger the sidebar to open */}
+      {/* sidebar header */}
       <div>
         <SidebarHeader IsSidebarOpen={IsSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} />
       </div>
 
-      {/* navigation items - Clicks here won't trigger the sidebar to open */}
+      {/* navigation items */}
       <div>
         <SidebarNavigation IsSidebarOpen={IsSidebarOpen} />
       </div>
 
-      {/* Other sidebar middle Contents*/}
+      {/* sidebar middle Section*/}
       <section className={`flex-1 px-1 overflow-y-auto ${IsSidebarOpen ? "opacity-100" : "opacity-0"}`}>
         {/*Debate History */}
         <DebateHistory IsSidebarOpen={IsSidebarOpen} />
       </section>
 
-      {/* sidebar footer - Clicks here won't trigger the sidebar to open */}
+      {/* sidebar footer */}
       <div>
         <SidebarFooter IsSidebarOpen={IsSidebarOpen} />
       </div>
