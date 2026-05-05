@@ -54,7 +54,7 @@ export default function MainLayout() {
         </div>
 
         {/* Middle Content */}
-        <div className="bg-primary overflow-y-auto overflow-hidden">
+        <div className="bg-primary overflow-y-auto overflow-x-hidden">
           <Outlet />
         </div>
       </div>

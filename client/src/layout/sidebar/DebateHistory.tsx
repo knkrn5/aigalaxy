@@ -1,6 +1,8 @@
 import { useNavigate, useParams } from "react-router";
 import { IoMdMore } from "react-icons/io";
 import { useDebateTitlesData } from "../../hooks/useDebateTilesData";
+import { CustomPortal } from "./Portal";
+import { useState } from "react";
 
 interface ChatHistoryProps {
   IsSidebarOpen: boolean;
@@ -9,8 +11,29 @@ interface ChatHistoryProps {
 export default function DebateHistory({ IsSidebarOpen }: Readonly<ChatHistoryProps>) {
   const navigate = useNavigate();
   const { debateId } = useParams();
+  const [pos, setPos] = useState(null);
+  const [selectedDebateId, setSelectedDebateId] = useState(null);
 
   const { debateTitles } = useDebateTitlesData();
+
+  const handleClick = (e: React.MouseEvent<HTMLDivElement>, debateId: string) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+
+    if (selectedDebateId === debateId) {
+      // If the same debate is clicked again, toggle the portal off
+      setSelectedDebateId(null);
+      setPos(null);
+      return;
+    }
+
+    setSelectedDebateId(debateId);
+    setPos({
+      ...rect,
+      top: rect.bottom + 5,
+      left: rect.right - 100,
+    });
+    console.log(rect);
+  };
 
   if (!IsSidebarOpen) return null;
 
@@ -19,7 +42,7 @@ export default function DebateHistory({ IsSidebarOpen }: Readonly<ChatHistoryPro
       {debateTitles.map((item) => (
         <div
           key={item.debateId}
-          className={`group flex items-center justify-between rounded-xl hover-bg-primary transition-transform duration-300 ${
+          className={`group flex items-center justify-between rounded-xl hover-bg-primary  transition-transform duration-300 ${
             debateId === item.debateId && "bg-primary"
           }`}
         >
@@ -37,15 +60,39 @@ export default function DebateHistory({ IsSidebarOpen }: Readonly<ChatHistoryPro
               <span>{item.debateTitle}</span>
             )}
           </button>
-          <button
-            type="button"
+          <div
             title="more"
-            className={`shrink-0 p-1 rounded-full cursor-pointer group-hover:block hover-bg-secondary ${
+            className={`relative shrink-0 p-1 rounded-full cursor-pointer group-hover:block hover-bg-secondary ${
               debateId === item.debateId ? "block" : "hidden"
             }`}
+            onClick={(e) => handleClick(e, item.debateId)}
           >
             <IoMdMore size={20} />
-          </button>
+
+            {pos && selectedDebateId === item.debateId && (
+              <CustomPortal position={pos}>
+                <button
+                  type="button"
+                  className="absolute left-full z-10 top-0 bg-red-500 rounded-md px-2 py-1 text-sm hover:bg-red-600 text-white"
+                  onClick={() => {
+                    console.log("Delete debate with ID:", item.debateId);
+                  }}
+                >
+                  delete
+                </button>
+              </CustomPortal>
+            )}
+          </div>
+
+          {/* <button
+            type="button"
+            className="absolute left-full z-10 top-0 bg-red-500 rounded-md px-2 py-1 text-sm hover:bg-red-600 text-white"
+            onClick={() => {
+              console.log("Delete debate with ID:", item.debateId);
+            }}
+          >
+            delete
+          </button> */}
         </div>
       ))}
     </>

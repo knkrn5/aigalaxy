@@ -67,7 +67,7 @@ export default function Sidebar({
       </div>
 
       {/* sidebar middle Section*/}
-      <section className={`flex-1 px-1 overflow-y-auto ${IsSidebarOpen ? "opacity-100" : "opacity-0"}`}>
+      <section className={` relative flex-1 px-1 overflow-y-auto ${IsSidebarOpen ? "opacity-100" : "opacity-0"}`}>
         {/*Debate History */}
         <DebateHistory IsSidebarOpen={IsSidebarOpen} />
       </section>

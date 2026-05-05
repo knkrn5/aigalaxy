@@ -5,9 +5,7 @@ import { IoIosHelpCircle } from "react-icons/io";
 import { IoMdSettings } from "react-icons/io";
 import { DropdownButtons } from "../../components/DropdownButtons";
 
-
-
-export default function Profile() {
+export function SideBarFooterMenu() {
   async function handleLogout() {
     try {
       const res = await globalAxios.get("/auth/logout");
@@ -47,11 +45,11 @@ export default function Profile() {
         // Handle help click
         console.log("Help clicked");
       },
-    }
+    },
   ];
 
   return (
-    <div className="absolute w-55 bottom-15 left-1 z-10 bg-tertiary rounded-2xl">
+    <div className="absolute w-55 bottom-full left-1 z-10 bg-tertiary rounded-2xl">
       {/* <button className="init-button" onClick={handleLogout}>
         Logout
       </button> */}
