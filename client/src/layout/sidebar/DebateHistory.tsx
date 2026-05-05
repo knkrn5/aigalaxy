@@ -3,6 +3,8 @@ import { IoMdMore } from "react-icons/io";
 import { useDebateTitlesData } from "../../hooks/useDebateTilesData";
 import { CustomPortal } from "./Portal";
 import { useState } from "react";
+import { deleteDebate } from "../../api/saveDebateInDb";
+
 
 interface ChatHistoryProps {
   IsSidebarOpen: boolean;
@@ -74,8 +76,12 @@ export default function DebateHistory({ IsSidebarOpen }: Readonly<ChatHistoryPro
                 <button
                   type="button"
                   className="absolute left-full z-10 top-0 bg-red-500 rounded-md px-2 py-1 text-sm hover:bg-red-600 text-white"
-                  onClick={() => {
+                  onClick={(e) => {
+                    e.stopPropagation();
                     console.log("Delete debate with ID:", item.debateId);
+                    deleteDebate(item.debateId);
+                    setSelectedDebateId(null);
+                    setPos(null);
                   }}
                 >
                   delete

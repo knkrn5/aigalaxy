@@ -40,3 +40,12 @@ export async function getDebateMsgs(debateId: string): Promise<any[]> {
     return [];
   }
 }
+
+export async function deleteDebate(debateId: string): Promise<void> {
+  try {
+    const res = await globalAxios.delete(`/debate/${debateId}`, { withCredentials: true });
+    console.log("Debate deleted:", res.data);
+  } catch (err) {
+    console.log("Error deleting debate:", err);
+  }
+}
