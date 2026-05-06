@@ -6,7 +6,7 @@ import { RiSidebarFoldFill } from "react-icons/ri";
 import { useAuthCheck } from "../hooks/useAuthCheck";
 
 export default function MainLayout() {
-  // useAuthCheck();
+  useAuthCheck();
 
   const [IsSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
   const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth < 768);
