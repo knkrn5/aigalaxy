@@ -76,7 +76,7 @@ export class AuthService {
     const cookiedata: SessionDatatype = {
       userId: user.id,
       isGuestUser: false,
-      exp: Math.floor(Date.now() / 1000 + 60 * 60).toString(16),
+      exp: Math.floor(Date.now() / 1000 + 60 * 60),
     };
 
     const newSessionId = crypto.randomUUID();

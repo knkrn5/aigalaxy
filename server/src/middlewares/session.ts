@@ -56,7 +56,7 @@ export const sessionMiddleware = (req: Request, res: Response, next: NextFunctio
       return res.status(401).json("Unauthorized: Session data not found");
     }
 
-    if (Number.parseInt(sessionData.exp, 16) <= Math.floor(Date.now() / 1000)) {
+    if (Number(sessionData.exp) <= Math.floor(Date.now() / 1000)) {
       deleteSession(sessionId);
 
       res.setHeader("x-token-expired", "true");
