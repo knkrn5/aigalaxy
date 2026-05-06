@@ -15,11 +15,11 @@ export const doesSessionExist = (sessionId: string): boolean => {
   return sessionsData.has(sessionId);
 };
 
-export const getSessionDataById = (sessionId: string) => {
+export const getSession = (sessionId: string) => {
   return sessionsData.get(sessionId);
 };
 
-export const deleteSessionById = (sessionId: string) => {
+export const deleteSession = (sessionId: string) => {
   return sessionsData.delete(sessionId);
 };
 
@@ -43,7 +43,7 @@ export const sessionMiddleware = (req: Request, res: Response, next: NextFunctio
   // }
 
   try {
-    const sessionData = getSessionDataById(sessionId);
+    const sessionData = getSession(sessionId);
 
     if (!sessionData) {
       res.setHeader("x-token-expired", "true");
@@ -57,7 +57,7 @@ export const sessionMiddleware = (req: Request, res: Response, next: NextFunctio
     }
 
     if (Number.parseInt(sessionData.exp, 16) <= Math.floor(Date.now() / 1000)) {
-      deleteSessionById(sessionId);
+      deleteSession(sessionId);
 
       res.setHeader("x-token-expired", "true");
       res.clearCookie("sessionId", {

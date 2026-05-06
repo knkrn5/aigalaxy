@@ -1,7 +1,7 @@
 import { ApiResponse } from "../dtos/apiResponse.js";
 import { type SessionDatatype, sessionsData } from "../middlewares/session.js";
 import { userModel } from "../models/user.model.js";
-import { getSessionDataById, deleteSessionById } from "../middlewares/session.js";
+import { getSession, deleteSession } from "../middlewares/session.js";
 import { debateModel, debateTitleModel } from "../models/debate.model.js";
 import mongoose, { Types } from "mongoose";
 import { sessionModel } from "../models/sessionModel.js";
@@ -10,7 +10,7 @@ export class AuthService {
   private constructor() {}
 
   static async register(userdata, oldSessionId: string) {
-    const sessionData = getSessionDataById(oldSessionId);
+    const sessionData = getSession(oldSessionId);
     const userId = sessionData?.userId ? sessionData.userId : new Types.ObjectId();
 
     if (sessionData?.userId) {
@@ -48,7 +48,7 @@ export class AuthService {
     }
 
     if (oldSessionId) {
-      const sessionData = getSessionDataById(oldSessionId);
+      const sessionData = getSession(oldSessionId);
       console.log("sessionData from login service", sessionData);
 
       if (sessionData?.userId) {
@@ -69,7 +69,7 @@ export class AuthService {
         }
       }
 
-      deleteSessionById(oldSessionId);
+      deleteSession(oldSessionId);
       // return new ApiResponse(401, false, "Already logged in", oldSessionId);
     }
 
@@ -105,29 +105,18 @@ export class AuthService {
 
   static async logout(sessionId: string): Promise<ApiResponse> {
     if (sessionId) {
-      deleteSessionById(sessionId);
+      deleteSession(sessionId);
       return new ApiResponse(200, true, "Logout successful", null);
     }
     return new ApiResponse(400, false, "Invalid session ID", null);
   }
 
   static async isAuthenticated(sessionId: string): Promise<ApiResponse> {
-    const sessionData = getSessionDataById(sessionId);
-
-    // const userId = sessionData?.userId;
-
-    // if (!userId) {
-    //   return new ApiResponse(400, false, "User Id is missing", "notAuthenticated");
-    // }
+    const sessionData = getSession(sessionId);
 
     if (sessionData?.isGuestUser) {
       return new ApiResponse(200, true, "User is a guest", "guestUser");
     }
-
-    // const doesUserExist = await userModel.exists({ _id: userId });
-    // if (!doesUserExist) {
-    //   return new ApiResponse(200, true, "User is a guest", "guestUser");
-    // }
 
     return new ApiResponse(200, true, "User is authenticated", "authenticated");
   }
