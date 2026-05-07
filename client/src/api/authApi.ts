@@ -2,7 +2,7 @@ import { globalAxios } from "./axios";
 
 export async function handleLogout() {
   try {
-    const res = await globalAxios.get("/auth/logout");
+    const res = await globalAxios.post("/auth/logout");
 
     console.log("logout", res.data);
   } catch (err) {
@@ -12,7 +12,7 @@ export async function handleLogout() {
 
 export async function handleLogoutAll() {
   try {
-    const res = await globalAxios.get("/auth/logout-all");
+    const res = await globalAxios.post("/auth/logout-all");
 
     console.log("logout-all", res.data);
   } catch (err) {

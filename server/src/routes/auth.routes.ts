@@ -6,8 +6,8 @@ const router = Router();
 
 router.post("/login", AuthController.login);
 router.post("/register", AuthController.register);
-router.get("/logout", sessionMiddleware, AuthController.logout);
+router.post("/logout", sessionMiddleware, AuthController.logout);
+router.post("/logout-all", sessionMiddleware, AuthController.logoutAll);
 router.get("/is-authenticated", sessionMiddleware, AuthController.isAuthenticated);
-router.get("/logout-all", sessionMiddleware, AuthController.logoutAll);
 
 export { router as authRouter };
