@@ -14,4 +14,22 @@ export class AccountService {
 
     return new ApiResponse(200, true, "Account details retrieved successfully", data);
   }
+
+  static async update(userdata): Promise<ApiResponse> {
+    /* const data = await userModel.findOneAndUpdate(
+        { email: userdata.Email },
+        { name: userdata.Name, password: userdata.Password },
+        { returnDocument: 'after' }
+      ); */
+
+    const user = await userModel.findOne({ email: userdata.email });
+
+    if (!user) return new ApiResponse(404, false, "User not found", null);
+
+    // user.password = userdata.password;
+    user.lastName = userdata.lastName;
+
+    const doc = await user.save();
+    return new ApiResponse(200, true, "User updated successfully", doc);
+  }
 }

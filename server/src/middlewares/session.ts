@@ -76,7 +76,6 @@ export const sessionMiddleware = (req: Request, res: Response, next: NextFunctio
     console.log("session data from middleware", sessionData);
 
     res.setHeader("x-token-expired", "false");
-    req.isGuestUser = sessionData.isGuestUser;
     req.sessionId = sessionId;
     req.sessionData = sessionData;
 

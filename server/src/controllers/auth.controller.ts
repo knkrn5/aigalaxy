@@ -105,21 +105,33 @@ export class AuthController {
     }
   }
 
-  static async update(req: Request, res: Response, next: NextFunction) {
+  static async logout(req: Request, res: Response, next: NextFunction) {
     try {
-      const userdata = req.body;
-      const result = await AuthService.update(userdata);
+      const sessionId = req.sessionId;
+      const { userId } = req.sessionData;
+
+      const result = await AuthService.logout(sessionId, userId);
+
+      res.setHeader("x-logout-success", "true");
+
+      res.clearCookie("sessionId", {
+        signed: true,
+        secure: AuthController.isProduction,
+        httpOnly: true,
+        sameSite: AuthController.isProduction ? "none" : "lax",
+      });
+
       return res.status(result.statusCode).json(result.message);
     } catch (err) {
       next(err);
     }
   }
 
-  static async logout(req: Request, res: Response, next: NextFunction) {
+  static async logoutAll(req: Request, res: Response, next: NextFunction) {
     try {
-      const { sessionId } = req.signedCookies as { sessionId: string };
+      const { userId } = req.sessionData;
 
-      const result = await AuthService.logout(sessionId);
+      const result = await AuthService.logoutAll(userId);
 
       res.setHeader("x-logout-success", "true");
 
@@ -138,8 +150,6 @@ export class AuthController {
 
   static async isAuthenticated(req: Request, res: Response, next: NextFunction) {
     try {
-      // const { userId } = req.sessionData;
-
       const sessionId = req.sessionId;
 
       const result = await AuthService.isAuthenticated(sessionId);

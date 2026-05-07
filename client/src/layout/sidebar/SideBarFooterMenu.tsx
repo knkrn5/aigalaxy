@@ -4,29 +4,25 @@ import { FaUser } from "react-icons/fa";
 import { IoIosHelpCircle } from "react-icons/io";
 import { IoMdSettings } from "react-icons/io";
 import { DropdownButtons } from "../../components/DropdownButtons";
+import { handleLogout, handleLogoutAll } from "../../api/authApi";
+
 
 export function SideBarFooterMenu() {
-  async function handleLogout() {
-    try {
-      const res = await globalAxios.get("/auth/logout");
+  // async function handleLogout() {
+  //   try {
+  //     const res = await globalAxios.get("/auth/logout");
 
-      console.log(res.data);
-    } catch (err) {
-      console.error("Logout failed", err);
-    }
-  }
+  //     console.log(res.data);
+  //   } catch (err) {
+  //     console.error("Logout failed", err);
+  //   }
+  // }
 
   const buttons = [
-    {
-      icon: <MdLogout size={20} />,
-      label: "Logout",
-      onClick: handleLogout,
-    },
     {
       icon: <FaUser size={20} />,
       label: "Profile",
       onClick: () => {
-        // Handle profile click
         console.log("Profile clicked");
       },
     },
@@ -34,7 +30,6 @@ export function SideBarFooterMenu() {
       icon: <IoMdSettings size={20} />,
       label: "Settings",
       onClick: () => {
-        // Handle settings click
         console.log("Settings clicked");
       },
     },
@@ -42,9 +37,18 @@ export function SideBarFooterMenu() {
       icon: <IoIosHelpCircle size={20} />,
       label: "Help",
       onClick: () => {
-        // Handle help click
         console.log("Help clicked");
       },
+    },
+    {
+      icon: <MdLogout size={20} />,
+      label: "Logout",
+      onClick: handleLogout,
+    },
+    {
+      icon: <MdLogout size={20} />,
+      label: "Logout All",
+      onClick: handleLogoutAll,
     },
   ];
 

@@ -6,7 +6,7 @@ const MAX_SESSIONS_PER_USER = 2;
 
 export const getUserSessions = (userId: string): Set<string> => {
   if (!userSessionsData.has(userId)) {
-    userSessionsData.set(userId, new Set()); // Create the Set if it's a new user!
+    userSessionsData.set(userId, new Set());
   }
   return userSessionsData.get(userId)!;
 };
@@ -25,4 +25,21 @@ export const manageUserSessions = (userId: string, sessionId: string, sessionDat
 
   createSession(sessionId, sessionData);
   userSessions.add(sessionId);
+};
+
+export const deleteUserSession = (userId: string, sessionId: string) => {
+  const userSessions = getUserSessions(userId);
+  if (userSessions.has(sessionId)) {
+    userSessions.delete(sessionId);
+    deleteSession(sessionId);
+  }
+};
+
+
+export const deleteAllUserSessions = (userId: string) => {
+  const userSessions = getUserSessions(userId);
+  for (const sessionId of userSessions) {
+    deleteSession(sessionId);
+  }
+  userSessions.clear();
 };

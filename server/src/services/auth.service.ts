@@ -5,7 +5,12 @@ import { createSession, getSession, deleteSession } from "../middlewares/session
 import { debateModel, debateTitleModel } from "../models/debate.model.js";
 import mongoose, { Types } from "mongoose";
 import { sessionModel } from "../models/sessionModel.js";
-import { manageUserSessions, getUserSessions } from "../middlewares/sessionMiddleware/userSessions.js";
+import {
+  getUserSessions,
+  manageUserSessions,
+  deleteUserSession,
+  deleteAllUserSessions,
+} from "../middlewares/sessionMiddleware/userSessions.js";
 
 export class AuthService {
   private constructor() {}
@@ -86,35 +91,24 @@ export class AuthService {
     // createSession(newSessionId, newSessionData);
     manageUserSessions(user.id, newSessionId, newSessionData);
 
-    console.log("user sessions service", getUserSessions(user.id) )
+    console.log("user sessions service login", getUserSessions(user.id));
 
     return new ApiResponse(200, true, "login successfull", newSessionId);
   }
 
-  static async update(userdata): Promise<ApiResponse> {
-    /* const data = await userModel.findOneAndUpdate(
-      { email: userdata.Email },
-      { name: userdata.Name, password: userdata.Password },
-      { returnDocument: 'after' }
-    ); */
-
-    const user = await userModel.findOne({ email: userdata.email });
-
-    if (!user) return new ApiResponse(404, false, "User not found", null);
-
-    // user.password = userdata.password;
-    user.lastName = userdata.lastName;
-
-    const doc = await user.save();
-    return new ApiResponse(200, true, "User updated successfully", doc);
-  }
-
-  static async logout(sessionId: string): Promise<ApiResponse> {
+  static async logout(sessionId: string, userId: string): Promise<ApiResponse> {
     if (sessionId) {
-      deleteSession(sessionId);
+      deleteUserSession(userId, sessionId);
+      console.log("user sessions service logout", getUserSessions(userId));
       return new ApiResponse(200, true, "Logout successful", null);
     }
     return new ApiResponse(400, false, "Invalid session ID", null);
+  }
+
+  static async logoutAll(userId: string): Promise<ApiResponse> {
+    deleteAllUserSessions(userId);
+    console.log("user sessions service logout all", getUserSessions(userId));
+    return new ApiResponse(200, true, "All sessions logged out successfully", null);
   }
 
   static async isAuthenticated(sessionId: string): Promise<ApiResponse> {

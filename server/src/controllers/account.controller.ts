@@ -12,4 +12,14 @@ export class AccountController {
       next(err);
     }
   }
+
+  static async update(req: Request, res: Response, next: NextFunction) {
+    try {
+      const userdata = req.body;
+      const result = await AccountService.update(userdata);
+      return res.status(result.statusCode).json(result.message);
+    } catch (err) {
+      next(err);
+    }
+  }
 }

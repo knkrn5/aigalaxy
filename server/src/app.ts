@@ -5,7 +5,7 @@ import type { Request, Response, NextFunction } from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import { aiRouter } from "./routes/ai.routes.js";
-import authrouter from "./routes/auth.routes.js";
+import { authRouter } from "./routes/auth.routes.js";
 import { accountRouter } from "./routes/account.routes.js";
 
 import { filesRouter } from "./routes/files.routes.js";
@@ -36,8 +36,8 @@ declare global {
   namespace Express {
     interface Request {
       fullUrl: string;
+      sessionId: string;
       sessionData: SessionDatatype;
-      isGuestUser: boolean;
     }
   }
 }
@@ -95,7 +95,7 @@ app.get("/", async (req, res, next) => {
   }
 });
 
-app.use("/auth", authrouter);
+app.use("/auth", authRouter);
 app.use("/files", filesRouter);
 app.use("/ai", initGuestSessionMiddleware, sessionMiddleware, aiRouter);
 app.use("/account", sessionMiddleware, accountRouter);
