@@ -5,8 +5,7 @@ import { createSession, getSession, deleteSession } from "../middlewares/session
 import { debateModel, debateTitleModel } from "../models/debate.model.js";
 import mongoose, { Types } from "mongoose";
 import { sessionModel } from "../models/sessionModel.js";
-import { manageUserSessions } from "../middlewares/sessionMiddleware/userSessions.js";
-
+import { manageUserSessions, getUserSessions } from "../middlewares/sessionMiddleware/userSessions.js";
 
 export class AuthService {
   private constructor() {}
@@ -84,7 +83,10 @@ export class AuthService {
     };
 
     const newSessionId = crypto.randomUUID();
-    createSession(newSessionId, newSessionData);
+    // createSession(newSessionId, newSessionData);
+    manageUserSessions(user.id, newSessionId, newSessionData);
+
+    console.log("user sessions service", getUserSessions(user.id) )
 
     return new ApiResponse(200, true, "login successfull", newSessionId);
   }

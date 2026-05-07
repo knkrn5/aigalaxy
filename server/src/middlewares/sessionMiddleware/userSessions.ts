@@ -4,7 +4,10 @@ export const userSessionsData = new Map<string, Set<string>>();
 
 const MAX_SESSIONS_PER_USER = 2;
 
-const getUserSessions = (userId: string): Set<string> => {
+export const getUserSessions = (userId: string): Set<string> => {
+  if (!userSessionsData.has(userId)) {
+    userSessionsData.set(userId, new Set()); // Create the Set if it's a new user!
+  }
   return userSessionsData.get(userId)!;
 };
 
@@ -14,15 +17,12 @@ export const manageUserSessions = (userId: string, sessionId: string, sessionDat
 
   if (userSessions.size >= MAX_SESSIONS_PER_USER) {
     const oldestSessionId = userSessions.values().next().value;
-    userSessions.delete(oldestSessionId!);
-    deleteSession(oldestSessionId!);
+    if (oldestSessionId) {
+      userSessions.delete(oldestSessionId);
+      deleteSession(oldestSessionId);
+    }
   }
 
-  //   if (!userSessionsData.has(userId)) {
-  //     userSessionsData.set(userId, new Set());
-  //   }
-
   createSession(sessionId, sessionData);
-  const sessions = userSessionsData.get(userId);
-  sessions?.add(sessionId);
+  userSessions.add(sessionId);
 };
