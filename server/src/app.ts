@@ -21,6 +21,7 @@ import { debateRouter } from "./routes/debate.route.js";
 import { sessionMiddleware } from "./middlewares/session.js";
 import { initGuestSessionMiddleware } from "./middlewares/initGuestSession.js";
 import { sessionModel } from "./models/sessionModel.js";
+import type { SessionDatatype } from "./middlewares/session.js";
 
 const app = express();
 
@@ -35,10 +36,7 @@ declare global {
   namespace Express {
     interface Request {
       fullUrl: string;
-      sessionData: {
-        userId: string;
-        exp: string;
-      };
+      sessionData: SessionDatatype;
       isGuestUser: boolean;
     }
   }
@@ -100,7 +98,7 @@ app.get("/", async (req, res, next) => {
 app.use("/auth", authrouter);
 app.use("/files", filesRouter);
 app.use("/ai", initGuestSessionMiddleware, sessionMiddleware, aiRouter);
-app.use("/account", accountRouter);
+app.use("/account", sessionMiddleware, accountRouter);
 app.use("/debate", sessionMiddleware, debateRouter);
 
 app.use(async (err: unknown, req: Request, res: Response, next: NextFunction) => {

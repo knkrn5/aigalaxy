@@ -6,13 +6,17 @@ const SessionIdSchema = z.uuid();
 export interface SessionDatatype {
   userId: string;
   isGuestUser: boolean;
-  exp: string;
+  exp: number;
 }
 
 export const sessionsData = new Map<string, SessionDatatype>();
 
 export const doesSessionExist = (sessionId: string): boolean => {
   return sessionsData.has(sessionId);
+};
+
+export const createSession = (sessionId: string, sessionData: SessionDatatype) => {
+  sessionsData.set(sessionId, sessionData);
 };
 
 export const getSession = (sessionId: string) => {
@@ -56,7 +60,7 @@ export const sessionMiddleware = (req: Request, res: Response, next: NextFunctio
       return res.status(401).json("Unauthorized: Session data not found");
     }
 
-    if (Number(sessionData.exp) <= Math.floor(Date.now() / 1000)) {
+    if (sessionData.exp <= Math.floor(Date.now() / 1000)) {
       deleteSession(sessionId);
 
       res.setHeader("x-token-expired", "true");

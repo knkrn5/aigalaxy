@@ -8,7 +8,7 @@ const sessionSchema = new mongoose.Schema(
       required: true,
     },
     exp: {
-      type: String,
+      type: Number,
       default: () => Math.floor(Date.now() / 1000 + 60 * 60),
     },
   },

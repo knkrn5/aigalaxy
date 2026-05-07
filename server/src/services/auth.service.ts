@@ -1,14 +1,17 @@
 import { ApiResponse } from "../dtos/apiResponse.js";
 import { type SessionDatatype, sessionsData } from "../middlewares/session.js";
 import { userModel } from "../models/user.model.js";
-import { getSession, deleteSession } from "../middlewares/session.js";
+import { createSession, getSession, deleteSession } from "../middlewares/session.js";
 import { debateModel, debateTitleModel } from "../models/debate.model.js";
 import mongoose, { Types } from "mongoose";
 import { sessionModel } from "../models/sessionModel.js";
+import { manageUserSessions } from "../middlewares/sessionMiddleware/userSessions.js";
+
 
 export class AuthService {
   private constructor() {}
 
+  // Register
   static async register(userdata, oldSessionId: string) {
     const sessionData = getSession(oldSessionId);
     const userId = sessionData?.userId ? sessionData.userId : new Types.ObjectId();
@@ -35,6 +38,7 @@ export class AuthService {
     return new ApiResponse(200, true, "User registered successfully", data);
   }
 
+  // Login
   static async login(email, password, oldSessionId): Promise<ApiResponse> {
     const user = await userModel.findOne({ email });
 
@@ -73,14 +77,14 @@ export class AuthService {
       // return new ApiResponse(401, false, "Already logged in", oldSessionId);
     }
 
-    const cookiedata: SessionDatatype = {
+    const newSessionData: SessionDatatype = {
       userId: user.id,
       isGuestUser: false,
       exp: Math.floor(Date.now() / 1000 + 60 * 60),
     };
 
     const newSessionId = crypto.randomUUID();
-    sessionsData.set(newSessionId, cookiedata);
+    createSession(newSessionId, newSessionData);
 
     return new ApiResponse(200, true, "login successfull", newSessionId);
   }
