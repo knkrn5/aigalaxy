@@ -7,6 +7,14 @@ import { type InputFields, InputFieldComponent } from "../../components/InputFie
 import { FaEye, FaEyeSlash, FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 import { validateEmail, validatePassword } from "../../utils/inputFieldValitor";
 import { sendOtpEmail, verifyEmailOtp } from "../../api/authApi";
+import { AiOutlineLoading3Quarters } from "react-icons/ai";
+
+const loadingContent = (text: string) => (
+  <span className="flex items-center gap-2">
+    <AiOutlineLoading3Quarters className="animate-spin" />
+    {text}
+  </span>
+);
 
 export default function Register() {
   const [registerInputFields, setRegisterInputFields] = useState<InputFields>({
@@ -217,11 +225,16 @@ export default function Register() {
     if (hasErrors) return; */
 
     if (!registerStates.isOtpSent) {
+      setRegisterStates((prev) => ({
+        ...prev,
+        isSendingOtp: true,
+      }));
       const res = await sendOtpEmail(registerInputFields.email.value, "Register");
       if (res.success) {
         setRegisterStates((prev) => ({
           ...prev,
           isOtpSent: true,
+          isSendingOtp: false,
         }));
         dynamicRegisterInputFieldsUpdate(true, false);
 
@@ -234,11 +247,16 @@ export default function Register() {
     }
 
     if (!registerStates.isOtpVerified) {
+      setRegisterStates((prev) => ({
+        ...prev,
+        isVerifyingOtp: true,
+      }));
       const res = await verifyEmailOtp(registerInputFields.email.value, registerInputFields.otp.value);
       if (res.success) {
         setRegisterStates((prev) => ({
           ...prev,
           isOtpVerified: true,
+          isVerifyingOtp: false,
         }));
         dynamicRegisterInputFieldsUpdate(false, true);
         authToaster(res.message);
@@ -301,9 +319,20 @@ export default function Register() {
         {/* Submit Button */}
         <button
           type="submit"
-          className="md:col-span-2 py-2 mt-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors"
+          disabled={registerStates.isSendingOtp || registerStates.isVerifyingOtp || registerStates.isRegistering}
+          className="init-button md:col-span-2 py-2 mt-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-colors flex items-center justify-center"
         >
-          Register
+          {(() => {
+            if (!registerStates.isOtpSent) {
+              return registerStates.isSendingOtp ? loadingContent("Sending OTP...") : "Send OTP";
+            }
+
+            if (!registerStates.isOtpVerified) {
+              return registerStates.isVerifyingOtp ? loadingContent("Verifying OTP...") : "Verify OTP";
+            }
+
+            return registerStates.isRegistering ? loadingContent("Registering...") : "Register";
+          })()}
         </button>
       </form>
 
