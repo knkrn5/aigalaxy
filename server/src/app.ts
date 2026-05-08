@@ -4,6 +4,8 @@ import express from "express";
 import type { Request, Response, NextFunction } from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
+
+//Routers
 import { aiRouter } from "./routes/aiRoutes.js";
 import { authRouter } from "./routes/authRoutes.js";
 import { accountRouter } from "./routes/accountRoutes.js";
@@ -22,6 +24,7 @@ import { sessionMiddleware } from "./middlewares/sessionMiddleware/session.js";
 import { initGuestSessionMiddleware } from "./middlewares/initGuestSession.js";
 import { sessionModel } from "./models/sessionModel.js";
 import type { SessionDatatype } from "./middlewares/sessionMiddleware/session.js";
+import { emailRouter } from "./routes/emailRoute.js";
 
 const app = express();
 
@@ -100,6 +103,7 @@ app.use("/files", filesRouter);
 app.use("/ai", initGuestSessionMiddleware, sessionMiddleware, aiRouter);
 app.use("/account", sessionMiddleware, accountRouter);
 app.use("/debate", sessionMiddleware, debateRouter);
+app.use("/email", emailRouter);
 
 app.use(async (err: unknown, req: Request, res: Response, next: NextFunction) => {
   console.error("error middleware", err);

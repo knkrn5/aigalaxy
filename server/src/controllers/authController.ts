@@ -1,11 +1,33 @@
 import mongoose from "mongoose";
 import { AuthService } from "../services/authService.js";
 import type { Request, Response, NextFunction } from "express";
+import { sendOtpEmailSchema, verifyEmailOtpSchema } from "../validators/authValidator.js";
 
 export class AuthController {
   private constructor() {}
-
   private static readonly isProduction = process.env.NODE_ENV === "production";
+
+  static async sendOtpEmail(req: Request, res: Response, next: NextFunction) {
+    try {
+      const { toEmail, otpFor } = sendOtpEmailSchema.parse(req.body);
+      const result = await AuthService.sendOtpEmail(toEmail, otpFor);
+
+      return res.status(result.statusCode).json(result.message);
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  static async verifyEmailOtp(req: Request, res: Response, next: NextFunction) {
+    try {
+      const { email, enteredOtp } = verifyEmailOtpSchema.parse(req.body);
+      const result = await AuthService.verifyEmailOtp(email, enteredOtp);
+
+      return res.status(result.statusCode).json(result.message);
+    } catch (err) {
+      next(err);
+    }
+  }
 
   static async register(req: Request, res: Response, next: NextFunction) {
     try {

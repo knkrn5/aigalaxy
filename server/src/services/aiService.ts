@@ -3,7 +3,7 @@ import { ApiResponse } from "../dtos/apiResponse.js";
 import { Fileparser } from "../utils/filesParser.js";
 import type { FileNamesType } from "../utils/filesParser.js";
 import type { LlmConfigKeys, fullLlmConfigType } from "../configs/llmConfigs.js";
-import { openaiClientLlm } from "../clients/openai.client.js";
+import { openaiClientLlm } from "../clients/openaiClient.js";
 import { PersonaConfigs, type PersonaKeys } from "../configs/personaConfigs.js";
 
 export class AIService {

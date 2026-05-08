@@ -4,6 +4,8 @@ import { sessionMiddleware } from "../middlewares/sessionMiddleware/session.js";
 
 const router = Router();
 
+router.post("/send-otp-email", AuthController.sendOtpEmail);
+router.post("/verify-email-otp", AuthController.verifyEmailOtp);
 router.post("/login", AuthController.login);
 router.post("/register", AuthController.register);
 router.post("/logout", sessionMiddleware, AuthController.logout);

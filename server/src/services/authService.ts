@@ -11,9 +11,44 @@ import {
   deleteUserSession,
   deleteAllUserSessions,
 } from "../middlewares/sessionMiddleware/userSessions.js";
+import { EmailService } from "./emailService.js";
+
+const otpData = new Map<string, number>();
 
 export class AuthService {
   private constructor() {}
+
+  // send otp email
+  static async sendOtpEmail(toEmail: string, otpFor: string): Promise<ApiResponse> {
+    const otp = Math.floor(100000 + Math.random() * 900000);
+
+    const emailData = {
+      emailType: "otp",
+      otp,
+      otpFor,
+    } as const;
+
+    const emailResult = await EmailService.sendEmail(toEmail, emailData);
+
+    if (!emailResult.success) {
+      return new ApiResponse(500, false, "Failed to send OTP email", null);
+    }
+
+    otpData.set(toEmail, otp);
+    return new ApiResponse(200, true, "OTP email sent successfully", null);
+  }
+
+  // verify email otp
+  static async verifyEmailOtp(toEmail: string, enteredOtp: number): Promise<ApiResponse> {
+    const storedOtp = otpData.get(toEmail);
+
+    if (storedOtp === enteredOtp) {
+      otpData.delete(toEmail);
+      return new ApiResponse(200, true, "OTP verified successfully", null);
+    }
+
+    return new ApiResponse(400, false, "Invalid OTP", null);
+  }
 
   // Register
   static async register(userdata, oldSessionId: string) {

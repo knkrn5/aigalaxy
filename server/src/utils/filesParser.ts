@@ -2,7 +2,7 @@ import { PDFParse } from "pdf-parse";
 import mammoth from "mammoth";
 import fs from "node:fs/promises";
 import { FilepathManager } from "./filepathManager.js";
-import type { ExtractedFile } from "../clients/openai.client.js";
+import type { ExtractedFile } from "../clients/openaiClient.js";
 
 const kSupportedList: Record<string, [string, string]> = {
   ".png": ["image/png", "image_url"],

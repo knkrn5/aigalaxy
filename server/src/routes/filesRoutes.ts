@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { storage } from '../middlewares/multer.js';
-import { FilesController } from '../controllers/files.controller.js';
+import { FilesController } from '../controllers/filesController.js';
 
 const router = Router();
 
