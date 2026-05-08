@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { AccountController } from "../controllers/account.controller.js";
+import { AccountController } from "../controllers/accountController.js";
 import { storage } from "../middlewares/multer.js";
 
 const router = Router();

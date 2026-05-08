@@ -1,5 +1,5 @@
 // @ts-ignore
-import { connectDb, closeDb } from "../clients/mongodb.ts";
+import { connectDb, closeDb } from "../clients/mongodb.js";
 
 const dbName = "auth";
 

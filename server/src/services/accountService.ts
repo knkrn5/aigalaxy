@@ -1,5 +1,5 @@
 import { ApiResponse } from "../dtos/apiResponse.js";
-import { userModel } from "../models/user.model.js";
+import { userModel } from "../models/userModel.js";
 
 export class AccountService {
   static async getAccountDetails(userId: string): Promise<ApiResponse> {

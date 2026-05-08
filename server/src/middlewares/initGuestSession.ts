@@ -1,6 +1,6 @@
 import mongoose, { Types } from "mongoose";
-import { sessionsData } from "./session.js";
-import { type SessionDatatype } from "./session.js";
+import { sessionsData } from "./sessionMiddleware/session.js";
+import { type SessionDatatype } from "./sessionMiddleware/session.js";
 import { sessionModel } from "../models/sessionModel.js";
 
 export const initGuestSessionMiddleware = async (req, res, next) => {

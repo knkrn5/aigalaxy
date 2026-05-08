@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { PersonaList, type PersonaKeys } from "../configs/persona.configs.js";
+import { PersonaList, type PersonaKeys } from "../configs/personaConfigs.js";
 
 const askAiBodySchema = z.object({
   llm: z.string().min(1, "llm name is required"),

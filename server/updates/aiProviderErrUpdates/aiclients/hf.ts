@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import OpenAI from "openai";
-import type { LlmConfigType } from "../../../src/configs/llm.configs.js";
+import type { LlmConfigType } from "../../../src/configs/llmConfigs.js";
 
 process.loadEnvFile(".env");
 

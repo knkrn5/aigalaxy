@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from "express";
-import { AccountService } from "../services/account.service.js";
+import { AccountService } from "../services/accountService.js";
 
 export class AccountController {
   static async getAccountDetails(req: Request, res: Response, next: NextFunction) {

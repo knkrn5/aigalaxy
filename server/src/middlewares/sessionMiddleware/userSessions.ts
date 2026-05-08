@@ -1,4 +1,4 @@
-import { createSession, deleteSession, type SessionDatatype } from "../session.js";
+import { createSession, deleteSession, type SessionDatatype } from "./session.js";
 
 export const userSessionsData = new Map<string, Set<string>>();
 

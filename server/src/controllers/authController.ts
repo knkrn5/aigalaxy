@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { AuthService } from "../services/auth.service.js";
+import { AuthService } from "../services/authService.js";
 import type { Request, Response, NextFunction } from "express";
 
 export class AuthController {

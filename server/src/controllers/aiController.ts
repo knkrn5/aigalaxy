@@ -1,7 +1,7 @@
-import { AIService } from "../services/ai.service.js";
+import { AIService } from "../services/aiService.js";
 import type { Request, Response, NextFunction } from "express";
 import type { FileNamesType } from "../utils/filesParser.js";
-import type { LlmConfigKeys } from "../configs/llm.configs.js";
+import type { LlmConfigKeys } from "../configs/llmConfigs.js";
 import { ApiResponse } from "../dtos/apiResponse.js";
 import { validateAskAiBody } from "../validators/validators.js";
 

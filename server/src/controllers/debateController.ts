@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from "express";
-import { DebateService } from "../services/debate.service.js";
+import { DebateService } from "../services/debateService.js";
 
 export class DebateController {
   static async saveDebateTitle(req: Request, res: Response, next: NextFunction) {

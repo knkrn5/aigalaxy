@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 import { ApiResponse } from "../dtos/apiResponse.js";
-import { debateModel, debateTitleModel } from "../models/debate.model.js";
+import { debateModel, debateTitleModel } from "../models/debateModel.js";
 
 export class DebateService {
   static async saveDebateTitle(userId: string, debateId: string, debateTitle: string) {

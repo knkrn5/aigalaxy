@@ -8,7 +8,7 @@ import {
   InternalServerError,
 } from "openai";
 import { AppError } from "../dtos/appError.js";
-import type { fullLlmConfigType } from "../configs/llm.configs.js";
+import type { fullLlmConfigType } from "../configs/llmConfigs.js";
 import { fi } from "zod/locales";
 
 export type ExtractedFile =

@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { storage } from '../middlewares/multer.js';
-import { AIController } from '../controllers/ai.controller.js';
+import { AIController } from '../controllers/aiController.js';
 
 const router = Router();
 

@@ -1,27 +1,27 @@
-import "./configs/env.config.js";
+import "./configs/envConfig.js";
 import express from "express";
 // import { envConfig } from "./configs/env.config.js";
 import type { Request, Response, NextFunction } from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
-import { aiRouter } from "./routes/ai.routes.js";
-import { authRouter } from "./routes/auth.routes.js";
-import { accountRouter } from "./routes/account.routes.js";
+import { aiRouter } from "./routes/aiRoutes.js";
+import { authRouter } from "./routes/authRoutes.js";
+import { accountRouter } from "./routes/accountRoutes.js";
 
-import { filesRouter } from "./routes/files.routes.js";
+import { filesRouter } from "./routes/filesRoutes.js";
 import { connectMongoDb } from "./clients/mongoose.js";
 import mongoose from "mongoose";
-import { userModel } from "./models/user.model.js";
+import { userModel } from "./models/userModel.js";
 import crypto from "crypto";
 import jwt from "./utils/customJwt.js";
 import { FilesManager } from "./utils/filesManager.js";
 import { AppError } from "./dtos/appError.js";
 import { normalizeError } from "./utils/errorNormalizer.js";
-import { debateRouter } from "./routes/debate.route.js";
-import { sessionMiddleware } from "./middlewares/session.js";
+import { debateRouter } from "./routes/debateRoute.js";
+import { sessionMiddleware } from "./middlewares/sessionMiddleware/session.js";
 import { initGuestSessionMiddleware } from "./middlewares/initGuestSession.js";
 import { sessionModel } from "./models/sessionModel.js";
-import type { SessionDatatype } from "./middlewares/session.js";
+import type { SessionDatatype } from "./middlewares/sessionMiddleware/session.js";
 
 const app = express();
 

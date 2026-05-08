@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { DebateController } from "../controllers/debate.controller.js";
+import { DebateController } from "../controllers/debateController.js";
 
 const router = Router();
 

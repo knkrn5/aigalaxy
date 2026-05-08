@@ -1,5 +1,5 @@
 import type { Request, Response, NextFunction } from 'express-serve-static-core';
-import { FilesService } from '../services/files.service.js';
+import { FilesService } from '../services/filesService.js';
 
 export class FilesController {
   private constructor() {}

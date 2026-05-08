@@ -1,10 +1,10 @@
-import { LlmConfigs } from "../configs/llm.configs.js";
+import { LlmConfigs } from "../configs/llmConfigs.js";
 import { ApiResponse } from "../dtos/apiResponse.js";
 import { Fileparser } from "../utils/filesParser.js";
 import type { FileNamesType } from "../utils/filesParser.js";
-import type { LlmConfigKeys, fullLlmConfigType } from "../configs/llm.configs.js";
+import type { LlmConfigKeys, fullLlmConfigType } from "../configs/llmConfigs.js";
 import { openaiClientLlm } from "../clients/openai.client.js";
-import { PersonaConfigs, type PersonaKeys } from "../configs/persona.configs.js";
+import { PersonaConfigs, type PersonaKeys } from "../configs/personaConfigs.js";
 
 export class AIService {
   private constructor() {}
