@@ -9,8 +9,8 @@ export class AuthController {
 
   static async sendOtpEmail(req: Request, res: Response, next: NextFunction) {
     try {
-      const { toEmail, otpFor } = sendOtpEmailSchema.parse(req.body);
-      const result = await AuthService.sendOtpEmail(toEmail, otpFor);
+      const { email, otpFor } = sendOtpEmailSchema.parse(req.body);
+      const result = await AuthService.sendOtpEmail(email, otpFor);
 
       return res.status(result.statusCode).json(result.message);
     } catch (err) {

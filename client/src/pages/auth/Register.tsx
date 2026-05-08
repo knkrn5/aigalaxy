@@ -6,6 +6,7 @@ import { useAuthContext } from "../../contexts/AuthContext";
 import { type InputFields, InputFieldComponent } from "../../components/InputFieldComponent";
 import { FaEye, FaEyeSlash, FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 import { validateEmail, validatePassword } from "../../utils/inputFieldValitor";
+import { sendOtpEmail, verifyEmailOtp } from "../../api/authApi";
 
 export default function Register() {
   const [registerInputFields, setRegisterInputFields] = useState<InputFields>({
@@ -14,7 +15,9 @@ export default function Register() {
       label: "First Name",
       type: "text",
       required: true,
-      value: "",
+      disabled: false,
+      hidden: false,
+      value: "karan",
       err: "",
       action: { hasAction: false },
     },
@@ -23,6 +26,8 @@ export default function Register() {
       label: "Last Name",
       type: "text",
       required: false,
+      disabled: false,
+      hidden: false,
       value: "",
       err: "",
       action: { hasAction: false },
@@ -32,6 +37,19 @@ export default function Register() {
       label: "Email",
       type: "text",
       required: true,
+      disabled: false,
+      hidden: false,
+      value: "xkaranx5@gmail.com",
+      err: "",
+      action: { hasAction: false },
+    },
+    otp: {
+      key: "otp",
+      label: "OTP",
+      type: "number",
+      required: true,
+      disabled: true,
+      hidden: false,
       value: "",
       err: "",
       action: { hasAction: false },
@@ -41,6 +59,8 @@ export default function Register() {
       label: "Password",
       type: "password",
       required: true,
+      disabled: false,
+      hidden: true,
       value: "",
       err: "",
       action: {
@@ -54,6 +74,8 @@ export default function Register() {
       label: "Confirm Password",
       type: "password",
       required: true,
+      disabled: false,
+      hidden: true,
       value: "",
       err: "",
       action: {
@@ -63,6 +85,53 @@ export default function Register() {
       },
     },
   });
+
+  const [registerStates, setRegisterStates] = useState({
+    isSendingOtp: false,
+    isOtpSent: false,
+    isVerifyingOtp: false,
+    isOtpVerified: false,
+    isRegistering: false,
+  });
+
+  function dynamicRegisterInputFieldsUpdate(isOtpSent: Boolean, isOtpVerified: Boolean) {
+    if (isOtpSent) {
+      setRegisterInputFields((prev) => ({
+        ...prev,
+        email: {
+          ...prev.email,
+          disabled: true,
+        },
+        otp: {
+          ...prev.otp,
+          disabled: false,
+        },
+      }));
+    }
+
+    if (isOtpVerified) {
+      setRegisterInputFields((prev) => ({
+        ...prev,
+        email: {
+          ...prev.email,
+          disabled: true,
+        },
+        otp: {
+          ...prev.otp,
+          disabled: true,
+          hidden: true,
+        },
+        password: {
+          ...prev.password,
+          hidden: false,
+        },
+        confirmPassword: {
+          ...prev.confirmPassword,
+          hidden: false,
+        },
+      }));
+    }
+  }
 
   const handleActionFunction = (fieldKey: string): void => {
     if (fieldKey === "password" || fieldKey === "confirmPassword") {
@@ -144,6 +213,42 @@ export default function Register() {
     e.preventDefault();
 
     // validate inputs
+    /* const hasErrors = validateRegisterInputs();
+    if (hasErrors) return; */
+
+    if (!registerStates.isOtpSent) {
+      const res = await sendOtpEmail(registerInputFields.email.value, "Register");
+      if (res.success) {
+        setRegisterStates((prev) => ({
+          ...prev,
+          isOtpSent: true,
+        }));
+        dynamicRegisterInputFieldsUpdate(true, false);
+
+        authToaster(res.message);
+      } else {
+        authToaster(res.message, "error");
+      }
+
+      return;
+    }
+
+    if (!registerStates.isOtpVerified) {
+      const res = await verifyEmailOtp(registerInputFields.email.value, registerInputFields.otp.value);
+      if (res.success) {
+        setRegisterStates((prev) => ({
+          ...prev,
+          isOtpVerified: true,
+        }));
+        dynamicRegisterInputFieldsUpdate(false, true);
+        authToaster(res.message);
+      } else {
+        authToaster(res.message, "error");
+      }
+
+      return;
+    }
+
     const hasErrors = validateRegisterInputs();
     if (hasErrors) return;
 
@@ -184,7 +289,7 @@ export default function Register() {
 
       <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {Object.entries(registerInputFields).map(([key, value], index) => (
-          <div key={key} className={index >= 2 ? "md:col-span-2" : ""}>
+          <div key={key} className={`${index >= 2 ? "md:col-span-2" : ""} ${value.hidden ? "hidden" : ""}`.trim()}>
             <InputFieldComponent
               inputField={value}
               setInputFields={setRegisterInputFields}

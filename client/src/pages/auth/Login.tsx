@@ -17,6 +17,8 @@ export default function Login() {
       label: "Email",
       type: "text",
       required: true,
+      disabled: false,
+      hidden: false,
       value: "",
       err: "",
       action: { hasAction: false },
@@ -26,6 +28,8 @@ export default function Login() {
       label: "Password",
       type: "password",
       required: true,
+      disabled: false,
+      hidden: true,
       value: "",
       err: "",
       action: {

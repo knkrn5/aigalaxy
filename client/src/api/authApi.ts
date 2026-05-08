@@ -1,5 +1,40 @@
 import { globalAxios } from "./axios";
 
+export async function sendOtpEmail(email: string, otpFor: string) {
+  try {
+    const res = await globalAxios.post("/auth/send-otp-email", { email, otpFor });
+
+    console.log(res.data);
+    return { success: true, message: res.data };
+  } catch (err) {
+    console.error("Failed to send OTP email", err);
+    return { success: false, message: "Failed to send OTP email" };
+  }
+}
+
+export async function verifyEmailOtp(email: string, enteredOtp: string) {
+  try {
+    const res = await globalAxios.post("/auth/verify-email-otp", { email, enteredOtp });
+
+    console.log(res.data);
+    return { success: true, message: res.data };
+  } catch (err) {
+    console.error("Failed to verify OTP email", err);
+    return { success: false, message: "Failed to verify OTP email" };
+  }
+}
+
+export async function RegisterUser(userData: { firstName: string; lastName: string; email: string; password: string }) {
+  try {
+    console.log("Register:", userData);
+    const res = await globalAxios.post("/auth/register", userData);
+
+    console.log(await res.data);
+  } catch (err) {
+    console.log("err from regis", err);
+  }
+}
+
 export async function handleLogout() {
   try {
     const res = await globalAxios.post("/auth/logout");

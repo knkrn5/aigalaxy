@@ -13,13 +13,12 @@ import {
 } from "../middlewares/sessionMiddleware/userSessions.js";
 import { EmailService } from "./emailService.js";
 
-const otpData = new Map<string, number>();
+const otpData = new Map<string, string>();
 
 export class AuthService {
   private constructor() {}
 
-  // send otp email
-  static async sendOtpEmail(toEmail: string, otpFor: string): Promise<ApiResponse> {
+  static async sendOtpEmail(email: string, otpFor: string): Promise<ApiResponse> {
     const otp = Math.floor(100000 + Math.random() * 900000);
 
     const emailData = {
@@ -28,29 +27,31 @@ export class AuthService {
       otpFor,
     } as const;
 
-    const emailResult = await EmailService.sendEmail(toEmail, emailData);
+    const emailResult = await EmailService.sendEmail(email, emailData);
 
     if (!emailResult.success) {
       return new ApiResponse(500, false, "Failed to send OTP email", null);
     }
 
-    otpData.set(toEmail, otp);
+    otpData.set(email, otp.toString());
     return new ApiResponse(200, true, "OTP email sent successfully", null);
   }
 
-  // verify email otp
-  static async verifyEmailOtp(toEmail: string, enteredOtp: number): Promise<ApiResponse> {
-    const storedOtp = otpData.get(toEmail);
+  static async verifyEmailOtp(email: string, enteredOtp: string): Promise<ApiResponse> {
+    const storedOtp = otpData.get(email);
+
+    if (!storedOtp) {
+      return new ApiResponse(404, false, "OTP expired, please resend", null);
+    }
 
     if (storedOtp === enteredOtp) {
-      otpData.delete(toEmail);
+      otpData.delete(email);
       return new ApiResponse(200, true, "OTP verified successfully", null);
     }
 
-    return new ApiResponse(400, false, "Invalid OTP", null);
+    return new ApiResponse(401, false, "Invalid OTP", null);
   }
 
-  // Register
   static async register(userdata, oldSessionId: string) {
     const sessionData = getSession(oldSessionId);
     const userId = sessionData?.userId ? sessionData.userId : new Types.ObjectId();
@@ -77,7 +78,6 @@ export class AuthService {
     return new ApiResponse(200, true, "User registered successfully", data);
   }
 
-  // Login
   static async login(email, password, oldSessionId): Promise<ApiResponse> {
     const user = await userModel.findOne({ email });
 
