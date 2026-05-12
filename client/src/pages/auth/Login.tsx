@@ -36,6 +36,7 @@ export default function Login() {
         hasAction: true,
         actionIcon: FaRegEye,
         actionTitle: "Show Password",
+        disabled: false,
       },
     },
   });
@@ -64,6 +65,7 @@ export default function Login() {
               hasAction: true,
               actionIcon: isHidden ? FaRegEyeSlash : FaRegEye,
               actionTitle: isHidden ? "Hide Password" : "Show Password",
+              disabled: false,
             },
           },
         };

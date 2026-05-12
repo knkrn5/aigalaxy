@@ -27,7 +27,7 @@ export default function Register() {
       required: true,
       disabled: false,
       hidden: false,
-      value: "karan",
+      value: "",
       err: "",
       action: { hasAction: false },
     },
@@ -49,7 +49,7 @@ export default function Register() {
       required: true,
       disabled: false,
       hidden: false,
-      value: "xkaranx5@gmail.com",
+      value: "",
       err: "",
       action: {
         hasAction: true,
