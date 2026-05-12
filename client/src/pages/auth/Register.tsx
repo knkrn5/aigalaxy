@@ -8,6 +8,8 @@ import { FaEye, FaEyeSlash, FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 import { validateEmail, validatePassword } from "../../utils/inputFieldValitor";
 import { sendOtpEmail, verifyEmailOtp } from "../../api/authApi";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
+import { CiEdit } from "react-icons/ci";
+import { MdLoop } from "react-icons/md";
 
 const loadingContent = (text: string) => (
   <span className="flex items-center gap-2">
@@ -49,7 +51,12 @@ export default function Register() {
       hidden: false,
       value: "xkaranx5@gmail.com",
       err: "",
-      action: { hasAction: false },
+      action: {
+        hasAction: true,
+        actionIcon: CiEdit,
+        actionTitle: "Edit Email",
+        disabled: true,
+      },
     },
     otp: {
       key: "otp",
@@ -60,7 +67,12 @@ export default function Register() {
       hidden: false,
       value: "",
       err: "",
-      action: { hasAction: false },
+      action: {
+        hasAction: true,
+        actionIcon: MdLoop,
+        actionTitle: "Resend OTP",
+        disabled: true,
+      },
     },
     password: {
       key: "password",
@@ -75,6 +87,7 @@ export default function Register() {
         hasAction: true,
         actionIcon: FaRegEye,
         actionTitle: "Show Password",
+        disabled: false,
       },
     },
     confirmPassword: {
@@ -90,6 +103,7 @@ export default function Register() {
         hasAction: true,
         actionIcon: FaEye,
         actionTitle: "Show Confirm Password",
+        disabled: false,
       },
     },
   });
@@ -109,27 +123,54 @@ export default function Register() {
     }));
   }
 
-  function dynamicRegisterInputFieldsUpdate(isOtpSent: Boolean, isOtpVerified: Boolean) {
-    if (isOtpSent) {
+  function updateRegisterInputFields(updatedRegisterStates: Partial<typeof registerStates>) {
+    if (updatedRegisterStates.isOtpSent) {
       setRegisterInputFields((prev) => ({
         ...prev,
         email: {
           ...prev.email,
           disabled: true,
+          action: {
+            hasAction: true,
+            actionIcon: CiEdit,
+            actionTitle: "Edit Email",
+            disabled: false,
+          },
         },
         otp: {
           ...prev.otp,
           disabled: false,
         },
       }));
+    } else {
+      setRegisterInputFields((prev) => ({
+        ...prev,
+        email: {
+          ...prev.email,
+          disabled: false,
+          action: {
+            hasAction: true,
+            actionIcon: CiEdit,
+            actionTitle: "Edit Email",
+            disabled: true,
+          },
+        },
+        otp: {
+          ...prev.otp,
+          disabled: true,
+        },
+      }));
     }
 
-    if (isOtpVerified) {
+    if (updatedRegisterStates.isOtpVerified) {
       setRegisterInputFields((prev) => ({
         ...prev,
         email: {
           ...prev.email,
           disabled: true,
+          action: {
+            hasAction: false
+          }
         },
         otp: {
           ...prev.otp,
@@ -148,7 +189,7 @@ export default function Register() {
     }
   }
 
-  const handleActionFunction = (fieldKey: string): void => {
+  const handleRegisterInputFieldsAction = (fieldKey: string): void => {
     if (fieldKey === "password" || fieldKey === "confirmPassword") {
       setRegisterInputFields((prev) => {
         const currentFieldValue = prev[fieldKey];
@@ -165,7 +206,8 @@ export default function Register() {
             ...currentFieldValue,
             type: isHidden ? "text" : "password",
             action: {
-              hasAction: true,
+              // hasAction: true,
+              ...currentFieldValue.action,
               actionIcon: isHidden
                 ? fieldKey === "password"
                   ? FaRegEyeSlash
@@ -184,6 +226,16 @@ export default function Register() {
           },
         };
       });
+    }
+
+    if (fieldKey === "email") {
+      setRegisterStates((prev) => ({
+        ...prev,
+        isOtpSent: false,
+        isOtpVerified: false,
+      }));
+
+      updateRegisterInputFields({ isOtpSent: false, isOtpVerified: false });
     }
   };
 
@@ -229,14 +281,11 @@ export default function Register() {
 
 
     if (!registerStates.isOtpSent) {
-      setRegisterStates((prev) => ({
-        ...prev,
-        isSendingOtp: true,
-      }));
+      updateRegisterStates({ isSendingOtp: true });
       const res = await sendOtpEmail(registerInputFields.email.value, "Register");
       if (res.success) {
         updateRegisterStates({ isSendingOtp: false, isOtpSent: true });
-        dynamicRegisterInputFieldsUpdate(true, false);
+        updateRegisterInputFields({ isOtpSent: true, isOtpVerified: false });
 
         authToaster(res.message);
       } else {
@@ -251,7 +300,7 @@ export default function Register() {
       const res = await verifyEmailOtp(registerInputFields.email.value, registerInputFields.otp.value);
       if (res.success) {
         updateRegisterStates({ isOtpVerified: true, isVerifyingOtp: false });
-        dynamicRegisterInputFieldsUpdate(false, true);
+        updateRegisterInputFields({ isOtpSent: true, isOtpVerified: true });
         authToaster(res.message);
       } else {
         authToaster(res.message, "error");
@@ -272,7 +321,7 @@ export default function Register() {
     };
 
     try {
-      console.log("Register:", userData);
+      updateRegisterStates({ isRegistering: true });
       const res = await globalAxios.post("/auth/register", userData);
 
       console.log(await res.data);
@@ -283,6 +332,9 @@ export default function Register() {
         authToaster(err.response?.data || "An error occurred", "error");
       }
       console.log("err from regis", err);
+
+    } finally {
+      updateRegisterStates({ isRegistering: false });
     }
   };
 
@@ -305,7 +357,7 @@ export default function Register() {
             <InputFieldComponent
               inputField={value}
               setInputFields={setRegisterInputFields}
-              actionFunction={handleActionFunction}
+              actionFunction={handleRegisterInputFieldsAction}
             />
           </div>
         ))}

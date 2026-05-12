@@ -16,6 +16,7 @@ type InputFieldActionEnabled = {
   hasAction: true;
   actionIcon: IconType;
   actionTitle: string;
+  disabled: boolean;
 };
 
 type InputFieldActionDisabled = {
@@ -49,8 +50,9 @@ export function InputFieldComponent({
           <button
             type="button"
             title={inputField.action.actionTitle}
+            disabled={inputField.action.disabled}
             onClick={() => actionFunction?.(inputField.key)}
-            className="ml-2 text-sm text-primary cursor-pointer"
+            className="init-button ml-2 text-sm text-primary"
           >
             <inputField.action.actionIcon size={15} />
           </button>
