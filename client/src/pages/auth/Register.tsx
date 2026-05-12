@@ -102,6 +102,13 @@ export default function Register() {
     isRegistering: false,
   });
 
+  function updateRegisterStates(newStates: Partial<typeof registerStates>) {
+    setRegisterStates((prev) => ({
+      ...prev,
+      ...newStates,
+    }));
+  }
+
   function dynamicRegisterInputFieldsUpdate(isOtpSent: Boolean, isOtpVerified: Boolean) {
     if (isOtpSent) {
       setRegisterInputFields((prev) => ({
@@ -220,9 +227,6 @@ export default function Register() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // validate inputs
-    /* const hasErrors = validateRegisterInputs();
-    if (hasErrors) return; */
 
     if (!registerStates.isOtpSent) {
       setRegisterStates((prev) => ({
@@ -231,11 +235,7 @@ export default function Register() {
       }));
       const res = await sendOtpEmail(registerInputFields.email.value, "Register");
       if (res.success) {
-        setRegisterStates((prev) => ({
-          ...prev,
-          isOtpSent: true,
-          isSendingOtp: false,
-        }));
+        updateRegisterStates({ isSendingOtp: false, isOtpSent: true });
         dynamicRegisterInputFieldsUpdate(true, false);
 
         authToaster(res.message);
@@ -247,17 +247,10 @@ export default function Register() {
     }
 
     if (!registerStates.isOtpVerified) {
-      setRegisterStates((prev) => ({
-        ...prev,
-        isVerifyingOtp: true,
-      }));
+      updateRegisterStates({ isVerifyingOtp: true });
       const res = await verifyEmailOtp(registerInputFields.email.value, registerInputFields.otp.value);
       if (res.success) {
-        setRegisterStates((prev) => ({
-          ...prev,
-          isOtpVerified: true,
-          isVerifyingOtp: false,
-        }));
+        updateRegisterStates({ isOtpVerified: true, isVerifyingOtp: false });
         dynamicRegisterInputFieldsUpdate(false, true);
         authToaster(res.message);
       } else {
@@ -267,6 +260,7 @@ export default function Register() {
       return;
     }
 
+    // validate Register inputs
     const hasErrors = validateRegisterInputs();
     if (hasErrors) return;
 

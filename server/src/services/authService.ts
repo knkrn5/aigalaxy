@@ -133,7 +133,7 @@ export class AuthService {
   static async logout(sessionId: string, userId: string): Promise<ApiResponse> {
     if (sessionId) {
       deleteUserSession(userId, sessionId);
-      console.log("user sessions service logout", getUserSessions(userId));
+      console.log("user sessionsFUEL service logout", getUserSessions(userId));
       return new ApiResponse(200, true, "Logout successful", null);
     }
     return new ApiResponse(400, false, "Invalid session ID", null);

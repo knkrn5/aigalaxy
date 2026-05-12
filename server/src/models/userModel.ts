@@ -26,7 +26,7 @@ const userSchema = new mongoose.Schema(
       minLength: [2, "First Name must be at least 2 characters long"],
       trim: true,
     },
-    lastName: { type: String, minLength: [1, "Last Name must be at least 1 character long"], trim: true },
+    lastName: { type: String, trim: true },
     // age: {
     //   type: Number,
     //   required: true,
