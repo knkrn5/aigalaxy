@@ -12,20 +12,20 @@ type InputFieldBase = {
   err: string;
 };
 
-type InputFieldActionEnabled = {
-  hasAction: true;
-  actionIcon: IconType;
-  actionTitle: string;
-  disabled: boolean;
-};
+type InputFieldAction =
+  | {
+    hasAction: true;
+    actionIcon: IconType;
+    actionTitle: string;
+    disabled: boolean;
+  }
+  | {
+    hasAction: false;
+  };
 
-type InputFieldActionDisabled = {
-  hasAction: false;
+type InputField = InputFieldBase & {
+  action: InputFieldAction;
 };
-
-type InputField =
-  | (InputFieldBase & { action: InputFieldActionEnabled })
-  | (InputFieldBase & { action?: InputFieldActionDisabled });
 
 export type InputFields = Record<string, InputField>;
 

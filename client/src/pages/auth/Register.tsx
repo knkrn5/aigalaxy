@@ -123,70 +123,47 @@ export default function Register() {
     }));
   }
 
-  function updateRegisterInputFields(updatedRegisterStates: Partial<typeof registerStates>) {
-    if (updatedRegisterStates.isOtpSent) {
-      setRegisterInputFields((prev) => ({
-        ...prev,
-        email: {
-          ...prev.email,
-          disabled: true,
-          action: {
-            hasAction: true,
-            actionIcon: CiEdit,
-            actionTitle: "Edit Email",
-            disabled: false,
-          },
-        },
-        otp: {
-          ...prev.otp,
-          disabled: false,
-        },
-      }));
-    } else {
-      setRegisterInputFields((prev) => ({
-        ...prev,
-        email: {
-          ...prev.email,
-          disabled: false,
-          action: {
-            hasAction: true,
-            actionIcon: CiEdit,
-            actionTitle: "Edit Email",
-            disabled: true,
-          },
-        },
-        otp: {
-          ...prev.otp,
-          disabled: true,
-        },
-      }));
-    }
+  function updateRegisterInputFields(
+    updatedRegisterStates: Partial<typeof registerStates>
+  ) {
+    setRegisterInputFields((prev) => {
+      const isOtpSent = updatedRegisterStates.isOtpSent ?? false;
+      const isOtpVerified = updatedRegisterStates.isOtpVerified ?? false;
 
-    if (updatedRegisterStates.isOtpVerified) {
-      setRegisterInputFields((prev) => ({
+      return {
         ...prev,
+
         email: {
           ...prev.email,
-          disabled: true,
-          action: {
-            hasAction: false
-          }
+          disabled: isOtpSent || isOtpVerified,
+
+          action: isOtpVerified
+            ? {
+              hasAction: false,
+            }
+            : {
+              ...prev.email.action,
+              disabled: !isOtpSent,
+            },
         },
+
         otp: {
           ...prev.otp,
-          disabled: true,
-          hidden: true,
+          disabled: !isOtpSent || isOtpVerified,
+          hidden: isOtpVerified,
         },
+
         password: {
           ...prev.password,
-          hidden: false,
+          hidden: !isOtpVerified,
         },
+
         confirmPassword: {
           ...prev.confirmPassword,
-          hidden: false,
+          hidden: !isOtpVerified,
         },
-      }));
-    }
+      };
+    });
   }
 
   const handleRegisterInputFieldsAction = (fieldKey: string): void => {
@@ -232,10 +209,9 @@ export default function Register() {
       setRegisterStates((prev) => ({
         ...prev,
         isOtpSent: false,
-        isOtpVerified: false,
       }));
 
-      updateRegisterInputFields({ isOtpSent: false, isOtpVerified: false });
+      updateRegisterInputFields({ isOtpSent: false });
     }
   };
 
