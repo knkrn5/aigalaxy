@@ -1,3 +1,4 @@
+import axios from "axios";
 import { globalAxios } from "./axios";
 
 export async function sendOtpEmail(email: string, otpFor: string) {
@@ -7,6 +8,10 @@ export async function sendOtpEmail(email: string, otpFor: string) {
     console.log(res.data);
     return { success: true, message: res.data };
   } catch (err) {
+    if (axios.isAxiosError(err) && err.response) {
+      console.error("Failed to send OTP email", err.response.data);
+      return { success: false, message: err.response.data };
+    }
     console.error("Failed to send OTP email", err);
     return { success: false, message: "Failed to send OTP email" };
   }
@@ -19,6 +24,10 @@ export async function verifyEmailOtp(email: string, enteredOtp: string) {
     console.log(res.data);
     return { success: true, message: res.data };
   } catch (err) {
+    if (axios.isAxiosError(err) && err.response) {
+      console.error("Failed to verify OTP email", err.response.data);
+      return { success: false, message: err.response.data };
+    }
     console.error("Failed to verify OTP email", err);
     return { success: false, message: "Failed to verify OTP email" };
   }
@@ -31,7 +40,12 @@ export async function RegisterUser(userData: { firstName: string; lastName: stri
 
     console.log(await res.data);
   } catch (err) {
-    console.log("err from regis", err);
+    if (axios.isAxiosError(err) && err.response) {
+      console.error("Failed to register user", err.response.data);
+      return { success: false, message: err.response.data };
+    }
+    console.error("Failed to register user", err);
+    return { success: false, message: "Failed to register user" };
   }
 }
 
@@ -41,7 +55,11 @@ export async function handleLogout() {
 
     console.log("logout", res.data);
   } catch (err) {
-    console.error("Logout failed", err);
+    if (axios.isAxiosError(err) && err.response) {
+      console.error("Logout failed", err.response.data);
+    } else {
+      console.error("Logout failed", err);
+    }
   }
 }
 
@@ -51,6 +69,10 @@ export async function handleLogoutAll() {
 
     console.log("logout-all", res.data);
   } catch (err) {
-    console.error("Logout failed", err);
+    if (axios.isAxiosError(err) && err.response) {
+      console.error("Logout failed", err.response.data);
+    } else {
+      console.error("Logout failed", err);
+    }
   }
 }

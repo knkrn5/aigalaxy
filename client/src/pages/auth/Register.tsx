@@ -213,27 +213,54 @@ export default function Register() {
 
       updateRegisterInputFields({ isOtpSent: false });
     }
+
+    if (fieldKey === "otp") {
+      console.log("resend otp")
+    }
   };
 
   const { authToaster } = useAuthContext();
 
-  const validateRegisterInputs = () => {
+  const validateRegisterInputs = (
+    stopValidationFrom?: keyof typeof registerInputFields,
+  ) => {
     let hasError = false;
+    let shouldSkipValidation = false;
 
-    const updatedRegisterFields = Object.entries(registerInputFields).reduce(
+    const updatedFields = Object.entries(registerInputFields).reduce(
       (acc, [key, field]) => {
+        if (shouldSkipValidation) {
+          acc[key] = field;
+          return acc;
+        }
+
+        if (key === stopValidationFrom) {
+          shouldSkipValidation = true;
+
+          acc[key] = field;
+          return acc;
+        }
+
         let err = "";
 
-        if (field.key === "email") {
-          err = validateEmail(field.value) || "";
-        } else if (field.key === "password") {
-          err = validatePassword(field.value) || "";
-        } else if (field.key === "confirmPassword" && field.value) {
-          if (field.value !== registerInputFields.password.value) {
-            err = "Passwords do not match";
-          }
-        } else if (field.required && !field.value.trim()) {
-          err = `${field.label} is required`;
+        switch (field.key) {
+          case "email":
+            err = validateEmail(field.value) || "";
+            break;
+          case "password":
+            err = validatePassword(field.value) || "";
+            break;
+          case "confirmPassword":
+            if (
+              field.value !== registerInputFields.password.value
+            ) {
+              err = "Passwords do not match";
+            }
+            break;
+          default:
+            if (field.required && !field.value.trim()) {
+              err = `${field.label} is required`;
+            }
         }
 
         if (err) hasError = true;
@@ -248,7 +275,7 @@ export default function Register() {
       {} as typeof registerInputFields,
     );
 
-    setRegisterInputFields(updatedRegisterFields);
+    setRegisterInputFields(updatedFields);
     return hasError;
   };
 
@@ -257,6 +284,8 @@ export default function Register() {
 
 
     if (!registerStates.isOtpSent) {
+      const hasErrors = validateRegisterInputs("otp");
+      if (hasErrors) return;
       updateRegisterStates({ isSendingOtp: true });
       const res = await sendOtpEmail(registerInputFields.email.value, "Register");
       if (res.success) {
@@ -265,6 +294,7 @@ export default function Register() {
 
         authToaster(res.message);
       } else {
+        updateRegisterStates({ isSendingOtp: false });
         authToaster(res.message, "error");
       }
 
@@ -293,6 +323,7 @@ export default function Register() {
       firstName: registerInputFields.firstName.value.trim(),
       lastName: registerInputFields.lastName.value.trim(),
       email: registerInputFields.email.value.trim(),
+      otp: registerInputFields.otp.value.trim(),
       password: registerInputFields.password.value.trim(),
     };
 
