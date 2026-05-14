@@ -1,19 +1,40 @@
-const expiryTimeSecond =  Math.ceil(1778730936.976)
+// const expiryTimeSecond =  Math.ceil(1778730936.976)
 
-function remainingTime() {
-  const currSec = Math.floor(Date.now() / 1000)
+import { clear } from "node:console";
 
-  const remainingSec = expiryTimeSecond - currSec
+// function remainingTime() {
+//   const currSec = Math.floor(Date.now() / 1000)
 
-  const remainingMin = Math.floor(remainingSec / 60)
-  const remainingSecond = remainingSec % 60
+//   const remainingSec = expiryTimeSecond - currSec
 
-  console.log(
-    "remaining time",
-    `${remainingMin}:${remainingSecond.toString().padStart(2, "0")}`
-  )
+//   const remainingMin = Math.floor(remainingSec / 60)
+//   const remainingSecond = remainingSec % 60
 
-  return remainingSec
-}
+//   console.log(
+//     "remaining time",
+//     `${remainingMin}:${remainingSecond.toString().padStart(2, "0")}`
+//   )
 
-console.log(remainingTime())
+//   return remainingSec
+// }
+
+// console.log(remainingTime())
+
+let num= 0;
+
+  const id = setInterval(() => {
+    num++
+    if(num === 5) {
+      clearTimer(() => clearInterval(id))
+      console.log("timer cleared")
+    }
+    console.log("remaining timer")
+  }, 1000);
+
+  console.log(id)
+
+  function clearTimer(cb: () => void) {
+    cb()
+  }
+
+  

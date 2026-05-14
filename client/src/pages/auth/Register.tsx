@@ -10,6 +10,10 @@ import { sendOtpEmail, verifyEmailOtp } from "../../api/authApi";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import { CiEdit } from "react-icons/ci";
 import { MdLoop } from "react-icons/md";
+import { useAppSelector } from "../../stores/storeHook";
+import { remainingTimeCounter } from "../../utils/remainingTimeCalculator";
+
+
 
 const loadingContent = (text: string) => (
   <span className="flex items-center gap-2">
@@ -115,6 +119,9 @@ export default function Register() {
     isOtpVerified: false,
     isRegistering: false,
   });
+
+  const { remainingSeconds, formattedRemainingTime } = useAppSelector((state) => state.remainingTime);
+
 
   function updateRegisterStates(newStates: Partial<typeof registerStates>) {
     setRegisterStates((prev) => ({
@@ -236,7 +243,6 @@ export default function Register() {
 
         if (key === stopValidationFrom) {
           shouldSkipValidation = true;
-
           acc[key] = field;
           return acc;
         }
@@ -396,6 +402,11 @@ export default function Register() {
           Sign In
         </Link>
       </p>
+
+      <span>
+        <p>{formattedRemainingTime}</p>
+        <p>{remainingSeconds}</p>
+      </span>
     </>
   );
 }

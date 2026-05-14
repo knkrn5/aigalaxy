@@ -1,11 +1,14 @@
 import { configureStore } from "@reduxjs/toolkit";
 import debateReducer from "./slices/debateSlice";
 import userReducer from "./slices/userSlice";
+import remainingTimeReducer from "./slices/remainingTimeSlice";
+
 
 export const store = configureStore({
     reducer: {
         debate: debateReducer,
         user: userReducer,
+        remainingTime: remainingTimeReducer,
     },
 });
 

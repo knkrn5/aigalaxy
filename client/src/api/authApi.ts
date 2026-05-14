@@ -1,11 +1,14 @@
 import axios from "axios";
 import { globalAxios } from "./axios";
+import { remainingTimeCounter } from "../utils/remainingTimeCalculator";
+
 
 export async function sendOtpEmail(email: string, otpFor: string) {
   try {
     const res = await globalAxios.post("/auth/send-otp-email", { email, otpFor });
 
     console.log(res.data);
+    remainingTimeCounter(300, 1);
     return { success: true, message: res.data };
   } catch (err) {
     if (axios.isAxiosError(err) && err.response) {
