@@ -53,6 +53,11 @@ export class AuthService {
   }
 
   static async register(userdata, oldSessionId: string) {
+    const res = await this.verifyEmailOtp(userdata.email, userdata.otp);
+    if (!res.success) {
+      return res;
+    }
+
     const sessionData = getSession(oldSessionId);
     const userId = sessionData?.userId ? sessionData.userId : new Types.ObjectId();
 

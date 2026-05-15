@@ -32,8 +32,10 @@ const remainingTimeSlice = createSlice({
       }
     },
     // resetRemainingTimeCalculatorStore: () => initialStates,
-    resetRemainingTimeCalculatorStore: () => {
-      clearRemainingTimeInterval();
+    resetRemainingTimeCalculatorStore: (state) => {
+       if (state.remainingTimeIntervalID) {
+        clearInterval(state.remainingTimeIntervalID);
+      }
       return initialStates;
     },
   },

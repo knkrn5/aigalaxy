@@ -1,17 +1,17 @@
-import React, { useState } from "react";
+import React, { use, useEffect, useState } from "react";
 import { Link } from "react-router";
 import axios from "axios";
 import { globalAxios } from "../../api/axios";
 import { useAuthContext } from "../../contexts/AuthContext";
 import { type InputFields, InputFieldComponent } from "../../components/InputFieldComponent";
 import { FaEye, FaEyeSlash, FaRegEye, FaRegEyeSlash } from "react-icons/fa";
-import { validateEmail, validatePassword } from "../../utils/inputFieldValitor";
-import { sendOtpEmail, verifyEmailOtp } from "../../api/authApi";
+import { validateEmail, validateOtp, validatePassword } from "../../utils/inputFieldValitor";
+import { registerUser, sendOtpEmail, verifyEmailOtp } from "../../api/authApi";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import { CiEdit } from "react-icons/ci";
 import { MdLoop } from "react-icons/md";
-import { useAppSelector } from "../../stores/storeHook";
-import { remainingTimeCounter } from "../../utils/remainingTimeCalculator";
+import { useAppDispatch, useAppSelector } from "../../stores/storeHook";
+import { clearRemainingTimeInterval, resetRemainingTimeCalculatorStore } from "../../stores/slices/remainingTimeSlice";
 
 
 
@@ -71,6 +71,7 @@ export default function Register() {
       hidden: false,
       value: "",
       err: "",
+      extraInfo: "",
       action: {
         hasAction: true,
         actionIcon: MdLoop,
@@ -115,12 +116,14 @@ export default function Register() {
   const [registerStates, setRegisterStates] = useState({
     isSendingOtp: false,
     isOtpSent: false,
+    isResendingOtp: false,
     isVerifyingOtp: false,
     isOtpVerified: false,
     isRegistering: false,
   });
 
   const { remainingSeconds, formattedRemainingTime } = useAppSelector((state) => state.remainingTime);
+  const dispatch = useAppDispatch();
 
 
   function updateRegisterStates(newStates: Partial<typeof registerStates>) {
@@ -157,6 +160,8 @@ export default function Register() {
         otp: {
           ...prev.otp,
           disabled: !isOtpSent || isOtpVerified,
+          value: !isOtpSent && !isOtpVerified ? "" : prev.otp.value,
+          extraInfo: !isOtpSent && !isOtpVerified ? "" : prev.otp.extraInfo,
           hidden: isOtpVerified,
         },
 
@@ -218,6 +223,7 @@ export default function Register() {
         isOtpSent: false,
       }));
 
+      dispatch(resetRemainingTimeCalculatorStore());
       updateRegisterInputFields({ isOtpSent: false });
     }
 
@@ -253,6 +259,9 @@ export default function Register() {
           case "email":
             err = validateEmail(field.value) || "";
             break;
+          case "otp":
+            err = validateOtp(field.value) || "";
+            break;
           case "password":
             err = validatePassword(field.value) || "";
             break;
@@ -285,9 +294,9 @@ export default function Register() {
     return hasError;
   };
 
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
 
     if (!registerStates.isOtpSent) {
       const hasErrors = validateRegisterInputs("otp");
@@ -297,27 +306,28 @@ export default function Register() {
       if (res.success) {
         updateRegisterStates({ isSendingOtp: false, isOtpSent: true });
         updateRegisterInputFields({ isOtpSent: true, isOtpVerified: false });
-
         authToaster(res.message);
       } else {
-        updateRegisterStates({ isSendingOtp: false });
         authToaster(res.message, "error");
       }
-
+      updateRegisterStates({ isSendingOtp: false });
       return;
     }
 
     if (!registerStates.isOtpVerified) {
+      const hasErrors = validateRegisterInputs("password");
+      if (hasErrors) return;
       updateRegisterStates({ isVerifyingOtp: true });
       const res = await verifyEmailOtp(registerInputFields.email.value, registerInputFields.otp.value);
       if (res.success) {
         updateRegisterStates({ isOtpVerified: true, isVerifyingOtp: false });
         updateRegisterInputFields({ isOtpSent: true, isOtpVerified: true });
         authToaster(res.message);
+        dispatch(resetRemainingTimeCalculatorStore());
       } else {
         authToaster(res.message, "error");
       }
-
+      updateRegisterStates({ isVerifyingOtp: false });
       return;
     }
 
@@ -333,23 +343,57 @@ export default function Register() {
       password: registerInputFields.password.value.trim(),
     };
 
-    try {
-      updateRegisterStates({ isRegistering: true });
-      const res = await globalAxios.post("/auth/register", userData);
-
-      console.log(await res.data);
-      authToaster(res.data || "Registration successful", "success");
-    } catch (err) {
-      if (axios.isAxiosError(err)) {
-        console.log(err.response?.data);
-        authToaster(err.response?.data || "An error occurred", "error");
+    if (registerStates.isOtpVerified) {
+      if (remainingSeconds <= 0) {
+        dispatch(resetRemainingTimeCalculatorStore());
+        updateRegisterStates({ isOtpSent: false, isOtpVerified: false });
+        updateRegisterInputFields({ isOtpSent: false, isOtpVerified: false });
       }
-      console.log("err from regis", err);
-
-    } finally {
+      updateRegisterStates({ isRegistering: true });
+      const res = await registerUser(userData);
+      if (res.success) {
+        authToaster(res.message);
+      } else {
+        // if (res.message === "OTP expired, please resend") {
+        //   dispatch(resetRemainingTimeCalculatorStore());
+        //   updateRegisterStates({ isOtpSent: false, isOtpVerified: false });
+        //   updateRegisterInputFields({ isOtpSent: false, isOtpVerified: false });
+        // }
+        authToaster(res.message);
+      }
       updateRegisterStates({ isRegistering: false });
     }
+
   };
+
+
+  useEffect(() => {
+    setRegisterInputFields((prev) => {
+      // Only do something if OTP has been sent but not yet verified
+      if (!registerStates.isOtpSent || registerStates.isOtpVerified || !prev.otp.action) {
+        return prev;
+      }
+
+      // Check if the resend action should be enabled
+      const isResendDisabled = remainingSeconds >= 120;
+
+      // Only update state if the value actually changed to prevent infinite re-renders
+      // if (prev.otp.action.hasAction && prev.otp.action.disabled !== isResendDisabled) {
+      return {
+        ...prev,
+        otp: {
+          ...prev.otp,
+          extraInfo: `${formattedRemainingTime} remaining`,
+          action: {
+            ...prev.otp.action,
+            disabled: isResendDisabled,
+          },
+        },
+      };
+      // }
+      return prev;
+    });
+  }, [remainingSeconds, registerStates.isOtpSent, registerStates.isOtpVerified]);
 
   return (
     <>
@@ -403,10 +447,12 @@ export default function Register() {
         </Link>
       </p>
 
-      <span>
-        <p>{formattedRemainingTime}</p>
-        <p>{remainingSeconds}</p>
-      </span>
+      {!registerStates.isOtpVerified && (
+        <span>
+          <p>OTP expires in {formattedRemainingTime}</p>
+          <p>{remainingSeconds}</p>
+        </span>
+      )}
     </>
   );
 }

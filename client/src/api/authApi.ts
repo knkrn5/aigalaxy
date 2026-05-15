@@ -2,13 +2,12 @@ import axios from "axios";
 import { globalAxios } from "./axios";
 import { remainingTimeCounter } from "../utils/remainingTimeCalculator";
 
-
 export async function sendOtpEmail(email: string, otpFor: string) {
   try {
     const res = await globalAxios.post("/auth/send-otp-email", { email, otpFor });
 
     console.log(res.data);
-    remainingTimeCounter(300, 1);
+    remainingTimeCounter(300);
     return { success: true, message: res.data };
   } catch (err) {
     if (axios.isAxiosError(err) && err.response) {
@@ -36,12 +35,19 @@ export async function verifyEmailOtp(email: string, enteredOtp: string) {
   }
 }
 
-export async function RegisterUser(userData: { firstName: string; lastName: string; email: string; password: string }) {
+export async function registerUser(userData: {
+  firstName: string;
+  lastName: string;
+  email: string;
+  otp: string;
+  password: string;
+}) {
   try {
     console.log("Register:", userData);
     const res = await globalAxios.post("/auth/register", userData);
 
     console.log(await res.data);
+    return { success: true, message: res.data };
   } catch (err) {
     if (axios.isAxiosError(err) && err.response) {
       console.error("Failed to register user", err.response.data);

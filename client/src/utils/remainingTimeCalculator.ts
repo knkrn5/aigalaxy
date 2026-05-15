@@ -6,9 +6,6 @@ import {
   clearRemainingTimeInterval,
   resetRemainingTimeCalculatorStore,
 } from "../stores/slices/remainingTimeSlice";
-// import { useICnotificationMsgStore } from '../stores/notificationMsg/ICnotificationMsgStore.js';
-// import { useRemainingTimeCalculatorStore } from '../stores/others/remainingTimeCalculatorStore';
-// const dispatch = useDispatch();
 
 interface RemainingTimePropsTypes {
   remainingSeconds: number;
@@ -42,24 +39,14 @@ function remainingTimeCalculator(expireTimeInSeconds: number) {
   };
 }
 
-export function remainingTimeCounter(expireTimeInSeconds: number, cooldownTime: number) {
+export function remainingTimeCounter(expireTimeInSeconds: number) {
   // Clear any existing interval, if exists
-  //   const remainingTimeCounterinterval =
-  //     useRemainingTimeCalculatorStore.getState().clearRemainingTimeInterval;
-  //   if (typeof remainingTimeCounterinterval === 'function') {
-  //     remainingTimeCounterinterval();
-  //   }
-
   store.dispatch(clearRemainingTimeInterval());
-
   const remainingTimeCounterInnerFn = remainingTimeCalculator(expireTimeInSeconds);
 
   const remainingTimeCounterIntervalID = setInterval(() => {
     const { remainingSeconds, formattedRemainingTime } = remainingTimeCounterInnerFn();
 
-    // useRemainingTimeCalculatorStore
-    //   .getState()
-    //   .setRemainingSeconds(Math.max(remainingSeconds - cooldownTime, 0));
     console.log("remainTime", formattedRemainingTime);
     store.dispatch(setRemainingSeconds(Math.max(remainingSeconds, 0)));
     store.dispatch(setFormattedRemainingTime(formattedRemainingTime));
@@ -68,13 +55,10 @@ export function remainingTimeCounter(expireTimeInSeconds: number, cooldownTime: 
       // useICnotificationMsgStore.getState().setICnotificationMsg({
       //   info: 'OTP expired, Please resend',
       // });
-      // useRemainingTimeCalculatorStore.getState().resetRemainingTimeCalculatorStore();
       store.dispatch(resetRemainingTimeCalculatorStore());
       clearInterval(remainingTimeCounterIntervalID);
     }
   }, 1000);
 
-  //   useRemainingTimeCalculatorStore
-  //     .getState()
   store.dispatch(setRemainingTimeIntervalID(remainingTimeCounterIntervalID));
 }

@@ -41,3 +41,15 @@ export function validatePassword(password: string): string | null {
 
   return null;
 }
+
+export function validateOtp(otp: string): string | null {
+  if (!otp) {
+    return 'Please Enter the OTP';
+  } else if (otp.length !== 6) {
+    return 'OTP must be 6 characters long';
+  } else if (!/^\d{6}$/.test(otp)) {
+    return 'OTP must contain only numbers';
+  }
+
+  return null;
+}
