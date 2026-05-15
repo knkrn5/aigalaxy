@@ -4,12 +4,14 @@ type RemainingTimeState = {
   remainingSeconds: number;
   formattedRemainingTime: string;
   remainingTimeIntervalID: number | null;
+  hasRemainingTimeFinished: boolean;
 };
 
 const initialStates: RemainingTimeState = {
   remainingSeconds: 0,
   formattedRemainingTime: "00: 00",
   remainingTimeIntervalID: null,
+  hasRemainingTimeFinished: false,
 };
 
 const remainingTimeSlice = createSlice({
@@ -25,15 +27,18 @@ const remainingTimeSlice = createSlice({
     setRemainingTimeIntervalID: (state, action: { payload: number | null }) => {
       state.remainingTimeIntervalID = action.payload;
     },
-    clearRemainingTimeInterval: (state) => {
-      if (state.remainingTimeIntervalID) {
-        clearInterval(state.remainingTimeIntervalID);
-        state.remainingTimeIntervalID = null;
-      }
+    setHasRemainingTimeFinished: (state, action: { payload: boolean }) => {
+      state.hasRemainingTimeFinished = action.payload;
     },
+    // clearRemainingTimeInterval: (state) => {
+    //   if (state.remainingTimeIntervalID) {
+    //     clearInterval(state.remainingTimeIntervalID);
+    //     state.remainingTimeIntervalID = null;
+    //   }
+    // },
     // resetRemainingTimeCalculatorStore: () => initialStates,
     resetRemainingTimeCalculatorStore: (state) => {
-       if (state.remainingTimeIntervalID) {
+      if (state.remainingTimeIntervalID) {
         clearInterval(state.remainingTimeIntervalID);
       }
       return initialStates;
@@ -45,8 +50,9 @@ export const {
   setRemainingSeconds,
   setFormattedRemainingTime,
   setRemainingTimeIntervalID,
-  clearRemainingTimeInterval,
+  // clearRemainingTimeInterval,
   resetRemainingTimeCalculatorStore,
+  setHasRemainingTimeFinished,
 } = remainingTimeSlice.actions;
 
 export default remainingTimeSlice.reducer;

@@ -3,7 +3,7 @@ import {
   setRemainingSeconds,
   setFormattedRemainingTime,
   setRemainingTimeIntervalID,
-  clearRemainingTimeInterval,
+  setHasRemainingTimeFinished,
   resetRemainingTimeCalculatorStore,
 } from "../stores/slices/remainingTimeSlice";
 
@@ -34,9 +34,6 @@ function remainingTimeCalculator(expireTimeInSeconds: number) {
 
     //formatting the remaining time in minutes and seconds
     const remainingSeconds = Math.floor(remainingTime / 1000);
-    // const minutes = Math.floor(remainingSeconds / 60);
-    // const seconds = remainingSeconds % 60;
-    // const formattedTime = `${minutes}: ${seconds < 10 ? "0" : ""}${seconds} `;
     const formattedTime = timeInSecondsFormatter(remainingSeconds);
 
     return {
@@ -48,7 +45,7 @@ function remainingTimeCalculator(expireTimeInSeconds: number) {
 
 export function remainingTimeCounter(expireTimeInSeconds: number) {
   // Clear any existing interval, if exists
-  store.dispatch(clearRemainingTimeInterval());
+  store.dispatch(resetRemainingTimeCalculatorStore());
   const remainingTimeCounterInnerFn = remainingTimeCalculator(expireTimeInSeconds);
 
   const remainingTimeCounterIntervalID = setInterval(() => {
@@ -62,7 +59,8 @@ export function remainingTimeCounter(expireTimeInSeconds: number) {
       // useICnotificationMsgStore.getState().setICnotificationMsg({
       //   info: 'OTP expired, Please resend',
       // });
-      store.dispatch(resetRemainingTimeCalculatorStore());
+      store.dispatch(setHasRemainingTimeFinished(true));
+      // store.dispatch(resetRemainingTimeCalculatorStore());
       clearInterval(remainingTimeCounterIntervalID);
     }
   }, 1000);

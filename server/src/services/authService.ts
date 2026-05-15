@@ -45,7 +45,7 @@ export class AuthService {
     }
 
     if (storedOtp === enteredOtp) {
-      otpData.delete(email);
+      // otpData.delete(email);
       return new ApiResponse(200, true, "OTP verified successfully", null);
     }
 
@@ -53,9 +53,13 @@ export class AuthService {
   }
 
   static async register(userdata, oldSessionId: string) {
-    const res = await this.verifyEmailOtp(userdata.email, userdata.otp);
+    const { otp, ...restUserData } = userdata;
+
+    const res = await this.verifyEmailOtp(restUserData.email, otp);
     if (!res.success) {
       return res;
+    } else {
+      otpData.delete(restUserData.email);
     }
 
     const sessionData = getSession(oldSessionId);
@@ -66,7 +70,7 @@ export class AuthService {
       session.startTransaction();
 
       try {
-        const [data] = await userModel.create([{ ...userdata, _id: userId }], { session });
+        const [data] = await userModel.create([{ ...restUserData, _id: userId }], { session });
         await sessionModel.deleteOne({ userId }, { session });
 
         await session.commitTransaction();
@@ -79,7 +83,7 @@ export class AuthService {
       }
     }
 
-    const data = await userModel.create({ ...userdata, _id: userId });
+    const data = await userModel.create({ ...restUserData, _id: userId });
     return new ApiResponse(200, true, "User registered successfully", data);
   }
 

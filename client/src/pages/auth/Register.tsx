@@ -11,10 +11,12 @@ import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import { CiEdit } from "react-icons/ci";
 import { MdLoop } from "react-icons/md";
 import { useAppDispatch, useAppSelector } from "../../stores/storeHook";
-import { clearRemainingTimeInterval, resetRemainingTimeCalculatorStore } from "../../stores/slices/remainingTimeSlice";
+import { resetRemainingTimeCalculatorStore } from "../../stores/slices/remainingTimeSlice";
+import { timeInSecondsFormatter } from "../../utils/remainingTimeCalculator";
+
 
 const loadingContent = (text: string) => (
-  <span className="flex items-center gap-2">
+  <span className="flex itemstimeInSecondsFormatter-center gap-2">
     <AiOutlineLoading3Quarters className="animate-spin" />
     {text}
   </span>
@@ -120,7 +122,7 @@ export default function Register() {
     isRegistering: false,
   });
 
-  const { remainingSeconds, formattedRemainingTime } = useAppSelector((state) => state.remainingTime);
+  const { remainingSeconds, formattedRemainingTime, hasRemainingTimeFinished } = useAppSelector((state) => state.remainingTime);
   const dispatch = useAppDispatch();
 
   function updateRegisterStates(newStates: Partial<typeof registerStates>) {
@@ -177,6 +179,12 @@ export default function Register() {
     });
   }
 
+  const resetRegisterForm = () => {
+    dispatch(resetRemainingTimeCalculatorStore());
+    updateRegisterStates({ isOtpSent: false, isResendingOtp: true, isOtpVerified: false });
+    updateRegisterInputFields({ isOtpSent: false, isOtpVerified: false });
+  }
+
   const handleRegisterInputFieldsAction = async (fieldKey: string): Promise<void> => {
     if (fieldKey === "password" || fieldKey === "confirmPassword") {
       setRegisterInputFields((prev) => {
@@ -217,19 +225,15 @@ export default function Register() {
     }
 
     if (fieldKey === "email") {
-      setRegisterStates((prev) => ({
-        ...prev,
-        isOtpSent: false,
-        isResendingOtp: false,
-      }));
-
-      dispatch(resetRemainingTimeCalculatorStore());
+      updateRegisterStates({ isOtpSent: false, isResendingOtp: false });
       updateRegisterInputFields({ isOtpSent: false });
+      dispatch(resetRemainingTimeCalculatorStore());
     }
 
     if (fieldKey === "otp") {
-      updateRegisterStates({ isResendingOtp: true, isOtpSent: false });
-      updateRegisterInputFields({ isOtpSent: false });
+      // updateRegisterStates({ isOtpSent: false, isResendingOtp: true });
+      // updateRegisterInputFields({ isOtpSent: false });
+      resetRegisterForm();
     }
   };
 
@@ -339,39 +343,34 @@ export default function Register() {
       password: registerInputFields.password.value.trim(),
     };
 
-    // if (registerStates.isOtpVerified) {
     updateRegisterStates({ isRegistering: true });
     const res = await registerUser(userData);
     if (res.success) {
       authToaster(res.message);
     } else {
       if (res.message === "OTP expired, please resend") {
-        dispatch(resetRemainingTimeCalculatorStore());
-        updateRegisterStates({ isOtpSent: false, isResendingOtp: true, isOtpVerified: false });
-        updateRegisterInputFields({ isOtpSent: false, isOtpVerified: false });
+        resetRegisterForm()
       }
       authToaster(res.message);
     }
     updateRegisterStates({ isRegistering: false });
-    // }
   };
 
   useEffect(() => {
+    if (hasRemainingTimeFinished) {
+      resetRegisterForm();
+      authToaster("OTP expired, please resend", "error");
+    }
+
     setRegisterInputFields((prev) => {
-      if (!registerStates.isOtpSent || registerStates.isOtpVerified) {
+      if (!registerStates.isOtpSent || registerStates.isOtpVerified || hasRemainingTimeFinished) {
         return prev;
       }
 
       const resendCooldown = Math.max(0, remainingSeconds - 180);
       const isOtpResendDisabled = resendCooldown > 0;
-      const otpResendMinutes = Math.floor(resendCooldown / 60);
-      const otpResendSeconds = resendCooldown % 60;
-      const formattedOtpResendTime = `${String(otpResendMinutes).padStart(2, "0")}:${String(otpResendSeconds).padStart(
-        2,
-        "0",
-      )}`;
+      const formattedOtpResendTime = timeInSecondsFormatter(resendCooldown);
 
-      // if (prev.otp.action.hasAction && prev.otp.action.disabled !== isOtpResendDisabled) {
       return {
         ...prev,
         otp: {
@@ -383,10 +382,8 @@ export default function Register() {
           },
         },
       };
-      // }
-      // return prev;
     });
-  }, [remainingSeconds, registerStates.isOtpSent, registerStates.isOtpVerified]);
+  }, [remainingSeconds, registerStates.isOtpSent, registerStates.isOtpVerified, hasRemainingTimeFinished]);
 
   return (
     <>
@@ -446,8 +443,8 @@ export default function Register() {
         </Link>
       </p>
 
-      {!registerStates.isOtpVerified && (
-        <div className={`w-fit mx-auto p-2 rounded-lg text-center mt-4 font-extrabold bg-primary ${!registerStates.isOtpSent && "hidden"}`}>
+      {registerStates.isOtpSent && (
+        <div className={`w-fit mx-auto p-2 rounded-lg text-center mt-4 font-extrabold bg-primary `}>
           <p>
             {remainingSeconds <= 0
               ? "OTP expired, please resend"
