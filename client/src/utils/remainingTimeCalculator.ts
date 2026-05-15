@@ -12,6 +12,12 @@ interface RemainingTimePropsTypes {
   formattedRemainingTime: string;
 }
 
+export function timeInSecondsFormatter(seconds: number): string {
+  const minutes = Math.floor(seconds / 60);
+  const remainingSeconds = seconds % 60;
+  return `${String(minutes).padStart(2, "0")}:${String(remainingSeconds).padStart(2, "0")}`;
+}
+
 function remainingTimeCalculator(expireTimeInSeconds: number) {
   const endTime = Date.now() + expireTimeInSeconds * 1000;
 
@@ -28,9 +34,10 @@ function remainingTimeCalculator(expireTimeInSeconds: number) {
 
     //formatting the remaining time in minutes and seconds
     const remainingSeconds = Math.floor(remainingTime / 1000);
-    const minutes = Math.floor(remainingSeconds / 60);
-    const seconds = remainingSeconds % 60;
-    const formattedTime = `${minutes}: ${seconds < 10 ? "0" : ""}${seconds} `;
+    // const minutes = Math.floor(remainingSeconds / 60);
+    // const seconds = remainingSeconds % 60;
+    // const formattedTime = `${minutes}: ${seconds < 10 ? "0" : ""}${seconds} `;
+    const formattedTime = timeInSecondsFormatter(remainingSeconds);
 
     return {
       remainingSeconds: Math.floor(remainingTime / 1000),

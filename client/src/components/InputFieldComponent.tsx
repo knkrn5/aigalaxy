@@ -55,7 +55,7 @@ export function InputFieldComponent({
             onClick={() => actionFunction?.(inputField.key)}
             className="init-button ml-2 text-sm text-primary"
           >
-            <inputField.action.actionIcon size={15} />
+            <inputField.action.actionIcon size={20} />
           </button>
         )}
       </div>
