@@ -178,7 +178,7 @@ export default function Register() {
     });
   }
 
-  const handleRegisterInputFieldsAction = (fieldKey: string): void => {
+  const handleRegisterInputFieldsAction = async (fieldKey: string): Promise<void> => {
     if (fieldKey === "password" || fieldKey === "confirmPassword") {
       setRegisterInputFields((prev) => {
         const currentFieldValue = prev[fieldKey];
@@ -228,7 +228,14 @@ export default function Register() {
     }
 
     if (fieldKey === "otp") {
-      console.log("resend otp")
+      updateRegisterStates({ isResendingOtp: true });
+      const res = await sendOtpEmail(registerInputFields.email.value, "Register");
+      if (res.success) {
+        authToaster(res.message, "success");
+      } else {
+        authToaster(res.message, "error");
+      }
+      updateRegisterStates({ isResendingOtp: false });
     }
   };
 
@@ -295,7 +302,7 @@ export default function Register() {
   };
 
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!registerStates.isOtpSent) {
@@ -344,21 +351,16 @@ export default function Register() {
     };
 
     if (registerStates.isOtpVerified) {
-      if (remainingSeconds <= 0) {
-        dispatch(resetRemainingTimeCalculatorStore());
-        updateRegisterStates({ isOtpSent: false, isOtpVerified: false });
-        updateRegisterInputFields({ isOtpSent: false, isOtpVerified: false });
-      }
       updateRegisterStates({ isRegistering: true });
       const res = await registerUser(userData);
       if (res.success) {
         authToaster(res.message);
       } else {
-        // if (res.message === "OTP expired, please resend") {
-        //   dispatch(resetRemainingTimeCalculatorStore());
-        //   updateRegisterStates({ isOtpSent: false, isOtpVerified: false });
-        //   updateRegisterInputFields({ isOtpSent: false, isOtpVerified: false });
-        // }
+        if (res.message === "OTP expired, please resend") {
+          dispatch(resetRemainingTimeCalculatorStore());
+          updateRegisterStates({ isOtpSent: false, isOtpVerified: false });
+          updateRegisterInputFields({ isOtpSent: false, isOtpVerified: false });
+        }
         authToaster(res.message);
       }
       updateRegisterStates({ isRegistering: false });
@@ -370,12 +372,17 @@ export default function Register() {
   useEffect(() => {
     setRegisterInputFields((prev) => {
       // Only do something if OTP has been sent but not yet verified
-      if (!registerStates.isOtpSent || registerStates.isOtpVerified || !prev.otp.action) {
+      if (!registerStates.isOtpSent || registerStates.isOtpVerified) {
         return prev;
       }
 
-      // Check if the resend action should be enabled
-      const isResendDisabled = remainingSeconds >= 120;
+      const resendCooldown = Math.max(0, remainingSeconds - 180);
+      const isResendDisabled = resendCooldown > 0;
+      const resendMinutes = Math.floor(resendCooldown / 60);
+      const resendSeconds = resendCooldown % 60;
+      const formattedResendTime = `${String(resendMinutes).padStart(2, "0")}:${String(
+        resendSeconds,
+      ).padStart(2, "0")}`;
 
       // Only update state if the value actually changed to prevent infinite re-renders
       // if (prev.otp.action.hasAction && prev.otp.action.disabled !== isResendDisabled) {
@@ -383,7 +390,7 @@ export default function Register() {
         ...prev,
         otp: {
           ...prev.otp,
-          extraInfo: `${formattedRemainingTime} remaining`,
+          extraInfo: resendCooldown !== 0 ? `Resend OTP in ${formattedResendTime}` : "",
           action: {
             ...prev.otp.action,
             disabled: isResendDisabled,
@@ -408,7 +415,7 @@ export default function Register() {
         <hr className="grow border-gray-300 dark:border-gray-600" />
       </div>
 
-      <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <form onSubmit={handleRegister} className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {Object.entries(registerInputFields).map(([key, value], index) => (
           <div key={key} className={`${index >= 2 ? "md:col-span-2" : ""} ${value.hidden ? "hidden" : ""}`.trim()}>
             <InputFieldComponent
@@ -422,7 +429,7 @@ export default function Register() {
         {/* Submit Button */}
         <button
           type="submit"
-          disabled={registerStates.isSendingOtp || registerStates.isVerifyingOtp || registerStates.isRegistering}
+          disabled={registerStates.isSendingOtp || registerStates.isResendingOtp || registerStates.isVerifyingOtp || registerStates.isRegistering}
           className="init-button md:col-span-2 py-2 mt-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-colors flex items-center justify-center"
         >
           {(() => {
@@ -431,7 +438,7 @@ export default function Register() {
             }
 
             if (!registerStates.isOtpVerified) {
-              return registerStates.isVerifyingOtp ? loadingContent("Verifying OTP...") : "Verify OTP";
+              return registerStates.isResendingOtp ? loadingContent("Resending OTP...") : registerStates.isVerifyingOtp ? loadingContent("Verifying OTP...") : "Verify OTP";
             }
 
             return registerStates.isRegistering ? loadingContent("Registering...") : "Register";

@@ -74,10 +74,10 @@ export function InputFieldComponent({
           }));
         }}
         placeholder={`Enter your ${inputField.label.toLowerCase()}`}
-        className={`w-full px-4 py-2 bg-primary border rounded-lg placeholder-gray-500 focus:outline-none ring-0 focus:border-blue-500 ${inputField.err ? "border-red-500" : "border-primary"} disabled:opacity-50 disabled:cursor-not-allowed`}
+        className={`w-full px-4 py-2 bg-primary border rounded-lg placeholder-gray-500 focus:outline-none ring-0 focus:border-blue-500 ${inputField.err ? "border-red-500" : "border-primary"} disabled:opacity-50 disabled:cursor-not-allowed `}
       />
       {inputField.err && <p className="mt-1 text-sm text-red-500">{inputField.err}</p>}
-      {inputField.extraInfo && <span className="text-sm text-right mt-1">{inputField.extraInfo}</span>}
+      {inputField.extraInfo && <span className="text-sm text-secondary text-right mt-1">{inputField.extraInfo}</span>}
     </>
   );
 }
