@@ -68,7 +68,7 @@ export default function Register() {
       type: "number",
       required: true,
       disabled: true,
-      hidden: false,
+      hidden: true,
       value: "",
       err: "",
       extraInfo: "",
@@ -125,10 +125,10 @@ export default function Register() {
   const { remainingSeconds, formattedRemainingTime, hasRemainingTimeFinished } = useAppSelector((state) => state.remainingTime);
   const dispatch = useAppDispatch();
 
-  function updateRegisterStates(newStates: Partial<typeof registerStates>) {
+  function updateRegisterStates(updatedRegisterStates: Partial<typeof registerStates>) {
     setRegisterStates((prev) => ({
       ...prev,
-      ...newStates,
+      ...updatedRegisterStates,
     }));
   }
 
@@ -157,9 +157,9 @@ export default function Register() {
         otp: {
           ...prev.otp,
           disabled: !isOtpSent || isOtpVerified,
+          hidden: !isOtpSent || isOtpVerified,
           value: !isOtpSent && !isOtpVerified ? "" : prev.otp.value,
           extraInfo: !isOtpSent && !isOtpVerified ? "" : prev.otp.extraInfo,
-          hidden: isOtpVerified,
           action: {
             ...prev.otp.action,
             disabled: !isOtpSent,
@@ -179,11 +179,15 @@ export default function Register() {
     });
   }
 
-  const resetRegisterForm = () => {
-    dispatch(resetRemainingTimeCalculatorStore());
-    updateRegisterStates({ isOtpSent: false, isResendingOtp: true, isOtpVerified: false });
-    updateRegisterInputFields({ isOtpSent: false, isOtpVerified: false });
+  const resetRegisterForm = (updatedRegisterStates: Partial<typeof registerStates>, isRemainingTimeResetNeeded: boolean) => {
+    if (isRemainingTimeResetNeeded) dispatch(resetRemainingTimeCalculatorStore());
+    updateRegisterStates(updatedRegisterStates);
+    updateRegisterInputFields(updatedRegisterStates);
+
+    // updateRegisterStates({ isOtpSent: false, isResendingOtp: true, isOtpVerified: false });
+    // updateRegisterInputFields({ isOtpSent: false, isOtpVerified: false });
   }
+
 
   const handleRegisterInputFieldsAction = async (fieldKey: string): Promise<void> => {
     if (fieldKey === "password" || fieldKey === "confirmPassword") {
@@ -225,15 +229,11 @@ export default function Register() {
     }
 
     if (fieldKey === "email") {
-      updateRegisterStates({ isOtpSent: false, isResendingOtp: false });
-      updateRegisterInputFields({ isOtpSent: false });
-      dispatch(resetRemainingTimeCalculatorStore());
+      resetRegisterForm({ isOtpSent: false, isResendingOtp: false }, true);
     }
 
     if (fieldKey === "otp") {
-      // updateRegisterStates({ isOtpSent: false, isResendingOtp: true });
-      // updateRegisterInputFields({ isOtpSent: false });
-      resetRegisterForm();
+      resetRegisterForm({ isOtpSent: false, isResendingOtp: true }, true);
     }
   };
 
@@ -304,8 +304,7 @@ export default function Register() {
       updateRegisterStates({ isSendingOtp: true });
       const res = await sendOtpEmail(registerInputFields.email.value, "Register");
       if (res.success) {
-        updateRegisterStates({ isSendingOtp: false, isOtpSent: true });
-        updateRegisterInputFields({ isOtpSent: true, isOtpVerified: false });
+        resetRegisterForm({ isSendingOtp: false, isOtpSent: true }, false);
         authToaster(res.message);
       } else {
         authToaster(res.message, "error");
@@ -320,10 +319,8 @@ export default function Register() {
       updateRegisterStates({ isVerifyingOtp: true });
       const res = await verifyEmailOtp(registerInputFields.email.value, registerInputFields.otp.value);
       if (res.success) {
-        updateRegisterStates({ isOtpVerified: true });
-        updateRegisterInputFields({ isOtpVerified: true });
-        authToaster(res.message);
-        dispatch(resetRemainingTimeCalculatorStore());
+        authToaster(res.message, "success");
+        resetRegisterForm({ isOtpVerified: true }, false);
       } else {
         authToaster(res.message, "error");
       }
@@ -349,16 +346,16 @@ export default function Register() {
       authToaster(res.message);
     } else {
       if (res.message === "OTP expired, please resend") {
-        resetRegisterForm()
+        resetRegisterForm({ isOtpSent: false, isResendingOtp: true, isOtpVerified: false }, true);
       }
-      authToaster(res.message);
+      authToaster(res.message, "error");
     }
     updateRegisterStates({ isRegistering: false });
   };
 
   useEffect(() => {
     if (hasRemainingTimeFinished) {
-      resetRegisterForm();
+      resetRegisterForm({ isOtpSent: false, isResendingOtp: true, isOtpVerified: false }, true);
       authToaster("OTP expired, please resend", "error");
     }
 
