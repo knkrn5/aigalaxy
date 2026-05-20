@@ -5,7 +5,15 @@ const envSchema = z.object({
   NV_API_KEY: z.string().nonempty("Nvidia_API_KEY is required"),
   HF_API_KEY: z.string().nonempty("HuggingFace_API_KEY is required"),
   GH_API_KEY: z.string().nonempty("Github_Model_API_KEY is required"),
+
   MONGO_DB_URL: z.string().nonempty("MONGO_DB_URL is required"),
+
+  GOOGLE_OAUTH_CLIENT_ID: z.string().nonempty("GOOGLE_OAUTH_CLIENT_ID is required"),
+
+  EMAIL_HOST: z.string().nonempty("EMAIL_HOST is required"),
+  EMAIL_PORT: z.string().nonempty("EMAIL_PORT is required"),
+  EMAIL_FROM: z.string().nonempty("EMAIL_FROM is required"),
+  EMAIL_PASS: z.string().nonempty("EMAIL_PASS is required"),
 });
 
 export class EnvConfig {

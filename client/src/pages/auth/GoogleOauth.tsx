@@ -13,7 +13,7 @@ export default function GoogleOauth() {
         if (res.success) {
             // authToaster(res.message, "success");
         } else {
-            // authToaster(res.message, "error");
+            authToaster(res.message, "error");
         }
     }
 
@@ -22,7 +22,7 @@ export default function GoogleOauth() {
             <GoogleLogin
                 theme='filled_blue'
                 shape='pill'
-                width={1000}
+                text='continue_with'
                 onSuccess={handleGoogleLoginSuccess}
                 onError={() => {
                     authToaster("Google Sign-In failed. Please try again.", "error");

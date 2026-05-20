@@ -86,11 +86,6 @@ app.use((req, res, next) => {
   // next([1, 2, 3]);
 });
 
-app.use("/test", (req, res, next) => {
-  console.log("middleware ran for test route");
-  next();
-});
-
 app.get("/", async (req, res, next) => {
   try {
     res.json("server ok");
