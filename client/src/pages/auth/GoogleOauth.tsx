@@ -1,14 +1,20 @@
 import { GoogleLogin, type CredentialResponse } from '@react-oauth/google';
 import { useAuthContext } from '../../contexts/AuthContext';
+import { globalAxios } from '../../api/axios';
+import { handleGoogleOAuth } from '../../api/authApi';
 
 
 export default function GoogleOauth() {
     const { authToaster } = useAuthContext();
 
-    const handleGoogleLoginSuccess = (credentialResponse: CredentialResponse) => {
-        console.log(credentialResponse);
-        authToaster("Google Sign-In successful!", "success");
-        // You can send the credentialResponse to your backend for further processing (e.g., creating a session)
+    const handleGoogleLoginSuccess = async (credentialResponse: CredentialResponse) => {
+        // console.log(credentialResponse);
+        const res = await handleGoogleOAuth(credentialResponse.credential || "");
+        if (res.success) {
+            // authToaster(res.message, "success");
+        } else {
+            // authToaster(res.message, "error");
+        }
     }
 
     return (
@@ -22,8 +28,6 @@ export default function GoogleOauth() {
                     authToaster("Google Sign-In failed. Please try again.", "error");
                 }}
                 useOneTap
-                use_fedcm_for_button
-                use_fedcm_for_prompt
             />
         </div>
     )
