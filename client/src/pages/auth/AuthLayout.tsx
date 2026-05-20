@@ -7,6 +7,9 @@ import { globalAxios } from "../../api/axios";
 
 import { useAppDispatch } from "../../stores/storeHook";
 import { setUserInfo } from "../../stores/slices/userSlice";
+import { GoogleOAuthProvider } from '@react-oauth/google';
+import GoogleOauth from "./GoogleOauth";
+
 
 function authToaster(message: string, status?: status) {
   switch (status) {
@@ -88,57 +91,62 @@ export default function AuthLayout() {
   );
 
   return (
-    <AuthContext.Provider value={authContextValue}>
-      <div className="p-4 flex flex-col items-center justify-center h-full bg-radial-primary ">
-        <div
-          className={`w-full max-w-md p-7 bg-secondary text-primary rounded-3xl shadow-primary ${
-            isVisible ? "opacity-100 scale-100" : "opacity-0 scale-90"
-          } transition-transform duration-500 ease-out`}
-        >
-          <Outlet />
-          <Toaster
-            toasterId="authToaster"
-            containerStyle={{
-              position: "relative",
-            }}
-            toastOptions={{
-              className: "",
-              style: {
-                minWidth: "max-content",
-                animation: "slideInRight 0.5s, fadeOut 0.5s 2.5s",
-              },
-              success: {
-                iconTheme: {
-                  primary: "white",
-                  secondary: "#50b322",
-                },
+    <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_OAUTH_CLIENT_ID}>
+      <AuthContext.Provider value={authContextValue}>
+        <div className="p-4 flex flex-col items-center justify-center h-full bg-radial-primary ">
+          <div
+            className={`w-full max-w-md p-7 bg-secondary text-primary rounded-3xl shadow-primary ${isVisible ? "opacity-100 scale-100" : "opacity-0 scale-90"
+              } transition-transform duration-500 ease-out`}
+          >
+            <Outlet />
+
+            {/* Google Oauth */}
+            <GoogleOauth />
+
+            <Toaster
+              toasterId="authToaster"
+              containerStyle={{
+                position: "relative",
+              }}
+              toastOptions={{
+                className: "",
                 style: {
-                  backgroundColor: "#50b322",
-                  color: "white",
                   minWidth: "max-content",
-                  // whiteSpace: "nowrap",
-                  // fontWeight: "bold",
-                  border: "1px solid green",
-                  boxShadow: "0 0 10px 1px #264f14",
+                  animation: "slideInRight 0.5s, fadeOut 0.5s 2.5s",
                 },
-              },
-              error: {
-                iconTheme: {
-                  primary: "white",
-                  secondary: "red",
+                success: {
+                  iconTheme: {
+                    primary: "white",
+                    secondary: "#50b322",
+                  },
+                  style: {
+                    backgroundColor: "#50b322",
+                    color: "white",
+                    minWidth: "max-content",
+                    // whiteSpace: "nowrap",
+                    // fontWeight: "bold",
+                    border: "1px solid green",
+                    boxShadow: "0 0 10px 1px #264f14",
+                  },
                 },
-                style: {
-                  backgroundColor: "red",
-                  color: "white",
-                  minWidth: "max-content",
-                  border: "1px solid red",
-                  boxShadow: "0 0 10px 1px #4f1714",
+                error: {
+                  iconTheme: {
+                    primary: "white",
+                    secondary: "red",
+                  },
+                  style: {
+                    backgroundColor: "red",
+                    color: "white",
+                    minWidth: "max-content",
+                    border: "1px solid red",
+                    boxShadow: "0 0 10px 1px #4f1714",
+                  },
                 },
-              },
-            }}
-          />
+              }}
+            />
+          </div>
         </div>
-      </div>
-    </AuthContext.Provider>
+      </AuthContext.Provider>
+    </GoogleOAuthProvider>
   );
 }

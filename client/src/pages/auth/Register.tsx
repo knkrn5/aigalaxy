@@ -1,7 +1,5 @@
-import React, { use, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router";
-import axios from "axios";
-import { globalAxios } from "../../api/axios";
 import { useAuthContext } from "../../contexts/AuthContext";
 import { type InputFields, InputFieldComponent } from "../../components/InputFieldComponent";
 import { FaEye, FaEyeSlash, FaRegEye, FaRegEyeSlash } from "react-icons/fa";
