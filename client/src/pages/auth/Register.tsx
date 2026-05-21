@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { useAuthContext } from "../../contexts/AuthContext";
 import { type InputFields, InputFieldComponent } from "../../components/InputFieldComponent";
 import { FaEye, FaEyeSlash, FaRegEye, FaRegEyeSlash } from "react-icons/fa";
@@ -122,6 +122,7 @@ export default function Register() {
 
   const { remainingSeconds, formattedRemainingTime, hasRemainingTimeFinished } = useAppSelector((state) => state.remainingTime);
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
 
   function updateRegisterStates(updatedRegisterStates: Partial<typeof registerStates>) {
     setRegisterStates((prev) => ({

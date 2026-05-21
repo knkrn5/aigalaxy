@@ -2,12 +2,25 @@ import type { Request, Response, NextFunction } from "express";
 import { OauthService } from "../services/oauthService.js";
 
 export class OauthController {
+  private static readonly isProduction = process.env.NODE_ENV === "production";
+
   static async GoogleOAuth(req: Request, res: Response, next: NextFunction) {
     try {
       const { idToken } = req.body;
       const result = await OauthService.GoogleOAuth(idToken);
 
-      res.status(result.statusCode).json(result.data);
+      if (result.success) {
+        res.setHeader("x-login-success", "true");
+        res.cookie("sessionId", result.data, {
+          signed: true,
+          maxAge: 10 * 1000 * 60 * 60,
+          secure: OauthController.isProduction,
+          httpOnly: true,
+          sameSite: OauthController.isProduction ? "none" : "lax",
+        });
+      }
+
+      res.status(result.statusCode).json(result.message);
     } catch (err) {
       next(err);
     }

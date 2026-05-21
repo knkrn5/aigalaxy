@@ -2,24 +2,16 @@ import mongoose from "mongoose";
 import { Hash } from "../utils/hash.js";
 import bcrypt from "bcrypt";
 
-/* interface IUser {
-  firstName: string;
-  lastName?: string;
-  age: number;
-  email: string;
-  role?: 'admin' | 'user';
-  password: string;
-  parentID?: mongoose.Types.ObjectId | null;
-}
-
-interface IUserVirtuals {
-  isAdult: boolean;
-  fullName: string;
-}
- */
-
 const userSchema = new mongoose.Schema(
   {
+    avatar: {
+      type: String,
+      trim: true,
+      default: function (this: any) {
+        const name = encodeURIComponent(this.firstName);
+        return `https://ui-avatars.com/api/?name=${name}&background=random`;
+      },
+    },
     firstName: {
       type: String,
       required: true,
@@ -56,6 +48,16 @@ const userSchema = new mongoose.Schema(
     },
     password: { type: String, required: true, minLength: [6, "Password must be at least 6 characters long"] },
     hobbies: { type: [String] },
+    oauth: {
+      googleId: {
+        type: String,
+        default: null,
+      },
+      githubId: {
+        type: String,
+        default: null,
+      },
+    },
     /*  parentID: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
@@ -88,14 +90,14 @@ const userSchema = new mongoose.Schema(
       },
     },
     methods: {
-      async comparePassword(this: any, candidatePassword: string): Promise<boolean> {
-        return await bcrypt.compare(candidatePassword, this.password);
+      async comparePassword(this: any, userPassword: string): Promise<boolean> {
+        return await bcrypt.compare(userPassword, this.password);
       },
     },
     statics: {
       async findByEmail(this: any, email: string): Promise<any> {
         const user = await this.findOne({ email });
-        if (!user) return "no user found";
+        if (!user) return null;
         return user;
       },
     },
@@ -123,10 +125,6 @@ userSchema.pre("save", async function (this: any) {
   const hashpwd = await bcrypt.hash(this.password, 12);
   this.password = hashpwd;
 });
-
-// userSchema.methods.comparePassword = async function (this: any, candidatePassword: string): Promise<boolean> {
-//   return await bcrypt.compare(candidatePassword, this.password);
-// };
 
 /* userSchema.pre(['find', 'findOne'], function (this: any) {
   this.find().select('-password');

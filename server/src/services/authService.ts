@@ -87,7 +87,7 @@ export class AuthService {
     return new ApiResponse(200, true, "User registered successfully", data);
   }
 
-  static async login(email, password, oldSessionId): Promise<ApiResponse> {
+  static async login(email: string, password: string, oldSessionId: string): Promise<ApiResponse> {
     const user = await userModel.findOne({ email });
 
     if (!user) {
@@ -131,10 +131,7 @@ export class AuthService {
     };
 
     const newSessionId = crypto.randomUUID();
-    // createSession(newSessionId, newSessionData);
     manageUserSessions(user.id, newSessionId, newSessionData);
-
-    console.log("user sessions service login", getUserSessions(user.id));
 
     return new ApiResponse(200, true, "login successfull", newSessionId);
   }

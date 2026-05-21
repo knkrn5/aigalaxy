@@ -101,6 +101,11 @@ export default function AuthLayout() {
             <Outlet />
 
             {/* Google Oauth */}
+            <div className="my-4 flex items-center gap-2">
+              <hr className="grow border-secondary" />
+              <span className="text-sm">or</span>
+              <hr className="grow border-secondary" />
+            </div>
             <GoogleOauth />
 
             <Toaster
