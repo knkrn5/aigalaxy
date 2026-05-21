@@ -21,6 +21,8 @@ export class AuthService {
   static async sendOtpEmail(email: string, otpFor: string): Promise<ApiResponse> {
     const otp = Math.floor(100000 + Math.random() * 900000);
 
+    console.log("logging otp for testing", otp);
+
     const emailData = {
       emailType: "otp",
       otp,
@@ -58,33 +60,33 @@ export class AuthService {
     const res = await this.verifyEmailOtp(restUserData.email, otp);
     if (!res.success) {
       return res;
-    } else {
-      otpData.delete(restUserData.email);
     }
 
     const sessionData = getSession(oldSessionId);
     const userId = sessionData?.userId ? sessionData.userId : new Types.ObjectId();
 
-    if (sessionData?.userId) {
-      const session = await mongoose.startSession();
-      session.startTransaction();
+    // if (sessionData?.userId) {
+    const session = await mongoose.startSession();
+    session.startTransaction();
 
-      try {
-        const [data] = await userModel.create([{ ...restUserData, _id: userId }], { session });
-        await sessionModel.deleteOne({ userId }, { session });
+    try {
+      const [data] = await userModel.create([{ ...restUserData, _id: userId }], { session });
+      await sessionModel.deleteOne({ userId }, { session });
 
-        await session.commitTransaction();
-        return new ApiResponse(200, true, "User registered successfully", data);
-      } catch (err) {
-        await session.abortTransaction();
-        throw err;
-      } finally {
-        session.endSession();
-      }
+      await session.commitTransaction();
+      otpData.delete(restUserData.email);
+      return new ApiResponse(200, true, "User registered successfully", data);
+    } catch (err) {
+      await session.abortTransaction();
+      throw err;
+    } finally {
+      session.endSession();
     }
+    // }
 
-    const data = await userModel.create({ ...restUserData, _id: userId });
-    return new ApiResponse(200, true, "User registered successfully", data);
+    // const data = await userModel.create({ ...restUserData, _id: userId });
+    // otpData.delete(restUserData.email);
+    // return new ApiResponse(200, true, "User registered successfully", data);
   }
 
   static async login(email: string, password: string, oldSessionId: string): Promise<ApiResponse> {
