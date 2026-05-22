@@ -49,8 +49,6 @@ globalAxios.interceptors.response.use(
     const status = error.response?.status;
     const headers = error.response?.headers;
 
-    console.log(headers);
-
     // Example: read a specific header
     const isTokenExpired = headers?.["x-token-expired"] === "true";
 

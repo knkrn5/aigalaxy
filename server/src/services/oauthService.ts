@@ -4,9 +4,10 @@ import { ApiResponse } from "../dtos/apiResponse.js";
 import type { SessionDatatype } from "../middlewares/sessionMiddleware/session.js";
 import { manageUserSessions } from "../middlewares/sessionMiddleware/userSessions.js";
 import { userModel } from "../models/userModel.js";
+import { AuthService } from "./authService.js";
 
 export class OauthService {
-  static async GoogleOAuth(idToken: string): Promise<ApiResponse> {
+  static async GoogleOAuth(idToken: string, oldSessionId: string): Promise<ApiResponse> {
     const verifiedAndDecodedToken = await googleOauthClient.verifyIdToken({
       idToken,
       audience: EnvConfig.envs.GOOGLE_OAUTH_CLIENT_ID,
@@ -21,7 +22,7 @@ export class OauthService {
     let user = await userModel.findOne({ email: userData.email });
 
     if (!user) {
-      user = await userModel.create({
+      const userInfo = {
         avatar: userData.picture || "",
         firstName: userData.given_name || "Google User",
         lastName: userData.family_name || "",
@@ -30,15 +31,22 @@ export class OauthService {
           googleId: userData.sub || null,
         },
         password: crypto.randomUUID(),
-      });
+      };
 
-      // return new ApiResponse(200, true, "Google OAuth successful", newUser);
-    } else if (user.oauth?.googleId !== userData.sub) {
-      if (!user.oauth) {
-        user.oauth = { googleId: null, githubId: null };
+      console.log("userInfo", userInfo);
+
+      const registerResult = await AuthService.register(userInfo, true, oldSessionId);
+      return registerResult;
+    } else {
+      if (user.oauth?.googleId !== userData.sub) {
+        if (!user.oauth) {
+          user.oauth = { googleId: null };
+        }
+        user.oauth.googleId = userData.sub || null;
+        await user.save();
       }
-      user.oauth.googleId = userData.sub || null;
-      await user.save();
+
+      // const loginResult = await AuthService.login(userData.email, user.password, oldSessionId);
     }
 
     const newSessionData: SessionDatatype = {

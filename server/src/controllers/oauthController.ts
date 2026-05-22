@@ -5,9 +5,10 @@ export class OauthController {
   private static readonly isProduction = process.env.NODE_ENV === "production";
 
   static async GoogleOAuth(req: Request, res: Response, next: NextFunction) {
+    const { sessionId } = req.signedCookies as { sessionId: string };
     try {
       const { idToken } = req.body;
-      const result = await OauthService.GoogleOAuth(idToken);
+      const result = await OauthService.GoogleOAuth(idToken, sessionId);
 
       if (result.success) {
         res.setHeader("x-login-success", "true");

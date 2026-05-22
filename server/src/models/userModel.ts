@@ -1,5 +1,4 @@
 import mongoose from "mongoose";
-import { Hash } from "../utils/hash.js";
 import bcrypt from "bcrypt";
 
 const userSchema = new mongoose.Schema(
@@ -132,7 +131,9 @@ userSchema.pre("save", async function (this: any) {
 
 userSchema.pre("insertMany", function (docs: any[]) {
   docs.forEach((doc) => {
-    doc.password = Hash.hashHasher(doc.password);
+    bcrypt.hash(doc.password, 12).then((hashpwd) => {
+      doc.password = hashpwd;
+    });
   });
 });
 

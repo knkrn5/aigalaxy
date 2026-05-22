@@ -54,12 +54,14 @@ export class AuthService {
     return new ApiResponse(401, false, "Invalid OTP", null);
   }
 
-  static async register(userdata, oldSessionId: string) {
+  static async register(userdata: any, isOauth: boolean, oldSessionId: string) {
     const { otp, ...restUserData } = userdata;
 
-    const res = await this.verifyEmailOtp(restUserData.email, otp);
-    if (!res.success) {
-      return res;
+    if (!isOauth) {
+      const res = await this.verifyEmailOtp(restUserData.email, otp);
+      if (!res.success) {
+        return res;
+      }
     }
 
     const sessionData = getSession(oldSessionId);
@@ -75,7 +77,16 @@ export class AuthService {
 
       await session.commitTransaction();
       otpData.delete(restUserData.email);
-      return new ApiResponse(200, true, "User registered successfully", data);
+
+      const newSessionData: SessionDatatype = {
+        userId: userId.toString(),
+        isGuestUser: false,
+        exp: Math.floor(Date.now() / 1000 + 60 * 60),
+      };
+      const newSessionId = crypto.randomUUID();
+      manageUserSessions(userId.toString(), newSessionId, newSessionData);
+
+      return new ApiResponse(200, true, "User registered successfully", newSessionId);
     } catch (err) {
       await session.abortTransaction();
       throw err;
@@ -89,7 +100,7 @@ export class AuthService {
     // return new ApiResponse(200, true, "User registered successfully", data);
   }
 
-  static async login(email: string, password: string, oldSessionId: string): Promise<ApiResponse> {
+  static async login(email: string, password: string, isOauth: boolean, oldSessionId: string): Promise<ApiResponse> {
     const user = await userModel.findOne({ email });
 
     if (!user) {
@@ -131,7 +142,6 @@ export class AuthService {
       isGuestUser: false,
       exp: Math.floor(Date.now() / 1000 + 60 * 60),
     };
-
     const newSessionId = crypto.randomUUID();
     manageUserSessions(user.id, newSessionId, newSessionData);
 

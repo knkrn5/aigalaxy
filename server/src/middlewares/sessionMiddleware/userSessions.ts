@@ -23,6 +23,13 @@ export const manageUserSessions = (userId: string, sessionId: string, sessionDat
     }
   }
 
+  /* const newSessionData: SessionDatatype = {
+    userId: userId,
+    isGuestUser: false,
+    exp: Math.floor(Date.now() / 1000 + 60 * 60),
+  };
+  const newSessionId = crypto.randomUUID(); */
+
   createSession(sessionId, sessionData);
   userSessions.add(sessionId);
 };
@@ -34,7 +41,6 @@ export const deleteUserSession = (userId: string, sessionId: string) => {
     deleteSession(sessionId);
   }
 };
-
 
 export const deleteAllUserSessions = (userId: string) => {
   const userSessions = getUserSessions(userId);
