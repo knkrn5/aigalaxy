@@ -30,7 +30,6 @@ export class AuthService {
     } as const;
 
     const emailResult = await EmailService.sendEmail(email, emailData);
-
     if (!emailResult.success) {
       return new ApiResponse(500, false, "Failed to send OTP email", null);
     }
@@ -41,13 +40,11 @@ export class AuthService {
 
   static async verifyEmailOtp(email: string, enteredOtp: string): Promise<ApiResponse> {
     const storedOtp = otpData.get(email);
-
     if (!storedOtp) {
       return new ApiResponse(404, false, "OTP expired, please resend", null);
     }
 
     if (storedOtp === enteredOtp) {
-      // otpData.delete(email);
       return new ApiResponse(200, true, "OTP verified successfully", null);
     }
 
@@ -67,7 +64,6 @@ export class AuthService {
     const sessionData = getSession(oldSessionId);
     const userId = sessionData?.userId ? sessionData.userId : new Types.ObjectId();
 
-    // if (sessionData?.userId) {
     const session = await mongoose.startSession();
     session.startTransaction();
 
@@ -78,14 +74,7 @@ export class AuthService {
       await session.commitTransaction();
       otpData.delete(restUserData.email);
 
-      const newSessionData: SessionDatatype = {
-        userId: userId.toString(),
-        isGuestUser: false,
-        exp: Math.floor(Date.now() / 1000 + 60 * 60),
-      };
-      const newSessionId = crypto.randomUUID();
-      manageUserSessions(userId.toString(), newSessionId, newSessionData);
-
+      const newSessionId = manageUserSessions(userId.toString());
       return new ApiResponse(200, true, "User registered successfully", newSessionId);
     } catch (err) {
       await session.abortTransaction();
@@ -93,11 +82,6 @@ export class AuthService {
     } finally {
       session.endSession();
     }
-    // }
-
-    // const data = await userModel.create({ ...restUserData, _id: userId });
-    // otpData.delete(restUserData.email);
-    // return new ApiResponse(200, true, "User registered successfully", data);
   }
 
   static async login(email: string, password: string, isOauth: boolean, oldSessionId: string): Promise<ApiResponse> {
@@ -139,21 +123,13 @@ export class AuthService {
       // return new ApiResponse(401, false, "Already logged in", oldSessionId);
     }
 
-    const newSessionData: SessionDatatype = {
-      userId: user.id,
-      isGuestUser: false,
-      exp: Math.floor(Date.now() / 1000 + 60 * 60),
-    };
-    const newSessionId = crypto.randomUUID();
-    manageUserSessions(user.id, newSessionId, newSessionData);
-
+    const newSessionId = manageUserSessions(user.id);
     return new ApiResponse(200, true, "login successfull", newSessionId);
   }
 
   static async logout(sessionId: string, userId: string): Promise<ApiResponse> {
     if (sessionId) {
       deleteUserSession(userId, sessionId);
-      console.log("user sessionsFUEL service logout", getUserSessions(userId));
       return new ApiResponse(200, true, "Logout successful", null);
     }
     return new ApiResponse(400, false, "Invalid session ID", null);
@@ -161,13 +137,11 @@ export class AuthService {
 
   static async logoutAll(userId: string): Promise<ApiResponse> {
     deleteAllUserSessions(userId);
-    console.log("user sessions service logout all", getUserSessions(userId));
     return new ApiResponse(200, true, "All sessions logged out successfully", null);
   }
 
   static async isAuthenticated(sessionId: string): Promise<ApiResponse> {
     const sessionData = getSession(sessionId);
-
     if (sessionData?.isGuestUser) {
       return new ApiResponse(200, true, "User is a guest", "guestUser");
     }

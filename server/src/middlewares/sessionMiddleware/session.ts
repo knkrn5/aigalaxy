@@ -9,6 +9,8 @@ export interface SessionDatatype {
   exp: number;
 }
 
+//===================sep==================
+
 export const sessionsData = new Map<string, SessionDatatype>();
 
 export const doesSessionExist = (sessionId: string): boolean => {
@@ -26,6 +28,8 @@ export const getSession = (sessionId: string) => {
 export const deleteSession = (sessionId: string) => {
   return sessionsData.delete(sessionId);
 };
+
+//===================sep==================
 
 export const sessionMiddleware = (req: Request, res: Response, next: NextFunction) => {
   const { sessionId } = req.signedCookies as { sessionId?: string };

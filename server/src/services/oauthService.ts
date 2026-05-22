@@ -1,8 +1,6 @@
 import { googleOauthClient } from "../clients/googleOauthClient.js";
 import { EnvConfig } from "../configs/envConfig.js";
 import { ApiResponse } from "../dtos/apiResponse.js";
-import type { SessionDatatype } from "../middlewares/sessionMiddleware/session.js";
-import { manageUserSessions } from "../middlewares/sessionMiddleware/userSessions.js";
 import { userModel } from "../models/userModel.js";
 import { AuthService } from "./authService.js";
 
@@ -19,8 +17,7 @@ export class OauthService {
       return new ApiResponse(400, false, "Invalid Google ID token", null);
     }
 
-    let user = await userModel.findOne({ email: userData.email });
-    // let user = await userModel.exists({ email: userData.email });
+    const user = await userModel.findOne({ email: userData.email });
 
     if (!user) {
       const userInfo = {
@@ -50,15 +47,6 @@ export class OauthService {
       const loginResult = await AuthService.login(userData.email, user.password, true, oldSessionId);
       return loginResult;
     }
-
-    // const newSessionData: SessionDatatype = {
-    //   userId: user.id,
-    //   isGuestUser: false,
-    //   exp: Math.floor(Date.now() / 1000 + 60 * 60),
-    // };
-
-    // const newSessionId = crypto.randomUUID();
-    // manageUserSessions(user.id, newSessionId, newSessionData);
 
     // return new ApiResponse(200, true, "Google OAuth successful", newSessionId);
   }

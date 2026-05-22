@@ -11,7 +11,7 @@ export const getUserSessions = (userId: string): Set<string> => {
   return userSessionsData.get(userId)!;
 };
 
-export const manageUserSessions = (userId: string, sessionId: string, sessionData: SessionDatatype) => {
+export const manageUserSessions = (userId: string) => {
   const userSessions = getUserSessions(userId);
   console.log("user sessions", userSessions);
 
@@ -23,15 +23,16 @@ export const manageUserSessions = (userId: string, sessionId: string, sessionDat
     }
   }
 
-  /* const newSessionData: SessionDatatype = {
+  const newSessionData: SessionDatatype = {
     userId: userId,
     isGuestUser: false,
     exp: Math.floor(Date.now() / 1000 + 60 * 60),
   };
-  const newSessionId = crypto.randomUUID(); */
+  const newSessionId: string = crypto.randomUUID();
 
-  createSession(sessionId, sessionData);
-  userSessions.add(sessionId);
+  createSession(newSessionId, newSessionData);
+  userSessions.add(newSessionId);
+  return newSessionId;
 };
 
 export const deleteUserSession = (userId: string, sessionId: string) => {

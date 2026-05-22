@@ -1,9 +1,9 @@
-import mongoose, { Types } from "mongoose";
+import type { Request, Response, NextFunction } from "express";
 import { sessionsData } from "./sessionMiddleware/session.js";
 import { type SessionDatatype } from "./sessionMiddleware/session.js";
 import { sessionModel } from "../models/sessionModel.js";
 
-export const initGuestSessionMiddleware = async (req, res, next) => {
+export const initGuestSessionMiddleware = async (req: Request, res: Response, next: NextFunction) => {
   const { sessionId } = req.signedCookies as { sessionId?: string };
   const isProduction = process.env.NODE_ENV === "production";
 
