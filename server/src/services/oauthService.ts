@@ -10,11 +10,15 @@ export class OauthService {
       idToken,
       audience: EnvConfig.envs.GOOGLE_OAUTH_CLIENT_ID,
     });
-    // console.log("google back res", verifiedAndDecodedToken);
+
     const userData = verifiedAndDecodedToken.getPayload();
 
     if (!userData || !userData.email) {
       return new ApiResponse(400, false, "Invalid Google ID token", null);
+    }
+
+    if (userData.email_verified === false) {
+      return new ApiResponse(400, false, "Google email not verified", null);
     }
 
     const user = await userModel.findOne({ email: userData.email });
@@ -41,6 +45,11 @@ export class OauthService {
           user.oauth = { googleId: null };
         }
         user.oauth.googleId = userData.sub || null;
+        await user.save();
+      }
+
+      if (!user.avatar.includes("googleusercontent.com")) {
+        user.avatar = userData.picture!;
         await user.save();
       }
 
