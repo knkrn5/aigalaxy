@@ -107,9 +107,11 @@ export class AuthService {
       return new ApiResponse(401, false, "Invalid email or password", null);
     }
 
-    const match = await user.comparePassword(password);
-    if (!match) {
-      return new ApiResponse(401, false, "Invalid  password", null);
+    if (!isOauth) {
+      const match = await user.comparePassword(password);
+      if (!match) {
+        return new ApiResponse(401, false, "Invalid  password", null);
+      }
     }
 
     if (oldSessionId) {

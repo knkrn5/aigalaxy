@@ -12,7 +12,7 @@ export class OauthService {
       idToken,
       audience: EnvConfig.envs.GOOGLE_OAUTH_CLIENT_ID,
     });
-    console.log("google back res", verifiedAndDecodedToken);
+    // console.log("google back res", verifiedAndDecodedToken);
     const userData = verifiedAndDecodedToken.getPayload();
 
     if (!userData || !userData.email) {
@@ -20,6 +20,7 @@ export class OauthService {
     }
 
     let user = await userModel.findOne({ email: userData.email });
+    // let user = await userModel.exists({ email: userData.email });
 
     if (!user) {
       const userInfo = {
@@ -46,18 +47,19 @@ export class OauthService {
         await user.save();
       }
 
-      // const loginResult = await AuthService.login(userData.email, user.password, oldSessionId);
+      const loginResult = await AuthService.login(userData.email, user.password, true, oldSessionId);
+      return loginResult;
     }
 
-    const newSessionData: SessionDatatype = {
-      userId: user.id,
-      isGuestUser: false,
-      exp: Math.floor(Date.now() / 1000 + 60 * 60),
-    };
+    // const newSessionData: SessionDatatype = {
+    //   userId: user.id,
+    //   isGuestUser: false,
+    //   exp: Math.floor(Date.now() / 1000 + 60 * 60),
+    // };
 
-    const newSessionId = crypto.randomUUID();
-    manageUserSessions(user.id, newSessionId, newSessionData);
+    // const newSessionId = crypto.randomUUID();
+    // manageUserSessions(user.id, newSessionId, newSessionData);
 
-    return new ApiResponse(200, true, "Google OAuth successful", newSessionId);
+    // return new ApiResponse(200, true, "Google OAuth successful", newSessionId);
   }
 }

@@ -34,7 +34,7 @@ export class AuthController {
       const { sessionId } = req.signedCookies as { sessionId: string };
       const userdata = req.body;
 
-      const result = await AuthService.register(userdata, sessionId);
+      const result = await AuthService.register(userdata, false, sessionId);
 
       return res.status(result.statusCode).json(result.message);
     } catch (err) {
@@ -108,7 +108,7 @@ export class AuthController {
       const { email, password } = req.body;
       console.log(email, password);
 
-      const result = await AuthService.login(email, password, sessionId);
+      const result = await AuthService.login(email, password, false, sessionId);
 
       if (result.success) {
         res.setHeader("x-login-success", "true");
