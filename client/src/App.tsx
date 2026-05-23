@@ -1,5 +1,5 @@
 import "../src/api/axios";
-import { createBrowserRouter, createRoutesFromElements, RouterProvider, Route } from "react-router";
+import { createBrowserRouter, createRoutesFromElements, RouterProvider, Route, Navigate } from "react-router";
 import React, { useState, useEffect, lazy, Suspense } from "react";
 import MainLayout from "./layout/MainLayout";
 import AiDebatePage from "./pages/aiDebate/MainPage";
@@ -51,8 +51,13 @@ const router = createBrowserRouter(
 
         <Route element={<AuthLayout />} loader={() => routeGuard("public", "/")} HydrateFallback={BrandLoadingPage}>
           <Route path="register" element={<Register />} />
+          <Route path="signup" element={<Navigate to="/register" replace />} />
+
           <Route path="login" element={<Login />} />
+          <Route path="signin" element={<Navigate to="/login" replace />} />
+
           <Route path="reset-password" element={<ResetPassword />} />
+          <Route path="forgot-password" element={<Navigate to="/reset-password" replace />} />
         </Route>
       </Route>
 
@@ -64,87 +69,6 @@ const router = createBrowserRouter(
 );
 
 function App() {
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [showAuthLogin, setShowAuthLogin] = useState<boolean>(false);
-  const [authError, setAuthError] = useState<string>("");
-  const [authLoading, setAuthLoading] = useState<boolean>(false);
-  const [appPassword, setAppPassword] = useState<string>("");
-
-  const appPassInSS = sessionStorage.getItem("appPassInSS");
-
-  useEffect(() => {
-    // axios
-    //   .get(`${BACKEND_URL}/envvar/get-app-pass`)
-    //   .then((response) => {
-    //     const appPass = response.data.trim().toLowerCase();
-    //     setAppPassword(appPass);
-    //     if (appPassInSS && appPassInSS === appPass) {
-    //       setIsAuthenticated(true);
-    //       setIsLoading(false);
-    //       return;
-    //     }
-    //     // If not authenticated, show the login form
-    //     setShowAuthLogin(true);
-    //     setIsLoading(false);
-    //   })
-    //   .catch((error) => {
-    //     console.error("Error fetching app password:", error);
-    //     setIsLoading(false);
-    //     setShowAuthLogin(true);
-    //   });
-    // axios
-    //   .get("/account/profile", {
-    //     withCredentials: true,
-    //   })
-    //   .then((res) => {console.log(res.data)})
-    //   .catch((err) => {
-    //     console.log("User not authenticated, showing auth login", err);
-    //   })
-    //   .finally(() => {
-    //     setIsLoading(false);
-    //   });
-  }, [appPassInSS]);
-
-  /* const handleAuthentication = (password: string) => {
-    setAuthLoading(true);
-    setAuthError("");
-
-    // Simulate a brief loading delay for better UX
-    setTimeout(() => {
-      if (password.trim().toLowerCase() === appPassword) {
-        sessionStorage.setItem("appPassInSS", appPassword);
-        setIsAuthenticated(true);
-        setShowAuthLogin(false);
-        setAuthLoading(false);
-      } else {
-        setAuthError("Invalid access code. Please try again.");
-        setAuthLoading(false);
-        setShowAuthLogin(false);
-      }
-    }, 1000);
-  }; */
-
-  // if (isLoading) {
-  //   return <Loading type="full-page" message="Initializing Galaxy..." />;
-  // }
-
-  /*   if (showAuthLogin && !isAuthenticated) {
-    return (
-      <AppAccessLogin
-        onAuthentication={handleAuthentication}
-        isLoading={authLoading}
-        error={authError}
-      />
-    );
-  } */
-
-  /*  if (!isAuthenticated) {
-    return <AppAccessDenied />;
-  } */
-
-  // return <BrandLoadingPage />;
-
   return (
     <ErrorBoundary>
       <Provider store={store}>

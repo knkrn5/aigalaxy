@@ -340,6 +340,8 @@ export default function Register() {
     const res = await registerUser(userData);
     if (res.success) {
       authToaster(res.message);
+      updateRegisterStatesAndInputFields({ isOtpSent: false, isResendingOtp: false, isOtpVerified: false }, true);
+      navigate("/");
     } else {
       if (res.message === "OTP expired, please resend") {
         updateRegisterStatesAndInputFields({ isOtpSent: false, isResendingOtp: true, isOtpVerified: false }, true);

@@ -92,8 +92,8 @@ export class AuthService {
     }
 
     if (!isOauth) {
-      const match = await user.comparePassword(password);
-      if (!match) {
+      const hasPasswordMatched = await user.comparePassword(password);
+      if (!hasPasswordMatched) {
         return new ApiResponse(401, false, "Invalid  password", null);
       }
     }
@@ -138,6 +138,29 @@ export class AuthService {
   static async logoutAll(userId: string): Promise<ApiResponse> {
     deleteAllUserSessions(userId);
     return new ApiResponse(200, true, "All sessions logged out successfully", null);
+  }
+
+  static async resetPassword(email: string, enteredOtp: string, newPassword: string): Promise<ApiResponse> {
+    const res = await this.verifyEmailOtp(email, enteredOtp);
+    if (!res.success) {
+      return res;
+    }
+
+    const user = await userModel.findOne({ email });
+    if (!user) {
+      return new ApiResponse(404, false, "User not found, Please sign up", null);
+    }
+
+    const hasPasswordMatched = await user.comparePassword(newPassword);
+    if (hasPasswordMatched) {
+      return new ApiResponse(400, false, "New password cannot be the same as the old password", null);
+    }
+
+    otpData.delete(email);
+    user.password = newPassword;
+    await user.save();
+
+    return new ApiResponse(200, true, "Password reset successful", null);
   }
 
   static async isAuthenticated(sessionId: string): Promise<ApiResponse> {

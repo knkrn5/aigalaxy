@@ -170,6 +170,17 @@ export class AuthController {
     }
   }
 
+  static async resetPassword(req: Request, res: Response, next: NextFunction) {
+    try {
+      const { email, enteredOtp, newPassword } = req.body;
+
+      const result = await AuthService.resetPassword(email, enteredOtp, newPassword);
+      return res.status(result.statusCode).json(result.message);
+    } catch (err) {
+      next(err);
+    }
+  }
+
   static async isAuthenticated(req: Request, res: Response, next: NextFunction) {
     try {
       const sessionId = req.sessionId;

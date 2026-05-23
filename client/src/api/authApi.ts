@@ -100,3 +100,19 @@ export async function handleLogoutAll() {
     }
   }
 }
+
+export async function resetPassword(resetPasswordData: { email: string; enteredOtp: string; newPassword: string }) {
+  try {
+    const res = await globalAxios.post("/auth/reset-password", resetPasswordData);
+
+    console.log("reset password", res.data);
+    return { success: true, message: res.data };
+  } catch (err) {
+    if (axios.isAxiosError(err) && err.response) {
+      console.error("Reset password failed", err.response.data);
+      return { success: false, message: err.response.data };
+    }
+    console.error("Reset password failed", err);
+    return { success: false, message: "Reset password failed" };
+  }
+}

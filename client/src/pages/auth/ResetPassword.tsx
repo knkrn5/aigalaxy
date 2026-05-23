@@ -4,7 +4,7 @@ import { useAuthContext } from "../../contexts/AuthContext";
 import { type InputFields, InputFieldComponent } from "../../components/InputFieldComponent";
 import { FaEye, FaEyeSlash, FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 import { validateEmail, validateOtp, validatePassword } from "../../utils/inputFieldValitor";
-import { registerUser, sendOtpEmail, verifyEmailOtp } from "../../api/authApi";
+import { resetPassword, sendOtpEmail, verifyEmailOtp } from "../../api/authApi";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import { CiEdit } from "react-icons/ci";
 import { MdLoop } from "react-icons/md";
@@ -12,7 +12,6 @@ import { useAppDispatch, useAppSelector } from "../../stores/storeHook";
 import { resetRemainingTimeCalculatorStore } from "../../stores/slices/remainingTimeSlice";
 import { timeInSecondsFormatter } from "../../utils/remainingTimeCalculator";
 import DividerComp from "../../components/ui/DividerComp";
-
 
 const loadingContent = (text: string) => (
     <span className="flex itemstimeInSecondsFormatter-center gap-2">
@@ -96,7 +95,7 @@ export default function ResetPassword() {
         isResendingOtp: false,
         isVerifyingOtp: false,
         isOtpVerified: false,
-        isRegistering: false,
+        isResettingPassword: false,
     });
 
     const { remainingSeconds, formattedRemainingTime, hasRemainingTimeFinished } = useAppSelector((state) => state.remainingTime);
@@ -276,7 +275,7 @@ export default function ResetPassword() {
             const hasErrors = validateResetPasswordInputFields("otp");
             if (hasErrors) return;
             updateResetPasswordStates({ isSendingOtp: true });
-            const res = await sendOtpEmail(resetPasswordInputFields.email.value, "Register");
+            const res = await sendOtpEmail(resetPasswordInputFields.email.value, "Password Reset");
             if (res.success) {
                 updateResetPasswordStatesAndInputFields({ isSendingOtp: false, isOtpSent: true }, false);
                 authToaster(res.message);
@@ -306,23 +305,25 @@ export default function ResetPassword() {
         const hasErrors = validateResetPasswordInputFields();
         if (hasErrors) return;
 
-        const userData = {
+        const resetPasswordData = {
             email: resetPasswordInputFields.email.value.trim(),
-            otp: resetPasswordInputFields.otp.value.trim(),
-            password: resetPasswordInputFields.password.value.trim(),
+            enteredOtp: resetPasswordInputFields.otp.value.trim(),
+            newPassword: resetPasswordInputFields.password.value.trim(),
         };
 
-        updateResetPasswordStates({ isRegistering: true });
-        const res = await registerUser(userData);
+        updateResetPasswordStates({ isResettingPassword: true });
+        const res = await resetPassword(resetPasswordData);
         if (res.success) {
             authToaster(res.message);
+            updateResetPasswordStatesAndInputFields({ isOtpSent: false, isResendingOtp: false, isOtpVerified: false }, true);
+            navigate("/login");
         } else {
             if (res.message === "OTP expired, please resend") {
                 updateResetPasswordStatesAndInputFields({ isOtpSent: false, isResendingOtp: true, isOtpVerified: false }, true);
             }
             authToaster(res.message, "error");
         }
-        updateResetPasswordStates({ isRegistering: false });
+        updateResetPasswordStates({ isResettingPassword: false });
     };
 
     useEffect(() => {
@@ -376,7 +377,7 @@ export default function ResetPassword() {
                 {/* Submit Button */}
                 <button
                     type="submit"
-                    disabled={resetPasswordStates.isSendingOtp || resetPasswordStates.isVerifyingOtp || resetPasswordStates.isRegistering}
+                    disabled={resetPasswordStates.isSendingOtp || resetPasswordStates.isVerifyingOtp || resetPasswordStates.isResettingPassword}
                     className="init-button flex justify-center items-center gap-2 w-full py-2 mt-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors"
                 >
                     {(() => {
@@ -394,7 +395,7 @@ export default function ResetPassword() {
                             return resetPasswordStates.isVerifyingOtp ? loadingContent("Verifying OTP...") : "Verify OTP";
                         }
 
-                        return resetPasswordStates.isRegistering ? loadingContent("Registering...") : "Register";
+                        return resetPasswordStates.isResettingPassword ? loadingContent("Resetting password...") : "Reset Password";
                     })()}
                 </button>
             </form>
