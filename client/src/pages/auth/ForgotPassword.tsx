@@ -11,6 +11,7 @@ import { MdLoop } from "react-icons/md";
 import { useAppDispatch, useAppSelector } from "../../stores/storeHook";
 import { resetRemainingTimeCalculatorStore } from "../../stores/slices/remainingTimeSlice";
 import { timeInSecondsFormatter } from "../../utils/remainingTimeCalculator";
+import DividerComp from "../../components/ui/DividerComp";
 
 
 const loadingContent = (text: string) => (
@@ -268,7 +269,7 @@ export default function ForgotPassword() {
         return hasError;
     };
 
-    const handleRegister = async (e: React.FormEvent) => {
+    const handleForgotPassword = async (e: React.FormEvent) => {
         e.preventDefault();
 
         if (!forgotPasswordStates.isOtpSent) {
@@ -356,17 +357,12 @@ export default function ForgotPassword() {
     return (
         <>
             {/* Heading */}
-            <h2 className="text-center text-2xl font-extrabold text-gray-800 dark:text-white mb-2">Create your account</h2>
+            <h2 className="text-2xl font-extrabold text-center mb-4">Forgot Password</h2>
 
             {/* Divider */}
-            <div className="flex items-center my-4">
-                <hr className="grow border-gray-300 dark:border-gray-600" />
-                <p className="px-2 text-sm text-gray-500 dark:text-gray-400">Please fill in the details to get started.</p>
+            <DividerComp text="Reset your password" />
 
-                <hr className="grow border-gray-300 dark:border-gray-600" />
-            </div>
-
-            <form onSubmit={handleRegister} className=" gap-4 space-y-4">
+            <form onSubmit={handleForgotPassword} className=" gap-4 space-y-4">
                 {Object.entries(forgotPasswordInputFields).map(([key, value]) => (
                     <div key={key} className={`${value.hidden ? "hidden" : ""}`.trim()}>
                         <InputFieldComponent
@@ -405,7 +401,7 @@ export default function ForgotPassword() {
 
             {/* Sign In Link */}
             <p className="mt-4 text-center text-sm text-gray-400">
-                Already have an account?{" "}
+                Remember your password?{" "}
                 <Link to="/login" className="text-blue-500 hover:text-blue-400">
                     Sign In
                 </Link>

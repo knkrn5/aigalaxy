@@ -9,6 +9,7 @@ import { useAppDispatch } from "../../stores/storeHook";
 import { setUserInfo } from "../../stores/slices/userSlice";
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import GoogleOauth from "./GoogleOauth";
+import DividerComp from "../../components/ui/DividerComp";
 
 
 function authToaster(message: string, status?: status) {
@@ -101,11 +102,7 @@ export default function AuthLayout() {
             <Outlet />
 
             {/* Google Oauth */}
-            <div className="my-4 flex items-center gap-2">
-              <hr className="grow border-secondary" />
-              <span className="text-sm">or</span>
-              <hr className="grow border-secondary" />
-            </div>
+            <DividerComp text="or" />
             <GoogleOauth />
 
             <Toaster

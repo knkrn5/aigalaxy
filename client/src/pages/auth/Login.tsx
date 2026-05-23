@@ -9,6 +9,7 @@ import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import { type InputFields, InputFieldComponent } from "../../components/InputFieldComponent";
 import { useAppDispatch } from "../../stores/storeHook";
 import { setUserInfo } from "../../stores/slices/userSlice";
+import DividerComp from "../../components/ui/DividerComp";
 
 export default function Login() {
   const [loginInputFields, setLoginInputFields] = useState<InputFields>({
@@ -154,11 +155,7 @@ export default function Login() {
       <h2 className="text-2xl font-extrabold text-center mb-4">Login</h2>
 
       {/* Divider */}
-      <div className="flex items-center my-4">
-        <hr className="grow border-secondary" />
-        <span className="px-2 text-sm">login</span>
-        <hr className="grow border-secondary" />
-      </div>
+      <DividerComp text="Authenticate Yourself" />
 
       <form onSubmit={handleSubmit} className="gap-4 space-y-4 ">
         {Object.entries(loginInputFields).map(([key, value]) => (
