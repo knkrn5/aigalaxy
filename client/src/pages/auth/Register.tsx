@@ -178,7 +178,7 @@ export default function Register() {
     });
   }
 
-  const resetRegisterForm = (updatedRegisterStates: Partial<typeof registerStates>, isRemainingTimeResetNeeded: boolean) => {
+  const updateRegisterStatesAndInputFields = (updatedRegisterStates: Partial<typeof registerStates>, isRemainingTimeResetNeeded: boolean) => {
     if (isRemainingTimeResetNeeded) dispatch(resetRemainingTimeCalculatorStore());
     updateRegisterStates(updatedRegisterStates);
     updateRegisterInputFields(updatedRegisterStates);
@@ -225,17 +225,17 @@ export default function Register() {
     }
 
     if (fieldKey === "email") {
-      resetRegisterForm({ isOtpSent: false, isResendingOtp: false }, true);
+      updateRegisterStatesAndInputFields({ isOtpSent: false, isResendingOtp: false }, true);
     }
 
     if (fieldKey === "otp") {
-      resetRegisterForm({ isOtpSent: false, isResendingOtp: true }, true);
+      updateRegisterStatesAndInputFields({ isOtpSent: false, isResendingOtp: true }, true);
     }
   };
 
   const { authToaster } = useAuthContext();
 
-  const validateRegisterInputs = (stopValidationFrom?: keyof typeof registerInputFields) => {
+  const validateRegisterInputFeilds = (stopValidationFrom?: keyof typeof registerInputFields) => {
     let hasError = false;
     let shouldSkipValidation = false;
 
@@ -295,12 +295,12 @@ export default function Register() {
     e.preventDefault();
 
     if (!registerStates.isOtpSent) {
-      const hasErrors = validateRegisterInputs("otp");
+      const hasErrors = validateRegisterInputFeilds("otp");
       if (hasErrors) return;
       updateRegisterStates({ isSendingOtp: true });
       const res = await sendOtpEmail(registerInputFields.email.value, "Register");
       if (res.success) {
-        resetRegisterForm({ isSendingOtp: false, isOtpSent: true }, false);
+        updateRegisterStatesAndInputFields({ isSendingOtp: false, isOtpSent: true }, false);
         authToaster(res.message);
       } else {
         authToaster(res.message, "error");
@@ -310,13 +310,13 @@ export default function Register() {
     }
 
     if (!registerStates.isOtpVerified) {
-      const hasErrors = validateRegisterInputs("password");
+      const hasErrors = validateRegisterInputFeilds("password");
       if (hasErrors) return;
       updateRegisterStates({ isVerifyingOtp: true });
       const res = await verifyEmailOtp(registerInputFields.email.value, registerInputFields.otp.value);
       if (res.success) {
         authToaster(res.message, "success");
-        resetRegisterForm({ isOtpVerified: true }, false);
+        updateRegisterStatesAndInputFields({ isOtpVerified: true }, false);
       } else {
         authToaster(res.message, "error");
       }
@@ -325,7 +325,7 @@ export default function Register() {
     }
 
     // validate Register inputs
-    const hasErrors = validateRegisterInputs();
+    const hasErrors = validateRegisterInputFeilds();
     if (hasErrors) return;
 
     const userData = {
@@ -342,7 +342,7 @@ export default function Register() {
       authToaster(res.message);
     } else {
       if (res.message === "OTP expired, please resend") {
-        resetRegisterForm({ isOtpSent: false, isResendingOtp: true, isOtpVerified: false }, true);
+        updateRegisterStatesAndInputFields({ isOtpSent: false, isResendingOtp: true, isOtpVerified: false }, true);
       }
       authToaster(res.message, "error");
     }
@@ -351,7 +351,7 @@ export default function Register() {
 
   useEffect(() => {
     if (hasRemainingTimeFinished) {
-      resetRegisterForm({ isOtpSent: false, isResendingOtp: true, isOtpVerified: false }, true);
+      updateRegisterStatesAndInputFields({ isOtpSent: false, isResendingOtp: true, isOtpVerified: false }, true);
       authToaster("OTP expired, please resend", "error");
     }
 
