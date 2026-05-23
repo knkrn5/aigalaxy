@@ -23,7 +23,7 @@ import Login from "./pages/auth/Login";
 // import { useAuthCheck } from "./hooks/useAuthCheck";
 import { routeGuard } from "./pages/auth/routeGuard";
 import BrandLoadingPage from "./components/BrandLoadingPage";
-import ForgotPassword from "./pages/auth/ForgotPassword";
+import ResetPassword from "./pages/auth/ResetPassword";
 
 
 const BACKEND_URL = import.meta.env.VITE_SERVER_URL;
@@ -52,7 +52,7 @@ const router = createBrowserRouter(
         <Route element={<AuthLayout />} loader={() => routeGuard("public", "/")} HydrateFallback={BrandLoadingPage}>
           <Route path="register" element={<Register />} />
           <Route path="login" element={<Login />} />
-          <Route path="forgot-password" element={<ForgotPassword />} />
+          <Route path="reset-password" element={<ResetPassword />} />
         </Route>
       </Route>
 

@@ -194,7 +194,7 @@ export default function Login() {
           </Link>
         </p>
         <Link
-          to="/forgot-password"
+          to="/reset-password"
           className="mt-2 text font-bold  text-secondary hover:underline duration-300 transition-transform cursor-pointer"
         >
           Forgot Password

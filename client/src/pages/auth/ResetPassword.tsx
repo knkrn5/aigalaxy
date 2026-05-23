@@ -21,8 +21,8 @@ const loadingContent = (text: string) => (
     </span>
 );
 
-export default function ForgotPassword() {
-    const [forgotPasswordInputFields, setForgotPasswordInputFields] = useState<InputFields>({
+export default function ResetPassword() {
+    const [resetPasswordInputFields, setResetPasswordInputFields] = useState<InputFields>({
         email: {
             key: "email",
             label: "Email",
@@ -90,7 +90,7 @@ export default function ForgotPassword() {
         },
     });
 
-    const [forgotPasswordStates, setForgotPasswordStates] = useState({
+    const [resetPasswordStates, setResetPasswordStates] = useState({
         isSendingOtp: false,
         isOtpSent: false,
         isResendingOtp: false,
@@ -103,17 +103,17 @@ export default function ForgotPassword() {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
 
-    function updateForgotPasswordStates(updatedRegisterStates: Partial<typeof forgotPasswordStates>) {
-        setForgotPasswordStates((prev) => ({
+    function updateResetPasswordStates(updatedRegisterStates: Partial<typeof resetPasswordStates>) {
+        setResetPasswordStates((prev) => ({
             ...prev,
             ...updatedRegisterStates,
         }));
     }
 
-    function updateForgotPasswordInputFields(updatedForgotPasswordStates: Partial<typeof forgotPasswordStates>) {
-        setForgotPasswordInputFields((prev) => {
-            const isOtpSent = updatedForgotPasswordStates.isOtpSent ?? false;
-            const isOtpVerified = updatedForgotPasswordStates.isOtpVerified ?? false;
+    function updateResetPasswordInputFields(updatedResetPasswordStates: Partial<typeof resetPasswordStates>) {
+        setResetPasswordInputFields((prev) => {
+            const isOtpSent = updatedResetPasswordStates.isOtpSent ?? false;
+            const isOtpVerified = updatedResetPasswordStates.isOtpVerified ?? false;
 
             return {
                 ...prev,
@@ -157,15 +157,15 @@ export default function ForgotPassword() {
         });
     }
 
-    const updateForgotPasswordStatesAndInputFields = (updatedForgotPasswordStates: Partial<typeof forgotPasswordStates>, isRemainingTimeResetNeeded: boolean) => {
+    const updateResetPasswordStatesAndInputFields = (updatedResetPasswordStates: Partial<typeof resetPasswordStates>, isRemainingTimeResetNeeded: boolean) => {
         if (isRemainingTimeResetNeeded) dispatch(resetRemainingTimeCalculatorStore());
-        updateForgotPasswordStates(updatedForgotPasswordStates);
-        updateForgotPasswordInputFields(updatedForgotPasswordStates);
+        updateResetPasswordStates(updatedResetPasswordStates);
+        updateResetPasswordInputFields(updatedResetPasswordStates);
     }
 
-    const handleForgotPasswordInputFieldsAction = async (fieldKey: string): Promise<void> => {
+    const handleResetPasswordInputFieldsAction = async (fieldKey: string): Promise<void> => {
         if (fieldKey === "password" || fieldKey === "confirmPassword") {
-            setForgotPasswordInputFields((prev) => {
+            setResetPasswordInputFields((prev) => {
                 const currentFieldValue = prev[fieldKey];
 
                 if (!currentFieldValue.action?.hasAction) {
@@ -203,21 +203,21 @@ export default function ForgotPassword() {
         }
 
         if (fieldKey === "email") {
-            updateForgotPasswordStatesAndInputFields({ isOtpSent: false, isResendingOtp: false }, true);
+            updateResetPasswordStatesAndInputFields({ isOtpSent: false, isResendingOtp: false }, true);
         }
 
         if (fieldKey === "otp") {
-            updateForgotPasswordStatesAndInputFields({ isOtpSent: false, isResendingOtp: true }, true);
+            updateResetPasswordStatesAndInputFields({ isOtpSent: false, isResendingOtp: true }, true);
         }
     };
 
     const { authToaster } = useAuthContext();
 
-    const validateForgotPasswordInputFields = (stopValidationFrom?: keyof typeof forgotPasswordInputFields) => {
+    const validateResetPasswordInputFields = (stopValidationFrom?: keyof typeof resetPasswordInputFields) => {
         let hasError = false;
         let shouldSkipValidation = false;
 
-        const updatedFields = Object.entries(forgotPasswordInputFields).reduce(
+        const updatedFields = Object.entries(resetPasswordInputFields).reduce(
             (acc, [key, field]) => {
                 if (shouldSkipValidation) {
                     acc[key] = field;
@@ -243,7 +243,7 @@ export default function ForgotPassword() {
                         err = validatePassword(field.value) || "";
                         break;
                     case "confirmPassword":
-                        if (field.value !== forgotPasswordInputFields.password.value) {
+                        if (field.value !== resetPasswordInputFields.password.value) {
                             err = "Passwords do not match";
                         }
                         break;
@@ -262,77 +262,77 @@ export default function ForgotPassword() {
 
                 return acc;
             },
-            {} as typeof forgotPasswordInputFields,
+            {} as typeof resetPasswordInputFields,
         );
 
-        setForgotPasswordInputFields(updatedFields);
+        setResetPasswordInputFields(updatedFields);
         return hasError;
     };
 
-    const handleForgotPassword = async (e: React.FormEvent) => {
+    const handleResetPassword = async (e: React.FormEvent) => {
         e.preventDefault();
 
-        if (!forgotPasswordStates.isOtpSent) {
-            const hasErrors = validateForgotPasswordInputFields("otp");
+        if (!resetPasswordStates.isOtpSent) {
+            const hasErrors = validateResetPasswordInputFields("otp");
             if (hasErrors) return;
-            updateForgotPasswordStates({ isSendingOtp: true });
-            const res = await sendOtpEmail(forgotPasswordInputFields.email.value, "Register");
+            updateResetPasswordStates({ isSendingOtp: true });
+            const res = await sendOtpEmail(resetPasswordInputFields.email.value, "Register");
             if (res.success) {
-                updateForgotPasswordStatesAndInputFields({ isSendingOtp: false, isOtpSent: true }, false);
+                updateResetPasswordStatesAndInputFields({ isSendingOtp: false, isOtpSent: true }, false);
                 authToaster(res.message);
             } else {
                 authToaster(res.message, "error");
             }
-            updateForgotPasswordStates({ isSendingOtp: false });
+            updateResetPasswordStates({ isSendingOtp: false });
             return;
         }
 
-        if (!forgotPasswordStates.isOtpVerified) {
-            const hasErrors = validateForgotPasswordInputFields("password");
+        if (!resetPasswordStates.isOtpVerified) {
+            const hasErrors = validateResetPasswordInputFields("password");
             if (hasErrors) return;
-            updateForgotPasswordStates({ isVerifyingOtp: true });
-            const res = await verifyEmailOtp(forgotPasswordInputFields.email.value, forgotPasswordInputFields.otp.value);
+            updateResetPasswordStates({ isVerifyingOtp: true });
+            const res = await verifyEmailOtp(resetPasswordInputFields.email.value, resetPasswordInputFields.otp.value);
             if (res.success) {
                 authToaster(res.message, "success");
-                updateForgotPasswordStatesAndInputFields({ isOtpVerified: true }, false);
+                updateResetPasswordStatesAndInputFields({ isOtpVerified: true }, false);
             } else {
                 authToaster(res.message, "error");
             }
-            updateForgotPasswordStates({ isVerifyingOtp: false });
+            updateResetPasswordStates({ isVerifyingOtp: false });
             return;
         }
 
         // validate Register inputs
-        const hasErrors = validateForgotPasswordInputFields();
+        const hasErrors = validateResetPasswordInputFields();
         if (hasErrors) return;
 
         const userData = {
-            email: forgotPasswordInputFields.email.value.trim(),
-            otp: forgotPasswordInputFields.otp.value.trim(),
-            password: forgotPasswordInputFields.password.value.trim(),
+            email: resetPasswordInputFields.email.value.trim(),
+            otp: resetPasswordInputFields.otp.value.trim(),
+            password: resetPasswordInputFields.password.value.trim(),
         };
 
-        updateForgotPasswordStates({ isRegistering: true });
+        updateResetPasswordStates({ isRegistering: true });
         const res = await registerUser(userData);
         if (res.success) {
             authToaster(res.message);
         } else {
             if (res.message === "OTP expired, please resend") {
-                updateForgotPasswordStatesAndInputFields({ isOtpSent: false, isResendingOtp: true, isOtpVerified: false }, true);
+                updateResetPasswordStatesAndInputFields({ isOtpSent: false, isResendingOtp: true, isOtpVerified: false }, true);
             }
             authToaster(res.message, "error");
         }
-        updateForgotPasswordStates({ isRegistering: false });
+        updateResetPasswordStates({ isRegistering: false });
     };
 
     useEffect(() => {
         if (hasRemainingTimeFinished) {
-            updateForgotPasswordStatesAndInputFields({ isOtpSent: false, isResendingOtp: true, isOtpVerified: false }, true);
+            updateResetPasswordStatesAndInputFields({ isOtpSent: false, isResendingOtp: true, isOtpVerified: false }, true);
             authToaster("OTP expired, please resend", "error");
         }
 
-        setForgotPasswordInputFields((prev) => {
-            if (!forgotPasswordStates.isOtpSent || forgotPasswordStates.isOtpVerified || hasRemainingTimeFinished) {
+        setResetPasswordInputFields((prev) => {
+            if (!resetPasswordStates.isOtpSent || resetPasswordStates.isOtpVerified || hasRemainingTimeFinished) {
                 return prev;
             }
 
@@ -352,7 +352,7 @@ export default function ForgotPassword() {
                 },
             };
         });
-    }, [remainingSeconds, forgotPasswordStates.isOtpSent, forgotPasswordStates.isOtpVerified, hasRemainingTimeFinished]);
+    }, [remainingSeconds, resetPasswordStates.isOtpSent, resetPasswordStates.isOtpVerified, hasRemainingTimeFinished]);
 
     return (
         <>
@@ -362,13 +362,13 @@ export default function ForgotPassword() {
             {/* Divider */}
             <DividerComp text="Reset your password" />
 
-            <form onSubmit={handleForgotPassword} className=" gap-4 space-y-4">
-                {Object.entries(forgotPasswordInputFields).map(([key, value]) => (
+            <form onSubmit={handleResetPassword} className=" gap-4 space-y-4">
+                {Object.entries(resetPasswordInputFields).map(([key, value]) => (
                     <div key={key} className={`${value.hidden ? "hidden" : ""}`.trim()}>
                         <InputFieldComponent
                             inputField={value}
-                            setInputFields={setForgotPasswordInputFields}
-                            actionFunction={handleForgotPasswordInputFieldsAction}
+                            setInputFields={setResetPasswordInputFields}
+                            actionFunction={handleResetPasswordInputFieldsAction}
                         />
                     </div>
                 ))}
@@ -376,25 +376,25 @@ export default function ForgotPassword() {
                 {/* Submit Button */}
                 <button
                     type="submit"
-                    disabled={forgotPasswordStates.isSendingOtp || forgotPasswordStates.isVerifyingOtp || forgotPasswordStates.isRegistering}
+                    disabled={resetPasswordStates.isSendingOtp || resetPasswordStates.isVerifyingOtp || resetPasswordStates.isRegistering}
                     className="init-button flex justify-center items-center gap-2 w-full py-2 mt-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors"
                 >
                     {(() => {
-                        if (!forgotPasswordStates.isOtpSent) {
-                            return forgotPasswordStates.isSendingOtp
-                                ? forgotPasswordStates.isResendingOtp
+                        if (!resetPasswordStates.isOtpSent) {
+                            return resetPasswordStates.isSendingOtp
+                                ? resetPasswordStates.isResendingOtp
                                     ? loadingContent("Resending OTP...")
                                     : loadingContent("Sending OTP...")
-                                : forgotPasswordStates.isResendingOtp
+                                : resetPasswordStates.isResendingOtp
                                     ? "Resend OTP"
                                     : "Send OTP";
                         }
 
-                        if (!forgotPasswordStates.isOtpVerified) {
-                            return forgotPasswordStates.isVerifyingOtp ? loadingContent("Verifying OTP...") : "Verify OTP";
+                        if (!resetPasswordStates.isOtpVerified) {
+                            return resetPasswordStates.isVerifyingOtp ? loadingContent("Verifying OTP...") : "Verify OTP";
                         }
 
-                        return forgotPasswordStates.isRegistering ? loadingContent("Registering...") : "Register";
+                        return resetPasswordStates.isRegistering ? loadingContent("Registering...") : "Register";
                     })()}
                 </button>
             </form>
@@ -407,7 +407,7 @@ export default function ForgotPassword() {
                 </Link>
             </p>
 
-            {forgotPasswordStates.isOtpSent && (
+            {resetPasswordStates.isOtpSent && (
                 <div className={`w-fit mx-auto p-2 rounded-lg text-center mt-4 font-extrabold bg-primary `}>
                     <p>
                         {remainingSeconds <= 0
