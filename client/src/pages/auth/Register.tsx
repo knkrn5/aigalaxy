@@ -182,9 +182,6 @@ export default function Register() {
     if (isRemainingTimeResetNeeded) dispatch(resetRemainingTimeCalculatorStore());
     updateRegisterStates(updatedRegisterStates);
     updateRegisterInputFields(updatedRegisterStates);
-
-    // updateRegisterStates({ isOtpSent: false, isResendingOtp: true, isOtpVerified: false });
-    // updateRegisterInputFields({ isOtpSent: false, isOtpVerified: false });
   }
 
 

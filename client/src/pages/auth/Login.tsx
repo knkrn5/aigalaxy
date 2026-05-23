@@ -196,15 +196,12 @@ export default function Login() {
             Sign Up
           </Link>
         </p>
-        <button
-          type="button"
+        <Link
+          to="/forgot-password"
           className="mt-2 text font-bold  text-secondary hover:underline duration-300 transition-transform cursor-pointer"
-          onClick={() => {
-            // navigate("/reset-password");
-          }}
         >
           Forgot Password
-        </button>
+        </Link>
       </div>
     </>
   );

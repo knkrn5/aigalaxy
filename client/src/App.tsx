@@ -17,12 +17,14 @@ import { store } from "./stores/store";
 import ErrorBoundary from "./components/ErrorBoundary/ErrorBoundary";
 
 import { Toaster } from "react-hot-toast";
+import AuthLayout from "./pages/auth/AuthLayout";
 import Register from "./pages/auth/Register";
 import Login from "./pages/auth/Login";
-import AuthLayout from "./pages/auth/AuthLayout";
 // import { useAuthCheck } from "./hooks/useAuthCheck";
 import { routeGuard } from "./pages/auth/routeGuard";
 import BrandLoadingPage from "./components/BrandLoadingPage";
+import ForgotPassword from "./pages/auth/ForgotPassword";
+
 
 const BACKEND_URL = import.meta.env.VITE_SERVER_URL;
 
@@ -50,6 +52,7 @@ const router = createBrowserRouter(
         <Route element={<AuthLayout />} loader={() => routeGuard("public", "/")} HydrateFallback={BrandLoadingPage}>
           <Route path="register" element={<Register />} />
           <Route path="login" element={<Login />} />
+          <Route path="forgot-password" element={<ForgotPassword />} />
         </Route>
       </Route>
 
