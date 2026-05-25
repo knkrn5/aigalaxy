@@ -134,7 +134,7 @@ export default function Login() {
 
   return (
     <>
-      <h2 className="text-2xl font-extrabold text-center mb-4">Login</h2>
+      <h2 className="text-2xl font-extrabold text-center">Login</h2>
 
       {/* Divider */}
       <DividerComp text="Authenticate Yourself" />

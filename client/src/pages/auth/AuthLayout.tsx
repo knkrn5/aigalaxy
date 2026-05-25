@@ -10,9 +10,10 @@ import { setUserInfo } from "../../stores/slices/userSlice";
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import GoogleOauth from "./GoogleOauth";
 import DividerComp from "../../components/ui/DividerComp";
+import LoadingLine from "../../components/ui/LoadingLine";
+
 
 let toastId: string
-
 
 function authToaster(message: string, status?: status) {
 
@@ -56,8 +57,6 @@ function authToaster(message: string, status?: status) {
 export default function AuthLayout() {
   const [isVisible, setIsVisible] = useState<boolean>(false);
 
-  const dispatch = useAppDispatch();
-
   useEffect(() => {
     setIsVisible(false);
     setTimeout(() => {
@@ -81,10 +80,12 @@ export default function AuthLayout() {
     <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_OAUTH_CLIENT_ID}>
       <AuthContext.Provider value={authContextValue}>
         <div className="p-4 flex flex-col items-center justify-center h-full bg-radial-primary ">
+
           <div
             className={`w-full max-w-md p-7 bg-secondary text-primary rounded-3xl shadow-primary ${isVisible ? "opacity-100 scale-100" : "opacity-0 scale-90"
               } transition-transform duration-500 ease-out`}
           >
+
             <Outlet />
 
             {/* Google Oauth */}

@@ -354,7 +354,7 @@ export default function ResetPassword() {
     return (
         <>
             {/* Heading */}
-            <h2 className="text-2xl font-extrabold text-center mb-4">Forgot Password</h2>
+            <h2 className="text-2xl font-extrabold text-center">Forgot Password</h2>
 
             {/* Divider */}
             <DividerComp text="Reset your password" />

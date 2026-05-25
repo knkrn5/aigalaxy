@@ -12,6 +12,7 @@ import { resetRemainingTimeCalculatorStore } from "../../stores/slices/remaining
 import { timeInSecondsFormatter } from "../../utils/remainingTimeCalculator";
 import AuthRedirect from "./authComponents/AuthRedirect";
 import LoadingAuthButton from "./authComponents/LoadingAuthButton";
+import DividerComp from "../../components/ui/DividerComp";
 
 
 export default function Register() {
@@ -377,15 +378,10 @@ export default function Register() {
   return (
     <>
       {/* Heading */}
-      <h2 className="text-center text-2xl font-extrabold text-gray-800 dark:text-white mb-2">Create your account</h2>
+      <h2 className="text-center text-2xl font-extrabold ">Create your account</h2>
 
       {/* Divider */}
-      <div className="flex items-center my-4">
-        <hr className="grow border-gray-300 dark:border-gray-600" />
-        <p className="px-2 text-sm text-gray-500 dark:text-gray-400">Please fill in the details to get started.</p>
-
-        <hr className="grow border-gray-300 dark:border-gray-600" />
-      </div>
+      <DividerComp text="Please fill in the details to get started." />
 
       <form onSubmit={handleRegister} className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {Object.entries(registerInputFields).map(([key, value], index) => (
