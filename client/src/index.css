@@ -189,6 +189,10 @@
     @apply px-1 text-sm text-blue-500 font-bold border-2 border-blue-400 dark:border-blue-950 rounded-2xl cursor-pointer transition-colors;
   }
 
+  .auth-button {
+    @apply w-full py-2 mt-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors
+  }
+
   .group:hover .btn-upgrade {
     background-color: var(--bg-primary);
     @variant dark {

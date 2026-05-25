@@ -26,17 +26,14 @@ import BrandLoadingPage from "./components/BrandLoadingPage";
 import ResetPassword from "./pages/auth/ResetPassword";
 
 
-const BACKEND_URL = import.meta.env.VITE_SERVER_URL;
 
-//helper function for lazy loading routes
+//lazy loading routes
 const LazyRoute = ({ Component }: { Component: React.LazyExoticComponent<React.FC> }) => (
-  // <Suspense fallback={<Loading type="full-page" />}>
   <Suspense fallback={<BrandLoadingPage />}>
     <Component />
   </Suspense>
 );
 
-// const FullPageLoader = () => <Loading type="full-page" />;
 
 const router = createBrowserRouter(
   createRoutesFromElements(

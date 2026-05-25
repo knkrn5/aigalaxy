@@ -172,7 +172,7 @@ export default function Login() {
         <button
           type="submit"
           disabled={loginStates.isLoginningIn}
-          className="init-button flex justify-center items-center gap-2 w-full py-2 mt-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors"
+          className="init-button auth-button"
         >
           {loginStates.isLoginningIn ? (
             <>

@@ -408,7 +408,7 @@ export default function Register() {
         <button
           type="submit"
           disabled={registerStates.isSendingOtp || registerStates.isVerifyingOtp || registerStates.isRegistering}
-          className="init-button md:col-span-2 py-2 mt-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-colors flex items-center justify-center"
+          className="init-button auth-button md:col-span-2"
         >
           {(() => {
             if (!registerStates.isOtpSent) {
@@ -433,7 +433,7 @@ export default function Register() {
       {/* Sign In Link */}
       <p className="mt-4 text-center text-sm text-gray-400">
         Already have an account?{" "}
-        <Link to="/login" className="text-blue-500 hover:text-blue-400">
+        <Link to="/login" className="text-blue-500 hover:underline">
           Sign In
         </Link>
       </p>
