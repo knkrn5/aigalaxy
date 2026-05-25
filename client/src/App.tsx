@@ -24,6 +24,7 @@ import Login from "./pages/auth/Login";
 import { routeGuard } from "./pages/auth/routeGuard";
 import BrandLoadingPage from "./components/BrandLoadingPage";
 import ResetPassword from "./pages/auth/ResetPassword";
+import AdminLayout from "./layout/AdminLayout";
 
 
 
@@ -59,6 +60,13 @@ const router = createBrowserRouter(
       </Route>
 
       <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
+
+      <Route path="/admin" element={<AdminLayout />} HydrateFallback={BrandLoadingPage}>
+        <Route index element={<h2 className="text-2xl font-bold">Admin Dashboard</h2>} />
+        <Route path="user" element={<h1 className="text-2xl font-bold">User Management</h1>} />
+      </Route>
+
+
       {/* Catch-all route*/}
       <Route path="*" element={<PageNotFound />} />
     </>,

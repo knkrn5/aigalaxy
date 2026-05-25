@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Outlet } from "react-router";
-import Header from "../components/header/header";
+import Header from "../components/header/Header";
 import Sidebar from "./sidebar/Sidebar";
 import { RiSidebarFoldFill } from "react-icons/ri";
 import { useAuthCheck } from "../hooks/useAuthCheck";

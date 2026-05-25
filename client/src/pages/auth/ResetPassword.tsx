@@ -5,7 +5,6 @@ import { type InputFields, InputFieldComponent } from "../../components/InputFie
 import { FaEye, FaEyeSlash, FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 import { validateEmail, validateOtp, validatePassword } from "../../utils/inputFieldValitor";
 import { resetPassword, sendOtpEmail, verifyEmailOtp } from "../../api/authApi";
-import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import { CiEdit } from "react-icons/ci";
 import { MdLoop } from "react-icons/md";
 import { useAppDispatch, useAppSelector } from "../../stores/storeHook";

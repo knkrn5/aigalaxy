@@ -34,7 +34,7 @@ export default function Header({
               </button>
             )}
 
-            {/* Customization */}
+            {/* PRivate Button */}
             <button
               type="button"
               title="Private Mode"
