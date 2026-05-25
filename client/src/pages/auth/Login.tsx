@@ -10,6 +10,7 @@ import { type InputFields, InputFieldComponent } from "../../components/InputFie
 import { useAppDispatch } from "../../stores/storeHook";
 import { setUserInfo } from "../../stores/slices/userSlice";
 import DividerComp from "../../components/ui/DividerComp";
+import AuthRedirect from "./authComponents/AuthRedirect";
 
 export default function Login() {
   const [loginInputFields, setLoginInputFields] = useState<InputFields>({
@@ -185,14 +186,9 @@ export default function Login() {
         </button>
       </form>
 
-      {/* Sign In Link */}
-      <div className="flex flex-col items-center mt-4">
-        <p className=" text-sm text-secondary">
-          Don't have an account?{" "}
-          <Link to="/register" className="text-blue-500 dark:text-blue-400 hover:underline">
-            Sign Up
-          </Link>
-        </p>
+      {/* Sign Up Link */}
+      <div className="flex flex-col items-center">
+        <AuthRedirect text="Don't have an account?" linkText="Sign Up" to="/register" />
         <Link
           to="/reset-password"
           className="mt-2 text font-bold  text-secondary hover:underline duration-300 transition-transform cursor-pointer"
@@ -203,3 +199,4 @@ export default function Login() {
     </>
   );
 }
+

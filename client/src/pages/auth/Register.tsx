@@ -1,24 +1,18 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import { useAuthContext } from "../../contexts/AuthContext";
 import { type InputFields, InputFieldComponent } from "../../components/InputFieldComponent";
 import { FaEye, FaEyeSlash, FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 import { validateEmail, validateOtp, validatePassword } from "../../utils/inputFieldValitor";
 import { registerUser, sendOtpEmail, verifyEmailOtp } from "../../api/authApi";
-import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import { CiEdit } from "react-icons/ci";
 import { MdLoop } from "react-icons/md";
 import { useAppDispatch, useAppSelector } from "../../stores/storeHook";
 import { resetRemainingTimeCalculatorStore } from "../../stores/slices/remainingTimeSlice";
 import { timeInSecondsFormatter } from "../../utils/remainingTimeCalculator";
+import AuthRedirect from "./authComponents/AuthRedirect";
+import LoadingAuthButton from "./authComponents/LoadingAuthButton";
 
-
-const loadingContent = (text: string) => (
-  <span className="flex itemstimeInSecondsFormatter-center gap-2">
-    <AiOutlineLoading3Quarters className="animate-spin" />
-    {text}
-  </span>
-);
 
 export default function Register() {
   const [registerInputFields, setRegisterInputFields] = useState<InputFields>({
@@ -414,29 +408,24 @@ export default function Register() {
             if (!registerStates.isOtpSent) {
               return registerStates.isSendingOtp
                 ? registerStates.isResendingOtp
-                  ? loadingContent("Resending OTP...")
-                  : loadingContent("Sending OTP...")
+                  ? LoadingAuthButton("Resending OTP...")
+                  : LoadingAuthButton("Sending OTP...")
                 : registerStates.isResendingOtp
                   ? "Resend OTP"
                   : "Send OTP";
             }
 
             if (!registerStates.isOtpVerified) {
-              return registerStates.isVerifyingOtp ? loadingContent("Verifying OTP...") : "Verify OTP";
+              return registerStates.isVerifyingOtp ? LoadingAuthButton("Verifying OTP...") : "Verify OTP";
             }
 
-            return registerStates.isRegistering ? loadingContent("Registering...") : "Register";
+            return registerStates.isRegistering ? LoadingAuthButton("Registering...") : "Register";
           })()}
         </button>
       </form>
 
       {/* Sign In Link */}
-      <p className="mt-4 text-center text-sm text-gray-400">
-        Already have an account?{" "}
-        <Link to="/login" className="text-blue-500 hover:underline">
-          Sign In
-        </Link>
-      </p>
+      <AuthRedirect text="Already have an account?" linkText="Sign In" to="/login" />
 
       {registerStates.isOtpSent && (
         <div className={`w-fit mx-auto p-2 rounded-lg text-center mt-4 font-extrabold bg-primary `}>

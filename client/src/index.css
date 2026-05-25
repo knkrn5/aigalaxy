@@ -190,7 +190,7 @@
   }
 
   .auth-button {
-    @apply w-full py-2 mt-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors
+    @apply flex justify-center items-center gap-2 w-full py-2 mt-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors
   }
 
   .group:hover .btn-upgrade {

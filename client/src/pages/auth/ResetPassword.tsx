@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import { useAuthContext } from "../../contexts/AuthContext";
 import { type InputFields, InputFieldComponent } from "../../components/InputFieldComponent";
 import { FaEye, FaEyeSlash, FaRegEye, FaRegEyeSlash } from "react-icons/fa";
@@ -12,13 +12,9 @@ import { useAppDispatch, useAppSelector } from "../../stores/storeHook";
 import { resetRemainingTimeCalculatorStore } from "../../stores/slices/remainingTimeSlice";
 import { timeInSecondsFormatter } from "../../utils/remainingTimeCalculator";
 import DividerComp from "../../components/ui/DividerComp";
+import AuthRedirect from "./authComponents/AuthRedirect";
+import LoadingAuthButton from "./authComponents/LoadingAuthButton";
 
-const loadingContent = (text: string) => (
-    <span className="flex itemstimeInSecondsFormatter-center gap-2">
-        <AiOutlineLoading3Quarters className="animate-spin" />
-        {text}
-    </span>
-);
 
 export default function ResetPassword() {
     const [resetPasswordInputFields, setResetPasswordInputFields] = useState<InputFields>({
@@ -378,35 +374,30 @@ export default function ResetPassword() {
                 <button
                     type="submit"
                     disabled={resetPasswordStates.isSendingOtp || resetPasswordStates.isVerifyingOtp || resetPasswordStates.isResettingPassword}
-                    className="init-button flex justify-center items-center gap-2 w-full py-2 mt-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors"
+                    className="init-button auth-button"
                 >
                     {(() => {
                         if (!resetPasswordStates.isOtpSent) {
                             return resetPasswordStates.isSendingOtp
                                 ? resetPasswordStates.isResendingOtp
-                                    ? loadingContent("Resending OTP...")
-                                    : loadingContent("Sending OTP...")
+                                    ? LoadingAuthButton("Resending OTP...")
+                                    : LoadingAuthButton("Sending OTP...")
                                 : resetPasswordStates.isResendingOtp
                                     ? "Resend OTP"
                                     : "Send OTP";
                         }
 
                         if (!resetPasswordStates.isOtpVerified) {
-                            return resetPasswordStates.isVerifyingOtp ? loadingContent("Verifying OTP...") : "Verify OTP";
+                            return resetPasswordStates.isVerifyingOtp ? LoadingAuthButton("Verifying OTP...") : "Verify OTP";
                         }
 
-                        return resetPasswordStates.isResettingPassword ? loadingContent("Resetting password...") : "Reset Password";
+                        return resetPasswordStates.isResettingPassword ? LoadingAuthButton("Resetting password...") : "Reset Password";
                     })()}
                 </button>
             </form>
 
             {/* Sign In Link */}
-            <p className="mt-4 text-center text-sm text-gray-400">
-                Remember your password?{" "}
-                <Link to="/login" className="text-blue-500 hover:text-blue-400">
-                    Sign In
-                </Link>
-            </p>
+            <AuthRedirect text="Remember your password?" linkText="Sign In" to="/login" />
 
             {resetPasswordStates.isOtpSent && (
                 <div className={`w-fit mx-auto p-2 rounded-lg text-center mt-4 font-extrabold bg-primary `}>
@@ -421,3 +412,4 @@ export default function ResetPassword() {
         </>
     );
 }
+
