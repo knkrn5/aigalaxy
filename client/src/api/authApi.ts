@@ -57,6 +57,23 @@ export async function registerUser(userData: {
     return { success: false, message: "Failed to register user" };
   }
 }
+
+export async function loginUser(userData: { email: string; password: string }) {
+  try {
+    const res = await globalAxios.post("/auth/login", userData, { withCredentials: true });
+
+    console.log("login res", res.data);
+    return { success: true, message: res.data };
+  } catch (err) {
+    if (axios.isAxiosError(err) && err.response) {
+      console.error("Login failed", err.response.data);
+      return { success: false, message: err.response.data };
+    }
+    console.error("Login failed", err);
+    return { success: false, message: "Login failed" };
+  }
+}
+
 export async function handleGoogleOAuth(idToken: string) {
   try {
     const res = await globalAxios.post("/oauth/google", { idToken }, { withCredentials: true });
@@ -73,7 +90,7 @@ export async function handleGoogleOAuth(idToken: string) {
   }
 }
 
-export async function handleLogout() {
+export async function logoutUser() {
   try {
     const res = await globalAxios.post("/auth/logout");
 

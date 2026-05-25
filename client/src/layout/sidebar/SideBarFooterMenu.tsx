@@ -4,7 +4,7 @@ import { FaUser } from "react-icons/fa";
 import { IoIosHelpCircle } from "react-icons/io";
 import { IoMdSettings } from "react-icons/io";
 import { DropdownButtons } from "../../components/DropdownButtons";
-import { handleLogout, handleLogoutAll } from "../../api/authApi";
+import { logoutUser, handleLogoutAll } from "../../api/authApi";
 
 
 export function SideBarFooterMenu() {
@@ -43,7 +43,7 @@ export function SideBarFooterMenu() {
     {
       icon: <MdLogout size={20} />,
       label: "Logout",
-      onClick: handleLogout,
+      onClick: logoutUser,
     },
     {
       icon: <MdLogout size={20} />,

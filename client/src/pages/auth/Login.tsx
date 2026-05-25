@@ -11,6 +11,8 @@ import { useAppDispatch } from "../../stores/storeHook";
 import { setUserInfo } from "../../stores/slices/userSlice";
 import DividerComp from "../../components/ui/DividerComp";
 import AuthRedirect from "./authComponents/AuthRedirect";
+import { loginUser } from "../../api/authApi";
+
 
 export default function Login() {
   const [loginInputFields, setLoginInputFields] = useState<InputFields>({
@@ -106,7 +108,7 @@ export default function Login() {
     return hasError;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (validateLoginInputs()) {
@@ -119,36 +121,15 @@ export default function Login() {
     };
 
     setLoginStates({ isLoginningIn: true });
-
-    try {
-      const res = await globalAxios.post("/auth/login", userData);
-
-      /*     const profileRes = await globalAxios.get("/account/profile", {
-        withCredentials: true,
-      });
-
-      dispatch(
-        setUserInfo({
-          firstName: profileRes.data.firstName || "",
-          lastName: profileRes.data.lastName || "",
-          email: profileRes.data.email || "",
-        }),
-      ); */
-
-      // console.log(res.data);
-
-      authToaster(res.data.message || "Login successful", "success");
+    const res = await loginUser(userData);
+    if (res.success) {
+      authToaster(res.message, "success");
       navigate("/");
-      // globalThis.location.href = "/";
-    } catch (err) {
-      if (axios.isAxiosError(err)) {
-        console.log(err.response?.data);
-        authToaster(err.response?.data?.message || "An error occurred", "error");
-      }
-      console.log("err from login", err);
-    } finally {
-      setLoginStates({ isLoginningIn: false });
+    } else {
+      authToaster(res.message, "error");
     }
+    setLoginStates({ isLoginningIn: false });
+
   };
 
   return (
@@ -158,7 +139,7 @@ export default function Login() {
       {/* Divider */}
       <DividerComp text="Authenticate Yourself" />
 
-      <form onSubmit={handleSubmit} className="gap-4 space-y-4 ">
+      <form onSubmit={handleLogin} className="gap-4 space-y-4 ">
         {Object.entries(loginInputFields).map(([key, value]) => (
           <div key={key}>
             <InputFieldComponent

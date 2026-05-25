@@ -11,21 +11,27 @@ import { GoogleOAuthProvider } from '@react-oauth/google';
 import GoogleOauth from "./GoogleOauth";
 import DividerComp from "../../components/ui/DividerComp";
 
+let toastId: string
+
 
 function authToaster(message: string, status?: status) {
+
   switch (status) {
     case "success":
-      toast.success(message, {
+      toastId = toast.success(message, {
+        id: toastId,
         toasterId: "authToaster",
       });
       break;
     case "error":
-      toast.error(message, {
+      toastId = toast.error(message, {
+        id: toastId,
         toasterId: "authToaster",
       });
       break;
     case "info":
-      toast(message, {
+      toastId = toast(message, {
+        id: toastId,
         icon: "🛈",
         toasterId: "authToaster",
         style: {
@@ -38,10 +44,13 @@ function authToaster(message: string, status?: status) {
       });
       break;
     default:
-      toast(message, {
+      toastId = toast(message, {
+        id: toastId,
         toasterId: "authToaster",
       });
   }
+
+
 }
 
 export default function AuthLayout() {
@@ -56,8 +65,8 @@ export default function AuthLayout() {
     }, 10);
 
     return () => {
-      toast.dismiss("authToaster"); // Dismisses all active toasts gracefully
-      // toast.remove(toastId); // Use this instead if you want them removed instantly without animation
+      toast.dismiss("authToaster");
+      toast.remove(toastId);
     };
   }, []);
 

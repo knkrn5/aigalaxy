@@ -21,8 +21,6 @@ export class AuthService {
   static async sendOtpEmail(email: string, otpFor: string): Promise<ApiResponse> {
     const otp = Math.floor(100000 + Math.random() * 900000);
 
-    console.log("logging otp for testing", otp);
-
     const emailData = {
       emailType: "otp",
       otp,
