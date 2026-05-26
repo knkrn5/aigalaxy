@@ -4,7 +4,7 @@ import { clearUserInfo, setUserInfo } from "../stores/slices/userSlice";
 import { globalAxios } from "../api/axios";
 
 export const useAuthCheck = () => {
-  const [isAuth, setIsAuth] = useState<boolean | null>(null);
+  const [isUserAuthenticated, setIsUserAuthenticated] = useState<boolean | null>(null);
 
   const dispatch = useAppDispatch();
 
@@ -12,9 +12,8 @@ export const useAuthCheck = () => {
     let isMounted = true;
 
     const checkAuth = async () => {
-        console.log("auth check called")
       try {
-        const res = await globalAxios.get("/account/profile", {
+        await globalAxios.get("/auth/is-authenticated", {
           withCredentials: true,
         });
 
@@ -22,22 +21,22 @@ export const useAuthCheck = () => {
           return;
         }
 
-        setIsAuth(true);
-        dispatch(
-          setUserInfo({
-            firstName: res.data.firstName || "",
-            lastName: res.data.lastName || "",
-            email: res.data.email || "",
-          }),
-        );
+        setIsUserAuthenticated(true);
+        // dispatch(
+        //   setUserInfo({
+        //     firstName: res.data.firstName || "",
+        //     lastName: res.data.lastName || "",
+        //     email: res.data.email || "",
+        //   }),
+        // );
       } catch (err) {
         if (!isMounted) {
           return;
         }
 
-        setIsAuth(false);
-        dispatch(clearUserInfo());
-        console.log("Error fetching profile:", err);
+        setIsUserAuthenticated(false);
+        // dispatch(clearUserInfo());
+        // console.log("Error fetching profile:", err);
       }
     };
 
@@ -48,5 +47,5 @@ export const useAuthCheck = () => {
     };
   }, [dispatch]);
 
-  return isAuth;
+  return isUserAuthenticated;
 };

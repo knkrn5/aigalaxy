@@ -12,11 +12,11 @@ export const globalAxios = axios.create({
 globalAxios.interceptors.response.use(
   async (response) => {
     const isLoginSuccess = response.headers?.["x-login-success"] === "true";
-
     const isLogoutSuccess = response.headers?.["x-logout-success"] === "true";
+    const isAuthenticated = response.data === "authenticated";
 
     try {
-      if (isLoginSuccess) {
+      if (isLoginSuccess || isAuthenticated) {
         // Base axios won't trigger globalAxios interceptors
         const profileRes = await axios.get(`${SERVER_URL}/account/profile`, {
           withCredentials: true,
@@ -35,11 +35,8 @@ globalAxios.interceptors.response.use(
         store.dispatch(clearUserInfo());
       }
     } catch (err) {
-      console.error("Failed to fetch user profile after login:", err);
-
-      // Optional: If fetching the profile is strictly required for a valid login state,
-      // you might want to dispatch clearUserInfo() so the app knows the user isn't fully loaded.
-      // store.dispatch(clearUserInfo());
+      console.error("Failed to fetch user profile in axios instance:", err);
+      store.dispatch(clearUserInfo());
     }
 
     return response;
@@ -49,10 +46,7 @@ globalAxios.interceptors.response.use(
     const status = error.response?.status;
     const headers = error.response?.headers;
 
-    // Example: read a specific header
     const isTokenExpired = headers?.["x-token-expired"] === "true";
-
-    console.log("Token expired reason from backend:", isTokenExpired);
 
     if (isTokenExpired) {
       store.dispatch(clearUserInfo());

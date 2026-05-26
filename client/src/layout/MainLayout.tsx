@@ -6,7 +6,7 @@ import { RiSidebarFoldFill } from "react-icons/ri";
 import { useAuthCheck } from "../hooks/useAuthCheck";
 
 export default function MainLayout() {
-  useAuthCheck();
+  const isUserAuthenticated = useAuthCheck();
 
   const [IsSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
   const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth < 768);
@@ -34,15 +34,13 @@ export default function MainLayout() {
 
   return (
     <div
-      className={`grid grid-cols-1 ${
-        IsSidebarOpen ? "md:grid-cols-[245px_1fr]" : "md:grid-cols-[50px_1fr]"
-      } transition-all duration-300 `}
+      className={`grid grid-cols-1 ${IsSidebarOpen ? "md:grid-cols-[245px_1fr]" : "md:grid-cols-[50px_1fr]"
+        } transition-all duration-300 `}
     >
       {/* left-sidebar */}
       <aside
-        className={`h-dvh ${
-          isSmallScreen && `fixed top-0  max-md:w-70  z-10 ${IsSidebarOpen ? "translate-x-0 " : "-translate-x-full "}`
-        } transition-transform duration-300 ease-in-out`}
+        className={`h-dvh ${isSmallScreen && `fixed top-0  max-md:w-70  z-10 ${IsSidebarOpen ? "translate-x-0 " : "-translate-x-full "}`
+          } transition-transform duration-300 ease-in-out`}
       >
         <Sidebar IsSidebarOpen={IsSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} />
       </aside>
@@ -50,7 +48,7 @@ export default function MainLayout() {
       {/* Main content area with header, content */}
       <div className="relative grid grid-rows-[auto_1fr] h-dvh">
         <div>
-          <Header toggleSidebar={toggleSidebar} IsSidebarOpen={IsSidebarOpen} isSmallScreen={isSmallScreen} />
+          <Header toggleSidebar={toggleSidebar} IsSidebarOpen={IsSidebarOpen} isSmallScreen={isSmallScreen}  isUserAuthenticated={isUserAuthenticated}/>
         </div>
 
         {/* Middle Content */}
@@ -61,9 +59,8 @@ export default function MainLayout() {
 
       {/* Customization right-Sidebar */}
       <div
-        className={`fixed bg-secondary ${
-          IsCustomizationOpen ? "w-60" : "w-0"
-        } h-[calc(100vh-42px)] z-10 bottom-0 right-0 border-l-2 border-primary transition-[width]  duration-300 `}
+        className={`fixed bg-secondary ${IsCustomizationOpen ? "w-60" : "w-0"
+          } h-[calc(100vh-42px)] z-10 bottom-0 right-0 border-l-2 border-primary transition-[width]  duration-300 `}
       >
         {/* Customization Menu Button */}
         <button

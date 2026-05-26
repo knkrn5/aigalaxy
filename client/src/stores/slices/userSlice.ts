@@ -10,14 +10,14 @@ export interface UserState {
   firstName: string;
   lastName: string;
   email: string;
-  isAuthenticated: boolean;
+  isUserAuthenticated: boolean;
 }
 
 const initialState: UserState = {
   firstName: "",
   lastName: "",
   email: "",
-  isAuthenticated: false,
+  isUserAuthenticated: false,
 };
 
 const userSlice = createSlice({
@@ -28,13 +28,13 @@ const userSlice = createSlice({
       state.firstName = action.payload.firstName;
       state.lastName = action.payload.lastName;
       state.email = action.payload.email;
-      state.isAuthenticated = true;
+      state.isUserAuthenticated = true;
     },
     clearUserInfo: (state) => {
       state.firstName = "";
       state.lastName = "";
       state.email = "";
-      state.isAuthenticated = false;
+      state.isUserAuthenticated = false;
     },
   },
 });
