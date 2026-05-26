@@ -10,14 +10,14 @@ export interface UserState {
   firstName: string;
   lastName: string;
   email: string;
-  isUserAuthenticated: boolean;
+  isUserAuthenticated: boolean | null;
 }
 
 const initialState: UserState = {
   firstName: "",
   lastName: "",
   email: "",
-  isUserAuthenticated: false,
+  isUserAuthenticated: null,
 };
 
 const userSlice = createSlice({

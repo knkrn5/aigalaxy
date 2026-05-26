@@ -4,9 +4,13 @@ import Header from "../components/header/Header";
 import Sidebar from "./sidebar/Sidebar";
 import { RiSidebarFoldFill } from "react-icons/ri";
 import { useAuthCheck } from "../hooks/useAuthCheck";
+import { useAppSelector } from "../stores/storeHook";
+
 
 export default function MainLayout() {
-  const isUserAuthenticated = useAuthCheck();
+  useAuthCheck();
+
+  const { isUserAuthenticated } = useAppSelector((state) => state.user);
 
   const [IsSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
   const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth < 768);
@@ -48,7 +52,7 @@ export default function MainLayout() {
       {/* Main content area with header, content */}
       <div className="relative grid grid-rows-[auto_1fr] h-dvh">
         <div>
-          <Header toggleSidebar={toggleSidebar} IsSidebarOpen={IsSidebarOpen} isSmallScreen={isSmallScreen}  isUserAuthenticated={isUserAuthenticated}/>
+          <Header toggleSidebar={toggleSidebar} IsSidebarOpen={IsSidebarOpen} isSmallScreen={isSmallScreen} isUserAuthenticated={isUserAuthenticated} />
         </div>
 
         {/* Middle Content */}
