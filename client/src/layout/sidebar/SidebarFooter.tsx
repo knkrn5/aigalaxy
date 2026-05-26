@@ -5,16 +5,18 @@ import { useState } from "react";
 
 interface SidebarFooterProps {
   IsSidebarOpen: boolean;
+  isUserAuthenticated: boolean | null;
 }
 
-export default function SidebarFooter({ IsSidebarOpen }: Readonly<SidebarFooterProps>) {
+export default function SidebarFooter({ IsSidebarOpen, isUserAuthenticated }: Readonly<SidebarFooterProps>) {
   const [isSidebarFooterMenuOpen, setisSidebarFooterMenuOpen] = useState<boolean>(false);
   const user = useAppSelector((state) => state.user);
 
   return (
     <div className=" relative flex text-primary justify-center p-1 border-t border-primary shrink-0">
       <button
-        className="flex items-center gap-2 w-full px-2 py-2 rounded-2xl transition-transform duration-300 cursor-pointer overflow-hidden hover-bg-primary"
+        className={`flex items-center gap-2 w-full px-2 py-2 rounded-2xl transition-transform duration-300 overflow-hidden  ${isUserAuthenticated ? "cursor-pointer  hover-bg-primary" : ""}`}
+        disabled={!isUserAuthenticated}
         onKeyDown={(e) => e.stopPropagation()}
         onClick={(e) => {
           e.stopPropagation();
@@ -23,9 +25,8 @@ export default function SidebarFooter({ IsSidebarOpen }: Readonly<SidebarFooterP
       >
         <FaUserCircle size={28} className="mr-1 shrink-0" />
         <div
-          className={`flex items-center justify-between w-full transition-opacity duration-300 ${
-            IsSidebarOpen ? "opacity-100" : "opacity-0"
-          }`}
+          className={`flex items-center justify-between w-full transition-opacity duration-300 ${IsSidebarOpen ? "opacity-100" : "opacity-0"
+            }`}
         >
           <div className="whitespace-nowrap">
             <p className="text-sm font-extrabold">{user.firstName || "Guest"}</p>
@@ -36,7 +37,7 @@ export default function SidebarFooter({ IsSidebarOpen }: Readonly<SidebarFooterP
           </span>
         </div>
       </button>
-      {isSidebarFooterMenuOpen && <SideBarFooterMenu />}
+      {isSidebarFooterMenuOpen && isUserAuthenticated && <SideBarFooterMenu />}
     </div>
   );
 }

@@ -7,7 +7,7 @@ type DropdownButton = {
   onClick: () => void;
 }
 
-export function DropdownButtons({ dropdownButtons }: { dropdownButtons: DropdownButton[] }) {
+export function ButtonsList({ dropdownButtons }: { dropdownButtons: DropdownButton[] }) {
   return (
     <div>
       {dropdownButtons.map((button, index) => (

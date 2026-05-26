@@ -18,8 +18,6 @@ export default function Header({
 }>) {
   const [IsPrivateModeEnable, setIsPrivateModeEnable] = useState<boolean>(false);
 
-  console.log("user auth in header", isUserAuthenticated)
-
   return (
     <header className="relative bg-primary backdrop-blur-xl border-b-2 border-primary">
       <div className="px-2 py-1">

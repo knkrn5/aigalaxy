@@ -3,7 +3,7 @@ import { MdLogout } from "react-icons/md";
 import { FaUser } from "react-icons/fa";
 import { IoIosHelpCircle } from "react-icons/io";
 import { IoMdSettings } from "react-icons/io";
-import { DropdownButtons } from "../../components/ButtonsList";
+import { ButtonsList } from "../../components/ButtonsList";
 import { logoutUser, handleLogoutAll } from "../../api/authApi";
 import { useNavigate } from "react-router";
 import { MdAdminPanelSettings } from "react-icons/md";
@@ -56,7 +56,7 @@ export function SideBarFooterMenu() {
 
   return (
     <div className="absolute w-55 bottom-full left-1 z-10 bg-tertiary border border-secondary rounded-xl">
-      <DropdownButtons dropdownButtons={buttons} />
+      <ButtonsList dropdownButtons={buttons} />
     </div>
   );
 }
