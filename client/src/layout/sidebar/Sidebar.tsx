@@ -13,18 +13,6 @@ export default function Sidebar({
   IsSidebarOpen: boolean;
   setIsSidebarOpen: (value: boolean) => void;
 }>) {
-  // const [allItems, setAllItems] = useState<
-  //   Array<{ debateId: string; debateTitle: string }>
-  // >([]);
-  // const { debateTitles } = useDebateTitlesData();
-
-  // useEffect(() => {
-  //   getDebateTitle().then((values) => {
-  //     console.log("do forget to remove this filter logic");
-  //     const filteredValues = values.filter((item => item.debateTitle && typeof item.debateTitle === "string" && item.debateTitle.trim() !== "");
-  //     setAllItems(filteredValues);
-  //   });
-  // }, []);
 
   const handleSidebarClick = (e: React.MouseEvent<HTMLDivElement>) => {
     e.stopPropagation();
@@ -45,9 +33,8 @@ export default function Sidebar({
 
   return (
     <div
-      className={`flex flex-col h-full text-primary ${
-        IsSidebarOpen ? "bg-secondary" : "bg-primary cursor-ew-resize"
-      } border-r-2 border-primary`}
+      className={`flex flex-col h-full text-primary ${IsSidebarOpen ? "bg-secondary" : "bg-primary cursor-ew-resize"
+        } border-r-2 border-primary`}
       onClick={IsSidebarOpen ? undefined : handleSidebarClick}
       onKeyDown={IsSidebarOpen ? undefined : handleSidebarKeyDown}
       {...(!IsSidebarOpen && {
@@ -57,14 +44,10 @@ export default function Sidebar({
       })}
     >
       {/* sidebar header */}
-      <div>
-        <SidebarHeader IsSidebarOpen={IsSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} />
-      </div>
+      <SidebarHeader IsSidebarOpen={IsSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} />
 
       {/* navigation items */}
-      <div>
-        <SidebarNavigation IsSidebarOpen={IsSidebarOpen} />
-      </div>
+      <SidebarNavigation IsSidebarOpen={IsSidebarOpen} />
 
       {/* sidebar middle Section*/}
       <section className={` relative flex-1 px-1 overflow-y-auto ${IsSidebarOpen ? "opacity-100" : "opacity-0"}`}>
@@ -73,9 +56,7 @@ export default function Sidebar({
       </section>
 
       {/* sidebar footer */}
-      <div>
-        <SidebarFooter IsSidebarOpen={IsSidebarOpen} />
-      </div>
+      <SidebarFooter IsSidebarOpen={IsSidebarOpen} />
     </div>
   );
 }

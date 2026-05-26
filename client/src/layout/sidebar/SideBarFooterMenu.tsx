@@ -3,71 +3,59 @@ import { MdLogout } from "react-icons/md";
 import { FaUser } from "react-icons/fa";
 import { IoIosHelpCircle } from "react-icons/io";
 import { IoMdSettings } from "react-icons/io";
-import { DropdownButtons } from "../../components/DropdownButtons";
+import { DropdownButtons } from "../../components/ButtonsList";
 import { logoutUser, handleLogoutAll } from "../../api/authApi";
+import { useNavigate } from "react-router";
+import { MdAdminPanelSettings } from "react-icons/md";
 
 
 export function SideBarFooterMenu() {
-  // async function handleLogout() {
-  //   try {
-  //     const res = await globalAxios.get("/auth/logout");
 
-  //     console.log(res.data);
-  //   } catch (err) {
-  //     console.error("Logout failed", err);
-  //   }
-  // }
+  const navigate = useNavigate();
 
   const buttons = [
     {
-      icon: <FaUser size={20} />,
+      icon: FaUser,
       label: "Profile",
       onClick: () => {
         console.log("Profile clicked");
       },
     },
     {
-      icon: <IoMdSettings size={20} />,
+      icon: IoMdSettings,
       label: "Settings",
       onClick: () => {
         console.log("Settings clicked");
       },
     },
     {
-      icon: <IoIosHelpCircle size={20} />,
+      icon: IoIosHelpCircle,
       label: "Help",
       onClick: () => {
         console.log("Help clicked");
       },
     },
     {
-      icon: <MdLogout size={20} />,
+      icon: MdLogout,
       label: "Logout",
       onClick: logoutUser,
     },
     {
-      icon: <MdLogout size={20} />,
+      icon: MdLogout,
       label: "Logout All",
       onClick: handleLogoutAll,
     },
+    {
+      icon: MdAdminPanelSettings,
+      label: "Admin Panel",
+      onClick: () => {
+        navigate("/admin");
+      }
+    }
   ];
 
   return (
-    <div className="absolute w-55 bottom-full left-1 z-10 bg-tertiary rounded-2xl">
-      {/* <button className="init-button" onClick={handleLogout}>
-        Logout
-      </button> */}
-      {/* {buttons.map((button, index) => (
-        <button
-          key={index}
-          className="init-button w-full flex items-center p-2 gap-2 rounded-xl hover-bg-secondary transition-colors"
-          onClick={button.onClick}
-        >
-          {button.icon}
-          {button.label}
-        </button>
-      ))} */}
-
+    <div className="absolute w-55 bottom-full left-1 z-10 bg-tertiary border border-secondary rounded-xl">
       <DropdownButtons dropdownButtons={buttons} />
     </div>
   );

@@ -33,7 +33,7 @@ export default function SidebarNavigation({ IsSidebarOpen }: Readonly<SidebarNav
   ];
 
   return (
-    <nav className="p-1 mb-5 flex-shrink-0">
+    <nav className="p-1 mb-5 shrink-0">
       {navigationItems.map((item, index) => (
         <NavLink
           onClick={(e) => e.stopPropagation()}
@@ -48,7 +48,7 @@ export default function SidebarNavigation({ IsSidebarOpen }: Readonly<SidebarNav
           }
           style={{ animationDelay: `${index * 0.1}s` }}
         >
-          <span className="p-0.5 rounded-lg border-b border-primary shadow-md shadow-black flex-shrink-0">
+          <span className="p-0.5 rounded-lg border-b border-primary shadow-md shadow-black shrink-0">
             <item.icon size={24} />
           </span>
           <div
