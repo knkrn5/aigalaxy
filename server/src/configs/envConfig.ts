@@ -7,6 +7,7 @@ const envSchema = z.object({
   GH_API_KEY: z.string().nonempty("Github_Model_API_KEY is required"),
 
   MONGO_DB_URL: z.string().nonempty("MONGO_DB_URL is required"),
+  MONGO_DB_NAME: z.string().nonempty("MONGO_DB_NAME is required"),
 
   GOOGLE_OAUTH_CLIENT_ID: z.string().nonempty("GOOGLE_OAUTH_CLIENT_ID is required"),
 

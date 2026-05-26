@@ -13,10 +13,10 @@ globalAxios.interceptors.response.use(
   async (response) => {
     const isLoginSuccess = response.headers?.["x-login-success"] === "true";
     const isLogoutSuccess = response.headers?.["x-logout-success"] === "true";
-    const isAuthenticated = response.data === "authenticated";
+    const isUserAuthenticated = response.data === "authenticated";
 
     try {
-      if (isLoginSuccess || isAuthenticated) {
+      if (isLoginSuccess || isUserAuthenticated) {
         // Base axios won't trigger globalAxios interceptors
         const profileRes = await axios.get(`${SERVER_URL}/account/profile`, {
           withCredentials: true,

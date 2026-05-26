@@ -1,10 +1,11 @@
 import { MongoClient } from 'mongodb';
+import { EnvConfig } from '../configs/envConfig.js';
+
 
 process.loadEnvFile('.env');
 
-const url = process.env.MONGO_DB;
-if (!url) throw new Error('MONGO_DB_URL is not set');
-const client = new MongoClient(url);
+
+const client = new MongoClient(EnvConfig.envs.MONGO_DB_URL!);
 
 export async function connectDb(dbName: string) {
   try {
@@ -30,3 +31,5 @@ process.on('SIGINT', async () => {
     process.exit(1);
   }
 });
+
+

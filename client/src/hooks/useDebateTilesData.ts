@@ -17,7 +17,7 @@ export function useDebateTitlesData() {
   const [isFetchTitles, setIsFetchTitles] = useState<boolean>(true);
   const [debateTitles, setDebateTitles] = useState<Array<{ debateId: string; debateTitle: string }>>([]);
 
-  const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated);
+  const { isUserAuthenticated } = useAppSelector((state) => state.user);
 
   useEffect(() => {
     // let cancelled = false;
@@ -49,7 +49,7 @@ export function useDebateTitlesData() {
     // return () => {
     //   cancelled = true;
     // };
-  }, [isAuthenticated]);
+  }, [isUserAuthenticated]);
 
   return { isFetchTitles, debateTitles };
 }

@@ -13,7 +13,7 @@ import { emailRouter } from "./routes/emailRoute.js";
 import { oauthRouter } from "./routes/oauthRouter.js";
 
 import { filesRouter } from "./routes/filesRoutes.js";
-import { connectMongoDb } from "./clients/mongoose.js";
+import "./clients/mongooseClient.js";
 import mongoose from "mongoose";
 import { userModel } from "./models/userModel.js";
 import crypto from "crypto";
@@ -22,17 +22,16 @@ import { FilesManager } from "./utils/filesManager.js";
 import { AppError } from "./dtos/appError.js";
 import { normalizeError } from "./utils/errorNormalizer.js";
 import { debateRouter } from "./routes/debateRoute.js";
-import { sessionMiddleware } from "./middlewares/sessionMiddleware/session.js";
+import { sessionMiddleware } from "./middlewares/sessionMiddleware/validateSession.js";
 import { initGuestSessionMiddleware } from "./middlewares/initGuestSession.js";
 import { sessionModel } from "./models/sessionModel.js";
-import type { SessionDatatype } from "./middlewares/sessionMiddleware/session.js";
+import type { SessionDatatype } from "./middlewares/sessionMiddleware/validateSession.js";
 
 const app = express();
 
 const PORT = process.env.PORT || 3000;
 
-await connectMongoDb("auth");
-
+// await connectMongoDb("auth");
 // const data = await sessionModel.create({});
 // console.log("session data", data, data.id);
 

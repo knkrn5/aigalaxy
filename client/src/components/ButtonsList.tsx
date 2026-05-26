@@ -1,13 +1,12 @@
-import React from 'react'
 import type { IconType } from 'react-icons/lib';
 
-type DropdownButton = {
+type ButtonsList = {
   icon: IconType;
   label: string;
   onClick: () => void;
 }
 
-export function ButtonsList({ dropdownButtons }: { dropdownButtons: DropdownButton[] }) {
+export function ButtonsList({ dropdownButtons }: { dropdownButtons: ButtonsList[] }) {
   return (
     <div>
       {dropdownButtons.map((button, index) => (

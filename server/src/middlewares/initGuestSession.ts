@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from "express";
-import { sessionsData } from "./sessionMiddleware/session.js";
-import { type SessionDatatype } from "./sessionMiddleware/session.js";
+import { sessionsData } from "./sessionMiddleware/validateSession.js";
+import { type SessionDatatype } from "./sessionMiddleware/validateSession.js";
 import { sessionModel } from "../models/sessionModel.js";
 
 export const initGuestSessionMiddleware = async (req: Request, res: Response, next: NextFunction) => {

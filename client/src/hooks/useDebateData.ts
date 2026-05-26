@@ -16,7 +16,7 @@ export function useDebateData({ debateId, setMessages, setDebateTitle }: UseDeba
   const [isLoadingFromDb, setIsLoadingFromDb] = useState<boolean>(true);
   // const [debateTitles, setDebateTitles] = useState<Array<{ debateId: string; debateTitle: string }>>([]);
 
-  const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated);
+  const { isUserAuthenticated } = useAppSelector((state) => state.user);
 
   const { debateTitles } = useDebateTitlesData();
 
@@ -30,7 +30,6 @@ export function useDebateData({ debateId, setMessages, setDebateTitle }: UseDeba
     }
   }, [debateId, debateTitles, setDebateTitle]);
 
-  
   // Handle loading Messages from DB
   useEffect(() => {
     if (!debateId) {
@@ -60,7 +59,7 @@ export function useDebateData({ debateId, setMessages, setDebateTitle }: UseDeba
     return () => {
       cancelled = true;
     };
-  }, [debateId, setMessages, isAuthenticated]); // No debateTitles here! So it won't fetch messages twice.
+  }, [debateId, setMessages, isUserAuthenticated]); // No debateTitles here! So it won't fetch messages twice.
 
   return { isLoadingFromDb, debateTitles };
 }

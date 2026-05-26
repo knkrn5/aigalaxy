@@ -1,7 +1,7 @@
 import { ApiResponse } from "../dtos/apiResponse.js";
-import { type SessionDatatype, sessionsData } from "../middlewares/sessionMiddleware/session.js";
+import { type SessionDatatype, sessionsData } from "../middlewares/sessionMiddleware/validateSession.js";
 import { userModel } from "../models/userModel.js";
-import { createSession, getSession, deleteSession } from "../middlewares/sessionMiddleware/session.js";
+import { createSession, getSession, deleteSession } from "../middlewares/sessionMiddleware/validateSession.js";
 import { debateModel, debateTitleModel } from "../models/debateModel.js";
 import mongoose, { Types } from "mongoose";
 import { sessionModel } from "../models/sessionModel.js";
