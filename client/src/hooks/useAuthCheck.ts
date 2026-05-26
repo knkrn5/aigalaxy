@@ -4,9 +4,9 @@ import { clearUserInfo, setUserInfo } from "../stores/slices/userSlice";
 import { globalAxios } from "../api/axios";
 
 export const useAuthCheck = () => {
-  const [isUserAuthenticated, setIsUserAuthenticated] = useState<boolean | null>(null);
+  // const [isUserAuthenticated, setIsUserAuthenticated] = useState<boolean | null>(null);
 
-  const dispatch = useAppDispatch();
+  // const dispatch = useAppDispatch();
 
   useEffect(() => {
     let isMounted = true;
@@ -21,7 +21,7 @@ export const useAuthCheck = () => {
           return;
         }
 
-        setIsUserAuthenticated(true);
+        // setIsUserAuthenticated(true);
         // dispatch(
         //   setUserInfo({
         //     firstName: res.data.firstName || "",
@@ -34,7 +34,7 @@ export const useAuthCheck = () => {
           return;
         }
 
-        setIsUserAuthenticated(false);
+        // setIsUserAuthenticated(false);
         // dispatch(clearUserInfo());
         // console.log("Error fetching profile:", err);
       }
@@ -45,7 +45,7 @@ export const useAuthCheck = () => {
     return () => {
       isMounted = false;
     };
-  }, [dispatch]);
+  }, []);
 
-  return isUserAuthenticated;
+  // return isUserAuthenticated;
 };

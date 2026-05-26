@@ -3,6 +3,7 @@ import { globalAxios } from "../../api/axios";
 import { useAppSelector } from "../../stores/storeHook";
 import { store } from "../../stores/store";
 import { clearUserInfo } from "../../stores/slices/userSlice";
+import axios from "axios";
 
 const BACKEND_URL = import.meta.env.VITE_SERVER_URL || "";
 
@@ -12,32 +13,14 @@ export async function routeGuard(type: "protected" | "public" | "mixed", redirec
       credentials: "include",
     });
 
+    // const res = await globalAxios.get("/auth/is-authenticated", {
+    //   withCredentials: true,
+    // });
+
     const isTokenExpired = res.headers.get("x-token-expired") === "true";
     const data = await res.json();
-
     console.log("res from routeGuard", data);
     console.log("token expiration from routegrard", isTokenExpired);
-
-    // const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated);
-
-    // const { user } = store.getState();
-
-    // if (type === "protected" && !user.isAuthenticated) throw redirect(redirectTo);
-
-    // if (type === "auth" && user.isAuthenticated) throw redirect(redirectTo);
-
-    // if (!isAuthenticated) {
-    //   throw redirect(onFailPath);
-    // }
-
-    // if (res.status === 401) {
-    //   throw redirect("/login");
-    // }
-
-    // if (isTokenExpired) {
-    //   // store.dispatch(clearUserInfo());
-    //   throw redirect("/");
-    // }
 
     if (type === "mixed" && data !== "guestUser" && data !== "authenticated") {
       throw redirect(redirectTo);
@@ -60,7 +43,19 @@ export async function routeGuard(type: "protected" | "public" | "mixed", redirec
     if (err instanceof Response && err.status >= 300 && err.status < 400) {
       throw err;
     }
+
+    /* if (axios.isAxiosError(err)) {
+      if (err.response?.status === 401) {
+        // User is not authenticated, redirect them
+        throw redirect(redirectTo);
+        // throw err
+      }
+    }
+
     console.error("Error in routeGuard:", err);
-    // throw redirect(redirectTo);
+    throw redirect(redirectTo); */
+
+    console.error("Error in routeGuard:", err);
+    // throw redirect("/login");
   }
 }

@@ -27,7 +27,6 @@ import ResetPassword from "./pages/auth/ResetPassword";
 import AdminLayout from "./layout/AdminLayout";
 
 
-
 //lazy loading routes
 const LazyRoute = ({ Component }: { Component: React.LazyExoticComponent<React.FC> }) => (
   <Suspense fallback={<BrandLoadingPage />}>

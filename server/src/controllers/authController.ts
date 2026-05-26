@@ -187,6 +187,7 @@ export class AuthController {
 
       const result = await AuthService.isAuthenticated(sessionId);
 
+      res.setHeader("x-authenticated", result.data === "authenticated" ? "true" : "false");
       return res.status(result.statusCode).json(result.data);
     } catch (err) {
       next(err);

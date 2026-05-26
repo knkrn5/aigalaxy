@@ -13,7 +13,7 @@ globalAxios.interceptors.response.use(
   async (response) => {
     const isLoginSuccess = response.headers?.["x-login-success"] === "true";
     const isLogoutSuccess = response.headers?.["x-logout-success"] === "true";
-    const isUserAuthenticated = response.data === "authenticated";
+    const isUserAuthenticated = response.headers?.["x-authenticated"] === "true";
 
     try {
       if (isLoginSuccess || isUserAuthenticated) {
@@ -47,7 +47,6 @@ globalAxios.interceptors.response.use(
     const headers = error.response?.headers;
 
     const isTokenExpired = headers?.["x-token-expired"] === "true";
-
     if (isTokenExpired) {
       store.dispatch(clearUserInfo());
     }

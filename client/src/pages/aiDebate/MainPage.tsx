@@ -10,8 +10,6 @@ export default function AiDebatePage() {
     debateId = crypto.randomUUID();
   }
 
-  console.log("debateId", debateId);
-
   const {
     isProResponding,
     isConResponding,
