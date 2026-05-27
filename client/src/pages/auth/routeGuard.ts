@@ -19,8 +19,13 @@ export async function routeGuard(type: "protected" | "public" | "mixed", redirec
 
     const isTokenExpired = res.headers.get("x-token-expired") === "true";
     const data = await res.json();
+
     console.log("res from routeGuard", data);
     console.log("token expiration from routegrard", isTokenExpired);
+
+    if(isTokenExpired) {
+      store.dispatch(clearUserInfo());
+    }
 
     if (type === "mixed" && data !== "guestUser" && data !== "authenticated") {
       throw redirect(redirectTo);

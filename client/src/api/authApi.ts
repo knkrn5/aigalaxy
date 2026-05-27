@@ -10,9 +10,14 @@ export async function sendOtpEmail(email: string, otpFor: string) {
     remainingTimeCounter(300);
     return { success: true, message: res.data };
   } catch (err) {
-    if (axios.isAxiosError(err) && err.response) {
-      console.error("Failed to send OTP email", err.response.data);
-      return { success: false, message: err.response.data };
+    if (axios.isAxiosError(err)) {
+      if (err.response) {
+        console.error("Failed to send OTP email", err.response.data);
+        return { success: false, message: err.response.data };
+      } else {
+        console.error("Failed to send OTP email network error", err.message);
+        return { success: false, message: err.message };
+      }
     }
     console.error("Failed to send OTP email", err);
     return { success: false, message: "Failed to send OTP email" };
@@ -26,9 +31,14 @@ export async function verifyEmailOtp(email: string, enteredOtp: string) {
     console.log(res.data);
     return { success: true, message: res.data };
   } catch (err) {
-    if (axios.isAxiosError(err) && err.response) {
-      console.error("Failed to verify OTP email", err.response.data);
-      return { success: false, message: err.response.data };
+    if (axios.isAxiosError(err)) {
+      if (err.response) {
+        console.error("Failed to verify OTP email", err.response.data);
+        return { success: false, message: err.response.data };
+      } else {
+        console.error("Failed to verify OTP email network error", err.message);
+        return { success: false, message: err.message };
+      }
     }
     console.error("Failed to verify OTP email", err);
     return { success: false, message: "Failed to verify OTP email" };
@@ -49,9 +59,14 @@ export async function registerUser(userData: {
     console.log(await res.data);
     return { success: true, message: res.data };
   } catch (err) {
-    if (axios.isAxiosError(err) && err.response) {
-      console.error("Failed to register user", err.response.data);
-      return { success: false, message: err.response.data };
+    if (axios.isAxiosError(err)) {
+      if (err.response) {
+        console.error("Failed to register user", err.response.data);
+        return { success: false, message: err.response.data };
+      } else {
+        console.error("Failed to register user network error", err.message);
+        return { success: false, message: err.message };
+      }
     }
     console.error("Failed to register user", err);
     return { success: false, message: "Failed to register user" };
@@ -65,9 +80,14 @@ export async function loginUser(userData: { email: string; password: string }) {
     console.log("login res", res.data);
     return { success: true, message: res.data };
   } catch (err) {
-    if (axios.isAxiosError(err) && err.response) {
-      console.error("Login failed", err.response.data);
-      return { success: false, message: err.response.data };
+    if (axios.isAxiosError(err)) {
+      if (err.response) {
+        console.error("Login failed", err.response.data);
+        return { success: false, message: err.response.data };
+      } else {
+        console.error("Login network error", err.message);
+        return { success: false, message: err.message }; 
+      }
     }
     console.error("Login failed", err);
     return { success: false, message: "Login failed" };
@@ -81,9 +101,14 @@ export async function handleGoogleOAuth(idToken: string) {
     console.log("google auth res", res.data);
     return { success: true, message: res.data };
   } catch (err) {
-    if (axios.isAxiosError(err) && err.response) {
-      console.error("Google Sign-In failed", err.response.data);
-      return { success: false, message: err.response.data };
+    if (axios.isAxiosError(err)) {
+      if (err.response) {
+        console.error("Google Sign-In failed", err.response.data);
+        return { success: false, message: err.response.data };
+      } else {
+        console.error("Google Sign-In network error", err.message);
+        return { success: false, message: err.message };
+      }
     }
     console.error("Google Sign-In failed", err);
     return { success: false, message: "Google Sign-In failed" };
@@ -96,8 +121,12 @@ export async function logoutUser() {
 
     console.log("logout", res.data);
   } catch (err) {
-    if (axios.isAxiosError(err) && err.response) {
-      console.error("Logout failed", err.response.data);
+    if (axios.isAxiosError(err)) {
+      if (err.response) {
+        console.error("Logout failed", err.response.data);
+      } else {
+        console.error("Logout network error", err.message);
+      }
     } else {
       console.error("Logout failed", err);
     }
@@ -110,8 +139,12 @@ export async function handleLogoutAll() {
 
     console.log("logout-all", res.data);
   } catch (err) {
-    if (axios.isAxiosError(err) && err.response) {
-      console.error("Logout failed", err.response.data);
+    if (axios.isAxiosError(err)) {
+      if (err.response) {
+        console.error("Logout failed", err.response.data);
+      } else {
+        console.error("Logout network error", err.message);
+      }
     } else {
       console.error("Logout failed", err);
     }
@@ -125,9 +158,14 @@ export async function resetPassword(resetPasswordData: { email: string; enteredO
     console.log("reset password", res.data);
     return { success: true, message: res.data };
   } catch (err) {
-    if (axios.isAxiosError(err) && err.response) {
-      console.error("Reset password failed", err.response.data);
-      return { success: false, message: err.response.data };
+    if (axios.isAxiosError(err)) {
+      if (err.response) {
+        console.error("Reset password failed", err.response.data);
+        return { success: false, message: err.response.data };
+      } else {
+        console.error("Reset password network error", err.message);
+        return { success: false, message: err.message };
+      }
     }
     console.error("Reset password failed", err);
     return { success: false, message: "Reset password failed" };
