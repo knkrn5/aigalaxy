@@ -7,7 +7,7 @@ export class AccountService {
       return new ApiResponse(400, false, "User ID is required", null);
     }
 
-    const data = await userModel.findById(userId).select("firstName lastName email role");
+    const data = await userModel.findById(userId).select("firstName lastName email avatar role");
     if (!data) {
       return new ApiResponse(404, false, "User not found", null);
     }

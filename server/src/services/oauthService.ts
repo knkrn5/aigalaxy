@@ -48,9 +48,18 @@ export class OauthService {
         await user.save();
       }
 
-      if (!user.avatar.includes("googleusercontent.com")) {
-        user.avatar = userData.picture!;
-        await user.save();
+      if (user.avatar) {
+        if (user.avatar.includes("googleusercontent.com")) {
+          if (userData.picture && user.avatar !== userData.picture) {
+            user.avatar = userData.picture;
+            await user.save();
+          }
+        }
+      } else {
+        if (userData.picture) {
+          user.avatar = userData.picture;
+          await user.save();
+        }
       }
 
       const loginResult = await AuthService.login(userData.email, user.password, true, oldSessionId);

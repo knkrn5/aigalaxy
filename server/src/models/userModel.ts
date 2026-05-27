@@ -6,10 +6,7 @@ const userSchema = new mongoose.Schema(
     avatar: {
       type: String,
       trim: true,
-      default: function (this: any) {
-        const name = encodeURIComponent(this.firstName);
-        return `https://ui-avatars.com/api/?name=${name}&background=random`;
-      },
+      default: null,
     },
     firstName: {
       type: String,
