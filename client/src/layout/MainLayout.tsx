@@ -10,12 +10,12 @@ import { useAppSelector } from "../stores/storeHook";
 export default function MainLayout() {
   useAuthCheck();
 
-  const { isUserAuthenticated } = useAppSelector((state) => state.user);
-
   const [IsSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
   const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth < 768);
   const [IsCustomizationOpen, setIsCustomizationOpen] = useState<boolean>(false);
-
+  
+  const { isUserAuthenticated } = useAppSelector((state) => state.user);
+  
   const toggleSidebar = () => {
     setIsSidebarOpen(!IsSidebarOpen);
   };

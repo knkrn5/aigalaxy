@@ -2,6 +2,8 @@ import { FaUserCircle } from "react-icons/fa";
 import { useAppSelector } from "../../stores/storeHook";
 import { SideBarFooterMenu } from "./SideBarFooterMenu";
 import { useState } from "react";
+import ProfileIconComp from "../../components/userProfileComponents/ProfileIconComp";
+
 
 interface SidebarFooterProps {
   IsSidebarOpen: boolean;
@@ -23,7 +25,8 @@ export default function SidebarFooter({ IsSidebarOpen, isUserAuthenticated }: Re
           setisSidebarFooterMenuOpen((prev) => !prev);
         }}
       >
-        <FaUserCircle size={28} className="mr-1 shrink-0" />
+        {/* <FaUserCircle size={28} className="mr-1 shrink-0" /> */}
+        <ProfileIconComp text={user.firstName} UserIconStyle="h-8 w-8" textIconStyle="h-8 w-8 p-2" />
         <div
           className={`flex items-center justify-between w-full transition-opacity duration-300 ${IsSidebarOpen ? "opacity-100" : "opacity-0"
             }`}

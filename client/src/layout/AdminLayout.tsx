@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { RiMenuUnfold3Fill } from 'react-icons/ri';
 import { Outlet } from 'react-router';
 import AdminHeader from '../components/header/AdminHeader';
-
+import { useAppSelector } from "../stores/storeHook";
 
 export default function AdminLayout() {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -10,6 +10,8 @@ export default function AdminLayout() {
 
     const sidebarRef = useRef<HTMLDivElement>(null);
     const menuBarButtonRef = useRef<HTMLButtonElement>(null);
+
+    const { isUserAuthenticated } = useAppSelector((state) => state.user);
 
     useEffect(() => {
         function handleResize() {
@@ -70,14 +72,14 @@ export default function AdminLayout() {
                     </div>
 
                     <aside className="p-4 w-full overflow-y-auto h-full">
-                        sidbar
+                        sidebar
                     </aside>
                 </div>
             </div>
 
             {/* Main Content  */}
             <div className=" transition-transform h-screen overflow-y-auto">
-                <AdminHeader />
+                <AdminHeader isUserAuthenticated={isUserAuthenticated} />
                 <Outlet />
             </div>
         </div>

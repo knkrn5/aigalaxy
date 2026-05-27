@@ -1,0 +1,27 @@
+import React from 'react';
+import { FaUserCircle } from 'react-icons/fa';
+
+
+interface ProfileIconCompProps {
+    text?: string;
+    textIconStyle?: string;
+    UserIconStyle?: string;
+}
+
+const ProfileIconComp: React.FC<ProfileIconCompProps> = ({ text, textIconStyle, UserIconStyle }) => {
+    const initials = text ? text.substring(0, 2).toUpperCase() : '?';
+
+    return text ? (
+        <div
+            className={`flex items-center justify-center rounded-full bg-tertiary border border-tertiary text-primary hover-bg-secondary shadow-md shadow-black transition-transform ${textIconStyle}`}
+            aria-label={`Profile icon for ${text}`}
+            title={text}
+        >
+            {initials}
+        </div>
+    ) : (
+        <FaUserCircle className={` ${UserIconStyle}`} />
+    );
+};
+
+export default ProfileIconComp;
