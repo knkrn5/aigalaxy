@@ -4,7 +4,7 @@ import { storage } from "../middlewares/multer.js";
 
 const router = Router();
 
-router.get("/profile", AccountController.getAccountDetails);
+router.get("/profile", AccountController.getUserProfile);
 router.put("/update", storage.none(), AccountController.update);
 
 

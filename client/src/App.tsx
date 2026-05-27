@@ -12,6 +12,7 @@ import PageNotFound from "./pages/pageNotFound/pageNotFound";
 import DebatePage from "./pages/aiDebate/DebatePage";
 import NewDebate from "./pages/aiDebate/NewDebate";
 
+
 import { Provider } from "react-redux";
 import { store } from "./stores/store";
 import ErrorBoundary from "./components/ErrorBoundary/ErrorBoundary";
@@ -25,6 +26,7 @@ import { routeGuard } from "./pages/auth/routeGuard";
 import BrandLoadingPage from "./components/BrandLoadingPage";
 import ResetPassword from "./pages/auth/ResetPassword";
 import AdminLayout from "./layout/AdminLayout";
+import { adminRouteGuard } from "./pages/auth/adminRouteGuard";
 
 
 //lazy loading routes
@@ -60,7 +62,7 @@ const router = createBrowserRouter(
 
       <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
 
-      <Route path="/admin" element={<AdminLayout />} HydrateFallback={BrandLoadingPage}>
+      <Route path="/admin" element={<AdminLayout />} HydrateFallback={BrandLoadingPage} loader={() => adminRouteGuard()}>
         <Route index element={<h2 className="text-2xl font-bold">Admin Dashboard</h2>} />
         <Route path="user" element={<h1 className="text-2xl font-bold">User Management</h1>} />
       </Route>

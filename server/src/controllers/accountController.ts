@@ -2,11 +2,11 @@ import type { Request, Response, NextFunction } from "express";
 import { AccountService } from "../services/accountService.js";
 
 export class AccountController {
-  static async getAccountDetails(req: Request, res: Response, next: NextFunction) {
+  static async getUserProfile(req: Request, res: Response, next: NextFunction) {
     const { userId } = req.sessionData;
 
     try {
-      const result = await AccountService.getAccountDetails(userId);
+      const result = await AccountService.getuserProfile(userId);
       return res.status(200).json(result.data);
     } catch (err) {
       next(err);

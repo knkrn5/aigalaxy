@@ -18,7 +18,7 @@ globalAxios.interceptors.response.use(
 
     // const isGusetUser = response.headers?.["x-guest-user"] === "true";
     const isGusetUser = response.data === "guestUser";
-    console.log("res in global", response.data)
+    console.log("res in global", response.data);
 
     try {
       if (isLoginSuccess || isUserAuthenticated) {
@@ -27,11 +27,15 @@ globalAxios.interceptors.response.use(
           withCredentials: true,
         });
 
+        console.log("profile data", profileRes.data);
+
         store.dispatch(
           setUserInfo({
             firstName: profileRes.data.firstName || "",
             lastName: profileRes.data.lastName || "",
             email: profileRes.data.email || "",
+            userRole: profileRes.data.role || "",
+            isUserAuthenticated: true,
           }),
         );
       }

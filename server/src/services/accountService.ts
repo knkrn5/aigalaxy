@@ -2,12 +2,12 @@ import { ApiResponse } from "../dtos/apiResponse.js";
 import { userModel } from "../models/userModel.js";
 
 export class AccountService {
-  static async getAccountDetails(userId: string): Promise<ApiResponse> {
+  static async getuserProfile(userId: string): Promise<ApiResponse> {
     if (!userId) {
       return new ApiResponse(400, false, "User ID is required", null);
     }
 
-    const data = await userModel.findById(userId).select("firstName lastName email");
+    const data = await userModel.findById(userId).select("firstName lastName email role");
     if (!data) {
       return new ApiResponse(404, false, "User not found", null);
     }

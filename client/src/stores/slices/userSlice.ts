@@ -1,22 +1,25 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
+// export interface UserProfile {
+//   firstName: string;
+//   lastName: string;
+//   email: string;
+//   userRole: string;
+// }
+
 export interface UserProfile {
   firstName: string;
   lastName: string;
   email: string;
-}
-
-export interface UserState {
-  firstName: string;
-  lastName: string;
-  email: string;
+  userRole: string;
   isUserAuthenticated: boolean | null;
 }
 
-const initialState: UserState = {
+const initialState: UserProfile = {
   firstName: "",
   lastName: "",
   email: "",
+  userRole: "",
   isUserAuthenticated: null,
 };
 
@@ -28,12 +31,14 @@ const userSlice = createSlice({
       state.firstName = action.payload.firstName;
       state.lastName = action.payload.lastName;
       state.email = action.payload.email;
+      state.userRole = action.payload.userRole;
       state.isUserAuthenticated = true;
     },
     clearUserInfo: (state) => {
       state.firstName = "";
       state.lastName = "";
       state.email = "";
+      state.userRole = "";
       state.isUserAuthenticated = false;
     },
   },
