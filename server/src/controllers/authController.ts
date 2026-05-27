@@ -35,6 +35,16 @@ export class AuthController {
       const userdata = req.body;
 
       const result = await AuthService.register(userdata, false, sessionId);
+      if (result.success) {
+        res.setHeader("x-login-success", "true");
+        res.cookie("sessionId", result.data, {
+          signed: true,
+          maxAge: 10 * 1000 * 60 * 60,
+          secure: AuthController.isProduction,
+          httpOnly: true,
+          sameSite: AuthController.isProduction ? "none" : "lax",
+        });
+      }
 
       return res.status(result.statusCode).json(result.message);
     } catch (err) {
@@ -102,14 +112,9 @@ export class AuthController {
   static async login(req: Request, res: Response, next: NextFunction) {
     try {
       const { sessionId } = req.signedCookies as { sessionId: string };
-
-      console.log("sessionId from controll login", sessionId);
-
       const { email, password } = req.body;
-      console.log(email, password);
 
       const result = await AuthService.login(email, password, false, sessionId);
-
       if (result.success) {
         res.setHeader("x-login-success", "true");
         res.cookie("sessionId", result.data, {

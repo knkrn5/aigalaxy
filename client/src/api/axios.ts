@@ -1,6 +1,6 @@
 import axios from "axios";
 import { store } from "../stores/store";
-import { clearUserInfo, setUserInfo } from "../stores/slices/userSlice";
+import { clearUserInfo, setUserInfo, setuserType } from "../stores/slices/userSlice";
 
 const SERVER_URL = import.meta.env.VITE_SERVER_URL;
 
@@ -16,13 +16,16 @@ globalAxios.interceptors.response.use(
     const isUserAuthenticated = response.headers?.["x-authenticated"] === "true";
     const isTokenExpired = response.headers?.["x-token-expired"] === "true";
 
+    const userType = response.headers?.["x-user-type"] as string | undefined;
+    console.log("user type from globe", userType);
+    store.dispatch(setuserType(userType));
+
     // const isGusetUser = response.headers?.["x-guest-user"] === "true";
     const isGusetUser = response.data === "guestUser";
     console.log("res in global", response.data);
 
     try {
       if (isLoginSuccess || isUserAuthenticated) {
-        // Base axios won't trigger globalAxios interceptors
         const profileRes = await axios.get(`${SERVER_URL}/account/profile`, {
           withCredentials: true,
         });
@@ -40,12 +43,12 @@ globalAxios.interceptors.response.use(
         );
       }
 
-      if (isLogoutSuccess || isTokenExpired || isGusetUser) {
-        store.dispatch(clearUserInfo());
+      if (isLogoutSuccess || isTokenExpired) {
+        store.dispatch(clearUserInfo(userType));
       }
     } catch (err) {
       console.error("Failed to fetch user profile in axios instance:", err);
-      store.dispatch(clearUserInfo());
+      store.dispatch(clearUserInfo(userType));
     }
 
     return response;

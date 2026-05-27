@@ -1,15 +1,13 @@
 import ThemeToggle from "../themeToogle";
-import { TbLayoutSidebarLeftExpandFilled } from "react-icons/tb";
-import { LuGhost } from "react-icons/lu";
-import { FaGhost } from "react-icons/fa6";
-import { useState } from "react";
 import { Link } from "react-router";
 import ProfileIconComp from "../userProfileComponents/ProfileIconComp";
-
+import { useAppSelector } from "../../stores/storeHook";
 
 export default function AdminHeader({ isUserAuthenticated }: Readonly<{
     isUserAuthenticated: boolean | null;
 }>) {
+
+    const user = useAppSelector((state) => state.user);
 
     return (
         <header className="relative bg-primary backdrop-blur-xl border-b-2 border-primary">
@@ -27,7 +25,9 @@ export default function AdminHeader({ isUserAuthenticated }: Readonly<{
                             title="Login to your account"
                         >
                             Sign Up
-                        </Link>) : <ProfileIconComp text="yash" UserIconStyle="size-8" textIconStyle="size-10 p-2" />}
+                        </Link>) :
+                        <ProfileIconComp text={user.firstName} UserIconStyle="size-8" textIconStyle="size-9 p-2" />
+                    }
                 </div>
             </div>
         </header>

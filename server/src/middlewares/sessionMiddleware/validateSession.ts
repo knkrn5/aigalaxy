@@ -82,6 +82,7 @@ export const sessionMiddleware = (req: Request, res: Response, next: NextFunctio
     res.setHeader("x-token-expired", "false");
     req.sessionId = sessionId;
     req.sessionData = sessionData;
+    res.setHeader("x-user-type", sessionData.isGuestUser ? "guestUser" : "authenticatedUser");
 
     next();
   } catch (err) {
