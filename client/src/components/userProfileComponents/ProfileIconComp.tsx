@@ -19,9 +19,12 @@ const ProfileIconComp: React.FC<ProfileIconCompProps> = ({ text, textIconStyle, 
         >
             {initials}
         </div>
+        // <img src="https://api.dicebear.com/9.x/initials/svg?seed=Karan" alt="profile image" className="rounded-full" /> 
+
     ) : (
         <FaUserCircle className={` ${UserIconStyle}`} />
     );
 };
 
 export default ProfileIconComp;
+
