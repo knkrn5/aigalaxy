@@ -9,23 +9,26 @@ const BACKEND_URL = import.meta.env.VITE_SERVER_URL || "";
 
 export async function routeGuard(type: "protected" | "public" | "mixed", redirectTo: string) {
   try {
-    const res = await fetch(`${BACKEND_URL}/auth/is-authenticated`, {
-      credentials: "include",
-    });
+    // const res = await fetch(`${BACKEND_URL}/auth/is-authenticated`, {
+    //   credentials: "include",
+    // });
 
     // const res = await globalAxios.get("/auth/is-authenticated", {
     //   withCredentials: true,
     // });
 
-    const isTokenExpired = res.headers.get("x-token-expired") === "true";
-    const data = await res.json();
+    const res = await globalAxios.get("/auth/is-authenticated", {
+      validateStatus: () => true,
+    });
 
+    // const isTokenExpired = res.headers.get("x-token-expired") === "true";
+    const data = await res.data;
     console.log("res from routeGuard", data);
-    console.log("token expiration from routegrard", isTokenExpired);
 
-    if(isTokenExpired) {
-      store.dispatch(clearUserInfo());
-    }
+    // console.log("token expiration from routegrard", isTokenExpired);
+    // if (isTokenExpired) {
+    //   store.dispatch(clearUserInfo());
+    // }
 
     if (type === "mixed" && data !== "guestUser" && data !== "authenticated") {
       throw redirect(redirectTo);
