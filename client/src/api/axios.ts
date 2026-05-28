@@ -20,34 +20,37 @@ globalAxios.interceptors.response.use(
     console.log("user type from globe", userType);
     store.dispatch(setuserType(userType));
 
+    const { isUserAuthenticated: isAuthenticatedInStore } = store.getState().user;
+
     // const isGusetUser = response.headers?.["x-guest-user"] === "true";
-    const isGusetUser = response.data === "guestUser";
-    console.log("res in global", response.data);
+    // const isGusetUser = response.data === "guestUser";
+    // console.log("res in global", response.data);
 
-    try {
-      if (isLoginSuccess || isUserAuthenticated) {
-        const profileRes = await axios.get(`${SERVER_URL}/account/profile`, {
-          withCredentials: true,
-        });
-
-        console.log("profile data", profileRes.data);
-
-        store.dispatch(
-          setUserInfo({
-            firstName: profileRes.data.firstName || "",
-            lastName: profileRes.data.lastName || "",
-            email: profileRes.data.email || "",
-            userRole: profileRes.data.role || "",
-            isUserAuthenticated: true,
-          }),
-        );
+    if (isLoginSuccess || isUserAuthenticated) {
+      if (!isAuthenticatedInStore) {
+        axios
+          .get(`${SERVER_URL}/account/profile`, {
+            withCredentials: true,
+          })
+          .then((profileRes) => {
+            console.log("profile data", profileRes.data);
+            store.dispatch(
+              setUserInfo({
+                firstName: profileRes.data.firstName || "",
+                lastName: profileRes.data.lastName || "",
+                email: profileRes.data.email || "",
+                userRole: profileRes.data.role || "",
+                isUserAuthenticated: true,
+              }),
+            );
+          })
+          .catch((err) => {
+            console.error("Failed to fetch profile", err);
+          });
       }
+    }
 
-      if (isLogoutSuccess || isTokenExpired) {
-        store.dispatch(clearUserInfo(userType));
-      }
-    } catch (err) {
-      console.error("Failed to fetch user profile in axios instance:", err);
+    if (isLogoutSuccess || isTokenExpired) {
       store.dispatch(clearUserInfo(userType));
     }
 

@@ -52,7 +52,7 @@ export default function Header({
           {/* Header actions */}
           <div className="flex items-center gap-4">
             <ThemeToggle />
-            {isUserAuthenticated === null ?
+            {/* {isUserAuthenticated === null ?
               <div className="h-8 w-15 px-4 py-1 rounded-xl border-b border-primary text-primary shadow-md shadow-black  animate-shimmer " />
               : isUserAuthenticated === false &&
               (
@@ -63,7 +63,15 @@ export default function Header({
                   title="Login to your account"
                 >
                   Sign Up
-                </Link>)}
+                </Link>)} */}
+            <Link
+              to="/register"
+              type="button"
+              className="px-4 py-1 font-Oswald rounded-xl bg-tertiary border-b border-secondary text-primary hover-bg-secondary hover:scale-105 shadow-md shadow-black transition-transform cursor-pointer"
+              title="Login to your account"
+            >
+              Sign Up
+            </Link>
           </div>
         </div>
       </div>

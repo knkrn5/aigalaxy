@@ -5,7 +5,6 @@ import { store } from "../../stores/store";
 export async function adminRouteGuard() {
   try {
     const userRole = store.getState().user.userRole;
-
     if (userRole !== "admin") {
       throw redirect("/");
     }

@@ -13,7 +13,7 @@ const ProfileIconComp: React.FC<ProfileIconCompProps> = ({ text, textIconStyle, 
 
     return text ? (
         <div
-            className={`flex items-center justify-center rounded-full bg-tertiary border border-tertiary text-primary hover-bg-secondary shadow-md shadow-black transition-transform ${textIconStyle}`}
+            className={`shrink-0 flex items-center justify-center rounded-full bg-tertiary border border-tertiary text-primary hover-bg-secondary shadow-md shadow-black transition-transform ${textIconStyle}`}
             aria-label={`Profile icon for ${text}`}
             title={text}
         >
@@ -22,7 +22,7 @@ const ProfileIconComp: React.FC<ProfileIconCompProps> = ({ text, textIconStyle, 
         // <img src="https://api.dicebear.com/9.x/initials/svg?seed=Karan" alt="profile image" className="rounded-full" /> 
 
     ) : (
-        <FaUserCircle className={` ${UserIconStyle}`} />
+        <FaUserCircle className={` shrink-0 ${UserIconStyle}`} />
     );
 };
 

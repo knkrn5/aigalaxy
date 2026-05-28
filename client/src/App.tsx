@@ -27,6 +27,11 @@ import BrandLoadingPage from "./components/BrandLoadingPage";
 import ResetPassword from "./pages/auth/ResetPassword";
 import AdminLayout from "./layout/AdminLayout";
 import { adminRouteGuard } from "./pages/auth/adminRouteGuard";
+import { useAuthCheck } from "./hooks/useAuthCheck";
+import AppInitializer from "./AppInitializer";
+import { mainloader } from "./pages/auth/MainLoader";
+
+
 
 
 //lazy loading routes
@@ -75,6 +80,9 @@ const router = createBrowserRouter(
 );
 
 function App() {
+
+  useAuthCheck();
+
   return (
     <ErrorBoundary>
       <Provider store={store}>
@@ -102,7 +110,9 @@ function App() {
             right: 20,
           }}
         />
+        {/* <AppInitializer> */}
         <RouterProvider router={router} />
+        {/* </AppInitializer> */}
       </Provider>
     </ErrorBoundary>
   );
