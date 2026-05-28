@@ -13,7 +13,7 @@ export interface UserProfile {
   email: string;
   userRole: string;
   isUserAuthenticated: boolean | null;
-  userType?: string | undefined;
+  userType?: string;
 }
 
 const initialState: UserProfile = {
@@ -22,7 +22,7 @@ const initialState: UserProfile = {
   email: "",
   userRole: "",
   isUserAuthenticated: null,
-  userType: undefined,
+  userType: "not-auth",
 };
 
 const userSlice = createSlice({
@@ -36,7 +36,7 @@ const userSlice = createSlice({
       state.userRole = action.payload.userRole;
       state.isUserAuthenticated = true;
     },
-    setuserType: (state, action: PayloadAction<string | undefined>) => {
+    setuserType: (state, action: PayloadAction<string>) => {
       state.userType = action.payload;
     },
     clearUserInfo: (state, action: PayloadAction<string | undefined>) => {
@@ -45,7 +45,7 @@ const userSlice = createSlice({
       state.email = "";
       state.userRole = "";
       state.isUserAuthenticated = false;
-      state.userType = action.payload;
+      state.userType = "not-auth";
     },
   },
 });

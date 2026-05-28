@@ -11,7 +11,8 @@ export class OauthController {
       const result = await OauthService.GoogleOAuth(idToken, sessionId);
 
       if (result.success) {
-        res.setHeader("x-login-success", "true");
+        // res.setHeader("x-login-success", "true");
+        res.setHeader("x-auth-type", "auth");
         res.cookie("sessionId", result.data, {
           signed: true,
           maxAge: 10 * 1000 * 60 * 60,

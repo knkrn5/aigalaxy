@@ -51,14 +51,11 @@ export function remainingTimeCounter(expireTimeInSeconds: number) {
   const remainingTimeCounterIntervalID = setInterval(() => {
     const { remainingSeconds, formattedRemainingTime } = remainingTimeCounterInnerFn();
 
-    console.log("remainTime", formattedRemainingTime);
+    // console.log("remainTime", formattedRemainingTime);
     store.dispatch(setRemainingSeconds(Math.max(remainingSeconds, 0)));
     store.dispatch(setFormattedRemainingTime(formattedRemainingTime));
 
     if (remainingSeconds <= 0) {
-      // useICnotificationMsgStore.getState().setICnotificationMsg({
-      //   info: 'OTP expired, Please resend',
-      // });
       store.dispatch(setHasRemainingTimeFinished(true));
       // store.dispatch(resetRemainingTimeCalculatorStore());
       clearInterval(remainingTimeCounterIntervalID);

@@ -1,7 +1,6 @@
 import React from 'react';
 import { FaUserCircle } from 'react-icons/fa';
 
-
 interface ProfileIconCompProps {
     text?: string;
     textIconStyle?: string;

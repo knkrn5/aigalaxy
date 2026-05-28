@@ -13,21 +13,12 @@ export async function routeGuard(type: "protected" | "public" | "mixed", redirec
     //   credentials: "include",
     // });
 
-    // const res = await globalAxios.get("/auth/is-authenticated", {
-    //   withCredentials: true,
-    // });
-
-    // const userType = store.getState().user.userType;
-    // console.log("user type in route guard", userType);
-
-    // if (!userType) {
-      await globalAxios.get("/auth/is-authenticated", {
-        validateStatus: () => true,
-      });
-    // }
+    await globalAxios.get("/auth/is-authenticated", {
+      validateStatus: () => true,
+    });
 
     const userType = store.getState().user.userType;
-
+    console.log("user type from route", userType);
 
     // const isTokenExpired = res.headers.get("x-token-expired") === "true";
     // const data = await res.data;
@@ -41,11 +32,11 @@ export async function routeGuard(type: "protected" | "public" | "mixed", redirec
       throw redirect(redirectTo);
     } */
 
-    if (type === "mixed" && userType !== "guestUser" && userType !== "authenticatedUser") {
+    if (type === "mixed" && userType !== "guest" && userType !== "auth") {
       throw redirect(redirectTo);
     }
 
-    if (type === "public" && userType === "authenticatedUser") {
+    if (type === "public" && userType === "auth") {
       throw redirect(redirectTo);
     }
 
