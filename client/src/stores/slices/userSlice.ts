@@ -1,19 +1,14 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import type { RootState } from "../store";
 
-// export interface UserProfile {
-//   firstName: string;
-//   lastName: string;
-//   email: string;
-//   userRole: string;
-// }
+// type UserType = "pending" | "auth" | "unauth" | "guest";
 
 export interface UserProfile {
   firstName: string;
   lastName: string;
   email: string;
   userRole: string;
-  isUserAuthenticated: boolean | null;
-  userType?: string;
+  userType: string;
 }
 
 const initialState: UserProfile = {
@@ -21,8 +16,7 @@ const initialState: UserProfile = {
   lastName: "",
   email: "",
   userRole: "",
-  isUserAuthenticated: null,
-  userType: "not-auth",
+  userType: "pending",
 };
 
 const userSlice = createSlice({
@@ -34,22 +28,34 @@ const userSlice = createSlice({
       state.lastName = action.payload.lastName;
       state.email = action.payload.email;
       state.userRole = action.payload.userRole;
-      state.isUserAuthenticated = true;
+      // state.isUserAuthenticated = true;
     },
     setuserType: (state, action: PayloadAction<string>) => {
       state.userType = action.payload;
     },
-    clearUserInfo: (state, action: PayloadAction<string | undefined>) => {
+    clearUserInfo: (state) => {
       state.firstName = "";
       state.lastName = "";
       state.email = "";
       state.userRole = "";
-      state.isUserAuthenticated = false;
-      state.userType = "not-auth";
+      state.userType = "unauth";
     },
   },
 });
 
-export const { setUserInfo, setuserType, clearUserInfo } = userSlice.actions;
+export const selectIsUserAuthenticated = (state: RootState): boolean | null => {
+  const { userType } = state.user;
 
+  if (userType === "auth") {
+    return true;
+  }
+
+  if (userType === "unauth" || userType === "guest") {
+    return false;
+  }
+
+  return null;
+};
+
+export const { setUserInfo, setuserType, clearUserInfo } = userSlice.actions;
 export default userSlice.reducer;

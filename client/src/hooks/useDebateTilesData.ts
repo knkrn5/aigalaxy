@@ -6,6 +6,7 @@ import { getDebateTitle, getDebateMsgs } from "../api/saveDebateInDb";
 import { useAppSelector } from "../stores/storeHook";
 import { useSelector } from "react-redux";
 import { useAiDebateContext } from "../contexts/DebateContext";
+import { selectIsUserAuthenticated } from "../stores/slices/userSlice";
 
 // interface UseDebateDataOptions {
 //   debateId: string | undefined;
@@ -17,7 +18,7 @@ export function useDebateTitlesData() {
   const [isFetchTitles, setIsFetchTitles] = useState<boolean>(true);
   const [debateTitles, setDebateTitles] = useState<Array<{ debateId: string; debateTitle: string }>>([]);
 
-  const { isUserAuthenticated } = useAppSelector((state) => state.user);
+  const isUserAuthenticated = useAppSelector(selectIsUserAuthenticated);
 
   useEffect(() => {
     // let cancelled = false;

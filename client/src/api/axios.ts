@@ -11,30 +11,20 @@ export const globalAxios = axios.create({
 
 globalAxios.interceptors.response.use(
   async (response) => {
-    // const isLoginSuccess = response.headers?.["x-login-success"] === "true";
-    // const isLogoutSuccess = response.headers?.["x-logout-success"] === "true";
-
-    // const isUserAuthenticated = response.headers?.["x-authenticated"] === "true";
-    // const isTokenExpired = response.headers?.["x-token-expired"] === "true";
-
     const userType = response.headers?.["x-auth-type"] as string | undefined;
     console.log("user type from globe", userType);
     if (userType) {
       store.dispatch(setuserType(userType));
     }
 
-    const isGuestUser = response.headers?.["x-auth-type"] === "guest";
+    // const isGuestUser = response.headers?.["x-auth-type"] === "guest";
     const isAuthenticatedUser = response.headers?.["x-auth-type"] === "auth";
     const isUnauthenticatedUser = response.headers?.["x-auth-type"] === "unauth";
 
-    const { isUserAuthenticated: isAuthenticatedInStore } = store.getState().user;
-
-    // const isGusetUser = response.headers?.["x-guest-user"] === "true";
-    // const isGusetUser = response.data === "guestUser";
-    // console.log("res in global", response.data);
+    const { email } = store.getState().user;
 
     if (isAuthenticatedUser) {
-      if (!isAuthenticatedInStore) {
+      if (!email) {
         axios
           .get(`${SERVER_URL}/account/profile`, {
             withCredentials: true,
@@ -47,7 +37,7 @@ globalAxios.interceptors.response.use(
                 lastName: profileRes.data.lastName || "",
                 email: profileRes.data.email || "",
                 userRole: profileRes.data.role || "",
-                isUserAuthenticated: true,
+                userType: "auth",
               }),
             );
           })
@@ -68,16 +58,10 @@ globalAxios.interceptors.response.use(
     const status = error.response?.status;
     const headers = error.response?.headers;
 
-    // const isTokenExpired = headers?.["x-token-expired"] === "true";
-
     const isUnauthenticatedUser = headers?.["x-auth-type"] === "unauth";
     if (isUnauthenticatedUser) {
       store.dispatch(clearUserInfo());
     }
-
-    /*  if (axios.isAxiosError(error) && error.response?.status === 401) {
-      store.dispatch(clearUserInfo());
-    } */
 
     return Promise.reject(error);
   },

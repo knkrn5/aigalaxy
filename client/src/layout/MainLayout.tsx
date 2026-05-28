@@ -5,6 +5,7 @@ import Sidebar from "./sidebar/Sidebar";
 import { RiSidebarFoldFill } from "react-icons/ri";
 import { useAuthCheck } from "../hooks/useAuthCheck";
 import { useAppSelector } from "../stores/storeHook";
+import { selectIsUserAuthenticated } from "../stores/slices/userSlice";
 
 
 export default function MainLayout() {
@@ -14,7 +15,8 @@ export default function MainLayout() {
   const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth < 768);
   const [IsCustomizationOpen, setIsCustomizationOpen] = useState<boolean>(false);
 
-  const { isUserAuthenticated } = useAppSelector((state) => state.user);
+  // const { isUserAuthenticated } = useAppSelector((state) => state.user);
+  const isUserAuthenticated = useAppSelector(selectIsUserAuthenticated);
 
   const toggleSidebar = () => {
     setIsSidebarOpen(!IsSidebarOpen);

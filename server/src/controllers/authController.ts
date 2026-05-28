@@ -36,7 +36,6 @@ export class AuthController {
 
       const result = await AuthService.register(userdata, false, sessionId);
       if (result.success) {
-        // res.setHeader("x-login-success", "true");
         res.setHeader("x-auth-type", "auth");
         res.cookie("sessionId", result.data, {
           signed: true,
@@ -117,7 +116,6 @@ export class AuthController {
 
       const result = await AuthService.login(email, password, false, sessionId);
       if (result.success) {
-        // res.setHeader("x-login-success", "true");
         res.setHeader("x-auth-type", "auth");
         res.cookie("sessionId", result.data, {
           signed: true,
@@ -141,7 +139,6 @@ export class AuthController {
 
       const result = await AuthService.logout(sessionId, userId);
 
-      // res.setHeader("x-logout-success", "true");
       res.setHeader("x-auth-type", "unauth");
       res.clearCookie("sessionId", {
         signed: true,
@@ -162,7 +159,6 @@ export class AuthController {
 
       const result = await AuthService.logoutAll(userId);
 
-      // res.setHeader("x-logout-success", "true");
       res.setHeader("x-auth-type", "unauth");
       res.clearCookie("sessionId", {
         signed: true,
@@ -194,7 +190,6 @@ export class AuthController {
 
       const result = await AuthService.isAuthenticated(sessionId);
 
-      // res.setHeader("x-authenticated", result.data === "authenticated" ? "true" : "false");
       return res.status(result.statusCode).json(result.data);
     } catch (err) {
       next(err);
