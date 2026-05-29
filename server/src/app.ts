@@ -23,11 +23,11 @@ import { AppError } from "./dtos/appError.js";
 import { normalizeError } from "./utils/errorNormalizer.js";
 import { debateRouter } from "./routes/debateRoute.js";
 import { sessionMiddleware } from "./middlewares/sessionMiddleware/validateSession.js";
-import { initGuestSessionMiddleware } from "./middlewares/initGuestSession.js";
+import { initGuestSessionMiddleware } from "./middlewares/sessionMiddleware/initGuestSession.js";
 import { sessionModel } from "./models/sessionModel.js";
 import type { SessionDatatype } from "./middlewares/sessionMiddleware/validateSession.js";
 import { adminRouter } from "./routes/adminRoute.js";
-import { validateRoleAccessMiddleware } from "./middlewares/validateAdminUser.js";
+import { validateRoleAccessMiddleware } from "./middlewares/authMiddlewares.js";
 
 const app = express();
 
@@ -102,7 +102,7 @@ app.use("/account", sessionMiddleware, accountRouter);
 app.use("/debate", sessionMiddleware, debateRouter);
 app.use("/email", emailRouter);
 app.use("/oauth", oauthRouter);
-app.use("/admin", sessionMiddleware, validateRoleAccessMiddleware(["admin"]), adminRouter);
+app.use("/admin", sessionMiddleware, validateRoleAccessMiddleware(["admin", "manager"]), adminRouter);
 
 app.use(async (err: unknown, req: Request, res: Response, next: NextFunction) => {
   console.error("error middleware", err);

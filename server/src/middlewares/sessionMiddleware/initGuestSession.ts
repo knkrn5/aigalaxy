@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
-import { sessionsData } from "./sessionMiddleware/validateSession.js";
-import { type SessionDatatype } from "./sessionMiddleware/validateSession.js";
-import { sessionModel } from "../models/sessionModel.js";
+import { sessionsData } from "./validateSession.js";
+import { type SessionDatatype } from "./validateSession.js";
+import { sessionModel } from "../../models/sessionModel.js";
 
 export const initGuestSessionMiddleware = async (req: Request, res: Response, next: NextFunction) => {
   const { sessionId } = req.signedCookies as { sessionId?: string };
