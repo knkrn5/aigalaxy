@@ -88,7 +88,7 @@ export const sessionMiddleware = (req: Request, res: Response, next: NextFunctio
 
     req.sessionId = sessionId;
     req.sessionData = sessionData;
-    req.isAdmin = sessionData.userRole === "admin";
+    // req.isAdmin = sessionData.userRole === "admin";
     res.setHeader("x-auth-type", sessionData.isGuestUser ? "guest" : "auth");
 
     next();
