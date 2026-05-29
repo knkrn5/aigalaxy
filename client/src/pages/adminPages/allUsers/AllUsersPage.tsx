@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { globalAxios } from '../../../api/axios'
+import { removeUserAllSessions } from '../../../api/adminApi';
 
 
 export default function AllUsersPage() {
@@ -17,9 +18,14 @@ export default function AllUsersPage() {
             });
     }, []);
 
-    const handleLogoutUser = (userId: string, sessionId: string) => {
-        // TODO: Implement actual logout logic referencing your backend endpoint
-        console.log("Logout clicked for User ID:", userId, "Session ID:", sessionId);
+    const handleLogoutUser = async (userId: string, sessionId: string) => {
+        const res = await removeUserAllSessions(userId);
+        if (res.success) {
+            console.log("remove session res", res.message);
+            // setUsers((prevUsers) => prevUsers.filter((user: any) => user.sessionId !== sessionId));
+        } else {
+            console.error("Failed to remove user sessions:", res.message);
+        }
     };
 
     return (
@@ -27,16 +33,16 @@ export default function AllUsersPage() {
             <h1 className="text-3xl font-bold mb-8 text-gray-800">All Logged-In Users</h1>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                 {users?.map((user: any) => (
-                    <div 
-                        key={user._id} 
+                    <div
+                        key={user._id}
                         className="bg-white shadow-md hover:shadow-lg transition-shadow rounded-xl p-5 flex flex-col justify-between border border-gray-100 h-full"
                     >
                         <div className="flex items-start gap-4 mb-4">
                             {user.avatar ? (
-                                <img 
-                                    src={user.avatar} 
-                                    alt={`${user.firstName} avatar`} 
-                                    className="w-14 h-14 rounded-full object-cover shadow-sm" 
+                                <img
+                                    src={user.avatar}
+                                    alt={`${user.firstName} avatar`}
+                                    className="w-14 h-14 rounded-full object-cover shadow-sm"
                                 />
                             ) : (
                                 <div className="w-14 h-14 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-xl shadow-sm">
@@ -50,9 +56,9 @@ export default function AllUsersPage() {
                                 <p className="text-sm text-gray-500 truncate">{user.email}</p>
                             </div>
                         </div>
-                        
+
                         <div className="mt-auto pt-4 border-t border-gray-50">
-                            <button 
+                            <button
                                 onClick={() => handleLogoutUser(user._id, user.sessionId)}
                                 className="w-full bg-red-50 hover:bg-red-500 text-red-600 hover:text-white px-4 py-2 flex items-center justify-center rounded-lg text-sm font-semibold transition-colors duration-200"
                             >

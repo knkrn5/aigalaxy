@@ -157,7 +157,7 @@ export class AuthController {
     try {
       const { userId } = req.sessionData;
 
-      const result = await AuthService.logoutAll(userId);
+      const result = await AuthService.logout(userId);
 
       res.setHeader("x-auth-type", "unauth");
       res.clearCookie("sessionId", {
