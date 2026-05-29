@@ -25,8 +25,38 @@ export class AdminService {
     return new ApiResponse(200, true, "Successfully retrieved logged-in users", usersWithSession);
   }
 
-  static async removeUserSession(userId: string): Promise<ApiResponse> {
+  static async removeUserSession(currentUserRole: string, userId: string): Promise<ApiResponse> {
+    const actionResult = await canPerformAction(currentUserRole, userId);
+    console.log("action res", actionResult);
+    if (!actionResult.success) {
+      return actionResult;
+    }
     deleteSpecificUserAllSessions(userId);
     return new ApiResponse(200, true, "User sessions removed successfully", null);
   }
 }
+
+const canPerformAction = async (currentUserRole: string, targetUserId: string): Promise<ApiResponse> => {
+  const user = await userModel.findById(targetUserId).lean();
+
+  if (!user) {
+    return new ApiResponse(404, false, "User not found", null);
+  }
+
+  const targetUserRole = user.role;
+  const hierarchy = ["user", "manager", "admin"];
+
+  const currentRank = hierarchy.indexOf(currentUserRole.toLowerCase());
+  const targetRank = hierarchy.indexOf(targetUserRole.toLowerCase());
+
+  if (currentRank === -1 || targetRank === -1) {
+    return new ApiResponse(400, false, "Invalid user role", null);
+  }
+
+  const canPerformAction = currentRank >= targetRank;
+  if (canPerformAction) {
+    return new ApiResponse(200, true, "Action permitted", null);
+  } else {
+    return new ApiResponse(403, false, "Action not permitted", null);
+  }
+};

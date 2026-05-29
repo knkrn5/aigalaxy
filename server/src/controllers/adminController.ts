@@ -16,7 +16,8 @@ export class AdminController {
   static async removeUserSession(req: Request, res: Response, next: NextFunction) {
     try {
       const { userId } = req.body;
-      const result = await AdminService.removeUserSession(userId);
+      const currentUserRole = req.sessionData.role;
+      const result = await AdminService.removeUserSession(currentUserRole, userId);
       return res.status(result.statusCode).json(result.message);
     } catch (err) {
       next(err);
