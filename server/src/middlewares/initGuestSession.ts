@@ -12,8 +12,8 @@ export const initGuestSessionMiddleware = async (req: Request, res: Response, ne
       const createSessionData = await sessionModel.create({});
       const guestSessionData: SessionDatatype = {
         userId: createSessionData.userId.toString(),
-        userRole: "guest",
-        isGuestUser: true,
+        role: "guest",
+        isGuest: true,
         exp: createSessionData.exp,
       };
       const newSessionId = crypto.randomUUID();

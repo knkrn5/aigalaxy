@@ -25,8 +25,8 @@ export const manageUserSessions = (userId: string, userRole: string) => {
 
   const newSessionData: SessionDatatype = {
     userId: userId,
-    userRole: userRole,
-    isGuestUser: false,
+    role: userRole,
+    isGuest: false,
     exp: Math.floor(Date.now() / 1000 + 60 * 60),
   };
   const newSessionId: string = crypto.randomUUID();

@@ -165,7 +165,7 @@ export class AuthService {
 
   static async isAuthenticated(sessionId: string): Promise<ApiResponse> {
     const sessionData = getSession(sessionId);
-    if (sessionData?.isGuestUser) {
+    if (sessionData?.isGuest) {
       return new ApiResponse(200, true, "User is a guest", "guestUser");
     }
 
