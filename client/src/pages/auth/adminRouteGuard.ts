@@ -2,10 +2,10 @@ import { redirect } from "react-router";
 import { globalAxios } from "../../api/axios";
 import { store } from "../../stores/store";
 
-export async function adminRouteGuard() {
+export async function adminRouteGuard(allowedRoles: string[] = ["admin"]) {
   try {
     const userRole = store.getState().user.userRole;
-    if (userRole !== "admin") {
+    if (!allowedRoles.includes(userRole)) {
       throw redirect("/login");
     }
 

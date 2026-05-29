@@ -26,6 +26,7 @@ export class AdminService {
   }
 
   static async removeUserSession(userId: string): Promise<ApiResponse> {
+    
     deleteSpecificUserAllSessions(userId);
     return new ApiResponse(200, true, "User sessions removed successfully", null);
   }

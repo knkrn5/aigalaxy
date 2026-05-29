@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { globalAxios } from '../../../api/axios'
 import { removeUserAllSessions } from '../../../api/adminApi';
 

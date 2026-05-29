@@ -67,7 +67,7 @@ const router = createBrowserRouter(
 
       <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
 
-      <Route path="/admin" element={<AdminLayout />} HydrateFallback={BrandLoadingPage} loader={() => adminRouteGuard()}>
+      <Route path="/admin" element={<AdminLayout />} HydrateFallback={BrandLoadingPage} loader={() => adminRouteGuard(["admin", "manager"])}>
         <Route index element={<h2 className="text-2xl font-bold">Admin Dashboard</h2>} />
         <Route path="users" element={<AllUsersPage />} />
       </Route>

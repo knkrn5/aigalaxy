@@ -28,7 +28,6 @@ const userSlice = createSlice({
       state.lastName = action.payload.lastName;
       state.email = action.payload.email;
       state.userRole = action.payload.userRole;
-      // state.isUserAuthenticated = true;
     },
     setuserType: (state, action: PayloadAction<string>) => {
       state.userType = action.payload;
