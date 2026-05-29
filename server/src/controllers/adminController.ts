@@ -1,0 +1,15 @@
+import type { Request, Response, NextFunction } from "express";
+import { AdminService } from "../services/adminService.js";
+
+export class AdminController {
+  private constructor() {}
+
+  static async getAllLoginedInUsers(req: Request, res: Response, next: NextFunction) {
+    try {
+      const result = await AdminService.getAllLoginedInUsers();
+      return res.status(result.statusCode).json(result.data);
+    } catch (err) {
+      next(err);
+    }
+  }
+}

@@ -15,7 +15,6 @@ export default function MainLayout() {
   const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth < 768);
   const [IsCustomizationOpen, setIsCustomizationOpen] = useState<boolean>(false);
 
-  // const { isUserAuthenticated } = useAppSelector((state) => state.user);
   const isUserAuthenticated = useAppSelector(selectIsUserAuthenticated);
 
   const toggleSidebar = () => {

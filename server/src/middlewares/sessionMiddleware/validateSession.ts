@@ -25,6 +25,12 @@ export const getSession = (sessionId: string) => {
   return sessionsData.get(sessionId);
 };
 
+export const getAllSessions = () => {
+  const mapArr = Array.from(sessionsData);
+  const objArr = mapArr.map(([sessionId, sessionData]) => ({ sessionId, userId: sessionData.userId }));
+  return objArr;
+};
+
 export const deleteSession = (sessionId: string) => {
   return sessionsData.delete(sessionId);
 };

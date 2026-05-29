@@ -3,6 +3,7 @@ import { RiMenuUnfold3Fill } from 'react-icons/ri';
 import { Outlet } from 'react-router';
 import AdminHeader from '../components/header/AdminHeader';
 import { useAppSelector } from "../stores/storeHook";
+import { selectIsUserAuthenticated } from '../stores/slices/userSlice';
 
 export default function AdminLayout() {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -11,7 +12,7 @@ export default function AdminLayout() {
     const sidebarRef = useRef<HTMLDivElement>(null);
     const menuBarButtonRef = useRef<HTMLButtonElement>(null);
 
-    const { isUserAuthenticated } = useAppSelector((state) => state.user);
+    const isUserAuthenticated = useAppSelector(selectIsUserAuthenticated);
 
     useEffect(() => {
         function handleResize() {
