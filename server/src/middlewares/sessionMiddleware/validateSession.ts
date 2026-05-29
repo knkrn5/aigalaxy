@@ -5,6 +5,7 @@ const SessionIdSchema = z.uuid();
 
 export interface SessionDatatype {
   userId: string;
+  userRole: string;
   isGuestUser: boolean;
   exp: number;
 }
@@ -87,6 +88,7 @@ export const sessionMiddleware = (req: Request, res: Response, next: NextFunctio
 
     req.sessionId = sessionId;
     req.sessionData = sessionData;
+    req.isAdmin = sessionData.userRole === "admin";
     res.setHeader("x-auth-type", sessionData.isGuestUser ? "guest" : "auth");
 
     next();

@@ -74,7 +74,7 @@ export class AuthService {
       await session.commitTransaction();
       otpData.delete(restUserData.email);
 
-      const newSessionId = manageUserSessions(userId.toString());
+      const newSessionId = manageUserSessions(userId.toString(), "user");
       return new ApiResponse(200, true, "User registered successfully", newSessionId);
     } catch (err) {
       await session.abortTransaction();
@@ -123,7 +123,7 @@ export class AuthService {
       // return new ApiResponse(401, false, "Already logged in", oldSessionId);
     }
 
-    const newSessionId = manageUserSessions(user.id);
+    const newSessionId = manageUserSessions(user.id, user.role);
     return new ApiResponse(200, true, "login successfull", newSessionId);
   }
 

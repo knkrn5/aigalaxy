@@ -11,7 +11,7 @@ export const getUserSessions = (userId: string): Set<string> => {
   return userSessionsData.get(userId)!;
 };
 
-export const manageUserSessions = (userId: string) => {
+export const manageUserSessions = (userId: string, userRole: string) => {
   const userSessions = getUserSessions(userId);
   console.log("user sessions", userSessions);
 
@@ -25,6 +25,7 @@ export const manageUserSessions = (userId: string) => {
 
   const newSessionData: SessionDatatype = {
     userId: userId,
+    userRole: userRole,
     isGuestUser: false,
     exp: Math.floor(Date.now() / 1000 + 60 * 60),
   };

@@ -28,6 +28,8 @@ import { initGuestSessionMiddleware } from "./middlewares/initGuestSession.js";
 import { sessionModel } from "./models/sessionModel.js";
 import type { SessionDatatype } from "./middlewares/sessionMiddleware/validateSession.js";
 import { adminRouter } from "./routes/adminRoute.js";
+import { validateAdminUserMiddleware } from "./middlewares/validateAdminUser.js";
+
 
 const app = express();
 
@@ -43,6 +45,7 @@ declare global {
       fullUrl: string;
       sessionId: string;
       sessionData: SessionDatatype;
+      isAdmin: boolean;
     }
   }
 }
@@ -102,7 +105,7 @@ app.use("/account", sessionMiddleware, accountRouter);
 app.use("/debate", sessionMiddleware, debateRouter);
 app.use("/email", emailRouter);
 app.use("/oauth", oauthRouter);
-app.use("/admin", sessionMiddleware, adminRouter);
+app.use("/admin", sessionMiddleware, validateAdminUserMiddleware, adminRouter);
 
 app.use(async (err: unknown, req: Request, res: Response, next: NextFunction) => {
   console.error("error middleware", err);
