@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { RiMenuUnfold3Fill } from 'react-icons/ri';
-import { Outlet } from 'react-router';
+import { Outlet, useNavigate } from 'react-router';
 import AdminHeader from '../components/header/AdminHeader';
 import { useAppSelector } from "../stores/storeHook";
 import { selectIsUserAuthenticated } from '../stores/slices/userSlice';
 import AdminSidebarNavigation from '../components/adminSidebar/AdminSidebarNav';
+import { MdAdminPanelSettings } from "react-icons/md";
 
 
 export default function AdminLayout() {
@@ -15,6 +16,9 @@ export default function AdminLayout() {
     const menuBarButtonRef = useRef<HTMLButtonElement>(null);
 
     const isUserAuthenticated = useAppSelector(selectIsUserAuthenticated);
+
+    const navigate = useNavigate();
+
 
     useEffect(() => {
         function handleResize() {
@@ -65,14 +69,19 @@ export default function AdminLayout() {
                         />
                     </button>
                 )}
-                <div className="">
-                    <div className="flex items-center justify-between space-x-1 px-4 border-b border-primary">
-                        <div className="flex items-center space-x-1">
-                            {/* <FaFilter /> */}
-                            <h3 className="font-extrabold text-2xl py-2 ">Admin Dashboard</h3>
-                        </div>
-
+                <div className="px-2">
+                    <div className="flex items-center space-x-1"
+                    >
+                        <MdAdminPanelSettings size={32}
+                            className="hover:scale-110 transition-transform ease-in-out cursor-pointer"
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                navigate("/admin");
+                            }}
+                        />
+                        <h3 className="font-Archivo-Black font-extrabold text-2xl py-2 ">Admin</h3>
                     </div>
+
 
                     <aside className=" w-full overflow-y-auto h-full">
                         <AdminSidebarNavigation />

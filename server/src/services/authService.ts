@@ -9,7 +9,7 @@ import {
   getUserSessions,
   manageUserSessions,
   deleteUserSession,
-  deleteAllUserSessions,
+  deleteSpecificUserAllSessions,
 } from "../middlewares/sessionMiddleware/userSessions.js";
 import { EmailService } from "./emailService.js";
 
@@ -136,7 +136,7 @@ export class AuthService {
   }
 
   static async logoutAll(userId: string): Promise<ApiResponse> {
-    deleteAllUserSessions(userId);
+    deleteSpecificUserAllSessions(userId);
     return new ApiResponse(200, true, "All sessions logged out successfully", null);
   }
 

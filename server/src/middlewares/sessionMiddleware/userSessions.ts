@@ -43,10 +43,9 @@ export const deleteUserSession = (userId: string, sessionId: string) => {
   }
 };
 
-export const deleteAllUserSessions = (userId: string) => {
+export const deleteSpecificUserAllSessions = (userId: string) => {
   const userSessions = getUserSessions(userId);
   for (const sessionId of userSessions) {
     deleteSession(sessionId);
   }
-  userSessions.clear();
 };
