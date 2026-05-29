@@ -30,7 +30,7 @@ import { adminRouteGuard } from "./pages/auth/adminRouteGuard";
 import { useAuthCheck } from "./hooks/useAuthCheck";
 import AppInitializer from "./AppInitializer";
 import { mainloader } from "./pages/auth/MainLoader";
-
+import AllUsersPage from "./pages/adminPages/allUsers/AllUsersPage";
 
 
 
@@ -69,7 +69,7 @@ const router = createBrowserRouter(
 
       <Route path="/admin" element={<AdminLayout />} HydrateFallback={BrandLoadingPage} loader={() => adminRouteGuard()}>
         <Route index element={<h2 className="text-2xl font-bold">Admin Dashboard</h2>} />
-        <Route path="user" element={<h1 className="text-2xl font-bold">User Management</h1>} />
+        <Route path="users" element={<AllUsersPage />} />
       </Route>
 
 

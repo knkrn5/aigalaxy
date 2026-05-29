@@ -21,7 +21,6 @@ export class AdminService {
       };
     });
 
-    console.log("all sessions from service", sessions);
     return new ApiResponse(200, true, "Successfully retrieved logged-in users", usersWithSession);
   }
 }

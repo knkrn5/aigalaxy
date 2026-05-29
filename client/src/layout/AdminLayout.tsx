@@ -4,6 +4,8 @@ import { Outlet } from 'react-router';
 import AdminHeader from '../components/header/AdminHeader';
 import { useAppSelector } from "../stores/storeHook";
 import { selectIsUserAuthenticated } from '../stores/slices/userSlice';
+import AdminSidebarNavigation from '../components/adminSidebar/AdminSidebarNav';
+
 
 export default function AdminLayout() {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -72,8 +74,8 @@ export default function AdminLayout() {
 
                     </div>
 
-                    <aside className="p-4 w-full overflow-y-auto h-full">
-                        sidebar
+                    <aside className=" w-full overflow-y-auto h-full">
+                        <AdminSidebarNavigation />
                     </aside>
                 </div>
             </div>

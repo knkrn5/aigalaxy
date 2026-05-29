@@ -6,7 +6,7 @@ export async function adminRouteGuard() {
   try {
     const userRole = store.getState().user.userRole;
     if (userRole !== "admin") {
-      throw redirect("/");
+      throw redirect("/login");
     }
 
     return null;
