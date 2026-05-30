@@ -18,7 +18,6 @@ import mongoose from "mongoose";
 import { userModel } from "./models/userModel.js";
 import crypto from "crypto";
 import jwt from "./utils/customJwt.js";
-import { FilesManager } from "./utils/filesManager.js";
 import { AppError } from "./dtos/appError.js";
 import { normalizeError } from "./utils/errorNormalizer.js";
 import { debateRouter } from "./routes/debateRoute.js";
@@ -29,6 +28,7 @@ import type { SessionDatatype } from "./middlewares/sessionMiddleware/validateSe
 import { adminRouter } from "./routes/adminRoute.js";
 import { validateRoleAccessMiddleware } from "./middlewares/authMiddlewares.js";
 import { EnvConfig } from "./configs/envConfig.js";
+import { FilesManager } from "./managers/filesManager.js";
 
 
 const app = express();
@@ -123,7 +123,7 @@ app.use(async (err: unknown, req: Request, res: Response, next: NextFunction) =>
     errDetails: ne,
   };
 
-  await FilesManager.writeAfile(errorDetails, ["logs", "error.log"]);
+  // await FilesManager.writeAfile(errorDetails, ["logs", "error.log"]);
 
   if (res.headersSent) {
     return next(err);

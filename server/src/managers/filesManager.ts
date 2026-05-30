@@ -1,5 +1,5 @@
 import { access, constants, mkdir, writeFile, appendFile, readFile } from 'fs/promises';
-import { FilepathManager } from './filepathManager.js';
+import { FilepathManager } from '../utils/filepathManager.js';
 
 export class FilesManager {
   private constructor() {}

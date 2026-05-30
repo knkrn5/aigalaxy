@@ -1,6 +1,6 @@
 import { ApiResponse } from '../dtos/apiResponse.js';
+import { FilesManager } from '../managers/filesManager.js';
 import { FilepathManager } from '../utils/filepathManager.js';
-import { FilesManager } from '../utils/filesManager.js';
 
 
 export class FilesService {

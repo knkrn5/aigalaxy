@@ -12,6 +12,8 @@ import {
   deleteSpecificUserAllSessions,
 } from "../managers/userSessionManager.js";
 import { EmailService } from "./emailService.js";
+import { validateUserAccountStatus } from "../utils/userAndRolevalidator.js";
+
 
 const otpData = new Map<string, string>();
 
@@ -89,6 +91,11 @@ export class AuthService {
 
     if (!user) {
       return new ApiResponse(401, false, "Invalid email or password", null);
+    }
+
+    const accountStatusResult = await validateUserAccountStatus(user._id.toString());
+    if (!accountStatusResult.success) {
+      return accountStatusResult;
     }
 
     if (!isOauth) {
