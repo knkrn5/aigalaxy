@@ -1,9 +1,6 @@
 import { redirect } from "react-router";
 import { globalAxios } from "../../api/axios";
-import { useAppSelector } from "../../stores/storeHook";
 import { store } from "../../stores/store";
-
-const BACKEND_URL = import.meta.env.VITE_SERVER_URL || "";
 
 export async function routeGuard(allowedAuthType: string[], redirectTo: string) {
   try {
@@ -12,7 +9,6 @@ export async function routeGuard(allowedAuthType: string[], redirectTo: string) 
     });
 
     const authType = store.getState().user.authType;
-    console.log("user type from route", authType);
 
     if (!allowedAuthType.includes(authType)) {
       throw redirect(redirectTo);

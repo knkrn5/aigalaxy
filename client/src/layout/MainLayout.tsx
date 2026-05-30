@@ -16,6 +16,7 @@ export default function MainLayout() {
   const [IsCustomizationOpen, setIsCustomizationOpen] = useState<boolean>(false);
 
   const isUserAuthenticated = useAppSelector(selectIsUserAuthenticated);
+  const { userRole } = useAppSelector((state) => state.user);
 
   const toggleSidebar = () => {
     setIsSidebarOpen(!IsSidebarOpen);
@@ -47,7 +48,7 @@ export default function MainLayout() {
         className={`h-dvh ${isSmallScreen && `fixed top-0  max-md:w-70  z-10 ${IsSidebarOpen ? "translate-x-0 " : "-translate-x-full "}`
           } transition-transform duration-300 ease-in-out`}
       >
-        <Sidebar IsSidebarOpen={IsSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} isUserAuthenticated={isUserAuthenticated} />
+        <Sidebar IsSidebarOpen={IsSidebarOpen} setIsSidebarOpen={setIsSidebarOpen} isUserAuthenticated={isUserAuthenticated} userRole={userRole} />
       </aside>
 
       {/* Main content area with header, content */}

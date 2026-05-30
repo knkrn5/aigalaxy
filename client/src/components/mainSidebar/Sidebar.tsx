@@ -10,10 +10,12 @@ export default function Sidebar({
   IsSidebarOpen,
   setIsSidebarOpen,
   isUserAuthenticated,
+  userRole
 }: Readonly<{
   IsSidebarOpen: boolean;
   setIsSidebarOpen: (value: boolean) => void;
   isUserAuthenticated: boolean | null;
+  userRole: string;
 }>) {
 
   const handleSidebarClick = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -58,7 +60,7 @@ export default function Sidebar({
       </section>
 
       {/* sidebar footer */}
-      <SidebarFooter IsSidebarOpen={IsSidebarOpen} isUserAuthenticated={isUserAuthenticated} />
+      <SidebarFooter IsSidebarOpen={IsSidebarOpen} isUserAuthenticated={isUserAuthenticated} userRole={userRole} />
     </div>
   );
 }

@@ -7,9 +7,10 @@ import ProfileIconComp from "../userProfileComponents/ProfileIconComp";
 interface SidebarFooterProps {
   IsSidebarOpen: boolean;
   isUserAuthenticated: boolean | null;
+  userRole: string;
 }
 
-export default function SidebarFooter({ IsSidebarOpen, isUserAuthenticated }: Readonly<SidebarFooterProps>) {
+export default function SidebarFooter({ IsSidebarOpen, isUserAuthenticated, userRole }: Readonly<SidebarFooterProps>) {
   const [isSidebarFooterMenuOpen, setisSidebarFooterMenuOpen] = useState<boolean>(false);
   const user = useAppSelector((state) => state.user);
 
@@ -40,7 +41,7 @@ export default function SidebarFooter({ IsSidebarOpen, isUserAuthenticated }: Re
           </span>
         </div>
       </button>
-      {isSidebarFooterMenuOpen && isUserAuthenticated && <SideBarFooterMenu />}
+      {isSidebarFooterMenuOpen && isUserAuthenticated && <SideBarFooterMenu userRole={userRole} />}
     </div>
   );
 }

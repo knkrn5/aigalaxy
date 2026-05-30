@@ -7,20 +7,22 @@ import { ButtonsList } from "../ButtonsList";
 import { logoutUser, handleLogoutAll } from "../../api/authApi";
 import { useNavigate } from "react-router";
 import { MdAdminPanelSettings } from "react-icons/md";
+import type { ButtonsListType } from "../ButtonsList";
+import { isUserRoleAllowed } from "../../utils/authUtils";
 
 
-
-export function SideBarFooterMenu() {
+export function SideBarFooterMenu({ userRole }: { userRole: string }) {
 
   const navigate = useNavigate();
 
-  const buttons = [
+  const buttons: ButtonsListType[] = [
     {
       icon: FaUser,
       label: "Profile",
       onClick: () => {
         console.log("Profile clicked");
       },
+      hidden: false,
     },
     {
       icon: IoMdSettings,
@@ -28,6 +30,7 @@ export function SideBarFooterMenu() {
       onClick: () => {
         console.log("Settings clicked");
       },
+      hidden: false,
     },
     {
       icon: IoIosHelpCircle,
@@ -35,16 +38,20 @@ export function SideBarFooterMenu() {
       onClick: () => {
         console.log("Help clicked");
       },
+      hidden: false,
     },
     {
       icon: MdLogout,
       label: "Logout",
       onClick: logoutUser,
+      hidden: false,
+
     },
     {
       icon: MdLogout,
       label: "Logout All",
       onClick: handleLogoutAll,
+      hidden: false,
     },
     {
       icon: MdAdminPanelSettings,
@@ -52,9 +59,11 @@ export function SideBarFooterMenu() {
       onClick: () => {
         navigate("/admin");
       },
-      hidden: true,
+      hidden: !isUserRoleAllowed(userRole),
     }
   ];
+
+  console.log("user rle in footer menu", userRole)
 
   return (
     <div className="absolute w-55 bottom-full left-1 z-10 bg-tertiary border border-secondary rounded-xl">

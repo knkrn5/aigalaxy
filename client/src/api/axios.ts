@@ -1,6 +1,6 @@
 import axios from "axios";
 import { store } from "../stores/store";
-import { clearUserInfo, setUserInfo, setuserType } from "../stores/slices/userSlice";
+import { clearUserInfo, setUserInfo, setAuthType } from "../stores/slices/userSlice";
 
 const SERVER_URL = import.meta.env.VITE_SERVER_URL;
 
@@ -11,10 +11,9 @@ export const globalAxios = axios.create({
 
 globalAxios.interceptors.response.use(
   async (response) => {
-    const userType = response.headers?.["x-auth-type"] as string | undefined;
-    console.log("user type from globe", userType);
-    if (userType) {
-      store.dispatch(setuserType(userType));
+    const authType = response.headers?.["x-auth-type"] as string | undefined;
+    if (authType) {
+      store.dispatch(setAuthType(authType));
     }
 
     // const isGuestUser = response.headers?.["x-auth-type"] === "guest";

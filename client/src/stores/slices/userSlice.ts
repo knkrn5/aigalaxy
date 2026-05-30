@@ -29,7 +29,7 @@ const userSlice = createSlice({
       state.email = action.payload.email;
       state.userRole = action.payload.userRole;
     },
-    setuserType: (state, action: PayloadAction<string>) => {
+    setAuthType: (state, action: PayloadAction<string>) => {
       state.authType = action.payload;
     },
     clearUserInfo: (state) => {
@@ -56,5 +56,5 @@ export const selectIsUserAuthenticated = (state: RootState): boolean | null => {
   return null;
 };
 
-export const { setUserInfo, setuserType, clearUserInfo } = userSlice.actions;
+export const { setUserInfo, setAuthType, clearUserInfo } = userSlice.actions;
 export default userSlice.reducer;
