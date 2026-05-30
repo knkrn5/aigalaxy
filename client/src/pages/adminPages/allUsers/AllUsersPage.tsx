@@ -28,7 +28,7 @@ export default function AllUsersPage() {
         }
     };
 
-    const handleDeleteUser = async (userId: string, sessionId: string) => {
+    const handleSuspendUser = async (userId: string, sessionId: string) => {
         const res = await adminDeleteUser(userId);
         if (res.success) {
             console.log("delete user res", res.message);
@@ -75,10 +75,10 @@ export default function AllUsersPage() {
                                 Logout User
                             </button>
                             <button
-                                onClick={() => handleDeleteUser(user._id, user.sessionId)}
+                                onClick={() => handleSuspendUser(user._id, user.sessionId)}
                                 className="w-full bg-red-50 hover:bg-red-500 text-red-600 hover:text-white px-4 py-2 flex items-center justify-center rounded-lg text-sm font-semibold transition-colors duration-200"
                             >
-                                Delete User
+                                Suspend User
                             </button>
                         </div>
                     </div>

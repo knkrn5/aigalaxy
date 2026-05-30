@@ -54,23 +54,18 @@ const userSchema = new mongoose.Schema(
         default: null,
       },
     },
-    /*  parentID: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
-      default: null,
-      required: [
-        function (this: any): boolean {
-          return this.age < 18;
-        },
-        "Parent ID is required for users under 18",
-      ],
-      validate: {
-        validator: function (v: any) {
-          return v === null || mongoose.Types.ObjectId.isValid(v);
-        },
-        message: "parentID must be null or a valid ObjectId",
+    accountStatus: {
+      type: String,
+      enum: ["active", "deleted", "suspended", "deactivated"],
+      default: "active",
+    },
+    subscription: [
+      {
+        type: String,
+        enum: ["free", "basic", "plus", "pro"],
+        default: "free",
       },
-    }, */
+    ],
   },
   {
     timestamps: true,

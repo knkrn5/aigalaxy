@@ -22,7 +22,7 @@ export function SideBarFooterMenu({ userRole }: { userRole: string }) {
       onClick: () => {
         console.log("Profile clicked");
       },
-      hidden: false,
+      allowed: false,
     },
     {
       icon: IoMdSettings,
@@ -30,7 +30,7 @@ export function SideBarFooterMenu({ userRole }: { userRole: string }) {
       onClick: () => {
         console.log("Settings clicked");
       },
-      hidden: false,
+      allowed: false,
     },
     {
       icon: IoIosHelpCircle,
@@ -38,20 +38,20 @@ export function SideBarFooterMenu({ userRole }: { userRole: string }) {
       onClick: () => {
         console.log("Help clicked");
       },
-      hidden: false,
+      allowed: false,
     },
     {
       icon: MdLogout,
       label: "Logout",
       onClick: logoutUser,
-      hidden: false,
+      allowed: false,
 
     },
     {
       icon: MdLogout,
       label: "Logout All",
       onClick: handleLogoutAll,
-      hidden: false,
+      allowed: false,
     },
     {
       icon: MdAdminPanelSettings,
@@ -59,7 +59,7 @@ export function SideBarFooterMenu({ userRole }: { userRole: string }) {
       onClick: () => {
         navigate("/admin");
       },
-      hidden: !isUserRoleAllowed(userRole, "grp2")
+      allowed: !isUserRoleAllowed(userRole, "grp2")
     }
   ];
 
