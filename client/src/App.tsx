@@ -28,7 +28,6 @@ import ResetPassword from "./pages/auth/ResetPassword";
 import AdminLayout from "./layout/AdminLayout";
 import { adminRouteGuard } from "./pages/auth/adminRouteGuard";
 import { useAuthCheck } from "./hooks/useAuthCheck";
-import AppInitializer from "./AppInitializer";
 import { mainloader } from "./pages/auth/MainLoader";
 import AllUsersPage from "./pages/adminPages/allUsers/AllUsersPage";
 
@@ -80,7 +79,6 @@ const router = createBrowserRouter(
 );
 
 function App() {
-
   useAuthCheck();
 
   return (
@@ -110,9 +108,7 @@ function App() {
             right: 20,
           }}
         />
-        {/* <AppInitializer> */}
         <RouterProvider router={router} />
-        {/* </AppInitializer> */}
       </Provider>
     </ErrorBoundary>
   );

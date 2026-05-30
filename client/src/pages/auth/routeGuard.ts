@@ -21,7 +21,5 @@ export async function routeGuard(allowedAuthType: string[], redirectTo: string) 
       throw err;
     }
 
-    console.error("Error in routeGuard:", err);
-    // throw redirect("/login");
   }
 }
