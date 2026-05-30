@@ -37,7 +37,7 @@ globalAxios.interceptors.response.use(
                 lastName: profileRes.data.lastName || "",
                 email: profileRes.data.email || "",
                 userRole: profileRes.data.role || "",
-                userType: "auth",
+                authType: "auth",
               }),
             );
           })

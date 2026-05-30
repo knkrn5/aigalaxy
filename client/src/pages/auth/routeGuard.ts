@@ -11,10 +11,10 @@ export async function routeGuard(allowedAuthType: string[], redirectTo: string) 
       validateStatus: () => true,
     });
 
-    const userType = store.getState().user.userType;
-    console.log("user type from route", userType);
+    const authType = store.getState().user.authType;
+    console.log("user type from route", authType);
 
-    if (!allowedAuthType.includes(userType)) {
+    if (!allowedAuthType.includes(authType)) {
       throw redirect(redirectTo);
     }
 

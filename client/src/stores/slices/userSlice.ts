@@ -8,7 +8,7 @@ export interface UserProfile {
   lastName: string;
   email: string;
   userRole: string;
-  userType: string;
+  authType: string;
 }
 
 const initialState: UserProfile = {
@@ -16,7 +16,7 @@ const initialState: UserProfile = {
   lastName: "",
   email: "",
   userRole: "",
-  userType: "pending",
+  authType: "pending",
 };
 
 const userSlice = createSlice({
@@ -30,26 +30,26 @@ const userSlice = createSlice({
       state.userRole = action.payload.userRole;
     },
     setuserType: (state, action: PayloadAction<string>) => {
-      state.userType = action.payload;
+      state.authType = action.payload;
     },
     clearUserInfo: (state) => {
       state.firstName = "";
       state.lastName = "";
       state.email = "";
       state.userRole = "";
-      state.userType = "unauth";
+      state.authType = "unauth";
     },
   },
 });
 
 export const selectIsUserAuthenticated = (state: RootState): boolean | null => {
-  const { userType } = state.user;
+  const { authType } = state.user;
 
-  if (userType === "auth") {
+  if (authType === "auth") {
     return true;
   }
 
-  if (userType === "unauth" || userType === "guest") {
+  if (authType === "unauth" || authType === "guest") {
     return false;
   }
 
