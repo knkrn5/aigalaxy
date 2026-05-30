@@ -53,3 +53,12 @@ export function validateOtp(otp: string): string | null {
 
   return null;
 }
+
+export function validateUrl(text: string): boolean {
+  try {
+    new URL(text);
+    return true;
+  } catch {
+    return false;
+  }
+}

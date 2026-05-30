@@ -9,6 +9,7 @@ import { useNavigate } from "react-router";
 import { MdAdminPanelSettings } from "react-icons/md";
 
 
+
 export function SideBarFooterMenu() {
 
   const navigate = useNavigate();
@@ -50,7 +51,8 @@ export function SideBarFooterMenu() {
       label: "Admin Panel",
       onClick: () => {
         navigate("/admin");
-      }
+      },
+      hidden: true,
     }
   ];
 
