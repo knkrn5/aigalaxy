@@ -14,7 +14,6 @@ import {
 import { EmailService } from "./emailService.js";
 import { validateUserAccountStatus } from "../utils/userAndRolevalidator.js";
 
-
 const otpData = new Map<string, string>();
 
 export class AuthService {
@@ -93,16 +92,16 @@ export class AuthService {
       return new ApiResponse(401, false, "Invalid email or password", null);
     }
 
-    const accountStatusResult = await validateUserAccountStatus(user._id.toString());
-    if (!accountStatusResult.success) {
-      return accountStatusResult;
-    }
-
     if (!isOauth) {
       const hasPasswordMatched = await user.comparePassword(password);
       if (!hasPasswordMatched) {
-        return new ApiResponse(401, false, "Invalid  password", null);
+        return new ApiResponse(401, false, "Invalid email or password", null);
       }
+    }
+
+    const accountStatusResult = await validateUserAccountStatus(user._id.toString());
+    if (!accountStatusResult.success) {
+      return accountStatusResult;
     }
 
     if (oldSessionId) {

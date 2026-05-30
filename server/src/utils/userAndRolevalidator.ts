@@ -27,7 +27,7 @@ export const validateUserAccountStatus = async (userId: string): Promise<ApiResp
     case "deactivated":
       return new ApiResponse(403, false, "User account is deactivated", null);
     case "suspended":
-      return new ApiResponse(403, false, "User account is suspended", null);
+      return new ApiResponse(403, false, "User account is suspended, Contact support", null);
     case "deleted":
       return new ApiResponse(403, false, "User account is deleted", null);
     default:
