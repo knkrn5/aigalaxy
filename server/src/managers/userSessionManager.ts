@@ -1,4 +1,4 @@
-import { createSession, deleteSession, type SessionDatatype } from "./validateSession.js";
+import { createSession, deleteSession, type SessionDatatype } from "../middlewares/sessionMiddleware/validateSession.js";
 
 export const userSessionsData = new Map<string, Set<string>>();
 

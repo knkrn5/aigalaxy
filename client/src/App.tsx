@@ -48,12 +48,12 @@ const router = createBrowserRouter(
       <Route path="/" element={<MainLayout />}>
         <Route element={<AiDebatePage />} HydrateFallback={BrandLoadingPage}>
           <Route index element={<NewDebate />} />
-          <Route path="ai-debate/:debateId" loader={() => routeGuard("mixed", "/login")} element={<DebatePage />} />
+          <Route path="ai-debate/:debateId" loader={() => routeGuard(["guest", "auth"], "/login")} element={<DebatePage />} />
         </Route>
 
         <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
 
-        <Route element={<AuthLayout />} loader={() => routeGuard("public", "/")} HydrateFallback={BrandLoadingPage}>
+        <Route element={<AuthLayout />} loader={() => routeGuard(["guest", "unauth"], "/")} HydrateFallback={BrandLoadingPage}>
           <Route path="register" element={<Register />} />
           <Route path="signup" element={<Navigate to="/register" replace />} />
 

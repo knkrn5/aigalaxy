@@ -2,17 +2,11 @@ import { redirect } from "react-router";
 import { globalAxios } from "../../api/axios";
 import { useAppSelector } from "../../stores/storeHook";
 import { store } from "../../stores/store";
-import { clearUserInfo } from "../../stores/slices/userSlice";
-import axios from "axios";
 
 const BACKEND_URL = import.meta.env.VITE_SERVER_URL || "";
 
-export async function routeGuard(type: "protected" | "public" | "mixed", redirectTo: string) {
+export async function routeGuard(allowedAuthType: string[], redirectTo: string) {
   try {
-    // const res = await fetch(`${BACKEND_URL}/auth/is-authenticated`, {
-    //   credentials: "include",
-    // });
-
     await globalAxios.get("/auth/is-authenticated", {
       validateStatus: () => true,
     });
@@ -20,32 +14,9 @@ export async function routeGuard(type: "protected" | "public" | "mixed", redirec
     const userType = store.getState().user.userType;
     console.log("user type from route", userType);
 
-    // const isTokenExpired = res.headers.get("x-token-expired") === "true";
-    // const data = await res.data;
-    // console.log("res from routeGuard", data);
-
-    /*  if (type === "mixed" && data !== "guestUser" && data !== "authenticated") {
+    if (!allowedAuthType.includes(userType)) {
       throw redirect(redirectTo);
     }
-
-    if (type === "public" && data === "authenticated") {
-      throw redirect(redirectTo);
-    } */
-
-    if (type === "mixed" && userType !== "guest" && userType !== "auth") {
-      throw redirect(redirectTo);
-    }
-
-    if (type === "public" && userType === "auth") {
-      throw redirect(redirectTo);
-    }
-
-    // Handle potentially non-JSON responses gracefully
-    // const contentType = res.headers.get("content-type");
-    // console.log("content type", contentType);
-    // if (contentType && contentType.includes("application/json")) {
-    // return res.json();
-    // }
 
     return null;
   } catch (err) {
@@ -53,17 +24,6 @@ export async function routeGuard(type: "protected" | "public" | "mixed", redirec
     if (err instanceof Response && err.status >= 300 && err.status < 400) {
       throw err;
     }
-
-    /* if (axios.isAxiosError(err)) {
-      if (err.response?.status === 401) {
-        // User is not authenticated, redirect them
-        throw redirect(redirectTo);
-        // throw err
-      }
-    }
-
-    console.error("Error in routeGuard:", err);
-    throw redirect(redirectTo); */
 
     console.error("Error in routeGuard:", err);
     // throw redirect("/login");

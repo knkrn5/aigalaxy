@@ -10,7 +10,7 @@ import {
   manageUserSessions,
   deleteUserSession,
   deleteSpecificUserAllSessions,
-} from "../middlewares/sessionMiddleware/userSessionManager.js";
+} from "../managers/userSessionManager.js";
 import { EmailService } from "./emailService.js";
 
 const otpData = new Map<string, string>();

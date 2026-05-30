@@ -1,5 +1,5 @@
 import { ApiResponse } from "../dtos/apiResponse.js";
-import { deleteSpecificUserAllSessions } from "../middlewares/sessionMiddleware/userSessionManager.js";
+import { deleteSpecificUserAllSessions } from "../managers/userSessionManager.js";
 import { getAllSessions } from "../middlewares/sessionMiddleware/validateSession.js";
 import { userModel } from "../models/userModel.js";
 
