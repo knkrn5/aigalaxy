@@ -1,4 +1,5 @@
 import { ApiResponse } from "../dtos/apiResponse.js";
+import { deleteSpecificUserAllSessions } from "../managers/userSessionManager.js";
 import { userModel } from "../models/userModel.js";
 
 export class AccountService {
@@ -38,6 +39,8 @@ export class AccountService {
     if (!user) {
       return new ApiResponse(404, false, "User not found", null);
     }
+
+    deleteSpecificUserAllSessions(userId);
     return new ApiResponse(200, true, "User deleted successfully", null);
   }
 }

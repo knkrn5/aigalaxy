@@ -40,6 +40,8 @@ export class AdminService {
     if (!user) {
       return new ApiResponse(404, false, "User not found", null);
     }
+
+    deleteSpecificUserAllSessions(userId);
     return new ApiResponse(200, true, "User deleted successfully", null);
   }
 }
