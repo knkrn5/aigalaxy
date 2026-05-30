@@ -44,7 +44,7 @@ export default function AdminLayout() {
     }, [isSidebarOpen, isSmallScreen]);
 
     return (
-        <div className={` md:grid md:grid-cols-[250px_1fr] gap-2 bg-primary text-primary`}>
+        <div className={` md:grid md:grid-cols-[250px_1fr] bg-primary text-primary`}>
             {/* Sidebar */}
             <div
                 ref={sidebarRef}
@@ -70,18 +70,16 @@ export default function AdminLayout() {
                     </button>
                 )}
                 <div className="px-2">
-                    <div className="flex items-center space-x-1"
-                    >
+                    <div className="flex items-center py-1 space-x-1 border-b border-primary transition-transform ease-in-out">
                         <MdAdminPanelSettings size={32}
-                            className="hover:scale-110 transition-transform ease-in-out cursor-pointer"
+                            className="hover:scale-110 cursor-pointer"
                             onClick={(e) => {
                                 e.stopPropagation();
                                 navigate("/admin");
                             }}
                         />
-                        <h3 className="font-Archivo-Black font-extrabold text-2xl py-2 ">Admin</h3>
+                        <h3 className="font-Archivo-Black font-extrabold text-2xl">Admin</h3>
                     </div>
-
 
                     <aside className=" w-full overflow-y-auto h-full">
                         <AdminSidebarNavigation />
@@ -90,7 +88,7 @@ export default function AdminLayout() {
             </div>
 
             {/* Main Content  */}
-            <div className=" transition-transform h-screen overflow-y-auto">
+            <div className=" transition-transform h-dvh overflow-y-auto">
                 <AdminHeader isUserAuthenticated={isUserAuthenticated} />
                 <Outlet />
             </div>
