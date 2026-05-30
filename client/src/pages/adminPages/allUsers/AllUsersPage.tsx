@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { globalAxios } from '../../../api/axios'
-import { removeUserAllSessions } from '../../../api/adminApi';
+import { removeUserAllSessions, adminDeleteUser } from '../../../api/adminApi';
 
 
 export default function AllUsersPage() {
@@ -25,6 +25,16 @@ export default function AllUsersPage() {
             // setUsers((prevUsers) => prevUsers.filter((user: any) => user.sessionId !== sessionId));
         } else {
             console.error("Failed to remove user sessions:", res.message);
+        }
+    };
+
+    const handleDeleteUser = async (userId: string, sessionId: string) => {
+        const res = await adminDeleteUser(userId);
+        if (res.success) {
+            console.log("delete user res", res.message);
+            // setUsers((prevUsers) => prevUsers.filter((user: any) => user.sessionId !== sessionId));
+        } else {
+            console.error("Failed to delete user:", res.message);
         }
     };
 
@@ -65,7 +75,7 @@ export default function AllUsersPage() {
                                 Logout User
                             </button>
                             <button
-                                onClick={() => handleLogoutUser(user._id, user.sessionId)}
+                                onClick={() => handleDeleteUser(user._id, user.sessionId)}
                                 className="w-full bg-red-50 hover:bg-red-500 text-red-600 hover:text-white px-4 py-2 flex items-center justify-center rounded-lg text-sm font-semibold transition-colors duration-200"
                             >
                                 Delete User

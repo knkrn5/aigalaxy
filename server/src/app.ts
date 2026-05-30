@@ -104,7 +104,7 @@ app.use("/account", sessionMiddleware, accountRouter);
 app.use("/debate", sessionMiddleware, debateRouter);
 app.use("/email", emailRouter);
 app.use("/oauth", oauthRouter);
-app.use("/admin", sessionMiddleware, validateRoleAccessMiddleware(["admin", "manager"]), adminRouter);
+app.use("/admin", sessionMiddleware, adminRouter);
 
 app.use(async (err: unknown, req: Request, res: Response, next: NextFunction) => {
   console.error("error middleware", err);

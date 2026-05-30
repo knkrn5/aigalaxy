@@ -23,4 +23,15 @@ export class AdminController {
       next(err);
     }
   }
+
+  static async deleteUser(req: Request, res: Response, next: NextFunction) {
+    try {
+      const { userId } = req.params as { userId: string };
+      console.log("req params", userId);
+      const result = await AdminService.deleteUser(userId);
+      return res.status(result.statusCode).json(result.message);
+    } catch (err) {
+      next(err);
+    }
+  }
 }

@@ -34,6 +34,14 @@ export class AdminService {
     deleteSpecificUserAllSessions(userId);
     return new ApiResponse(200, true, "User sessions removed successfully", null);
   }
+
+  static async deleteUser(userId: string): Promise<ApiResponse> {
+    const user = await userModel.findByIdAndDelete(userId);
+    if (!user) {
+      return new ApiResponse(404, false, "User not found", null);
+    }
+    return new ApiResponse(200, true, "User deleted successfully", null);
+  }
 }
 
 const canPerformAction = async (currentUserRole: string, targetUserId: string): Promise<ApiResponse> => {

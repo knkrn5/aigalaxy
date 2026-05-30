@@ -22,4 +22,14 @@ export class AccountController {
       next(err);
     }
   }
+
+  static async deleteUser(req: Request, res: Response, next: NextFunction) {
+    try {
+      const { userId } = req.sessionData;
+      const result = await AccountService.deleteUser(userId);
+      return res.status(result.statusCode).json(result.message);
+    } catch (err) {
+      next(err);
+    }
+  }
 }
