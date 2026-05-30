@@ -1,8 +1,9 @@
 import axios from "axios";
 import { globalAxios } from "./axios";
 import { remainingTimeCounter } from "../utils/remainingTimeCalculator";
+import type { SimpleApiResult } from "../types";
 
-export async function sendOtpEmail(email: string, otpFor: string) {
+export async function sendOtpEmail(email: string, otpFor: string): Promise<SimpleApiResult> {
   try {
     const res = await globalAxios.post("/auth/send-otp-email", { email, otpFor });
 
@@ -24,7 +25,7 @@ export async function sendOtpEmail(email: string, otpFor: string) {
   }
 }
 
-export async function verifyEmailOtp(email: string, enteredOtp: string) {
+export async function verifyEmailOtp(email: string, enteredOtp: string): Promise<SimpleApiResult> {
   try {
     const res = await globalAxios.post("/auth/verify-email-otp", { email, enteredOtp });
 
@@ -51,7 +52,7 @@ export async function registerUser(userData: {
   email: string;
   otp: string;
   password: string;
-}) {
+}): Promise<SimpleApiResult> {
   try {
     console.log("Register:", userData);
     const res = await globalAxios.post("/auth/register", userData);
@@ -73,7 +74,7 @@ export async function registerUser(userData: {
   }
 }
 
-export async function loginUser(userData: { email: string; password: string }) {
+export async function loginUser(userData: { email: string; password: string }): Promise<SimpleApiResult> {
   try {
     const res = await globalAxios.post("/auth/login", userData, { withCredentials: true });
 
@@ -86,7 +87,7 @@ export async function loginUser(userData: { email: string; password: string }) {
         return { success: false, message: err.response.data };
       } else {
         console.error("Login network error", err.message);
-        return { success: false, message: err.message }; 
+        return { success: false, message: err.message };
       }
     }
     console.error("Login failed", err);
@@ -94,7 +95,7 @@ export async function loginUser(userData: { email: string; password: string }) {
   }
 }
 
-export async function handleGoogleOAuth(idToken: string) {
+export async function handleGoogleOAuth(idToken: string): Promise<SimpleApiResult> {
   try {
     const res = await globalAxios.post("/oauth/google", { idToken }, { withCredentials: true });
 
@@ -115,43 +116,55 @@ export async function handleGoogleOAuth(idToken: string) {
   }
 }
 
-export async function logoutUser() {
+export async function logoutUser(): Promise<SimpleApiResult> {
   try {
     const res = await globalAxios.post("/auth/logout");
 
     console.log("logout", res.data);
+    return { success: true, message: res.data };
   } catch (err) {
     if (axios.isAxiosError(err)) {
       if (err.response) {
         console.error("Logout failed", err.response.data);
+        return { success: false, message: err.response.data };
       } else {
         console.error("Logout network error", err.message);
+        return { success: false, message: err.message };
       }
     } else {
       console.error("Logout failed", err);
+      return { success: false, message: "Logout failed" };
     }
   }
 }
 
-export async function handleLogoutAll() {
+export async function handleLogoutAll(): Promise<SimpleApiResult> {
   try {
     const res = await globalAxios.post("/auth/logout-all");
 
     console.log("logout-all", res.data);
+    return { success: true, message: res.data };
   } catch (err) {
     if (axios.isAxiosError(err)) {
       if (err.response) {
         console.error("Logout failed", err.response.data);
+        return { success: false, message: err.response.data };
       } else {
         console.error("Logout network error", err.message);
+        return { success: false, message: err.message };
       }
     } else {
       console.error("Logout failed", err);
+      return { success: false, message: "Logout failed" };
     }
   }
 }
 
-export async function resetPassword(resetPasswordData: { email: string; enteredOtp: string; newPassword: string }) {
+export async function resetPassword(resetPasswordData: {
+  email: string;
+  enteredOtp: string;
+  newPassword: string;
+}): Promise<SimpleApiResult> {
   try {
     const res = await globalAxios.post("/auth/reset-password", resetPasswordData);
 
