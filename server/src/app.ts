@@ -28,6 +28,8 @@ import { sessionModel } from "./models/sessionModel.js";
 import type { SessionDatatype } from "./middlewares/sessionMiddleware/validateSession.js";
 import { adminRouter } from "./routes/adminRoute.js";
 import { validateRoleAccessMiddleware } from "./middlewares/authMiddlewares.js";
+import { EnvConfig } from "./configs/envConfig.js";
+
 
 const app = express();
 
@@ -69,7 +71,7 @@ app.use((req, res, next) => {
   }
 });
 app.use(express.json({ limit: "2mb" }));
-app.use(cookieParser("karan@12345"));
+app.use(cookieParser(EnvConfig.envs.TOKEN_SECRET));
 
 // app.use((req, res, next) => {
 //     console.log(req.query)

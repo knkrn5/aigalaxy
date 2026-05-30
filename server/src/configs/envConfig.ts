@@ -1,6 +1,8 @@
 import { z } from "zod";
 
 const envSchema = z.object({
+  TOKEN_SECRET: z.string().nonempty("TOKEN_SECRET is required"),
+
   OR_API_KEY: z.string().nonempty("Openrouter_API_KEY is required"),
   NV_API_KEY: z.string().nonempty("Nvidia_API_KEY is required"),
   HF_API_KEY: z.string().nonempty("HuggingFace_API_KEY is required"),
