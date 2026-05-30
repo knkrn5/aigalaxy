@@ -2,6 +2,7 @@ import { ApiResponse } from "../dtos/apiResponse.js";
 import { deleteSpecificUserAllSessions } from "../managers/userSessionManager.js";
 import { getAllSessions } from "../middlewares/sessionMiddleware/validateSession.js";
 import { userModel } from "../models/userModel.js";
+import { AccountService } from "./accountService.js";
 
 export class AdminService {
   private constructor() {}
@@ -36,13 +37,8 @@ export class AdminService {
   }
 
   static async deleteUser(userId: string): Promise<ApiResponse> {
-    const user = await userModel.findByIdAndDelete(userId);
-    if (!user) {
-      return new ApiResponse(404, false, "User not found", null);
-    }
-
-    deleteSpecificUserAllSessions(userId);
-    return new ApiResponse(200, true, "User deleted successfully", null);
+    const res = await AccountService.deleteUser(userId);
+    return res;
   }
 }
 

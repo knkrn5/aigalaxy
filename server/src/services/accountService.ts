@@ -1,5 +1,7 @@
+import mongoose from "mongoose";
 import { ApiResponse } from "../dtos/apiResponse.js";
 import { deleteSpecificUserAllSessions } from "../managers/userSessionManager.js";
+import { debateModel, debateTitleModel } from "../models/debateModel.js";
 import { userModel } from "../models/userModel.js";
 
 export class AccountService {
@@ -35,12 +37,30 @@ export class AccountService {
   }
 
   static async deleteUser(userId: string): Promise<ApiResponse> {
-    const user = await userModel.findByIdAndDelete(userId);
-    if (!user) {
-      return new ApiResponse(404, false, "User not found", null);
-    }
+    const session = await mongoose.startSession();
 
-    deleteSpecificUserAllSessions(userId);
-    return new ApiResponse(200, true, "User deleted successfully", null);
+    try {
+      session.startTransaction();
+
+      const user = await userModel.findByIdAndDelete(userId, { session });
+
+      if (!user) {
+        await session.abortTransaction();
+        return new ApiResponse(404, false, "User not found", null);
+      }
+
+      await debateModel.deleteMany({ userId }, { session });
+      await debateTitleModel.deleteMany({ userId }, { session });
+
+      await session.commitTransaction();
+      deleteSpecificUserAllSessions(userId);
+
+      return new ApiResponse(200, true, "User deleted successfully", null);
+    } catch (error) {
+      await session.abortTransaction();
+      throw error;
+    } finally {
+      await session.endSession();
+    }
   }
 }

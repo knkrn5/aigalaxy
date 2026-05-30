@@ -4,8 +4,8 @@ import { validateRoleAccessMiddleware } from "../middlewares/authMiddlewares.js"
 
 const route = Router();
 
-route.get("/all-users", validateRoleAccessMiddleware(["admin", "manager"]), AdminController.getAllLoginedInUsers);
-route.delete("/remove-session", validateRoleAccessMiddleware(["admin", "manager"]), AdminController.removeUserSession);
-route.delete("/delete-user/:userId", validateRoleAccessMiddleware(["admin"]), AdminController.deleteUser);
+route.get("/all-users", validateRoleAccessMiddleware("grp2"), AdminController.getAllLoginedInUsers);
+route.delete("/remove-session", validateRoleAccessMiddleware("grp2"), AdminController.removeUserSession);
+route.delete("/delete-user/:userId", validateRoleAccessMiddleware("grp1"), AdminController.deleteUser);
 
 export { route as adminRouter };

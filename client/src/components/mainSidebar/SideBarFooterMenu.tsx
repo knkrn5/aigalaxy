@@ -59,7 +59,7 @@ export function SideBarFooterMenu({ userRole }: { userRole: string }) {
       onClick: () => {
         navigate("/admin");
       },
-      hidden: !isUserRoleAllowed(userRole, ["admin",  "manager"]),
+      hidden: !isUserRoleAllowed(userRole, "grp2")
     }
   ];
 
