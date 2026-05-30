@@ -1,7 +1,7 @@
 import { useAppSelector } from "../../stores/storeHook";
 import { SideBarFooterMenu } from "./SideBarFooterMenu";
 import { useState } from "react";
-import ProfileIconComp from "../../components/userProfileComponents/ProfileIconComp";
+import ProfileIconComp from "../userProfileComponents/ProfileIconComp";
 
 
 interface SidebarFooterProps {

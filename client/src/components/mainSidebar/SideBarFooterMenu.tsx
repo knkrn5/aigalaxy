@@ -3,7 +3,7 @@ import { MdLogout } from "react-icons/md";
 import { FaUser } from "react-icons/fa";
 import { IoIosHelpCircle } from "react-icons/io";
 import { IoMdSettings } from "react-icons/io";
-import { ButtonsList } from "../../components/ButtonsList";
+import { ButtonsList } from "../ButtonsList";
 import { logoutUser, handleLogoutAll } from "../../api/authApi";
 import { useNavigate } from "react-router";
 import { MdAdminPanelSettings } from "react-icons/md";
