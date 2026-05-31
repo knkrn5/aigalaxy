@@ -47,6 +47,7 @@ const PopupBox = () => {
     // const IconComponent = iconMap[PopupData.popupIcon] || FaGhost;
 
     const { popup: PopupData, hidePopup } = usePopup();
+    const PopupIcon = PopupData?.PopupIcon;
 
     useEffect(() => {
         setIsVisible(false);
@@ -57,7 +58,7 @@ const PopupBox = () => {
 
     return createPortal(
         <div
-            className={`fixed inset-0 z-50 flex items-center justify-center bg-black/10 backdrop-blur-[3px] ${PopupData?.popupMsg ? 'block' : 'hidden'
+            className={`fixed inset-0 z-50 flex items-center justify-center bg-black/10 backdrop-blur-[3px] ${PopupData ? 'block' : 'hidden'
                 }`}
         // onClick={() => {
         //     onClose()
@@ -90,9 +91,9 @@ const PopupBox = () => {
 
                 {/* popup content */}
                 <div className="p-4 text-center bg-tertiary rounded-lg">
-                    {/* {PopupData?.PopupIcon && <PopupData?.PopupIcon className="mx-auto mb-2 size-10" />} */}
+                    {PopupIcon && <PopupIcon className="mx-auto mb-2 size-10" />}
                     <p className="text-lg font-bold text-secondary">{PopupData?.popupMsg}</p>
-                    <div className={`${PopupData?.buttonsStyle || 'flex justify-center gap-4'}`}>
+                    <div className={` flex gap-2 ${PopupData?.buttonsStyle || 'justify-center gap-4'}`}>
                         {PopupData?.button1 && (
                             <button
                                 data-modal-hide="popup-modal"

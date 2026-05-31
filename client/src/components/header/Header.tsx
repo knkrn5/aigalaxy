@@ -56,7 +56,8 @@ export default function Header({
                 setIsPrivateModeEnable(!IsPrivateModeEnable);
                 showPopup({
                   popupStyle: "",
-                  buttonsStyle: "flex flex-col gap-2 mt-4",
+                  // buttonsStyle: "flex flex-col gap-2 mt-4",
+                  buttonsStyle: "mt-2",
                   header: "Information",
                   selfClose: true,
                   popupMsg: "Private Mode is Under Development!",
