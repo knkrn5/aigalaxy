@@ -91,13 +91,13 @@ app.get("/", async (req, res, next) => {
   }
 });
 
+app.use("/email", emailRouter);
 app.use("/auth", authRouter);
+app.use("/oauth", oauthRouter);
 app.use("/files", filesRouter);
 app.use("/ai", initGuestSessionMiddleware, sessionMiddleware, aiRouter);
 app.use("/account", sessionMiddleware, accountRouter);
 app.use("/debate", sessionMiddleware, debateRouter);
-app.use("/email", emailRouter);
-app.use("/oauth", oauthRouter);
 app.use("/admin", sessionMiddleware, adminRouter);
 
 app.use(async (err: unknown, req: Request, res: Response, next: NextFunction) => {

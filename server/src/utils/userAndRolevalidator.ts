@@ -36,7 +36,7 @@ export const validateUserAccountStatus = async (userId: string): Promise<ApiResp
   }
 };
 
-export const canPerformAction = async (currentUserRole: RoleType, targetUserId: string): Promise<ApiResponse> => {
+export const validateRoleAction = async (currentUserRole: RoleType, targetUserId: string): Promise<ApiResponse> => {
   const user = await userModel.findById(targetUserId).lean();
 
   if (!user) {

@@ -5,7 +5,7 @@ import { debateModel, debateTitleModel } from "../models/debateModel.js";
 import { userModel } from "../models/userModel.js";
 
 export class AccountService {
-  static async getuserProfile(userId: string): Promise<ApiResponse> {
+  static async getUserProfile(userId: string): Promise<ApiResponse> {
     if (!userId) {
       return new ApiResponse(400, false, "User ID is required", null);
     }
@@ -36,7 +36,7 @@ export class AccountService {
     return new ApiResponse(200, true, "User updated successfully", doc);
   }
 
-  static async deleteUser(userId: string): Promise<ApiResponse> {
+  static async hardDeleteUser(userId: string): Promise<ApiResponse> {
     const session = await mongoose.startSession();
 
     try {

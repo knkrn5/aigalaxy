@@ -27,7 +27,7 @@ export class AdminController {
   static async deleteUser(req: Request, res: Response, next: NextFunction) {
     try {
       const { userId } = req.params as { userId: string };
-      const result = await AdminService.deleteUser(userId);
+      const result = await AdminService.suspendUser(userId);
       return res.status(result.statusCode).json(result.message);
     } catch (err) {
       next(err);

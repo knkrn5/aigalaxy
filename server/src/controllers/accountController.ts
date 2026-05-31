@@ -6,7 +6,7 @@ export class AccountController {
     const { userId } = req.sessionData;
 
     try {
-      const result = await AccountService.getuserProfile(userId);
+      const result = await AccountService.getUserProfile(userId);
       return res.status(200).json(result.data);
     } catch (err) {
       next(err);
@@ -26,7 +26,7 @@ export class AccountController {
   static async deleteUser(req: Request, res: Response, next: NextFunction) {
     try {
       const { userId } = req.sessionData;
-      const result = await AccountService.deleteUser(userId);
+      const result = await AccountService.hardDeleteUser(userId);
       return res.status(result.statusCode).json(result.message);
     } catch (err) {
       next(err);

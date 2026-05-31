@@ -2,7 +2,7 @@ import { ApiResponse } from "../dtos/apiResponse.js";
 import { deleteSpecificUserAllSessions } from "../managers/userSessionManager.js";
 import { getAllSessions } from "../middlewares/sessionMiddleware/validateSession.js";
 import { userModel } from "../models/userModel.js";
-import { canPerformAction } from "../utils/userAndRolevalidator.js";
+import { validateRoleAction } from "../utils/userAndRolevalidator.js";
 import { AccountService } from "./accountService.js";
 
 
@@ -29,8 +29,7 @@ export class AdminService {
   }
 
   static async removeUserSession(currentUserRole: string, userId: string): Promise<ApiResponse> {
-    const actionResult = await canPerformAction(currentUserRole, userId);
-    console.log("action res", actionResult);
+    const actionResult = await validateRoleAction(currentUserRole, userId);
     if (!actionResult.success) {
       return actionResult;
     }
@@ -38,7 +37,7 @@ export class AdminService {
     return new ApiResponse(200, true, "User sessions removed successfully", null);
   }
 
-  static async deleteUser(userId: string): Promise<ApiResponse> {
+  static async suspendUser(userId: string): Promise<ApiResponse> {
     // const res = await AccountService.deleteUser(userId);
     const res = await AccountService.softDeleteUser(userId);
     return res;
