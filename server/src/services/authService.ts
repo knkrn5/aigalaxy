@@ -56,9 +56,9 @@ export class AuthService {
     const { otp, ...restUserData } = userdata;
 
     if (!isOauth) {
-      const res = await this.verifyEmailOtp(restUserData.email, otp);
-      if (!res.success) {
-        return res;
+      const verifyEmailOtpRes = await this.verifyEmailOtp(restUserData.email, otp);
+      if (!verifyEmailOtpRes.success) {
+        return verifyEmailOtpRes;
       }
     }
 
@@ -99,9 +99,9 @@ export class AuthService {
       }
     }
 
-    const accountStatusResult = await validateUserAccountStatus(user._id.toString());
-    if (!accountStatusResult.success) {
-      return accountStatusResult;
+    const accountStatusRes = await validateUserAccountStatus(user._id.toString());
+    if (!accountStatusRes.success) {
+      return accountStatusRes;
     }
 
     if (oldSessionId) {

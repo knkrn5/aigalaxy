@@ -30,7 +30,7 @@ const userSchema = new mongoose.Schema(
     },
     role: {
       type: String,
-      enum: ["admin", "manager", "user"],
+      enum: ["owner", "admin", "manager", "user"],
       default: "user",
       validate: {
         validator: function (v: string) {

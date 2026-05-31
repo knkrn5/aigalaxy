@@ -1,9 +1,19 @@
 import type { Request, Response, NextFunction } from "express";
 
-const roleGroups = {
-  grp1: ["admin"],
-  grp2: ["admin", "manager"],
-  grp3: ["admin", "manager", "user"],
+export type RoleType = "user" | "manager" | "admin" | "owner";
+
+export const roleRank = {
+  user: 1,
+  manager: 2,
+  admin: 3,
+  owner: 4,
+};
+
+export const roleGroups = {
+  grp1: ["owner"],
+  grp2: ["owner", "admin"],
+  grp3: ["owner", "admin", "manager"],
+  grp4: ["owner", "admin", "manager", "user"],
 };
 
 export const validateRoleAccessMiddleware = (roleGrp: keyof typeof roleGroups = "grp1") => {

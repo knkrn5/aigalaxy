@@ -1,4 +1,5 @@
 import { ApiResponse } from "../dtos/apiResponse.js";
+import { roleRank, type RoleType } from "../middlewares/authMiddlewares.js";
 import { userModel } from "../models/userModel.js";
 
 export const getUser = async (userId: string): Promise<ApiResponse> => {
@@ -35,20 +36,19 @@ export const validateUserAccountStatus = async (userId: string): Promise<ApiResp
   }
 };
 
-export const canPerformAction = async (currentUserRole: string, targetUserId: string): Promise<ApiResponse> => {
+export const canPerformAction = async (currentUserRole: RoleType, targetUserId: string): Promise<ApiResponse> => {
   const user = await userModel.findById(targetUserId).lean();
 
   if (!user) {
     return new ApiResponse(404, false, "User not found", null);
   }
 
-  const targetUserRole = user.role;
-  const hierarchy = ["user", "manager", "admin"];
+  const targetUserRole = user.role as RoleType;
 
-  const currentRank = hierarchy.indexOf(currentUserRole.toLowerCase());
-  const targetRank = hierarchy.indexOf(targetUserRole.toLowerCase());
+  const currentRank = roleRank[currentUserRole];
+  const targetRank = roleRank[targetUserRole];
 
-  if (currentRank === -1 || targetRank === -1) {
+  if (!currentRank || !targetRank) {
     return new ApiResponse(400, false, "Invalid user role", null);
   }
 

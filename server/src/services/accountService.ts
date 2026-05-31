@@ -65,14 +65,15 @@ export class AccountService {
   }
 
   static async softDeleteUser(userId: string): Promise<ApiResponse> {
-    const user = await userModel.findById(userId);
+    const user = await userModel.findByIdAndUpdate(
+      userId,
+      { accountStatus: "suspended" },
+      { new: true, runValidators: true },
+    );
 
     if (!user) {
       return new ApiResponse(404, false, "User not found", null);
     }
-
-    user.accountStatus = "suspended";
-    await user.save();
 
     return new ApiResponse(200, true, "User suspended successfully", null);
   }

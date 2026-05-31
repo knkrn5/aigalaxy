@@ -17,7 +17,6 @@ import "./clients/mongooseClient.js";
 import mongoose from "mongoose";
 import { userModel } from "./models/userModel.js";
 import crypto from "crypto";
-import jwt from "./utils/customJwt.js";
 import { AppError } from "./dtos/appError.js";
 import { normalizeError } from "./utils/errorNormalizer.js";
 import { debateRouter } from "./routes/debateRoute.js";
@@ -29,7 +28,6 @@ import { adminRouter } from "./routes/adminRoute.js";
 import { validateRoleAccessMiddleware } from "./middlewares/authMiddlewares.js";
 import { EnvConfig } from "./configs/envConfig.js";
 import { FilesManager } from "./managers/filesManager.js";
-
 
 const app = express();
 
@@ -83,10 +81,6 @@ app.use((req, res, next) => {
   req.fullUrl = fullUrl;
   console.log("Full URL:", fullUrl);
   next();
-  // next(new Error('test error', {cause: 'testing error cause'}));
-  // next('plain text error');
-  // next({name: 'obj error', message: 'error in obj', err: 'unknow', msg: 'test' });
-  // next([1, 2, 3]);
 });
 
 app.get("/", async (req, res, next) => {
