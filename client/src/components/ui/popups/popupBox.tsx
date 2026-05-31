@@ -16,11 +16,13 @@ type popupProps = {
     onClose: () => void;
     button1?: {
         label: string;
-        onClick: () => void;
+        action: () => void;
+        style?: string;
     };
     button2?: {
         label: string;
-        onClick: () => void;
+        action: () => void;
+        style?: string;
     };
 };
 
@@ -72,39 +74,36 @@ const PopupBox = ({ header, PopupIcon, footer, onClose, button1, button2, selfCl
                 <DividerComp />
 
                 {/* popup content */}
-                <div className="relative  w-full max-w-md max-h-full">
-                    <div className="relative bg-gray-100 rounded-lg shadow-sm dark:bg-gray-700">
-                        <div className="p-4 text-center">
-                            <PopupIcon className="mx-auto mb-4 text-gray-600 w-12 h-12 dark:text-gray-200" />
-                            <h3 className="mb-5 text-lg font-bold text-gray-500 dark:text-gray-400">{popupMsg}</h3>
-                            {button1 && (
-                                <button
-                                    data-modal-hide="popup-modal"
-                                    type="button"
-                                    className="text-white bg-blue-600 hover:bg-blue-800  outline-none font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center cursor-pointer"
-                                    onClick={() => {
-                                        button1.onClick();
-                                    }}
-                                >
-                                    {button1.label}
-                                </button>
-                            )}
-                            {button2 && (
-                                <button
-                                    data-modal-hide="popup-modal"
-                                    type="button"
-                                    className="py-2.5 px-5 ms-3 text-sm font-medium rounded-lg  text-gray-900 outline-none bg-gray-300 hover:bg-gray-400  dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-900 duration-300 cursor-pointer"
-                                    onClick={() => {
-                                        button2.onClick();
-                                    }}
-                                >
-                                    {button2.label}
-                                </button>
-                            )}
-                        </div>
+                <div className="p-4 text-center bg-tertiary rounded-lg">
+                    <PopupIcon className="mx-auto mb-2 size-10" />
+                    <p className="text-lg font-bold text-secondary">{popupMsg}</p>
+                    <div className="flex justify-center gap-4 mt-2">
+                        {button1 && (
+                            <button
+                                data-modal-hide="popup-modal"
+                                type="button"
+                                className={` init-button font-bold rounded-lg  px-5 py-2 text-center  ${button1.style ? button1.style : "border border-primary bg-primary hover-bg-secondary-white"}`}
+                                onClick={() => {
+                                    button1.action();
+                                }}
+                            >
+                                {button1.label}
+                            </button>
+                        )}
+                        {button2 && (
+                            <button
+                                data-modal-hide="popup-modal"
+                                type="button"
+                                className={` init-button font-bold rounded-lg  px-5 py-2 text-center  ${button2.style ? button2.style : "border border-primary bg-primary hover-bg-secondary-white"}`}
+                                onClick={() => {
+                                    button2.action();
+                                }}
+                            >
+                                {button2.label}
+                            </button>
+                        )}
                     </div>
                 </div>
-
 
                 {/* Footer */}
                 <DividerComp />
