@@ -30,6 +30,7 @@ import { adminRouteGuard } from "./pages/auth/adminRouteGuard";
 import { useAuthCheck } from "./hooks/useAuthCheck";
 import { mainloader } from "./pages/auth/MainLoader";
 import AllUsersPage from "./pages/adminPages/allUsers/AllUsersPage";
+import { PopupProvider } from "./contexts/popupContext";
 
 
 
@@ -83,33 +84,35 @@ function App() {
 
   return (
     <ErrorBoundary>
-      <Provider store={store}>
-        <Toaster
-          position="top-right"
-          reverseOrder={false}
-          toastOptions={{
-            success: {
-              style: {
-                border: "1px solid green",
-                boxShadow: "0 0 10px 1px green",
+      <PopupProvider >
+        <Provider store={store}>
+          <Toaster
+            position="top-right"
+            reverseOrder={false}
+            toastOptions={{
+              success: {
+                style: {
+                  border: "1px solid green",
+                  boxShadow: "0 0 10px 1px green",
+                },
               },
-            },
-            error: {
-              style: {
-                border: "1px solid red",
-                boxShadow: "0 0 10px 1px red",
+              error: {
+                style: {
+                  border: "1px solid red",
+                  boxShadow: "0 0 10px 1px red",
+                },
               },
-            },
-          }}
-          containerStyle={{
-            top: 50,
-            left: 20,
-            bottom: 120,
-            right: 20,
-          }}
-        />
-        <RouterProvider router={router} />
-      </Provider>
+            }}
+            containerStyle={{
+              top: 50,
+              left: 20,
+              bottom: 120,
+              right: 20,
+            }}
+          />
+          <RouterProvider router={router} />
+        </Provider>
+      </PopupProvider>
     </ErrorBoundary>
   );
 }

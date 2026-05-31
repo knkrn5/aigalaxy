@@ -2,7 +2,6 @@ import { configureStore } from "@reduxjs/toolkit";
 import debateReducer from "./slices/debateSlice";
 import userReducer from "./slices/userSlice";
 import remainingTimeReducer from "./slices/remainingTimeSlice";
-import popupReduer from "./slices/popupSlice";
 
 
 export const store = configureStore({
@@ -10,7 +9,6 @@ export const store = configureStore({
         debate: debateReducer,
         user: userReducer,
         remainingTime: remainingTimeReducer,
-        popup: popupReduer,
     },
 });
 

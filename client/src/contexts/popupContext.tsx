@@ -1,0 +1,50 @@
+// popupContext.tsx
+import { createContext, useContext, useState } from "react";
+import type { ReactNode } from "react";
+import type { IconType } from "react-icons";
+
+type PopupButton = {
+    label: string;
+    action: () => void;
+    style?: string;
+};
+
+type PopupConfig = {
+    popupStyle?: string;
+    buttonsStyle?: string;
+    header?: string;
+    selfClose?: boolean;
+    popupMsg?: string;
+    PopupIcon?: IconType;
+    footer?: string;
+    onClose?: () => void;
+    button1?: PopupButton;
+    button2?: PopupButton;
+};
+
+type PopupContextType = {
+    popup: PopupConfig | null;
+    showPopup: (config: PopupConfig) => void;
+    hidePopup: () => void;
+};
+
+const PopupContext = createContext<PopupContextType | null>(null);
+
+export function PopupProvider({ children }: { children: ReactNode }) {
+    const [popup, setPopup] = useState<PopupConfig | null>(null);
+
+    const showPopup = (config: PopupConfig) => setPopup(config);
+    const hidePopup = () => setPopup(null);
+
+    return (
+        <PopupContext.Provider value={{ popup, showPopup, hidePopup }}>
+            {children}
+        </PopupContext.Provider>
+    );
+}
+
+export function usePopup() {
+    const ctx = useContext(PopupContext);
+    if (!ctx) throw new Error("usePopup must be used inside PopupProvider");
+    return ctx;
+}

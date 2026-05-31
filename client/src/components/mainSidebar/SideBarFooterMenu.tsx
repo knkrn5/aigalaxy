@@ -9,11 +9,15 @@ import { useNavigate } from "react-router";
 import { MdAdminPanelSettings } from "react-icons/md";
 import type { ButtonsListType } from "../ButtonsList";
 import { isUserRoleAllowed } from "../../utils/authUtils";
+import { useAppDispatch } from "../../stores/storeHook";
+// import { setPopupMsg } from "../../stores/slices/popupSlice";
+
 
 
 export function SideBarFooterMenu({ userRole }: { userRole: string }) {
 
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
 
   const buttons: ButtonsListType[] = [
     {
@@ -43,7 +47,10 @@ export function SideBarFooterMenu({ userRole }: { userRole: string }) {
     {
       icon: MdLogout,
       label: "Logout",
-      onClick: logoutUser,
+      onClick: () => {
+        console.log("logout clicked")
+        // dispatch(setPopupMsg("Logging out..."));
+      },
       allowed: false,
 
     },

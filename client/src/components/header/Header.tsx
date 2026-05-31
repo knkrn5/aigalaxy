@@ -6,7 +6,8 @@ import { useState } from "react";
 import { Link } from "react-router";
 import PopupBox from "../ui/popups/popupBox";
 import { useAppDispatch } from "../../stores/storeHook";
-import { setPopupMsg } from "../../stores/slices/popupSlice";
+import { usePopup } from "../../contexts/popupContext";
+
 
 
 
@@ -23,19 +24,11 @@ export default function Header({
 }>) {
   const [IsPrivateModeEnable, setIsPrivateModeEnable] = useState<boolean>(false);
 
-  const dispatch = useAppDispatch();
+  const { showPopup } = usePopup();
 
   return (
     <header className="relative bg-primary backdrop-blur-xl border-b-2 border-primary">
-      <PopupBox
-        popupStyle="max-w-10"
-        header="Information"
-        PopupIcon={FaGhost}
-        // footer="aigalaxy.tech"
-        onClose={() => console.log("popup closed")}
-      // button1={{ label: "cancel", action: () => console.log("1clicked") }}
-      // button2={{ label: "login", action: () => console.log("2clicked"), style: "bg-green-600 hover:bg-green-800" }}
-      />
+      <PopupBox />
 
 
       <div className="px-2 py-1">
@@ -61,7 +54,18 @@ export default function Header({
               className="p-0.5 text-primary rounded-lg bg-tertiary border-b border-secondary shadow shadow-black hover-bg-secondary hover:scale-105 cursor-pointer"
               onClick={() => {
                 setIsPrivateModeEnable(!IsPrivateModeEnable);
-                dispatch(setPopupMsg("Private mode is under development!"));
+                showPopup({
+                  popupStyle: "",
+                  buttonsStyle: "flex flex-col gap-2 mt-4",
+                  header: "Information",
+                  selfClose: true,
+                  popupMsg: "Private Mode is Under Development!",
+                  PopupIcon: FaGhost,
+                  onClose: () => console.log("popup closed"),
+                  button1: { label: "cancel", action: () => console.log("1clicked"), style: "bg-red-600 hover:bg-red-800 w-full" },
+                  button2: { label: "login", action: () => console.log("2clicked"), style: "bg-green-600 hover:bg-green-800 w-full" },
+                  footer: "aigalaxy.tech",
+                });
               }}
             >
               {IsPrivateModeEnable ? <FaGhost size={28} className="p-1" /> : <LuGhost size={28} className="p-1" />}
@@ -86,6 +90,6 @@ export default function Header({
           </div>
         </div>
       </div>
-    </header>
+    </header >
   );
 }
