@@ -3,7 +3,7 @@ import type { RootState } from "../store";
 
 // type UserType = "pending" | "auth" | "unauth" | "guest";
 
-export interface UserProfile {
+interface UserProfileProps {
   firstName: string;
   lastName: string;
   email: string;
@@ -11,7 +11,7 @@ export interface UserProfile {
   authType: string;
 }
 
-const initialState: UserProfile = {
+const initialState: UserProfileProps = {
   firstName: "",
   lastName: "",
   email: "",
@@ -23,7 +23,7 @@ const userSlice = createSlice({
   name: "user",
   initialState,
   reducers: {
-    setUserInfo: (state, action: PayloadAction<UserProfile>) => {
+    setUserInfo: (state, action: PayloadAction<UserProfileProps>) => {
       state.firstName = action.payload.firstName;
       state.lastName = action.payload.lastName;
       state.email = action.payload.email;

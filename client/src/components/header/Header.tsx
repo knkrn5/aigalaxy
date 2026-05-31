@@ -4,6 +4,8 @@ import { LuGhost } from "react-icons/lu";
 import { FaGhost } from "react-icons/fa6";
 import { useState } from "react";
 import { Link } from "react-router";
+import PopupBox from "../ui/popups/popupBox";
+
 
 export default function Header({
   IsSidebarOpen,
@@ -20,6 +22,13 @@ export default function Header({
 
   return (
     <header className="relative bg-primary backdrop-blur-xl border-b-2 border-primary">
+      <PopupBox header="Login Required"  footer="aigalaxy.tech" onClose={() => console.log("popup closed")} >
+        <div>
+          <p>This is the content of the popup.</p>
+        </div>
+      </PopupBox>
+
+
       <div className="px-2 py-1">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -64,14 +73,6 @@ export default function Header({
                 >
                   Sign Up
                 </Link>)}
-            {/* <Link
-              to="/register"
-              type="button"
-              className="px-4 py-1 font-Oswald rounded-xl bg-tertiary border-b border-secondary text-primary hover-bg-secondary hover:scale-105 shadow-md shadow-black transition-transform cursor-pointer"
-              title="Login to your account"
-            >
-              Sign Up
-            </Link> */}
           </div>
         </div>
       </div>
