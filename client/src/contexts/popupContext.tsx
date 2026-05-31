@@ -2,6 +2,7 @@
 import { createContext, useContext, useState } from "react";
 import type { ReactNode } from "react";
 import type { IconType } from "react-icons";
+import PopupBox from "../components/ui/popups/popupBox";
 
 type PopupButton = {
     label: string;
@@ -39,6 +40,7 @@ export function PopupProvider({ children }: { children: ReactNode }) {
     return (
         <PopupContext.Provider value={{ popup, showPopup, hidePopup }}>
             {children}
+            <PopupBox />
         </PopupContext.Provider>
     );
 }

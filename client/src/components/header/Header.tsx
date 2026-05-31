@@ -9,8 +9,6 @@ import { useAppDispatch } from "../../stores/storeHook";
 import { usePopup } from "../../contexts/popupContext";
 
 
-
-
 export default function Header({
   IsSidebarOpen,
   toggleSidebar,
@@ -28,7 +26,6 @@ export default function Header({
 
   return (
     <header className="relative bg-primary backdrop-blur-xl border-b-2 border-primary">
-      <PopupBox />
 
 
       <div className="px-2 py-1">
