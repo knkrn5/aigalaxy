@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { IoMdClose } from 'react-icons/io';
 import DividerComp from '../DividerComp';
@@ -12,7 +12,7 @@ type popupProps = {
     selfClose?: boolean;
     header: string;
     PopupIcon: IconType;
-    footer: string;
+    footer?: string;
     onClose: () => void;
     button1?: {
         label: string;
@@ -107,9 +107,11 @@ const PopupBox = ({ header, PopupIcon, footer, onClose, button1, button2, selfCl
 
                 {/* Footer */}
                 <DividerComp />
-                <div className="w-full flex flex-col items-center">
-                    <div className=" font-extrabold font-mono">{footer}</div>
-                </div>
+                {footer && (
+                    <div className="w-full flex flex-col items-center">
+                        <div className=" font-extrabold font-mono">{footer}</div>
+                    </div>
+                )}
             </div>
         </div>,
         document.getElementById('root') as HTMLElement

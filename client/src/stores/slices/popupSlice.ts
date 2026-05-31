@@ -5,7 +5,7 @@ interface PopupState {
 }
 
 const initialState: PopupState = {
-  popupMsg: "This is the content of the popup.",
+  popupMsg: "",
 };
 
 const popupSlice = createSlice({
