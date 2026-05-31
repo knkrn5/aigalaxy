@@ -9,6 +9,7 @@ import type { IconType } from 'react-icons';
 
 
 type popupProps = {
+    popupStyle: string;
     selfClose?: boolean;
     header: string;
     PopupIcon: IconType;
@@ -27,7 +28,7 @@ type popupProps = {
 };
 
 
-const PopupBox = ({ header, PopupIcon, footer, onClose, button1, button2, selfClose = true }: popupProps) => {
+const PopupBox = ({ popupStyle, header, PopupIcon, footer, onClose, button1, button2, selfClose = true }: popupProps) => {
     const [isVisible, setIsVisible] = useState(false);
     const dispatch = useAppDispatch();
 
@@ -50,8 +51,8 @@ const PopupBox = ({ header, PopupIcon, footer, onClose, button1, button2, selfCl
         // }}
         >
             <div
-                className={`max-w-[400px] bg-primary text-primary shadow-2xl hover:shadow-xl dark:shadow-black px-6 py-2 m-1 rounded-2xl relative 
-        ${!isVisible ? 'scale-95' : 'scale-100'} duration-300`}
+                className={`max-w-100 bg-primary text-primary shadow-2xl hover:shadow-xl dark:shadow-black px-6 py-2 m-1 rounded-2xl relative 
+        ${!isVisible ? 'scale-95' : 'scale-100'} duration-300 ${popupStyle}`}
             >
                 {selfClose && (<button
                     title="close popup"

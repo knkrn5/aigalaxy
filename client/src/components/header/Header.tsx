@@ -28,12 +28,13 @@ export default function Header({
   return (
     <header className="relative bg-primary backdrop-blur-xl border-b-2 border-primary">
       <PopupBox
+        popupStyle="max-w-10"
         header="Information"
         PopupIcon={FaGhost}
         // footer="aigalaxy.tech"
         onClose={() => console.log("popup closed")}
-        button1={{ label: "cancel", action: () => console.log("1clicked") }}
-        button2={{ label: "login", action: () => console.log("2clicked"), style: "bg-green-600 hover:bg-green-800" }}
+      // button1={{ label: "cancel", action: () => console.log("1clicked") }}
+      // button2={{ label: "login", action: () => console.log("2clicked"), style: "bg-green-600 hover:bg-green-800" }}
       />
 
 
