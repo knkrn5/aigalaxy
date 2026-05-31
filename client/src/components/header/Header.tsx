@@ -5,6 +5,9 @@ import { FaGhost } from "react-icons/fa6";
 import { useState } from "react";
 import { Link } from "react-router";
 import PopupBox from "../ui/popups/popupBox";
+import { useAppDispatch } from "../../stores/storeHook";
+import { setPopupMsg } from "../../stores/slices/popupSlice";
+
 
 
 export default function Header({
@@ -20,9 +23,11 @@ export default function Header({
 }>) {
   const [IsPrivateModeEnable, setIsPrivateModeEnable] = useState<boolean>(false);
 
+  const dispatch = useAppDispatch();
+
   return (
     <header className="relative bg-primary backdrop-blur-xl border-b-2 border-primary">
-      <PopupBox header="Login Required"  footer="aigalaxy.tech" onClose={() => console.log("popup closed")} >
+      <PopupBox header="Login Required" PopupIcon={FaGhost} footer="aigalaxy.tech" onClose={() => console.log("popup closed")} >
         <div>
           <p>This is the content of the popup.</p>
         </div>
@@ -52,6 +57,7 @@ export default function Header({
               className="p-0.5 text-primary rounded-lg bg-tertiary border-b border-secondary shadow shadow-black hover-bg-secondary hover:scale-105 cursor-pointer"
               onClick={() => {
                 setIsPrivateModeEnable(!IsPrivateModeEnable);
+                dispatch(setPopupMsg("Private mode is under development!"));
               }}
             >
               {IsPrivateModeEnable ? <FaGhost size={28} className="p-1" /> : <LuGhost size={28} className="p-1" />}
