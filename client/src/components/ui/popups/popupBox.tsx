@@ -4,15 +4,12 @@ import { IoMdClose } from 'react-icons/io';
 import DividerComp from '../DividerComp';
 import { useAppDispatch, useAppSelector } from '../../../stores/storeHook';
 import { setPopupMsg } from '../../../stores/slices/popupSlice';
-import { FaUnlockAlt } from 'react-icons/fa';
 import type { IconType } from 'react-icons';
 
 
-// import { useMainPopupStore } from '../../stores/popup/mainPopupStore';
 
-
-
-type ModalProps = {
+type popupProps = {
+    selfClose?: boolean;
     header: string;
     PopupIcon: IconType;
     footer: string;
@@ -28,7 +25,7 @@ type ModalProps = {
 };
 
 
-const PopupBox = ({ header, PopupIcon, footer, onClose, button1, button2 }: ModalProps) => {
+const PopupBox = ({ header, PopupIcon, footer, onClose, button1, button2, selfClose = true }: popupProps) => {
     const [isVisible, setIsVisible] = useState(false);
     const dispatch = useAppDispatch();
 
@@ -54,7 +51,7 @@ const PopupBox = ({ header, PopupIcon, footer, onClose, button1, button2 }: Moda
                 className={`max-w-[400px] bg-primary text-primary shadow-2xl hover:shadow-xl dark:shadow-black px-6 py-2 m-1 rounded-2xl relative 
         ${!isVisible ? 'scale-95' : 'scale-100'} duration-300`}
             >
-                <button
+                {selfClose && (<button
                     title="close popup"
                     type="button"
                     onClick={(e) => {
@@ -65,7 +62,7 @@ const PopupBox = ({ header, PopupIcon, footer, onClose, button1, button2 }: Moda
                     className="init-button absolute top-3 right-3 p-1 bg-tertiary  hover-bg-secondary border border-primary rounded-xl duration-300"
                 >
                     <IoMdClose />
-                </button>
+                </button>)}
                 {/* header */}
                 <div className="w-full flex flex-col items-center">
                     <h2 className="text-2xl font-extrabold font-serif">

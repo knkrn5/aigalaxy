@@ -27,11 +27,7 @@ export default function Header({
 
   return (
     <header className="relative bg-primary backdrop-blur-xl border-b-2 border-primary">
-      <PopupBox header="Login Required" PopupIcon={FaGhost} footer="aigalaxy.tech" onClose={() => console.log("popup closed")} >
-        <div>
-          <p>This is the content of the popup.</p>
-        </div>
-      </PopupBox>
+      <PopupBox header="Information" PopupIcon={FaGhost} footer="aigalaxy.tech" onClose={() => console.log("popup closed")} />
 
 
       <div className="px-2 py-1">
