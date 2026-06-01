@@ -50,17 +50,10 @@ export default function Header({
               onClick={() => {
                 setIsPrivateModeEnable(!IsPrivateModeEnable);
                 showPopup({
-                  popupStyle: "",
-                  // buttonsStyle: "flex flex-col gap-2 mt-4",
-                  buttonsStyle: "mt-2",
                   header: "Information",
                   selfClose: true,
                   popupMsg: "Private Mode is Under Development!",
                   PopupIcon: FaGhost,
-                  onClose: () => console.log("popup closed"),
-                  // button1: { label: "cancel", action: () => console.log("1clicked"), style: "bg-red-600 hover:bg-red-800 w-full" },
-                  // button2: { label: "login", action: () => console.log("2clicked"), style: "bg-green-600 hover:bg-green-800 w-full" },
-                  // footer: "aigalaxy.tech",
                 });
               }}
             >

@@ -14,10 +14,15 @@ import { useAppDispatch } from "../../stores/storeHook";
 import { usePopup } from "../../contexts/popupContext";
 // import { setPopupMsg } from "../../stores/slices/popupSlice";
 
+type SidebarFooterMenuProps = {
+  userRole: string,
+  setisSidebarFooterMenuOpen: React.Dispatch<React.SetStateAction<boolean>>
+}
 
 
 
-export function SideBarFooterMenu({ userRole }: { userRole: string }) {
+
+export function SideBarFooterMenu({ userRole, setisSidebarFooterMenuOpen }: SidebarFooterMenuProps) {
 
   const navigate = useNavigate();
   const { showPopup } = usePopup();
@@ -62,6 +67,7 @@ export function SideBarFooterMenu({ userRole }: { userRole: string }) {
           button1: { label: "Logout From all Devices", action: handleLogoutAll, style: "w-full text-white bg-red-500 hover:bg-red-800 " },
           button2: { label: "Logout", action: logoutUser, style: "w-full bg-secondary ring-0 hover:ring-2 hover:ring-red-500 focus:ring-2 focus:ring-red-500" },
         });
+        setisSidebarFooterMenuOpen(false);
       },
       allowed: false,
 

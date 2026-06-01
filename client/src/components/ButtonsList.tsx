@@ -15,7 +15,10 @@ export function ButtonsList({ dropdownButtons }: { dropdownButtons: ButtonsListT
           <button
             key={index}
             className="init-button w-full flex items-center p-2 gap-2 border-b border-primary hover-bg-secondary"
-            onClick={button.onClick}
+            onClick={(e) => {
+              e.stopPropagation();
+              button.onClick();
+            }}
           >
             <span className="p-0.5 rounded-lg border-b border-primary shadow-md shadow-black">
               <button.icon size={20} />

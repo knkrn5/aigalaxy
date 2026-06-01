@@ -41,7 +41,7 @@ export default function SidebarFooter({ IsSidebarOpen, isUserAuthenticated, user
           </span>
         </div>
       </button>
-      {isSidebarFooterMenuOpen && isUserAuthenticated && <SideBarFooterMenu userRole={userRole} />}
+      {isSidebarFooterMenuOpen && isUserAuthenticated && <SideBarFooterMenu userRole={userRole} setisSidebarFooterMenuOpen={setisSidebarFooterMenuOpen} />}
     </div>
   );
 }
