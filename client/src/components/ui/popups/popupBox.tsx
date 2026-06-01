@@ -2,8 +2,6 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { IoMdClose } from 'react-icons/io';
 import DividerComp from '../DividerComp';
-// import { hidePopup } from '../../../stores/slices/popupSlice';
-import type { IconType } from 'react-icons';
 import { usePopup } from '../../../contexts/popupContext';
 
 

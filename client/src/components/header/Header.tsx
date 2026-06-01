@@ -4,8 +4,6 @@ import { LuGhost } from "react-icons/lu";
 import { FaGhost } from "react-icons/fa6";
 import { useState } from "react";
 import { Link } from "react-router";
-import PopupBox from "../ui/popups/popupBox";
-import { useAppDispatch } from "../../stores/storeHook";
 import { usePopup } from "../../contexts/popupContext";
 
 
