@@ -51,7 +51,7 @@ export default function Header({
                   header: "Information",
                   selfClose: true,
                   popupMsg: "Private Mode is Under Development!",
-                  PopupIcon: FaGhost,
+                  PopupIcon: { Icon: FaGhost },
                 });
               }}
             >

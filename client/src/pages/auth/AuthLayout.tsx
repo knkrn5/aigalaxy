@@ -82,17 +82,6 @@ export default function AuthLayout() {
     <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_OAUTH_CLIENT_ID}>
       <AuthContext.Provider value={authContextValue}>
         <div className="p-4 flex flex-col items-center justify-center h-full bg-radial-primary ">
-
-          {/* <PopupBox
-            popupStyle="max-w-10"
-            // buttonsStyle="flex flex-col gap-2 mt-4"
-            header="Logout"
-            PopupIcon={IoLogOut}
-            // footer="aigalaxy.tech"
-            onClose={() => console.log("popup closed")}
-          // button1={{ label: "cancel", action: () => console.log("1clicked"), style: "bg-red-600 hover:bg-red-800 w-full" }}
-          // button2={{ label: "login", action: () => console.log("2clicked"), style: "bg-green-600 hover:bg-green-800 w-full" }}
-          /> */}
           <div
             className={`w-full max-w-md p-7 bg-secondary text-primary rounded-3xl shadow-primary ${isVisible ? "opacity-100 scale-100" : "opacity-0 scale-90"
               } transition-transform duration-500 ease-out`}

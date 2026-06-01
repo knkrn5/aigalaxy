@@ -57,7 +57,7 @@ export function SideBarFooterMenu({ userRole, setisSidebarFooterMenuOpen }: Side
           header: "Logout Confirmation",
           selfClose: true,
           popupMsg: "Are you sure you want to logout?",
-          PopupIcon: IoLogOut,
+          PopupIcon: { Icon: IoLogOut },
           onClose: () => console.log("popup closed"),
           button1: { label: "Logout From all Devices", action: handleLogoutAll, style: "w-full text-white bg-red-500 hover:bg-red-800 transition-all duration-200 ease-out" },
           button2: { label: "Logout", action: logoutUser, style: "w-full bg-secondary ring-0 transition-all duration-200 ease-out hover:ring-2 hover:ring-red-500 focus:ring-2 focus:ring-red-500" },

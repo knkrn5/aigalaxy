@@ -16,7 +16,10 @@ type PopupConfig = {
     header?: string;
     selfClose?: boolean;
     popupMsg?: string;
-    PopupIcon?: IconType;
+    PopupIcon?: {
+        Icon: IconType;
+        IconStyle?: string;
+    };
     footer?: string;
     onClose?: () => void;
     button1?: PopupButton;

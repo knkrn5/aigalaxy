@@ -54,7 +54,7 @@ const PopupBox = () => {
 
                 {/* popup content */}
                 <div className="p-4 text-center bg-tertiary rounded-lg">
-                    {PopupIcon && <PopupIcon className="mx-auto mb-2 size-10" />}
+                    {PopupIcon?.Icon && <PopupIcon.Icon className={`mx-auto  ${PopupIcon?.IconStyle || 'size-10'}`} />}
                     <p className="text-lg font-bold text-secondary">{PopupData?.popupMsg}</p>
                     <div className={` flex gap-2 ${PopupData?.buttonsStyle || 'justify-center gap-4'}`}>
                         {PopupData?.button1 && (
