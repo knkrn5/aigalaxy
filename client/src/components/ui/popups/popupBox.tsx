@@ -4,45 +4,12 @@ import { IoMdClose } from 'react-icons/io';
 import DividerComp from '../DividerComp';
 // import { hidePopup } from '../../../stores/slices/popupSlice';
 import type { IconType } from 'react-icons';
-
-
-// import { FaGhost } from "react-icons/fa6";
-// import { IoLogOut } from "react-icons/io5";
 import { usePopup } from '../../../contexts/popupContext';
-// // ...other icons
 
-// const iconMap = {
-//     FaGhost,
-//     IoLogOut,
-// };
-
-// export type popupProps = {
-//     popupStyle: string;
-//     selfClose?: boolean;
-//     header: string;
-//     PopupIcon: IconType;
-//     popupMsg: string;
-//     footer?: string;
-//     onClose?: () => void;
-//     buttonsStyle?: string;
-//     button1?: {
-//         label: string;
-//         action: () => void;
-//         style?: string;
-//     };
-//     button2?: {
-//         label: string;
-//         action: () => void;
-//         style?: string;
-//     };
-// };
 
 
 const PopupBox = () => {
     const [isVisible, setIsVisible] = useState(false);
-
-    // const PopupData = useAppSelector(state => state.popup);
-    // const IconComponent = iconMap[PopupData.popupIcon] || FaGhost;
 
     const { popup: PopupData, hidePopup } = usePopup();
     const PopupIcon = PopupData?.PopupIcon;
@@ -99,6 +66,7 @@ const PopupBox = () => {
                                 className={` init-button font-bold rounded-lg  px-5 py-2 text-center  ${PopupData?.button1.style || "border border-primary bg-primary hover-bg-secondary-white"}`}
                                 onClick={() => {
                                     PopupData?.button1?.action();
+                                    hidePopup();
                                 }}
                             >
                                 {PopupData?.button1.label}
@@ -111,6 +79,7 @@ const PopupBox = () => {
                                 className={` init-button font-bold rounded-lg  px-5 py-2 text-center  ${PopupData?.button2.style || "border border-primary bg-primary hover-bg-secondary-white"}`}
                                 onClick={() => {
                                     PopupData?.button2?.action();
+                                    hidePopup();
                                 }}
                             >
                                 {PopupData?.button2.label}

@@ -26,8 +26,6 @@ export default function Header({
 
   return (
     <header className="relative bg-primary backdrop-blur-xl border-b-2 border-primary">
-
-
       <div className="px-2 py-1">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -60,9 +58,9 @@ export default function Header({
                   popupMsg: "Private Mode is Under Development!",
                   PopupIcon: FaGhost,
                   onClose: () => console.log("popup closed"),
-                  button1: { label: "cancel", action: () => console.log("1clicked"), style: "bg-red-600 hover:bg-red-800 w-full" },
-                  button2: { label: "login", action: () => console.log("2clicked"), style: "bg-green-600 hover:bg-green-800 w-full" },
-                  footer: "aigalaxy.tech",
+                  // button1: { label: "cancel", action: () => console.log("1clicked"), style: "bg-red-600 hover:bg-red-800 w-full" },
+                  // button2: { label: "login", action: () => console.log("2clicked"), style: "bg-green-600 hover:bg-green-800 w-full" },
+                  // footer: "aigalaxy.tech",
                 });
               }}
             >
