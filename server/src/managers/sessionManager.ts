@@ -26,6 +26,7 @@ export class SessionManager {
   }
 
   static async deleteSession(sessionId: string) {
-    await redisClient.del(sessionId);
+    const isSessionDeleted = await redisClient.del(sessionId);
+    return isSessionDeleted === 1;
   }
 }

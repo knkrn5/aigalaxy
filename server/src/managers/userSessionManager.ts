@@ -42,7 +42,7 @@ export const deleteUserSession = async (userId: string, sessionId: string) => {
   const userSessions = getUserSessions(userId);
   if (userSessions.has(sessionId)) {
     userSessions.delete(sessionId);
-    await SessionManager.deleteSession(sessionId);
+    const isSessionDeleted = await SessionManager.deleteSession(sessionId);
   }
 };
 

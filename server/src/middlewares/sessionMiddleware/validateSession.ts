@@ -2,7 +2,6 @@ import type { Request, Response, NextFunction } from "express";
 import { z } from "zod";
 import { SessionManager } from "../../managers/sessionManager.js";
 
-
 const SessionIdSchema = z.uuid();
 
 /* export interface SessionDatatype {
@@ -85,8 +84,6 @@ export const sessionMiddleware = async (req: Request, res: Response, next: NextF
       });
       return res.status(401).json("Unauthorized: Session expired");
     }
-
-    console.log("session data from middleware", sessionData);
 
     req.sessionId = sessionId;
     req.sessionData = sessionData;
