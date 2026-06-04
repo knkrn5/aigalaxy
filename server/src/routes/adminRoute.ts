@@ -1,7 +1,6 @@
 import { Router } from "express";
 import { AdminController } from "../controllers/adminController.js";
 import { validateRoleAccessMiddleware } from "../middlewares/authMiddlewares.js";
-import { validateSessionMiddleware } from "../middlewares/sessionMiddleware/validateSession.js";
 
 const route = Router();
 

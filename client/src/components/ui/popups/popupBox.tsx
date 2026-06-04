@@ -4,8 +4,6 @@ import { IoMdClose } from 'react-icons/io';
 import DividerComp from '../DividerComp';
 import { usePopup } from '../../../contexts/popupContext';
 
-
-
 const PopupBox = () => {
     const [isVisible, setIsVisible] = useState(false);
 

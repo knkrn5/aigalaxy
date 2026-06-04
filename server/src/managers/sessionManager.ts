@@ -21,6 +21,7 @@ export class SessionManager {
   }
 
   static async getSession(sessionId: string): Promise<SessionDatatype | null> {
+    if(!sessionId) return null;
     const sessionData = await redisClient.json.get(sessionId);
     return sessionData as SessionDatatype | null;
   }

@@ -1,4 +1,4 @@
-import "./configs/envConfig.js";
+import { EnvConfig } from "./configs/envConfig.js";
 import express from "express";
 import type { Request, Response, NextFunction } from "express";
 import cors from "cors";
@@ -18,11 +18,10 @@ import { normalizeError } from "./utils/errorNormalizer.js";
 import { debateRouter } from "./routes/debateRoute.js";
 import { validateSessionMiddleware } from "./middlewares/sessionMiddleware/validateSession.js";
 import { initGuestvalidateSessionMiddleware } from "./middlewares/sessionMiddleware/initGuestSession.js";
-import type { SessionDatatype } from "./middlewares/sessionMiddleware/validateSession.js";
 import { adminRouter } from "./routes/adminRoute.js";
 import { validateRoleAccessMiddleware } from "./middlewares/authMiddlewares.js";
-import { EnvConfig } from "./configs/envConfig.js";
 import { FilesManager } from "./managers/filesManager.js";
+import type { SessionDatatype } from "./managers/sessionManager.js";
 
 const app = express();
 

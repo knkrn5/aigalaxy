@@ -12,9 +12,7 @@ import {
 import { EmailService } from "./emailService.js";
 import { validateUserAccountStatus } from "../utils/userAndRolevalidator.js";
 import { SessionManager } from "../managers/sessionManager.js";
-
-
-const otpData = new Map<string, string>();
+import { redisClient } from "../clients/redisClient.js";
 
 export class AuthService {
   private constructor() {}
@@ -35,12 +33,12 @@ export class AuthService {
       return new ApiResponse(500, false, "Failed to send OTP email", null);
     }
 
-    otpData.set(email, otp.toString());
+    await redisClient.setEx(`otp:${email}`, 300, otp.toString());
     return new ApiResponse(200, true, "OTP email sent successfully", null);
   }
 
   static async verifyEmailOtp(email: string, enteredOtp: string): Promise<ApiResponse> {
-    const storedOtp = otpData.get(email);
+    const storedOtp = await redisClient.get(`otp:${email}`);
     if (!storedOtp) {
       return new ApiResponse(404, false, "OTP expired, please resend", null);
     }
@@ -73,7 +71,8 @@ export class AuthService {
       await sessionModel.deleteOne({ userId }, { session });
 
       await session.commitTransaction();
-      otpData.delete(restUserData.email);
+      console.log("register input", restUserData.email, oldSessionId);
+      await redisClient.del(`otp:${restUserData.email}`);
 
       const newSessionId = await manageUserSessions(userId.toString(), "user");
       return new ApiResponse(200, true, "User registered successfully", newSessionId);
@@ -152,7 +151,7 @@ export class AuthService {
       return new ApiResponse(200, true, "Logout successful", null);
     }
 
-    deleteSpecificUserAllSessions(userId);
+    await deleteSpecificUserAllSessions(userId);
     return new ApiResponse(200, true, "All sessions logged out successfully", null);
   }
 
@@ -172,7 +171,7 @@ export class AuthService {
       return new ApiResponse(400, false, "New password cannot be the same as the old password", null);
     }
 
-    otpData.delete(email);
+    await redisClient.del(`otp:${email}`);
     user.password = newPassword;
     await user.save();
 
