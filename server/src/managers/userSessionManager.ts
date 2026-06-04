@@ -1,27 +1,22 @@
+import { redisClient } from "../clients/redisClient.js";
 import { SessionManager, type SessionDatatype } from "./sessionManager.js";
-
-// import {  type SessionDatatype } from "../middlewares/sessionMiddleware/validateSession.js";
-
-export const userSessionsData = new Map<string, Set<string>>();
 
 const MAX_SESSIONS_PER_USER = 2;
 
-export const getUserSessions = (userId: string): Set<string> => {
-  if (!userSessionsData.has(userId)) {
-    userSessionsData.set(userId, new Set());
-  }
-  return userSessionsData.get(userId)!;
+export const getUserSessions = async (userId: string) => {
+  const userSessions = await redisClient.lRange(userId, 0, -1);
+  return userSessions;
 };
 
 export const manageUserSessions = async (userId: string, userRole: string) => {
-  const userSessions = getUserSessions(userId);
+  const userSessions = await getUserSessions(userId);
   console.log("user sessions", userSessions);
 
-  if (userSessions.size >= MAX_SESSIONS_PER_USER) {
-    const oldestSessionId = userSessions.values().next().value;
-    if (oldestSessionId) {
-      userSessions.delete(oldestSessionId);
-      await SessionManager.deleteSession(oldestSessionId);
+  if (userSessions.length >= MAX_SESSIONS_PER_USER) {
+    const sessionIdToDelete = userSessions.at(-1);
+    if (sessionIdToDelete) {
+      await SessionManager.deleteSession(sessionIdToDelete);
+      await redisClient.rPop(userId);
     }
   }
 
@@ -34,21 +29,22 @@ export const manageUserSessions = async (userId: string, userRole: string) => {
   const newSessionId: string = crypto.randomUUID();
 
   await SessionManager.createSession(newSessionId, newSessionData);
-  userSessions.add(newSessionId);
+  await redisClient.lPush(userId, newSessionId);
   return newSessionId;
 };
 
 export const deleteUserSession = async (userId: string, sessionId: string) => {
-  const userSessions = getUserSessions(userId);
-  if (userSessions.has(sessionId)) {
-    userSessions.delete(sessionId);
-    const isSessionDeleted = await SessionManager.deleteSession(sessionId);
+  const userSessions = await getUserSessions(userId);
+  if (userSessions.includes(sessionId)) {
+    await redisClient.lRem(userId, 0, sessionId);
+    await SessionManager.deleteSession(sessionId);
   }
 };
 
 export const deleteSpecificUserAllSessions = async (userId: string) => {
-  const userSessions = getUserSessions(userId);
+  const userSessions = await getUserSessions(userId);
   for (const sessionId of userSessions) {
     await SessionManager.deleteSession(sessionId);
   }
+  await redisClient.del(userId);
 };

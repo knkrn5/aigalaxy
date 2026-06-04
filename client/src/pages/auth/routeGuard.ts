@@ -4,6 +4,7 @@ import { store } from "../../stores/store";
 
 export async function routeGuard(allowedAuthType: string[], redirectTo: string) {
   try {
+    console.log(store.getState().user.authType);
 
     if (store.getState().user.authType === "pending") {
       await globalAxios.get("/auth/is-authenticated", {

@@ -5,7 +5,7 @@ import { sessionModel } from "../../models/sessionModel.js";
 import { SessionManager, type SessionDatatype } from "../../managers/sessionManager.js";
 
 
-export const initGuestSessionMiddleware = async (req: Request, res: Response, next: NextFunction) => {
+export const initGuestvalidateSessionMiddleware = async (req: Request, res: Response, next: NextFunction) => {
   const { sessionId } = req.signedCookies as { sessionId?: string };
   const isProduction = process.env.NODE_ENV === "production";
 

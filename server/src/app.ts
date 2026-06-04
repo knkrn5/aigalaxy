@@ -16,8 +16,8 @@ import "./clients/mongooseClient.js";
 import "./clients/redisClient.js";
 import { normalizeError } from "./utils/errorNormalizer.js";
 import { debateRouter } from "./routes/debateRoute.js";
-import { sessionMiddleware } from "./middlewares/sessionMiddleware/validateSession.js";
-import { initGuestSessionMiddleware } from "./middlewares/sessionMiddleware/initGuestSession.js";
+import { validateSessionMiddleware } from "./middlewares/sessionMiddleware/validateSession.js";
+import { initGuestvalidateSessionMiddleware } from "./middlewares/sessionMiddleware/initGuestSession.js";
 import type { SessionDatatype } from "./middlewares/sessionMiddleware/validateSession.js";
 import { adminRouter } from "./routes/adminRoute.js";
 import { validateRoleAccessMiddleware } from "./middlewares/authMiddlewares.js";
@@ -90,10 +90,10 @@ app.use("/email", emailRouter);
 app.use("/auth", authRouter);
 app.use("/oauth", oauthRouter);
 app.use("/files", filesRouter);
-app.use("/ai", initGuestSessionMiddleware, sessionMiddleware, aiRouter);
-app.use("/account", sessionMiddleware, accountRouter);
-app.use("/debate", sessionMiddleware, debateRouter);
-app.use("/admin", sessionMiddleware, adminRouter);
+app.use("/ai", initGuestvalidateSessionMiddleware, validateSessionMiddleware, aiRouter);
+app.use("/account", validateSessionMiddleware, accountRouter);
+app.use("/debate", validateSessionMiddleware, debateRouter);
+app.use("/admin", validateSessionMiddleware, adminRouter);
 
 app.use(async (err: unknown, req: Request, res: Response, next: NextFunction) => {
   console.error("error middleware", err);
