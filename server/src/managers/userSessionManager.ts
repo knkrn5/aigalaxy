@@ -1,4 +1,6 @@
-import { createSession, deleteSession, type SessionDatatype } from "../middlewares/sessionMiddleware/validateSession.js";
+import { SessionManager, type SessionDatatype } from "./sessionManager.js";
+
+// import {  type SessionDatatype } from "../middlewares/sessionMiddleware/validateSession.js";
 
 export const userSessionsData = new Map<string, Set<string>>();
 
@@ -11,7 +13,7 @@ export const getUserSessions = (userId: string): Set<string> => {
   return userSessionsData.get(userId)!;
 };
 
-export const manageUserSessions = (userId: string, userRole: string) => {
+export const manageUserSessions = async (userId: string, userRole: string) => {
   const userSessions = getUserSessions(userId);
   console.log("user sessions", userSessions);
 
@@ -19,7 +21,7 @@ export const manageUserSessions = (userId: string, userRole: string) => {
     const oldestSessionId = userSessions.values().next().value;
     if (oldestSessionId) {
       userSessions.delete(oldestSessionId);
-      deleteSession(oldestSessionId);
+      await SessionManager.deleteSession(oldestSessionId);
     }
   }
 
@@ -31,22 +33,22 @@ export const manageUserSessions = (userId: string, userRole: string) => {
   };
   const newSessionId: string = crypto.randomUUID();
 
-  createSession(newSessionId, newSessionData);
+  await SessionManager.createSession(newSessionId, newSessionData);
   userSessions.add(newSessionId);
   return newSessionId;
 };
 
-export const deleteUserSession = (userId: string, sessionId: string) => {
+export const deleteUserSession = async (userId: string, sessionId: string) => {
   const userSessions = getUserSessions(userId);
   if (userSessions.has(sessionId)) {
     userSessions.delete(sessionId);
-    deleteSession(sessionId);
+    await SessionManager.deleteSession(sessionId);
   }
 };
 
-export const deleteSpecificUserAllSessions = (userId: string) => {
+export const deleteSpecificUserAllSessions = async (userId: string) => {
   const userSessions = getUserSessions(userId);
   for (const sessionId of userSessions) {
-    deleteSession(sessionId);
+    await SessionManager.deleteSession(sessionId);
   }
 };

@@ -4,9 +4,12 @@ import { store } from "../../stores/store";
 
 export async function routeGuard(allowedAuthType: string[], redirectTo: string) {
   try {
-    await globalAxios.get("/auth/is-authenticated", {
-      validateStatus: () => true,
-    });
+
+    if (store.getState().user.authType === "pending") {
+      await globalAxios.get("/auth/is-authenticated", {
+        validateStatus: () => true,
+      });
+    }
 
     const authType = store.getState().user.authType;
 
@@ -20,6 +23,5 @@ export async function routeGuard(allowedAuthType: string[], redirectTo: string) 
     if (err instanceof Response && err.status >= 300 && err.status < 400) {
       throw err;
     }
-
   }
 }

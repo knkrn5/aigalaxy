@@ -1,6 +1,6 @@
 import { ApiResponse } from "../dtos/apiResponse.js";
 import { deleteSpecificUserAllSessions } from "../managers/userSessionManager.js";
-import { getAllSessions } from "../middlewares/sessionMiddleware/validateSession.js";
+// import { getAllSessions } from "../middlewares/sessionMiddleware/validateSession.js";
 import { userModel } from "../models/userModel.js";
 import { validateRoleAction } from "../utils/userAndRolevalidator.js";
 import { AccountService } from "./accountService.js";
@@ -10,7 +10,14 @@ export class AdminService {
   private constructor() {}
 
   static async getAllLoginedInUsers(): Promise<ApiResponse> {
-    const sessions = getAllSessions();
+    // const sessions = getAllSessions();
+
+    const sessions = [{
+      userId: "64b8c9f1e1d3c2a1b2c3d4e",
+      sessionId: "abc123",
+      role: "user",
+      exp: 1710000000,
+    }]
 
     const userIds = sessions.map((session) => session.userId);
     const users = await userModel

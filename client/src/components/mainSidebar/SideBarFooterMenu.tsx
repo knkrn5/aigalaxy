@@ -15,8 +15,6 @@ type SidebarFooterMenuProps = {
 }
 
 
-
-
 export function SideBarFooterMenu({ userRole, setisSidebarFooterMenuOpen }: SidebarFooterMenuProps) {
 
   const navigate = useNavigate();

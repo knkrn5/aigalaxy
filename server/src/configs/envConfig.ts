@@ -11,6 +11,8 @@ const envSchema = z.object({
   MONGO_DB_URL: z.string().nonempty("MONGO_DB_URL is required"),
   MONGO_DB_NAME: z.string().nonempty("MONGO_DB_NAME is required"),
 
+  REDIS_URL: z.string().nonempty("REDIS_URL is required"),
+
   GOOGLE_OAUTH_CLIENT_ID: z.string().nonempty("GOOGLE_OAUTH_CLIENT_ID is required"),
 
   EMAIL_HOST: z.string().nonempty("EMAIL_HOST is required"),

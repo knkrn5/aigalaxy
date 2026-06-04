@@ -1,9 +1,11 @@
 import type { Request, Response, NextFunction } from "express";
 import { z } from "zod";
+import { SessionManager } from "../../managers/sessionManager.js";
+
 
 const SessionIdSchema = z.uuid();
 
-export interface SessionDatatype {
+/* export interface SessionDatatype {
   userId: string;
   role: string;
   isGuest: boolean;
@@ -36,9 +38,9 @@ export const deleteSession = (sessionId: string) => {
   return sessionsData.delete(sessionId);
 };
 
-//===================sep==================
+//===================sep================== */
 
-export const sessionMiddleware = (req: Request, res: Response, next: NextFunction) => {
+export const sessionMiddleware = async (req: Request, res: Response, next: NextFunction) => {
   const { sessionId } = req.signedCookies as { sessionId?: string };
   const isProduction = process.env.NODE_ENV === "production";
 
@@ -58,7 +60,7 @@ export const sessionMiddleware = (req: Request, res: Response, next: NextFunctio
   // }
 
   try {
-    const sessionData = getSession(sessionId);
+    const sessionData = await SessionManager.getSession(sessionId);
 
     if (!sessionData) {
       res.setHeader("x-auth-type", "unauth");
@@ -72,7 +74,7 @@ export const sessionMiddleware = (req: Request, res: Response, next: NextFunctio
     }
 
     if (sessionData.exp <= Math.floor(Date.now() / 1000)) {
-      deleteSession(sessionId);
+      await SessionManager.deleteSession(sessionId);
 
       res.setHeader("x-auth-type", "not-auth");
       res.clearCookie("sessionId", {

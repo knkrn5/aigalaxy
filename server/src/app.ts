@@ -1,6 +1,5 @@
 import "./configs/envConfig.js";
 import express from "express";
-// import { envConfig } from "./configs/env.config.js";
 import type { Request, Response, NextFunction } from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
@@ -14,15 +13,11 @@ import { oauthRouter } from "./routes/oauthRouter.js";
 
 import { filesRouter } from "./routes/filesRoute.js";
 import "./clients/mongooseClient.js";
-import mongoose from "mongoose";
-import { userModel } from "./models/userModel.js";
-import crypto from "crypto";
-import { AppError } from "./dtos/appError.js";
+import "./clients/redisClient.js";
 import { normalizeError } from "./utils/errorNormalizer.js";
 import { debateRouter } from "./routes/debateRoute.js";
 import { sessionMiddleware } from "./middlewares/sessionMiddleware/validateSession.js";
 import { initGuestSessionMiddleware } from "./middlewares/sessionMiddleware/initGuestSession.js";
-import { sessionModel } from "./models/sessionModel.js";
 import type { SessionDatatype } from "./middlewares/sessionMiddleware/validateSession.js";
 import { adminRouter } from "./routes/adminRoute.js";
 import { validateRoleAccessMiddleware } from "./middlewares/authMiddlewares.js";

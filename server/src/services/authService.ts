@@ -1,7 +1,7 @@
 import { ApiResponse } from "../dtos/apiResponse.js";
-import { type SessionDatatype, sessionsData } from "../middlewares/sessionMiddleware/validateSession.js";
+// import { type SessionDatatype, sessionsData } from "../middlewares/sessionMiddleware/validateSession.js";
+// import { createSession, getSession, deleteSession } from "../middlewares/sessionMiddleware/validateSession.js";
 import { userModel } from "../models/userModel.js";
-import { createSession, getSession, deleteSession } from "../middlewares/sessionMiddleware/validateSession.js";
 import { debateModel, debateTitleModel } from "../models/debateModel.js";
 import mongoose, { Types } from "mongoose";
 import { sessionModel } from "../models/sessionModel.js";
@@ -13,6 +13,8 @@ import {
 } from "../managers/userSessionManager.js";
 import { EmailService } from "./emailService.js";
 import { validateUserAccountStatus } from "../utils/userAndRolevalidator.js";
+import { SessionManager } from "../managers/sessionManager.js";
+
 
 const otpData = new Map<string, string>();
 
@@ -62,7 +64,7 @@ export class AuthService {
       }
     }
 
-    const sessionData = getSession(oldSessionId);
+    const sessionData = await SessionManager.getSession(oldSessionId);
     const userId = sessionData?.userId ? sessionData.userId : new Types.ObjectId();
 
     const session = await mongoose.startSession();
@@ -75,7 +77,7 @@ export class AuthService {
       await session.commitTransaction();
       otpData.delete(restUserData.email);
 
-      const newSessionId = manageUserSessions(userId.toString(), "user");
+      const newSessionId = await manageUserSessions(userId.toString(), "user");
       return new ApiResponse(200, true, "User registered successfully", newSessionId);
     } catch (err) {
       await session.abortTransaction();
@@ -105,7 +107,7 @@ export class AuthService {
     }
 
     if (oldSessionId) {
-      const sessionData = getSession(oldSessionId);
+      const sessionData = await SessionManager.getSession(oldSessionId);
 
       if (sessionData?.userId) {
         const session = await mongoose.startSession();
@@ -125,11 +127,11 @@ export class AuthService {
         }
       }
 
-      deleteSession(oldSessionId);
+      await SessionManager.deleteSession(oldSessionId);
       // return new ApiResponse(401, false, "Already logged in", oldSessionId);
     }
 
-    const newSessionId = manageUserSessions(user.id, user.role);
+    const newSessionId = await manageUserSessions(user.id, user.role);
     return new ApiResponse(200, true, "login successfull", newSessionId);
   }
 
@@ -148,7 +150,7 @@ export class AuthService {
 
   static async logout(userId: string, sessionId?: string): Promise<ApiResponse> {
     if (sessionId) {
-      deleteUserSession(userId, sessionId);
+      await deleteUserSession(userId, sessionId);
       return new ApiResponse(200, true, "Logout successful", null);
     }
 
@@ -179,11 +181,11 @@ export class AuthService {
     return new ApiResponse(200, true, "Password reset successful", null);
   }
 
-  static async isAuthenticated(sessionId: string): Promise<ApiResponse> {
-    const sessionData = getSession(sessionId);
-    if (sessionData?.isGuest) {
-      return new ApiResponse(200, true, "User is a guest", "guestUser");
-    }
+  static async isAuthenticated(): Promise<ApiResponse> {
+    // const sessionData = getSession(sessionId);
+    // if (sessionData?.isGuest) {
+    //   return new ApiResponse(200, true, "User is a guest", "guestUser");
+    // }
 
     return new ApiResponse(200, true, "User is authenticated", "authenticated");
   }
