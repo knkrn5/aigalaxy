@@ -41,7 +41,7 @@ export const deleteUserSession = async (userId: string, sessionId: string) => {
   }
 };
 
-export const deleteSpecificUserAllSessions = async (userId: string) => {
+export const deleteUserAllSessions = async (userId: string) => {
   const userSessions = await getUserSessions(userId);
   for (const sessionId of userSessions) {
     await SessionManager.deleteSession(sessionId);

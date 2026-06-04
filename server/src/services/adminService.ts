@@ -1,5 +1,5 @@
 import { ApiResponse } from "../dtos/apiResponse.js";
-import { deleteSpecificUserAllSessions } from "../managers/userSessionManager.js";
+import { deleteUserAllSessions } from "../managers/userSessionManager.js";
 import { userModel } from "../models/userModel.js";
 import { validateRoleAction } from "../utils/userAndRolevalidator.js";
 import { AccountService } from "./accountService.js";
@@ -39,7 +39,7 @@ export class AdminService {
     if (!actionResult.success) {
       return actionResult;
     }
-    deleteSpecificUserAllSessions(userId);
+    deleteUserAllSessions(userId);
     return new ApiResponse(200, true, "User sessions removed successfully", null);
   }
 

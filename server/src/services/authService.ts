@@ -7,7 +7,7 @@ import {
   getUserSessions,
   manageUserSessions,
   deleteUserSession,
-  deleteSpecificUserAllSessions,
+  deleteUserAllSessions,
 } from "../managers/userSessionManager.js";
 import { EmailService } from "./emailService.js";
 import { validateUserAccountStatus } from "../utils/userAndRolevalidator.js";
@@ -145,7 +145,7 @@ export class AuthService {
   }
 
   static async logoutAll(userId: string): Promise<ApiResponse> {
-    deleteSpecificUserAllSessions(userId);
+    deleteUserAllSessions(userId);
     return new ApiResponse(200, true, "All sessions logged out successfully", null);
   } */
 
@@ -155,7 +155,7 @@ export class AuthService {
       return new ApiResponse(200, true, "Logout successful", null);
     }
 
-    await deleteSpecificUserAllSessions(userId);
+    await deleteUserAllSessions(userId);
     return new ApiResponse(200, true, "All sessions logged out successfully", null);
   }
 

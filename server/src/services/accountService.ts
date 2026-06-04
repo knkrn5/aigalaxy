@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 import { ApiResponse } from "../dtos/apiResponse.js";
-import { deleteSpecificUserAllSessions } from "../managers/userSessionManager.js";
+import { deleteUserAllSessions } from "../managers/userSessionManager.js";
 import { debateModel, debateTitleModel } from "../models/debateModel.js";
 import { userModel } from "../models/userModel.js";
 
@@ -53,7 +53,7 @@ export class AccountService {
       await debateTitleModel.deleteMany({ userId }, { session });
 
       await session.commitTransaction();
-      deleteSpecificUserAllSessions(userId);
+      deleteUserAllSessions(userId);
 
       return new ApiResponse(200, true, "User deleted successfully", null);
     } catch (error) {
