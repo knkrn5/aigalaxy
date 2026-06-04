@@ -42,7 +42,17 @@ const userSchema = new mongoose.Schema(
         message: "Invalid role for this email",
       },
     },
-    password: { type: String, required: true, minLength: [6, "Password must be at least 6 characters long"] },
+    password: {
+      type: String,
+      default: null,
+      validate: {
+        validator: function (v: string | null) {
+          if (v === null) return true; // Accept null
+          return v.length >= 6;
+        },
+        message: "Password must be at least 6 characters long or null",
+      },
+    },
     hobbies: { type: [String] },
     oauth: {
       googleId: {
@@ -112,7 +122,7 @@ userSchema.methods.getSummary = function getSummary(this: any, ...args: any[]): 
 // userSchema.statics.abc = function abc() {}
 
 userSchema.pre("save", async function (this: any) {
-  if (!this.isModified("password")) return;
+  if (!this.isModified("password") || !this.password) return;
   const hashpwd = await bcrypt.hash(this.password, 12);
   this.password = hashpwd;
 });
@@ -123,9 +133,11 @@ userSchema.pre("save", async function (this: any) {
 
 userSchema.pre("insertMany", function (docs: any[]) {
   docs.forEach((doc) => {
-    bcrypt.hash(doc.password, 12).then((hashpwd) => {
-      doc.password = hashpwd;
-    });
+    if (doc.password) {
+      bcrypt.hash(doc.password, 12).then((hashpwd) => {
+        doc.password = hashpwd;
+      });
+    }
   });
 });
 

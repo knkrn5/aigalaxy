@@ -92,6 +92,10 @@ export class AuthService {
     }
 
     if (!isOauth) {
+      if(!user.password ) {
+        return new ApiResponse(401, false, "Incorrect Sign In Method", null);
+      }
+      
       const hasPasswordMatched = await user.comparePassword(password);
       if (!hasPasswordMatched) {
         return new ApiResponse(401, false, "Invalid email or password", null);

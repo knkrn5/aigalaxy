@@ -32,7 +32,7 @@ export class OauthService {
         oauth: {
           googleId: userData.sub || null,
         },
-        password: crypto.randomUUID(),
+        password: null,
       };
 
       console.log("userInfo", userInfo);
