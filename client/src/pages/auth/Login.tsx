@@ -1,14 +1,10 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { globalAxios } from "../../api/axios";
-import axios from "axios";
 import { useAuthContext } from "../../contexts/AuthContext";
-import { validateEmail } from "../../utils/inputFieldValitor";
+import { validateEmail, validateFieldValue } from "../../utils/inputFieldValitor";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import { type InputFields, InputFieldComponent } from "../../components/InputFieldComponent";
-import { useAppDispatch } from "../../stores/storeHook";
-import { setUserInfo } from "../../stores/slices/userSlice";
 import DividerComp from "../../components/ui/DividerComp";
 import AuthRedirect from "./authComponents/AuthRedirect";
 import { loginUser } from "../../api/authApi";
@@ -46,7 +42,6 @@ export default function Login() {
   });
 
   const [loginStates, setLoginStates] = useState({ isLoginningIn: false });
-  const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
   const handleActionFunction = (fieldKey: string): void => {
@@ -84,12 +79,12 @@ export default function Login() {
 
     const updatedloginFields = Object.entries(loginInputFields).reduce(
       (acc, [key, field]) => {
-        let err = "";
+        let err = null;
 
         if (field.key === "email") {
-          err = validateEmail(field.value) || "";
+          err = validateEmail(field.value);
         } else if (field.required && !field.value.trim()) {
-          err = `${field.label} is required`;
+          err = validateFieldValue({ inputField: { key: field.key, value: field.value }, isRequired: true });
         }
 
         if (err) hasError = true;
