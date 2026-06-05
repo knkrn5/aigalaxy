@@ -112,7 +112,7 @@ export class AuthController {
   static async login(req: Request, res: Response, next: NextFunction) {
     try {
       const { sessionId } = req.signedCookies as { sessionId: string };
-      const { email, password } = req.body;
+      const { email, password } = AuthValidator.loginSchema.parse(req.body);
 
       const result = await AuthService.login({ oauth: false, email, password }, sessionId);
       if (result.success) {
