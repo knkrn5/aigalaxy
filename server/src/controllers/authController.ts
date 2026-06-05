@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 import { AuthService } from "../services/authService.js";
 import type { Request, Response, NextFunction } from "express";
-import { sendOtpEmailSchema, verifyEmailOtpSchema } from "../validators/authValidator.js";
+import { AuthValidator } from "../validators/authValidator.js";
 
 export class AuthController {
   private constructor() {}
@@ -9,7 +9,7 @@ export class AuthController {
 
   static async sendOtpEmail(req: Request, res: Response, next: NextFunction) {
     try {
-      const { email, otpFor } = sendOtpEmailSchema.parse(req.body);
+      const { email, otpFor } = AuthValidator.sendOtpEmailSchema.parse(req.body);
       const result = await AuthService.sendOtpEmail(email, otpFor);
 
       return res.status(result.statusCode).json(result.message);
@@ -20,7 +20,7 @@ export class AuthController {
 
   static async verifyEmailOtp(req: Request, res: Response, next: NextFunction) {
     try {
-      const { email, enteredOtp } = verifyEmailOtpSchema.parse(req.body);
+      const { email, enteredOtp } = AuthValidator.verifyEmailOtpSchema.parse(req.body);
       const result = await AuthService.verifyEmailOtp(email, enteredOtp);
 
       return res.status(result.statusCode).json(result.message);
@@ -114,7 +114,7 @@ export class AuthController {
       const { sessionId } = req.signedCookies as { sessionId: string };
       const { email, password } = req.body;
 
-      const result = await AuthService.login(email, password, false, sessionId);
+      const result = await AuthService.login({ oauth: false, email, password }, sessionId);
       if (result.success) {
         res.setHeader("x-auth-type", "auth");
         res.cookie("sessionId", result.data, {

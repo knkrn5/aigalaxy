@@ -13,6 +13,7 @@ import { EmailService } from "./emailService.js";
 import { validateUserAccountStatus } from "../utils/userAndRolevalidator.js";
 import { SessionManager } from "../managers/sessionManager.js";
 import { redisClient } from "../clients/redisClient.js";
+import type { LoginData } from "../types/index.js";
 
 export class AuthService {
   private constructor() {}
@@ -84,19 +85,19 @@ export class AuthService {
     }
   }
 
-  static async login(email: string, password: string, isOauth: boolean, oldSessionId: string): Promise<ApiResponse> {
-    const user = await userModel.findOne({ email });
+  static async login(LoginCredential: LoginData, oldSessionId: string): Promise<ApiResponse> {
+    const user = await userModel.findOne({ email: LoginCredential.email });
 
     if (!user) {
       return new ApiResponse(401, false, "Invalid email or password", null);
     }
 
-    if (!isOauth) {
-      if(!user.password ) {
+    if (!LoginCredential.oauth) {
+      if (!user.password) {
         return new ApiResponse(401, false, "Incorrect Sign In Method", null);
       }
-      
-      const hasPasswordMatched = await user.comparePassword(password);
+
+      const hasPasswordMatched = await user.comparePassword(LoginCredential.password);
       if (!hasPasswordMatched) {
         return new ApiResponse(401, false, "Invalid email or password", null);
       }

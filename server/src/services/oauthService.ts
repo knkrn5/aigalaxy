@@ -58,10 +58,9 @@ export class OauthService {
         await user.save();
       }
 
-      const loginResult = await AuthService.login(userData.email, user.password, true, oldSessionId);
+      // const loginResult = await AuthService.login(userData.email, user.password, true, oldSessionId);
+      const loginResult = await AuthService.login({ oauth: true, email: userData.email }, oldSessionId);
       return loginResult;
     }
-
-    // return new ApiResponse(200, true, "Google OAuth successful", newSessionId);
   }
 }
