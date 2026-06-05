@@ -9,7 +9,7 @@ type InputFieldBase = {
   disabled: boolean;
   hidden: boolean;
   value: string;
-  err: string;
+  err: string | null;
   extraInfo?: string;
 };
 

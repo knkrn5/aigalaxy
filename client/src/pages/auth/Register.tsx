@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 import { useAuthContext } from "../../contexts/AuthContext";
 import { type InputFields, InputFieldComponent } from "../../components/InputFieldComponent";
 import { FaEye, FaEyeSlash, FaRegEye, FaRegEyeSlash } from "react-icons/fa";
-import { validateEmail, validateOtp, validatePassword } from "../../utils/inputFieldValitor";
+import { validateEmail, validatePassword, validateFieldValue } from "../../utils/inputFieldValitor";
 import { registerUser, sendOtpEmail, verifyEmailOtp } from "../../api/authApi";
 import { CiEdit } from "react-icons/ci";
 import { MdLoop } from "react-icons/md";
@@ -25,7 +25,7 @@ export default function Register() {
       disabled: false,
       hidden: false,
       value: "",
-      err: "",
+      err: null,
       action: { hasAction: false },
     },
     lastName: {
@@ -36,7 +36,7 @@ export default function Register() {
       disabled: false,
       hidden: false,
       value: "",
-      err: "",
+      err: null,
       action: { hasAction: false },
     },
     email: {
@@ -47,7 +47,7 @@ export default function Register() {
       disabled: false,
       hidden: false,
       value: "",
-      err: "",
+      err: null,
       action: {
         hasAction: true,
         actionIcon: CiEdit,
@@ -63,7 +63,7 @@ export default function Register() {
       disabled: true,
       hidden: true,
       value: "",
-      err: "",
+      err: null,
       extraInfo: "",
       action: {
         hasAction: true,
@@ -80,7 +80,7 @@ export default function Register() {
       disabled: false,
       hidden: true,
       value: "",
-      err: "",
+      err: null,
       action: {
         hasAction: true,
         actionIcon: FaRegEye,
@@ -96,7 +96,7 @@ export default function Register() {
       disabled: false,
       hidden: true,
       value: "",
-      err: "",
+      err: null,
       action: {
         hasAction: true,
         actionIcon: FaEye,
@@ -247,17 +247,23 @@ export default function Register() {
           return acc;
         }
 
-        let err = "";
+        let err = null;
 
         switch (field.key) {
+          case "firstName":
+            err = validateFieldValue({ inputField: { key: "First Name", value: field.value }, isRequired: true, maxLength: 30 });
+            break;
+          case "lastName":
+            err = validateFieldValue({ inputField: { key: "Last Name", value: field.value }, maxLength: 30 });
+            break;
           case "email":
-            err = validateEmail(field.value) || "";
+            err = validateEmail(field.value);
             break;
           case "otp":
-            err = validateOtp(field.value) || "";
+            err = validateFieldValue({ inputField: { key: "OTP", value: field.value }, isRequired: true, exactLength: 6 });
             break;
           case "password":
-            err = validatePassword(field.value) || "";
+            err = validatePassword(field.value);
             break;
           case "confirmPassword":
             if (field.value !== registerInputFields.password.value) {
