@@ -1,5 +1,5 @@
 import { googleOauthClient } from "../clients/googleOauthClient.js";
-import { EnvConfig } from "../configs/envConfig.js";
+import { EnvConfig } from "../configs/envConfigs.js";
 import { ApiResponse } from "../dtos/apiResponse.js";
 import { userModel } from "../models/userModel.js";
 import { AuthService } from "./authService.js";

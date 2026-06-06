@@ -1,5 +1,5 @@
 import { createClient } from "redis";
-import { EnvConfig } from "../configs/envConfig.js";
+import { EnvConfig } from "../configs/envConfigs.js";
 
 const redisClient = createClient({
   url: EnvConfig.envs.REDIS_URL,

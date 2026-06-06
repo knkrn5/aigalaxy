@@ -1,11 +1,11 @@
 import { MongoClient } from 'mongodb';
-import { EnvConfig } from '../configs/envConfig.js';
+import { EnvConfig } from '../configs/envConfigs.js';
 
 
 process.loadEnvFile('.env');
 
 
-const client = new MongoClient(EnvConfig.envs.MONGO_DB_URL!);
+const client = new MongoClient(EnvConfig.envs.MONGO_DB_URL);
 
 export async function connectDb(dbName: string) {
   try {

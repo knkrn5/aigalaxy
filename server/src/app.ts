@@ -1,4 +1,4 @@
-import { EnvConfig } from "./configs/envConfig.js";
+import { EnvConfig } from "./configs/envConfigs.js";
 import express from "express";
 import type { Request, Response, NextFunction } from "express";
 import cors from "cors";

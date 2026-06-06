@@ -1,5 +1,5 @@
 import nodemailer from "nodemailer";
-import { EnvConfig } from "../configs/envConfig.js";
+import { EnvConfig } from "../configs/envConfigs.js";
 
 type EmailPropsTypes = {
   toEmail: string | string[];

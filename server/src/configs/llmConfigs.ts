@@ -1,4 +1,4 @@
-import { EnvConfig } from "./envConfig.js";
+import { EnvConfig } from "./envConfigs.js";
 
 type LlmProviders = "nvidia" | "or" | "hf" | "gh";
 

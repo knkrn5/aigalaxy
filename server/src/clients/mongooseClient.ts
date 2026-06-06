@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import { EnvConfig } from "../configs/envConfig.js";
+import { EnvConfig } from "../configs/envConfigs.js";
 
 const mongoDbUrl = EnvConfig.envs.MONGO_DB_URL;
 const mongoDbName = EnvConfig.envs.MONGO_DB_NAME;

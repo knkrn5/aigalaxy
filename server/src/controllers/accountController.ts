@@ -8,7 +8,7 @@ export class AccountController {
     try {
       const result = await AccountService.getUserProfile(userId);
 
-      if (!result.success) {
+     /*  if (!result.success) {
         res.setHeader("x-auth-type", "unauth");
         res.clearCookie("sessionId", {
           signed: true,
@@ -16,7 +16,7 @@ export class AccountController {
           httpOnly: true,
           sameSite: "lax",
         });
-      }
+      } */
       return res.status(result.statusCode).json(result.data);
     } catch (err) {
       next(err);
