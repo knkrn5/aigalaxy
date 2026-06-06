@@ -16,7 +16,6 @@ export class SessionManager {
   }
 
   static async createSession(sessionId: string, sessionData: SessionDatatype) {
-    // cast to any to satisfy RedisJSON type expectation
     await redisClient.json.set(sessionId, "$", sessionData as unknown as any);
   }
 

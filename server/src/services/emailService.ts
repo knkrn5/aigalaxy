@@ -1,6 +1,7 @@
 import { emailClient } from "../clients/emailClient.js";
 import { ApiResponse } from "../dtos/apiResponse.js";
 import { otpTemplate } from "../templates/emailTemplates/otpTemplate.js";
+import { WelcomeEmailTemplate } from "../templates/emailTemplates/welcomeEmailTemplate.js";
 
 type OtpEmailData = {
   emailType: "otp";
@@ -14,7 +15,12 @@ type UserAgentEmailData = {
   reason: string;
 };
 
-export type EmailData = OtpEmailData | UserAgentEmailData;
+type WelcomeEmailData = {
+  emailType: "welcome";
+  firstName: string;
+};
+
+export type EmailData = OtpEmailData | UserAgentEmailData | WelcomeEmailData;
 
 type EmailConfigReturnType = {
   subject: string;
@@ -42,6 +48,18 @@ function getEmailConfig(data: EmailData): EmailConfigReturnType {
         subject: "New Login Detected on Your Aigalaxy Account",
         excerpt,
         html: otpTemplate(excerpt, 0),
+      };
+    }
+
+    case "welcome": {
+      const subject = `Hey ${data.firstName}, Welcome to Aigalaxy!`;
+      const excerpt =
+        "Your ideas deserve a stage. Aigalaxy gives you the tools to debate smarter, brainstorm deeper, and think beyond limits — powered by AI.";
+
+      return {
+        subject,
+        excerpt,
+        html: WelcomeEmailTemplate(subject, excerpt),
       };
     }
 

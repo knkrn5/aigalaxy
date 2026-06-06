@@ -76,6 +76,11 @@ export class AuthService {
       await redisClient.del(`otp:${restUserData.email}`);
 
       const newSessionId = await manageUserSessions(userId.toString(), "user");
+
+      EmailService.sendEmail(restUserData.email, {
+        emailType: "welcome",
+        firstName: restUserData.firstName,
+      });
       return new ApiResponse(200, true, "User registered successfully", newSessionId);
     } catch (err) {
       await session.abortTransaction();

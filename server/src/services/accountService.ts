@@ -6,9 +6,9 @@ import { userModel } from "../models/userModel.js";
 
 export class AccountService {
   static async getUserProfile(userId: string): Promise<ApiResponse> {
-    if (!userId) {
-      return new ApiResponse(400, false, "User ID is required", null);
-    }
+    // if (!userId) {
+    //   return new ApiResponse(400, false, "User ID is required", null);
+    // }
 
     const data = await userModel.findById(userId).select("firstName lastName email avatar role -_id").lean();
     if (!data) {
