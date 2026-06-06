@@ -86,7 +86,6 @@ export default function AuthLayout() {
             className={`w-full max-w-md p-7 bg-secondary text-primary rounded-3xl shadow-primary ${isVisible ? "opacity-100 scale-100" : "opacity-0 scale-90"
               } transition-transform duration-500 ease-out`}
           >
-
             <Outlet />
 
             {/* Google Oauth */}
