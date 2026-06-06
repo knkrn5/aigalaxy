@@ -1,6 +1,10 @@
 import { z } from "zod";
 
 const envSchema = z.object({
+  ALLOWED_DOMAIN: z
+    .string()
+    .nonempty("ALLOWED_DOMAIN is required")
+    .transform((str) => str.split(",").map((domain) => domain.trim())),
   TOKEN_SECRET: z.string().nonempty("TOKEN_SECRET is required"),
 
   OR_API_KEY: z.string().nonempty("Openrouter_API_KEY is required"),

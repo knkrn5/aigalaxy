@@ -27,9 +27,7 @@ const app = express();
 
 const PORT = process.env.PORT || 3000;
 
-// await connectMongoDb("auth");
-// const data = await sessionModel.create({});
-// console.log("session data", data, data.id);
+// console.log(EnvConfig.envs.ALLOWED_DOMAIN)
 
 declare global {
   namespace Express {
@@ -41,16 +39,9 @@ declare global {
   }
 }
 
-const allowedOrigins = [
-  "http://localhost:5173",
-  "http://localhost:5174",
-  "http://127.0.0.1:5173",
-  "http://127.0.0.10:5173",
-];
-
 app.disable("x-powered-by");
 app.use((req, res, next) => {
-  if (req.headers.origin && allowedOrigins.includes(req.headers.origin)) {
+  if (req.headers.origin && EnvConfig.envs.ALLOWED_DOMAIN.includes(req.headers.origin)) {
     const corsOptions = {
       origin: req.headers.origin,
       methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
