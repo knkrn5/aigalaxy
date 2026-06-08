@@ -1,35 +1,31 @@
-import { MongoClient } from 'mongodb';
-import { EnvConfig } from '../configs/envConfigs.js';
+import { MongoClient } from "mongodb";
+import { EnvConfig } from "../configs/envConfigs.js";
 
-
-process.loadEnvFile('.env');
-
+process.loadEnvFile(".env");
 
 const client = new MongoClient(EnvConfig.envs.MONGO_DB_URL);
 
-export async function connectDb(dbName: string) {
+export async function connectMongoDb(dbName: string) {
   try {
     const mc = await client.connect();
     return mc.db(dbName);
   } catch (err) {
-    console.error('MongoDB connection error:', err);
+    console.error("MongoDB connection error:", err);
     throw err;
   }
 }
 
-export async function closeDb() {
+export async function closeMongoDb() {
   await client.close();
 }
 
-process.on('SIGINT', async () => {
+process.on("SIGINT", async () => {
   try {
-    await closeDb();
-    console.log('MongoDB connection closed gracefully');
+    await closeMongoDb();
+    console.log("MongoDB connection closed gracefully");
     process.exit(0);
   } catch (err) {
-    console.error('Error closing MongoDB connection:', err);
+    console.error("Error closing MongoDB connection:", err);
     process.exit(1);
   }
 });
-
-

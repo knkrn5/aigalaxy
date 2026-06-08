@@ -1,16 +1,38 @@
 import { createClient } from "redis";
 import { EnvConfig } from "../configs/envConfigs.js";
 
-const redisClient = createClient({
+export const redisClient = createClient({
   url: EnvConfig.envs.REDIS_URL,
+
+  socket: {
+    reconnectStrategy: (retries) => {
+      if (retries > 5) {
+        console.error("❌ Maximum Redis reconnection attempts reached");
+        return new Error("Maximum retries reached");
+      }
+
+      const delay = Math.min(1000 * 2 ** retries, 30000);
+
+      console.log(`🔄 Redis reconnect attempt ${retries + 1}, retrying in ${delay}ms`);
+      return delay;
+    },
+  },
 });
 
-try {
-  await redisClient.connect();
-  console.log("🚀 Successfully connected to Redis Database");
-} catch (err) {
-  console.error("❌ Failed to connect to Redis:", err);
-  process.exit(1);
-}
+redisClient.on("error", (err) => {
+  console.error("Redis Client Error:", err);
+});
 
-export { redisClient };
+redisClient.on("connect", () => {
+  console.log("Connecting to Redis...");
+});
+
+redisClient.on("ready", () => {
+  console.log("🚀 Redis is ready");
+});
+
+redisClient.on("reconnecting", () => {
+  console.log("🔄 Reconnecting to Redis...");
+});
+
+await redisClient.connect();

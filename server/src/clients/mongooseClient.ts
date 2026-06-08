@@ -4,7 +4,7 @@ import { EnvConfig } from "../configs/envConfigs.js";
 const mongoDbUrl = EnvConfig.envs.MONGO_DB_URL;
 const mongoDbName = EnvConfig.envs.MONGO_DB_NAME;
 
-export async function connectMongoDb(dbName: string) {
+export async function connectMongoDbViaMongoose(dbName: string) {
   if (!dbName) throw new Error("Database name is required");
 
   // Skip if already connected or connecting
@@ -25,6 +25,10 @@ export async function connectMongoDb(dbName: string) {
 
   mongoose.connection.on("disconnected", () => {
     console.warn("MongoDB connection lost. Attempting to reconnect...");
+  });
+
+  mongoose.connection.on("reconnected", () => {
+    console.log("MongoDB reconnected");
   });
 
   try {
@@ -54,4 +58,4 @@ async function gracefulShutdown(signal: string) {
 process.on("SIGINT", () => gracefulShutdown("SIGINT"));
 process.on("SIGTERM", () => gracefulShutdown("SIGTERM"));
 
-await connectMongoDb(mongoDbName);
+await connectMongoDbViaMongoose(mongoDbName);
