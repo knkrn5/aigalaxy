@@ -20,7 +20,7 @@ export default function Login() {
       disabled: false,
       hidden: false,
       value: "",
-      err: "",
+      err: null,
       action: { hasAction: false },
     },
     password: {
@@ -31,7 +31,7 @@ export default function Login() {
       disabled: false,
       hidden: true,
       value: "",
-      err: "",
+      err: null,
       action: {
         hasAction: true,
         actionIcon: FaRegEye,

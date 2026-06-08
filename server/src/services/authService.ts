@@ -14,6 +14,7 @@ import { validateUserAccountStatus } from "../utils/userAndRolevalidator.js";
 import { SessionManager } from "../managers/sessionManager.js";
 import { redisClient } from "../clients/redisClient.js";
 import type { LoginData } from "../types/index.js";
+import { EnvConfig } from "../configs/envConfigs.js";
 
 export class AuthService {
   private constructor() {}
@@ -141,6 +142,19 @@ export class AuthService {
     const newSessionId = await manageUserSessions(user.id, user.role);
     return new ApiResponse(200, true, "login successfull", newSessionId);
   }
+
+  /* public static async userSessionsCheck(userId: string): Promise<ApiResponse> {
+    const sessions = await getUserSessions(userId);
+
+    const hasReachedMaxSessions = sessions.length >= EnvConfig.envs.MAX_SESSIONS_PER_USER;
+
+    return new ApiResponse(
+      200,
+      true,
+      "User sessions retrieved successfully",
+      hasReachedMaxSessions ? "maxSessionsReached" : "sessionsAvailable",
+    );
+  } */
 
   /* static async logout(sessionId: string, userId: string): Promise<ApiResponse> {
     if (sessionId) {

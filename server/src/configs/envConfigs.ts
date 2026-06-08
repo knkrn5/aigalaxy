@@ -7,6 +7,11 @@ const envSchema = z.object({
     .transform((str) => str.split(",").map((domain) => domain.trim())),
   TOKEN_SECRET: z.string().nonempty("TOKEN_SECRET is required"),
 
+  MAX_SESSIONS_PER_USER: z
+    .string()
+    .nonempty("MAX_SESSIONS_PER_USER is required")
+    .transform((str) => Number.parseInt(str, 10)),
+
   OR_API_KEY: z.string().nonempty("Openrouter_API_KEY is required"),
   NV_API_KEY: z.string().nonempty("Nvidia_API_KEY is required"),
   HF_API_KEY: z.string().nonempty("HuggingFace_API_KEY is required"),

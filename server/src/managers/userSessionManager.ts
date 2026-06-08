@@ -1,7 +1,9 @@
 import { redisClient } from "../clients/redisClient.js";
+import { EnvConfig } from "../configs/envConfigs.js";
 import { SessionManager, type SessionDatatype } from "./sessionManager.js";
 
-const MAX_SESSIONS_PER_USER = 2;
+
+// const MAX_SESSIONS_PER_USER = 2;
 
 export const getUserSessions = async (userId: string) => {
   const userSessions = await redisClient.lRange(userId, 0, -1);
@@ -12,7 +14,7 @@ export const manageUserSessions = async (userId: string, userRole: string) => {
   const userSessions = await getUserSessions(userId);
   console.log("user sessions", userSessions);
 
-  if (userSessions.length >= MAX_SESSIONS_PER_USER) {
+  if (userSessions.length >= EnvConfig.envs.MAX_SESSIONS_PER_USER) {
     const sessionIdToDelete = userSessions.at(-1);
     if (sessionIdToDelete) {
       await SessionManager.deleteSession(sessionIdToDelete);

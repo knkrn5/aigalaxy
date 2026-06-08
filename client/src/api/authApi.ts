@@ -1,7 +1,7 @@
-import axios from "axios";
 import { globalAxios } from "./axios";
 import { remainingTimeCounter } from "../utils/remainingTimeCalculator";
 import type { SimpleApiResult } from "../types";
+import { errorHandler } from "../utils/errorHandler";
 
 export async function sendOtpEmail(email: string, otpFor: string): Promise<SimpleApiResult> {
   try {
@@ -11,17 +11,7 @@ export async function sendOtpEmail(email: string, otpFor: string): Promise<Simpl
     remainingTimeCounter(300);
     return { success: true, message: res.data };
   } catch (err) {
-    if (axios.isAxiosError(err)) {
-      if (err.response) {
-        console.error("Failed to send OTP email", err.response.data);
-        return { success: false, message: err.response.data };
-      } else {
-        console.error("Failed to send OTP email network error", err.message);
-        return { success: false, message: err.message };
-      }
-    }
-    console.error("Failed to send OTP email", err);
-    return { success: false, message: "Failed to send OTP email" };
+    return errorHandler(err, "Failed to send OTP email");
   }
 }
 
@@ -32,17 +22,7 @@ export async function verifyEmailOtp(email: string, enteredOtp: string): Promise
     console.log(res.data);
     return { success: true, message: res.data };
   } catch (err) {
-    if (axios.isAxiosError(err)) {
-      if (err.response) {
-        console.error("Failed to verify OTP email", err.response.data);
-        return { success: false, message: err.response.data };
-      } else {
-        console.error("Failed to verify OTP email network error", err.message);
-        return { success: false, message: err.message };
-      }
-    }
-    console.error("Failed to verify OTP email", err);
-    return { success: false, message: "Failed to verify OTP email" };
+    return errorHandler(err, "Failed to verify OTP");
   }
 }
 
@@ -60,17 +40,7 @@ export async function registerUser(userData: {
     console.log(await res.data);
     return { success: true, message: res.data };
   } catch (err) {
-    if (axios.isAxiosError(err)) {
-      if (err.response) {
-        console.error("Failed to register user", err.response.data);
-        return { success: false, message: err.response.data };
-      } else {
-        console.error("Failed to register user network error", err.message);
-        return { success: false, message: err.message };
-      }
-    }
-    console.error("Failed to register user", err);
-    return { success: false, message: "Failed to register user" };
+    return errorHandler(err, "Registration failed");
   }
 }
 
@@ -81,17 +51,7 @@ export async function loginUser(userData: { email: string; password: string }): 
     console.log("login res", res.data);
     return { success: true, message: res.data };
   } catch (err) {
-    if (axios.isAxiosError(err)) {
-      if (err.response) {
-        console.error("Login failed", err.response.data);
-        return { success: false, message: err.response.data };
-      } else {
-        console.error("Login network error", err.message);
-        return { success: false, message: err.message };
-      }
-    }
-    console.error("Login failed", err);
-    return { success: false, message: "Login failed" };
+    return errorHandler(err, "Login failed");
   }
 }
 
@@ -102,17 +62,7 @@ export async function handleGoogleOAuth(idToken: string): Promise<SimpleApiResul
     console.log("google auth res", res.data);
     return { success: true, message: res.data };
   } catch (err) {
-    if (axios.isAxiosError(err)) {
-      if (err.response) {
-        console.error("Google Sign-In failed", err.response.data);
-        return { success: false, message: err.response.data };
-      } else {
-        console.error("Google Sign-In network error", err.message);
-        return { success: false, message: err.message };
-      }
-    }
-    console.error("Google Sign-In failed", err);
-    return { success: false, message: "Google Sign-In failed" };
+    return errorHandler(err, "Google OAuth failed");
   }
 }
 
@@ -123,18 +73,7 @@ export async function logoutUser(): Promise<SimpleApiResult> {
     console.log("logout", res.data);
     return { success: true, message: res.data };
   } catch (err) {
-    if (axios.isAxiosError(err)) {
-      if (err.response) {
-        console.error("Logout failed", err.response.data);
-        return { success: false, message: err.response.data };
-      } else {
-        console.error("Logout network error", err.message);
-        return { success: false, message: err.message };
-      }
-    } else {
-      console.error("Logout failed", err);
-      return { success: false, message: "Logout failed" };
-    }
+    return errorHandler(err, "Logout failed");
   }
 }
 
@@ -145,18 +84,7 @@ export async function handleLogoutAll(): Promise<SimpleApiResult> {
     console.log("logout-all", res.data);
     return { success: true, message: res.data };
   } catch (err) {
-    if (axios.isAxiosError(err)) {
-      if (err.response) {
-        console.error("Logout failed", err.response.data);
-        return { success: false, message: err.response.data };
-      } else {
-        console.error("Logout network error", err.message);
-        return { success: false, message: err.message };
-      }
-    } else {
-      console.error("Logout failed", err);
-      return { success: false, message: "Logout failed" };
-    }
+    return errorHandler(err, "Logout all sessions failed");
   }
 }
 
@@ -171,16 +99,6 @@ export async function resetPassword(resetPasswordData: {
     console.log("reset password", res.data);
     return { success: true, message: res.data };
   } catch (err) {
-    if (axios.isAxiosError(err)) {
-      if (err.response) {
-        console.error("Reset password failed", err.response.data);
-        return { success: false, message: err.response.data };
-      } else {
-        console.error("Reset password network error", err.message);
-        return { success: false, message: err.message };
-      }
-    }
-    console.error("Reset password failed", err);
-    return { success: false, message: "Reset password failed" };
+    return errorHandler(err, "Password reset failed");
   }
 }
