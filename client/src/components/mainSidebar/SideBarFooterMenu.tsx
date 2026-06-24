@@ -9,6 +9,7 @@ import type { ButtonsListType } from "../ButtonsList";
 import { isUserRoleAllowed } from "../../utils/authUtils";
 import { usePopup } from "../../contexts/popupContext";
 
+
 type SidebarFooterMenuProps = {
   userRole: string,
   setisSidebarFooterMenuOpen: React.Dispatch<React.SetStateAction<boolean>>
@@ -19,6 +20,15 @@ export function SideBarFooterMenu({ userRole, setisSidebarFooterMenuOpen }: Read
 
   const navigate = useNavigate();
   const { showPopup } = usePopup();
+
+  async function handleLogout() {
+    const res = await logoutUser();
+    if (res.success) {
+      navigate("/login");
+    } else {
+      console.error("Logout failed:", res.message);
+    }
+  }
 
   const buttons: ButtonsListType[] = [
     {
@@ -58,7 +68,7 @@ export function SideBarFooterMenu({ userRole, setisSidebarFooterMenuOpen }: Read
           PopupIcon: { Icon: IoLogOut },
           onClose: () => console.log("popup closed"),
           button1: { label: "Logout From all Devices", action: handleLogoutAll, style: "w-full text-white bg-red-500 hover:bg-red-800 transition-all duration-200 ease-out" },
-          button2: { label: "Logout", action: logoutUser, style: "w-full bg-secondary ring-0 transition-all duration-200 ease-out hover:ring-2 hover:ring-red-500 focus:ring-2 focus:ring-red-500" },
+          button2: { label: "Logout", action: handleLogout, style: "w-full bg-secondary ring-0 transition-all duration-200 ease-out hover:ring-2 hover:ring-red-500 focus:ring-2 focus:ring-red-500" },
         });
         setisSidebarFooterMenuOpen(false);
       },

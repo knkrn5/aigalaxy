@@ -13,7 +13,7 @@ import { EmailService } from "./emailService.js";
 import { validateUserAccountStatus } from "../utils/userAndRolevalidator.js";
 import { SessionManager } from "../managers/sessionManager.js";
 import { redisClient } from "../clients/redisClient.js";
-import type { LoginData } from "../types/index.js";
+import type { RegisterUserData, LoginData } from "../types/index.js";
 import { EnvConfig } from "../configs/envConfigs.js";
 
 export class AuthService {
@@ -52,7 +52,7 @@ export class AuthService {
     return new ApiResponse(401, false, "Invalid OTP", null);
   }
 
-  static async register(userdata: any, isOauth: boolean, oldSessionId: string) {
+  static async register(userdata: RegisterUserData, isOauth: boolean, oldSessionId: string) {
     const { otp, ...restUserData } = userdata;
 
     if (!isOauth) {

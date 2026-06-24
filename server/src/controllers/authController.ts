@@ -32,7 +32,10 @@ export class AuthController {
   static async register(req: Request, res: Response, next: NextFunction) {
     try {
       const { sessionId } = req.signedCookies as { sessionId: string };
-      const userdata = req.body;
+      const userdata = AuthValidator.RegisterSchema.parse(req.body);
+      // const userdata = req.body;
+
+      console.log("user data", userdata);
 
       const result = await AuthService.register(userdata, false, sessionId);
       if (result.success) {
