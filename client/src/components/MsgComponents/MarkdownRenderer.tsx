@@ -13,7 +13,7 @@ export default function MarkdownRenderer({ message, className = "" }: Readonly<M
     <div
       className={`prose prose-md prose-pre:p-0 prose-hr:my-3 dark:prose-invert ${className}`}
     >
-      <ReactMarkdown remarkPlugins={[remarkGfm]} components={CustomComponents}>
+      <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]} components={CustomComponents}>
         {message}
       </ReactMarkdown>
     </div>
