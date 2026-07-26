@@ -4,7 +4,6 @@ import React, { useState, useEffect, lazy, Suspense } from "react";
 import MainLayout from "./layout/MainLayout";
 import AiDebatePage from "./pages/aiDebate/MainPage";
 const AboutUs = lazy(() => import("./pages/aboutUs/aboutus"));
-const Contact = lazy(() => import("./pages/contact/contact"));
 import axios from "axios";
 import Loading from "./components/ui/loading";
 import AppAccessDenied from "./firewall/appAccess/appAccessDenied";
@@ -67,8 +66,6 @@ const router = createBrowserRouter(
       </Route>
 
       <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
-
-      <Route path="contact" element={<LazyRoute Component={Contact} />} />
 
       <Route path="/admin" element={<AdminLayout />} HydrateFallback={BrandLoadingPage} loader={() => adminRouteGuard(["admin", "manager"])}>
         <Route index element={<h2 className="text-2xl font-bold">Admin Dashboard</h2>} />

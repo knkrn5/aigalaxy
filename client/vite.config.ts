@@ -11,6 +11,16 @@ export default defineConfig({
   server: {
     // host: true,
     port: 5173,
+    headers: {
+      "Content-Security-Policy": [
+        "default-src 'self'",
+        "script-src 'self' 'unsafe-inline' 'unsafe-eval' ",
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data: blob:",
+        "connect-src 'self' ws: wss: localhost:*",
+        "font-src 'self' data:",
+      ].join("; "),
+    },
     /* proxy: {
       '/api': {
         target: 'http://localhost:8000',
