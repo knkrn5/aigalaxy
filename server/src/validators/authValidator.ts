@@ -15,7 +15,6 @@ export class AuthValidator {
 
   public static readonly RegisterSchema = z.object({
     firstName: z.string().trim().min(1, "First name is required"),
-    // lastName: z.string().trim().optional(),
     lastName: z.string().nullable().default(null),
     email: z.email("Invalid email address"),
     otp: z.string().trim().min(1, "OTP is required"),

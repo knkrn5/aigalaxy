@@ -1,6 +1,7 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { CustomComponents } from "./MarkdownComponents";
+import rehypeRaw from "rehype-raw";
 
 interface MarkdownRendererProps {
   message: string;
