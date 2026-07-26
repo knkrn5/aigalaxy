@@ -91,6 +91,20 @@ export class AuthService {
     }
   }
 
+    /* public static async userSessionsCheck(userId: string): Promise<ApiResponse> {
+    const sessions = await getUserSessions(userId);
+
+    const hasReachedMaxSessions = sessions.length >= EnvConfig.envs.MAX_SESSIONS_PER_USER;
+
+    return new ApiResponse(
+      200,
+      true,
+      "User sessions retrieved successfully",
+      hasReachedMaxSessions ? "maxSessionsReached" : "sessionsAvailable",
+    );
+  } */
+
+
   static async login(LoginCredential: LoginData, oldSessionId: string): Promise<ApiResponse> {
     const user = await userModel.findOne({ email: LoginCredential.email });
 
@@ -143,18 +157,6 @@ export class AuthService {
     return new ApiResponse(200, true, "login successfull", newSessionId);
   }
 
-  /* public static async userSessionsCheck(userId: string): Promise<ApiResponse> {
-    const sessions = await getUserSessions(userId);
-
-    const hasReachedMaxSessions = sessions.length >= EnvConfig.envs.MAX_SESSIONS_PER_USER;
-
-    return new ApiResponse(
-      200,
-      true,
-      "User sessions retrieved successfully",
-      hasReachedMaxSessions ? "maxSessionsReached" : "sessionsAvailable",
-    );
-  } */
 
   /* static async logout(sessionId: string, userId: string): Promise<ApiResponse> {
     if (sessionId) {

@@ -41,6 +41,7 @@ declare global {
 
 app.disable("x-powered-by");
 app.use((req, res, next) => {
+  res.setHeader("Content-Security-Policy", "default-src 'self'");
   if (req.headers.origin && EnvConfig.envs.ALLOWED_DOMAIN.includes(req.headers.origin)) {
     const corsOptions = {
       origin: req.headers.origin,
