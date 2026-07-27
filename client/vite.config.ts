@@ -19,6 +19,7 @@ export default defineConfig({
         "img-src 'self' data: blob:",
         "connect-src 'self' ws: wss: localhost:*",
         "font-src 'self' data: https://fonts.gstatic.com",
+        "report-uri http://localhost:3000/csp",
       ].join("; "),
     },
     /* proxy: {

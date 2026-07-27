@@ -54,7 +54,7 @@ app.use((req, res, next) => {
     next();
   }
 });
-app.use(express.json({ limit: "2mb" }));
+app.use(express.json({ limit: "2mb", type: ["application/json", "application/csp-report"] }));
 app.use(cookieParser(EnvConfig.envs.TOKEN_SECRET));
 
 // app.use((req, res, next) => {
@@ -85,6 +85,13 @@ app.use("/ai", initGuestvalidateSessionMiddleware, validateSessionMiddleware, ai
 app.use("/account", validateSessionMiddleware, accountRouter);
 app.use("/debate", validateSessionMiddleware, debateRouter);
 app.use("/admin", validateSessionMiddleware, adminRouter);
+
+app.post("/csp", async (req: Request, res: Response) => {
+  const cspReport = JSON.stringify(req.body, null, 2);
+  // console.log("CSP Violation Report:", cspReport);
+  await FilesManager.writeAfile(cspReport, ["logs", "csp.log"]);
+  res.status(200).send("OK");
+});
 
 app.use(async (err: unknown, req: Request, res: Response, next: NextFunction) => {
   console.error("error middleware", err);

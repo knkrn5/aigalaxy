@@ -19,3 +19,9 @@ export default function MarkdownRenderer({ message, className = "" }: Readonly<M
     </div>
   );
 }
+
+
+/*  <div
+      className={`prose prose-md prose-pre:p-0 prose-hr:my-3 dark:prose-invert ${className}`}
+      dangerouslySetInnerHTML={{ __html: message }}
+    /> */
