@@ -13,12 +13,13 @@ export default defineConfig({
     port: 5173,
     headers: {
       "Content-Security-Policy": [
-        "default-src 'self'",
-        "script-src 'self' 'unsafe-inline' 'unsafe-eval' ",
-        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-        "img-src 'self' data: blob:",
-        "connect-src 'self' ws: wss: localhost:*",
+        "default-src 'self' https://accounts.google.com",
+        "script-src 'self' 'unsafe-eval' https://accounts.google.com https://*.google.com https://*.gstatic.com 'sha256-L9vosn1vgQN8f8ftZtk79WWLW4/MTnVkeymGxYU4rmE=' 'sha256-Ww3MdkpHxRWSJHNEcn9zinJ7p2fg29LirXewYINi/Po='",
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com",
+        "img-src 'self' data: blob: https://accounts.google.com https://*.google.com",
+        "connect-src 'self' ws: wss: localhost:* https://accounts.google.com",
         "font-src 'self' data: https://fonts.gstatic.com",
+        "frame-src https://accounts.google.com",
         "report-uri http://localhost:3000/csp",
       ].join("; "),
     },

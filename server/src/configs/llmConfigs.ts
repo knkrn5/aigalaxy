@@ -60,7 +60,7 @@ export class LlmConfigs {
     //Qwen/Qwen3.5-122B-A10B:fastest
     //deepseek-ai/DeepSeek-R1:fastest
 
-    gemma: {
+    "google/gemma-3n-e4b-it": {
       model: "google/gemma-3n-e4b-it",
       provider: "nvidia",
       reasoning: {
@@ -69,7 +69,7 @@ export class LlmConfigs {
       multimodal: true,
       // contextWindow: 4000,
     },
-    gemma4: {
+    "google/gemma-4-31b-it": {
       model: "google/gemma-4-31b-it",
       provider: "nvidia",
       reasoning: {
@@ -81,7 +81,7 @@ export class LlmConfigs {
       multimodal: true,
       // contextWindow: 4000,
     },
-    mistral: {
+    "mistralai/mistral-small-4-119b-2603": {
       model: "mistralai/mistral-small-4-119b-2603",
       provider: "nvidia",
       reasoning: {
@@ -89,7 +89,7 @@ export class LlmConfigs {
       },
       multimodal: true,
     },
-    glm5: {
+    "z-ai/glm5": {
       model: "z-ai/glm5",
       provider: "nvidia",
       reasoning: {
@@ -100,7 +100,7 @@ export class LlmConfigs {
       },
       multimodal: false,
     },
-    deepseek: {
+    "deepseek-ai/deepseek-v3.1": {
       model: "deepseek-ai/deepseek-v3.1",
       provider: "nvidia",
       reasoning: {
@@ -111,7 +111,7 @@ export class LlmConfigs {
       },
       multimodal: false,
     },
-    llama: {
+    "meta/llama-3.3-70b-instruct": {
       model: "meta/llama-3.3-70b-instruct",
       provider: "nvidia",
       reasoning: {
@@ -119,7 +119,7 @@ export class LlmConfigs {
       },
       multimodal: false,
     },
-    llama2: {
+    "meta/llama-4-maverick-17b-128e-instruct": {
       model: "meta/llama-4-maverick-17b-128e-instruct",
       provider: "nvidia",
       reasoning: {
@@ -127,7 +127,7 @@ export class LlmConfigs {
       },
       multimodal: true,
     },
-    nemotron: {
+    "nvidia/nemotron-nano-12b-v2-vl": {
       model: "nvidia/nemotron-nano-12b-v2-vl",
       provider: "nvidia",
       reasoning: {
@@ -135,7 +135,7 @@ export class LlmConfigs {
       },
       multimodal: true,
     },
-    qwen: {
+    "qwen/qwen3.5-122b-a10b": {
       model: "qwen/qwen3.5-122b-a10b",
       provider: "nvidia",
       reasoning: {
@@ -146,7 +146,7 @@ export class LlmConfigs {
       },
       multimodal: true,
     },
-    "Kimi-K2.5": {
+    "moonshotai/Kimi-K2.5:fastest": {
       model: "moonshotai/Kimi-K2.5:fastest",
       provider: "hf",
       reasoning: {
@@ -156,7 +156,7 @@ export class LlmConfigs {
       },
       multimodal: true,
     },
-    "gpt-oss-120b": {
+    "openai/gpt-oss-120b:fastest": {
       model: "openai/gpt-oss-120b:fastest",
       provider: "hf",
       reasoning: {
@@ -165,7 +165,7 @@ export class LlmConfigs {
       },
       multimodal: false,
     },
-    "qwen-coder-inst2": {
+    "Qwen/Qwen2.5-Coder-32B-Instruct": {
       // model: "Qwen/Qwen3-Coder-30B-A3B-Instruct:fastest",
       model: "Qwen/Qwen2.5-Coder-32B-Instruct",
       provider: "nvidia",
@@ -174,7 +174,7 @@ export class LlmConfigs {
       },
       multimodal: false,
     },
-    gemma2: {
+    "google/gemma-3-12b-it:free": {
       // Openrouter highly limited for large data inputs specially imgs
       model: "google/gemma-3-12b-it:free",
       provider: "or",
@@ -183,7 +183,7 @@ export class LlmConfigs {
       },
       multimodal: true,
     },
-    stepfun: {
+    "stepfun/step-3.5-flash:free": {
       model: "stepfun/step-3.5-flash:free",
       provider: "or",
       reasoning: {
@@ -192,7 +192,7 @@ export class LlmConfigs {
       },
       multimodal: false,
     },
-    "gpt-oss-20b": {
+    "openai/gpt-oss-20b:free": {
       model: "openai/gpt-oss-20b:free",
       provider: "or",
       reasoning: {
@@ -201,7 +201,7 @@ export class LlmConfigs {
       },
       multimodal: false,
     },
-    trinity: {
+    "arcee-ai/trinity-mini:free": {
       model: "arcee-ai/trinity-mini:free",
       provider: "or",
       reasoning: {
@@ -210,7 +210,7 @@ export class LlmConfigs {
       },
       multimodal: false,
     },
-    venice: {
+    "cognitivecomputations/dolphin-mistral-24b-venice-edition:free": {
       //not working
       model: "cognitivecomputations/dolphin-mistral-24b-venice-edition:free",
       provider: "or",
@@ -219,7 +219,7 @@ export class LlmConfigs {
       },
       multimodal: false,
     },
-    hermes: {
+    "nousresearch/hermes-3-llama-3.1-405b:free": {
       //not working
       model: "nousresearch/hermes-3-llama-3.1-405b:free",
       provider: "or",
@@ -229,7 +229,7 @@ export class LlmConfigs {
       },
       multimodal: false,
     },
-    "qwen-inst": {
+    "qwen/qwen2.5-coder-32b-instruct": {
       model: "qwen/qwen2.5-coder-32b-instruct",
       provider: "nvidia",
       reasoning: {
@@ -237,7 +237,7 @@ export class LlmConfigs {
       },
       multimodal: false,
     },
-    "qwen-coder-inst": {
+    "qwen/qwen3-coder-480b-a35b-instruct": {
       model: "qwen/qwen3-coder-480b-a35b-instruct",
       provider: "nvidia",
       reasoning: {
@@ -248,7 +248,7 @@ export class LlmConfigs {
       },
       multimodal: false,
     },
-    "kimi-k2-inst": {
+    "moonshotai/kimi-k2-instruct-0905": {
       model: "moonshotai/kimi-k2-instruct-0905",
       provider: "nvidia",
       reasoning: {
@@ -256,7 +256,7 @@ export class LlmConfigs {
       },
       multimodal: false,
     },
-    "seed-oss-inst": {
+    "bytedance/seed-oss-36b-instruct": {
       model: "bytedance/seed-oss-36b-instruct",
       provider: "nvidia",
       reasoning: {
@@ -265,7 +265,7 @@ export class LlmConfigs {
       },
       multimodal: false,
     },
-    "llama-inst": {
+    "meta/llama3-70b-instruct": {
       model: "meta/llama3-70b-instruct",
       provider: "nvidia",
       reasoning: {
@@ -273,7 +273,7 @@ export class LlmConfigs {
       },
       multimodal: false,
     },
-    "phi-inst": {
+    "microsoft/phi-4-mini-instruct": {
       model: "microsoft/phi-4-mini-instruct",
       provider: "nvidia",
       reasoning: {
@@ -281,7 +281,7 @@ export class LlmConfigs {
       },
       multimodal: true,
     },
-    o3: {
+    "openai/o3": {
       model: "openai/o3",
       provider: "gh",
       reasoning: {
@@ -290,7 +290,7 @@ export class LlmConfigs {
       multimodal: true,
       // contextWindow: 4000,
     },
-    "o4-mini": {
+    "openai/o4-mini": {
       model: "openai/o4-mini",
       provider: "gh",
       reasoning: {
@@ -306,6 +306,7 @@ export class LlmConfigs {
   }
 
   static getLlmConfig(llmName: string): LlmConfigType | false {
+    console.log("llm name", llmName)
     const config = this.llmConfigs[llmName];
     if (!config) {
       return false;

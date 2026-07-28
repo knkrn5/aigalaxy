@@ -1,25 +1,25 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import type { Models, RoundModeType } from "../../types";
+import type { allModels, RoundModeType } from "../../types";
 
 export interface ModelState {
   maxRounds: 1 | 2 | 3;
   roundMode: RoundModeType;
   nextPersona: "proDebater" | "conDebater";
   nonStreamResModel: string;
-  proDebaterModel: Models;
-  conDebaterModel: Models;
+  proDebaterModel: allModels;
+  conDebaterModel: allModels;
 }
 
 const initialState: ModelState = {
   maxRounds: 1,
   roundMode: "oneByOne",
   nextPersona: "proDebater",
-  nonStreamResModel: "gemma",
+  nonStreamResModel: "google/gemma-3n-e4b-it",
   // for future test use llama, mistral
-  // proDebaterModel: "mistral",
-  proDebaterModel: "gpt-oss-20b",
-  // conDebaterModel: "seed-oss-inst",
-  conDebaterModel: "mistral",
+  // proDebaterModel: "mistralai/mistral-small-4-119b-2603",
+  proDebaterModel: "openai/gpt-oss-20b:free",
+  // conDebaterModel: "bytedance/seed-oss-36b-instruct",
+  conDebaterModel: "meta/llama-3.3-70b-instruct",
 };
 
 const debateSlice = createSlice({

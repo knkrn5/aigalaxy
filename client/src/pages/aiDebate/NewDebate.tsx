@@ -8,6 +8,15 @@ export default function NewChat() {
   useEffect(() => {
     setDebateTitle("");
     setMessages([]);
+
+    // Inject inline script for testing
+    const script = document.createElement("script");
+    script.textContent = `console.log("Inline script executed from NewDebate");`;
+    document.body.appendChild(script);
+
+    return () => {
+      document.body.removeChild(script);
+    };
   }, []);
 
   return (

@@ -2,14 +2,14 @@ import type { Dispatch, RefObject, SetStateAction } from "react";
 import { saveMessages } from "../../utils/indexedDb";
 import { readStream } from "./streamReader";
 import { createMessage } from "../../utils/messageBuilder";
-import type { Models, Message, CurrentMsgState } from "../../types";
+import type { allModels, Message, CurrentMsgState } from "../../types";
 import { saveDebateMsgs } from "../saveDebateInDb";
 
 export type Persona = "proDebater" | "conDebater";
 
 interface DebaterProps {
   SERVER_URL: string;
-  llm: Models;
+  llm: allModels;
   debateHistory: Message[];
   debateId: string;
   debateTitle: string;

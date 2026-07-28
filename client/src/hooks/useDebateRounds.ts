@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import type { Models, Message, CurrentMsgState, RoundModeType } from "../types";
+import type { allModels, Message, CurrentMsgState, RoundModeType } from "../types";
 import toast from "react-hot-toast";
 import { createMessage } from "../utils/messageBuilder";
 import { saveDebateMsgs } from "../api/saveDebateInDb";
@@ -9,8 +9,8 @@ import { setNextPersona } from "../stores/slices/debateSlice";
 
 interface UseDebateRoundsOptions {
   SERVER_URL: string;
-  proDebaterModel: Models;
-  conDebaterModel: Models;
+  proDebaterModel: allModels;
+  conDebaterModel: allModels;
   debateId: string;
   maxRounds: number;
   setMessages: React.Dispatch<React.SetStateAction<Message[]>>;

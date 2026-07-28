@@ -9,7 +9,7 @@ export default tseslint.config([
   globalIgnores(['dist']),
   {
     rules: {
-      "@typescript-eslint/no-unused-vars": "warn"
+      "@typescript-eslint/no-unused-vars": "off"
     }
 
   },

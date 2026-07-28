@@ -13,8 +13,8 @@ interface ChatHistoryProps {
 export default function DebateHistory({ IsSidebarOpen }: Readonly<ChatHistoryProps>) {
   const navigate = useNavigate();
   const { debateId } = useParams();
-  const [pos, setPos] = useState(null);
-  const [selectedDebateId, setSelectedDebateId] = useState(null);
+  const [pos, setPos] = useState<{ top: number; left: number; bottom: number; right: number; width: number; height: number } | null>(null);
+  const [selectedDebateId, setSelectedDebateId] = useState<string | null>(null);
 
   const { debateTitles } = useDebateTitlesData();
 
