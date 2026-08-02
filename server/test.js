@@ -1,1 +1,6 @@
-console.log(process.env)
+import { log } from "./scrpt.js";
+
+console.log("Hello, World!");
+console.log(localStorage);
+
+log();

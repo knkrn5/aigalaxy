@@ -9,14 +9,18 @@ export default function NewChat() {
     setDebateTitle("");
     setMessages([]);
 
-    // Inject inline script for testing
-    const script = document.createElement("script");
-    script.textContent = `console.log("Inline script executed from NewDebate");`;
-    document.body.appendChild(script);
+    console.log(
+      "%c🚀 Aigalaxy %cDev Console",
+      "color: white; background: linear-gradient(90deg, #6366f1, #8b5cf6); font-size: 24px; font-weight: bold; padding: 8px 16px; border-radius: 6px 0 0 6px;",
+      "color: white; background: #1e1b4b; font-size: 24px; font-weight: bold; padding: 8px 16px; border-radius: 0 6px 6px 0;",
+    );
 
-    return () => {
-      document.body.removeChild(script);
-    };
+    console.log("%cHold On!", "font-size: 48px; font-weight: bold; color: #5865F2; text-shadow: 1px;");
+
+    console.log(
+      "%cCopy Pasting anything in here could give attackers access to your Aigalaxy account.",
+      "font-size: 20px; color: red; font-weight: bold;",
+    );
   }, []);
 
   return (

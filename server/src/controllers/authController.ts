@@ -2,10 +2,10 @@ import mongoose from "mongoose";
 import { AuthService } from "../services/authService.js";
 import type { Request, Response, NextFunction } from "express";
 import { AuthValidator } from "../validators/authValidator.js";
+import { CookieManager } from "../managers/cookieManager.js";
 
 export class AuthController {
   private constructor() {}
-  private static readonly isProduction = process.env.NODE_ENV === "production";
 
   static async sendOtpEmail(req: Request, res: Response, next: NextFunction) {
     try {
@@ -40,12 +40,8 @@ export class AuthController {
       const result = await AuthService.register(userdata, false, sessionId);
       if (result.success) {
         res.setHeader("x-auth-type", "auth");
-        res.cookie("sessionId", result.data, {
-          signed: true,
+        CookieManager.setCookie(res, "sessionId", result.data, {
           maxAge: 10 * 1000 * 60 * 60,
-          secure: AuthController.isProduction,
-          httpOnly: true,
-          sameSite: AuthController.isProduction ? "none" : "lax",
         });
       }
 
@@ -120,12 +116,8 @@ export class AuthController {
       const result = await AuthService.login({ oauth: false, email, password }, sessionId);
       if (result.success) {
         res.setHeader("x-auth-type", "auth");
-        res.cookie("sessionId", result.data, {
-          signed: true,
+        CookieManager.setCookie(res, "sessionId", result.data, {
           maxAge: 10 * 1000 * 60 * 60,
-          secure: AuthController.isProduction,
-          httpOnly: true,
-          sameSite: AuthController.isProduction ? "none" : "lax",
         });
       }
 
@@ -143,12 +135,7 @@ export class AuthController {
       const result = await AuthService.logout(userId, sessionId);
 
       res.setHeader("x-auth-type", "unauth");
-      res.clearCookie("sessionId", {
-        signed: true,
-        secure: AuthController.isProduction,
-        httpOnly: true,
-        sameSite: AuthController.isProduction ? "none" : "lax",
-      });
+      CookieManager.clearCookie(res, "sessionId");
 
       return res.status(result.statusCode).json(result.message);
     } catch (err) {
@@ -163,12 +150,7 @@ export class AuthController {
       const result = await AuthService.logout(userId);
 
       res.setHeader("x-auth-type", "unauth");
-      res.clearCookie("sessionId", {
-        signed: true,
-        secure: AuthController.isProduction,
-        httpOnly: true,
-        sameSite: AuthController.isProduction ? "none" : "lax",
-      });
+      CookieManager.clearCookie(res, "sessionId");
 
       return res.status(result.statusCode).json(result.message);
     } catch (err) {
