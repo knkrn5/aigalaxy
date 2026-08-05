@@ -1,13 +1,12 @@
 import type { Request, Response, NextFunction } from "express";
 import { z } from "zod";
 import { SessionManager } from "../../managers/sessionManager.js";
+import { CookieManager } from "../../managers/cookieManager.js";
 
 const SessionIdSchema = z.uuid();
 
-
 export const validateSessionMiddleware = async (req: Request, res: Response, next: NextFunction) => {
   const { sessionId } = req.signedCookies as { sessionId?: string };
-  const isProduction = process.env.NODE_ENV === "production";
 
   if (!sessionId) {
     res.setHeader("x-auth-type", "unauth");
@@ -24,12 +23,7 @@ export const validateSessionMiddleware = async (req: Request, res: Response, nex
 
     if (!sessionData) {
       res.setHeader("x-auth-type", "unauth");
-      res.clearCookie("sessionId", {
-        signed: true,
-        secure: isProduction,
-        httpOnly: true,
-        sameSite: isProduction ? "none" : "lax",
-      });
+      CookieManager.clearCookie(res, "sessionId");
       return res.status(401).json("Unauthorized: Session data not found");
     }
 
@@ -37,12 +31,7 @@ export const validateSessionMiddleware = async (req: Request, res: Response, nex
       await SessionManager.deleteSession(sessionId);
 
       res.setHeader("x-auth-type", "not-auth");
-      res.clearCookie("sessionId", {
-        signed: true,
-        secure: isProduction,
-        httpOnly: true,
-        sameSite: isProduction ? "none" : "lax",
-      });
+      CookieManager.clearCookie(res, "sessionId");
       return res.status(401).json("Unauthorized: Session expired");
     }
 

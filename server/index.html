@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <h1>vite server</h1>
+    <script>
+        fetch('http://localhost:3000/account/profile')
+            .then(async (res) => {
+                console.log('Request headers: (browser does not expose request headers after send)');
+                console.log('Response status:', res.status);
+                console.log('Response headers:', Object.fromEntries(res.headers.entries()));
+                const data = await res.json().catch(() => res.text());
+                console.log('Response body:', data);
+            })
+            .catch((err) => console.error('Fetch error:', err));
+    </script>
+</body>
+</html>

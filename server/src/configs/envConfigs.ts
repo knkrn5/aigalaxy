@@ -5,6 +5,7 @@ const envSchema = z.object({
     .string()
     .nonempty("ALLOWED_DOMAIN is required")
     .transform((str) => str.split(",").map((domain) => domain.trim())),
+  NODE_ENV: z.enum(["dev", "prod", "test"]).default("dev"),
   TOKEN_SECRET: z.string().nonempty("TOKEN_SECRET is required"),
 
   MAX_SESSIONS_PER_USER: z

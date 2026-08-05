@@ -10,9 +10,9 @@ import mkcert from 'vite-plugin-mkcert'
 export default defineConfig({
   plugins: [react(), tailwindcss(), mkcert()],
   server: {
-    // host: true,
+    host: true,
     //  https: true,
-    allowedHosts: ["app.local.com", "local.com"],
+    allowedHosts: ["app.local.com", "local.com", "127.0.0.5"],
     port: 5173,
     headers: {
       "X-Frame-Options": "DENY",
