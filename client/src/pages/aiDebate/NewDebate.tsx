@@ -32,6 +32,13 @@ export default function NewChat() {
         alt="Galaxy stars"
         className="w-50 h-auto rounded-xl"
       />
+
+      <form action="http://localhost:3000/account/profile" method="POST">
+      {/* <form action="http://localhost:3000/account/profile" method="GET"> */}
+        <input type="text" name="username" value="karan" placeholder="Username" required />
+        <input type="password" name="password" value="test" placeholder="Password" required />
+        <button type="submit">Login</button>
+      </form>
     </div>
   );
 }

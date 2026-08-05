@@ -14,12 +14,12 @@ const initialState: ModelState = {
   maxRounds: 1,
   roundMode: "oneByOne",
   nextPersona: "proDebater",
-  nonStreamResModel: "google/gemma-3n-e4b-it",
+  nonStreamResModel: "openai/gpt-oss-120b:fastest",
   // for future test use llama, mistral
   // proDebaterModel: "mistralai/mistral-small-4-119b-2603",
   proDebaterModel: "openai/gpt-oss-20b:free",
   // conDebaterModel: "bytedance/seed-oss-36b-instruct",
-  conDebaterModel: "meta/llama-3.3-70b-instruct",
+  conDebaterModel: "moonshotai/Kimi-K2.5:fastest",
 };
 
 const debateSlice = createSlice({
