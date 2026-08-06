@@ -24,7 +24,7 @@ export default defineConfig({
         "connect-src 'self' ws: wss: http://localhost:3000 localhost:* https://accounts.google.com",
         "font-src 'self' data: https://fonts.gstatic.com",
         "frame-src https://accounts.google.com",
-        "report-uri http://localhost:3000/csp",
+        "report-uri http://localhost:3000/security/csp",
       ].join("; "),
     },
     /* proxy: {

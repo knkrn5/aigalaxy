@@ -12,6 +12,7 @@ import { emailRouter } from "./routes/emailRoute.js";
 import { oauthRouter } from "./routes/oauthRouter.js";
 
 import { filesRouter } from "./routes/filesRoute.js";
+import { securityRouter } from "./routes/securityRoute.js";
 import "./clients/mongooseClient.js";
 import "./clients/redisClient.js";
 import { normalizeError } from "./utils/errorNormalizer.js";
@@ -20,7 +21,6 @@ import { validateSessionMiddleware } from "./middlewares/sessionMiddleware/valid
 import { initGuestvalidateSessionMiddleware } from "./middlewares/sessionMiddleware/initGuestSession.js";
 import { adminRouter } from "./routes/adminRoute.js";
 import { validateRoleAccessMiddleware } from "./middlewares/authMiddlewares.js";
-import { FilesManager } from "./managers/filesManager.js";
 import type { SessionDatatype } from "./managers/sessionManager.js";
 
 const app = express();
@@ -85,13 +85,7 @@ app.use("/ai", initGuestvalidateSessionMiddleware, validateSessionMiddleware, ai
 app.use("/account", validateSessionMiddleware, accountRouter);
 app.use("/debate", validateSessionMiddleware, debateRouter);
 app.use("/admin", validateSessionMiddleware, adminRouter);
-
-app.post("/csp", async (req: Request, res: Response) => {
-  const cspReport = JSON.stringify(req.body, null, 2);
-  // console.log("CSP Violation Report:", cspReport);
-  await FilesManager.writeAfile(cspReport, ["logs", "csp.log"]);
-  res.status(200).send("OK");
-});
+app.use("/security", securityRouter);
 
 app.use(async (err: unknown, req: Request, res: Response, next: NextFunction) => {
   console.error("error middleware", err);
