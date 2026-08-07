@@ -3,6 +3,7 @@ import type { Request, Response, NextFunction } from "express";
 // import { type SessionDatatype } from "./validateSession.js";
 import { sessionModel } from "../../models/sessionModel.js";
 import { SessionManager, type SessionDatatype } from "../../managers/sessionManager.js";
+import { SecurityService } from "../../services/securityService.js";
 
 
 export const initGuestvalidateSessionMiddleware = async (req: Request, res: Response, next: NextFunction) => {
@@ -32,6 +33,7 @@ export const initGuestvalidateSessionMiddleware = async (req: Request, res: Resp
         httpOnly: true,
         sameSite: isProduction ? "none" : "lax",
       });
+      SecurityService.setCsrfCookie(res);
 
       req.signedCookies = req.signedCookies || {};
       req.signedCookies.sessionId = newSessionId;

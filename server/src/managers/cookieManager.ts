@@ -7,23 +7,23 @@ export class CookieManager {
 
   static setCookie(res: Response, name: string, value: string, options: CookieOptions) {
     res.cookie(name, value, {
-      ...options,
       //   domain: ".local.com",
       signed: true,
       httpOnly: true,
       secure: true,
       // sameSite: CookieManager.isProduction ? "none" : "lax",
       sameSite: "none",
+      ...options,
     });
   }
 
   static clearCookie(res: Response, name: string, options?: CookieOptions) {
     res.clearCookie(name, {
-      ...options,
       signed: true,
       httpOnly: true,
       secure: CookieManager.isProduction,
       sameSite: CookieManager.isProduction ? "none" : "lax",
+      ...options,
     });
   }
 }

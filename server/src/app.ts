@@ -55,12 +55,9 @@ app.use((req, res, next) => {
   }
 });
 app.use(express.json({ limit: "2mb", type: ["application/json", "application/csp-report"] }));
+app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser(EnvConfig.envs.TOKEN_SECRET));
-
-// app.use((req, res, next) => {
-//     console.log(req.query)
-//     express.static('public')(req, res, next)
-// });
+app.use(express.urlencoded({ extended: true }));
 
 app.use((req, res, next) => {
   const fullUrl = `${req.protocol}://${req.get("host")}${req.originalUrl}`;

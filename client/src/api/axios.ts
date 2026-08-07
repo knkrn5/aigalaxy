@@ -1,12 +1,22 @@
 import axios from "axios";
 import { store } from "../stores/store";
 import { clearUserInfo, setUserInfo, setAuthType } from "../stores/slices/userSlice";
+import { getCookie } from "../utils/cookieParser";
 
 const SERVER_URL = import.meta.env.VITE_SERVER_URL;
 
 export const globalAxios = axios.create({
   baseURL: SERVER_URL,
   withCredentials: true,
+});
+
+
+globalAxios.interceptors.request.use((config) => {
+  const csrfToken = getCookie("csrfToken");
+  if (csrfToken) {
+    config.headers["x-csrf-token"] = csrfToken;
+  }
+  return config;
 });
 
 globalAxios.interceptors.response.use(
@@ -29,7 +39,6 @@ globalAxios.interceptors.response.use(
             withCredentials: true,
           })
           .then((profileRes) => {
-            console.log("profile data", profileRes.data);
             store.dispatch(
               setUserInfo({
                 firstName: profileRes.data.firstName || "",
