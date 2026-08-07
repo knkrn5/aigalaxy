@@ -36,7 +36,7 @@ export default function NewChat() {
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",
         Authorization: "Bearer YOUR_TOKEN_HERE",
-        // "x-csrf-token": csrfToken ?? "",
+        "x-csrf-token": csrfToken ?? "",
       },
       body: formData,
     })

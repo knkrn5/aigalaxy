@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from "express";
 import { OauthService } from "../services/oauthService.js";
-import { SecurityService } from "../services/securityService.js";
+import { CSRFTokenManager } from "../managers/csrfTokenManager.js";
 
 export class OauthController {
   private static readonly isProduction = process.env.NODE_ENV === "production";
@@ -20,7 +20,7 @@ export class OauthController {
           httpOnly: true,
           sameSite: OauthController.isProduction ? "none" : "lax",
         });
-        SecurityService.setCsrfCookie(res);
+        CSRFTokenManager.setCsrfCookie(res);
       }
 
       res.status(result.statusCode).json(result.message);

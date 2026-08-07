@@ -3,7 +3,7 @@ import { AuthService } from "../services/authService.js";
 import type { Request, Response, NextFunction } from "express";
 import { AuthValidator } from "../validators/authValidator.js";
 import { CookieManager } from "../managers/cookieManager.js";
-import { SecurityService } from "../services/securityService.js";
+import { CSRFTokenManager } from "../managers/csrfTokenManager.js";
 
 export class AuthController {
   private constructor() {}
@@ -44,7 +44,7 @@ export class AuthController {
         CookieManager.setCookie(res, "sessionId", result.data, {
           maxAge: 10 * 1000 * 60 * 60,
         });
-        SecurityService.setCsrfCookie(res);
+        CSRFTokenManager.setCsrfCookie(res);
       }
 
       return res.status(result.statusCode).json(result.message);
@@ -121,7 +121,7 @@ export class AuthController {
         CookieManager.setCookie(res, "sessionId", result.data, {
           maxAge: 10 * 1000 * 60 * 60,
         });
-        SecurityService.setCsrfCookie(res);
+        CSRFTokenManager.setCsrfCookie(res);
       }
 
       return res.status(result.statusCode).json(result.message);
@@ -139,7 +139,7 @@ export class AuthController {
 
       res.setHeader("x-auth-type", "unauth");
       CookieManager.clearCookie(res, "sessionId");
-      SecurityService.clearCsrfCookie(res);
+      CSRFTokenManager.clearCsrfCookie(res);
 
       return res.status(result.statusCode).json(result.message);
     } catch (err) {
@@ -155,7 +155,7 @@ export class AuthController {
 
       res.setHeader("x-auth-type", "unauth");
       CookieManager.clearCookie(res, "sessionId");
-      SecurityService.clearCsrfCookie(res);
+      CSRFTokenManager.clearCsrfCookie(res);
 
       return res.status(result.statusCode).json(result.message);
     } catch (err) {
