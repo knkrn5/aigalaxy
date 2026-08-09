@@ -22,10 +22,11 @@ import { initGuestvalidateSessionMiddleware } from "./middlewares/sessionMiddlew
 import { adminRouter } from "./routes/adminRoute.js";
 import { validateRoleAccessMiddleware } from "./middlewares/authMiddlewares.js";
 import type { SessionDatatype } from "./managers/sessionManager.js";
+import { limiter } from "./middlewares/rateLimiter.js";
 
 const app = express();
 
-const PORT = process.env.PORT || 3000;
+const PORT: number = parseInt(process.env.PORT ?? "3000", 10);
 
 // console.log(EnvConfig.envs.ALLOWED_DOMAIN)
 
@@ -75,7 +76,7 @@ app.get("/", async (req, res, next) => {
 });
 
 app.use("/email", emailRouter);
-app.use("/auth", authRouter);
+app.use("/auth", limiter, authRouter);
 app.use("/oauth", oauthRouter);
 app.use("/files", filesRouter);
 app.use("/ai", initGuestvalidateSessionMiddleware, validateSessionMiddleware, aiRouter);
@@ -140,6 +141,6 @@ app.get(["/dir", "/fol"], (req, res) => {
   res.json({ data: true });
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, "0.0.0.0", () => {
   console.log(`Server is running on http://localhost:${PORT}`);
 });

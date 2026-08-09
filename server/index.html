@@ -16,25 +16,25 @@
   </head>
   <body>
     <h1>vite server</h1>
-    <!-- <script>
-      fetch("http://localhost:3000/account/profile")
-        .then(async (res) => {
-          console.log("Request headers: (browser does not expose request headers after send)");
-          console.log("Response status:", res.status);
-          console.log("Response headers:", Object.fromEntries(res.headers.entries()));
-          const data = await res.json().catch(() => res.text());
-          console.log("Response body:", data);
-        })
-        .catch((err) => console.error("Fetch error:", err));
-    </script> -->
+    <script>
+      fetch("http://localhost:3000/account/profile", {
+        method: "POST",
+        credentials: "include",
+        // headers: {
+        //   "Content-Type": "application/x-www-form-urlencoded",
+        //   Authorization: "Bearer YOUR_TOKEN_HERE",
+        //   "x-csrf-token": "testtoken",
+        // },
+      })
+        .then((response) => response.json())
+        .then((data) => console.log(data))
+        .catch((error) => console.error("Error:", error));
+    </script>
 
-    <form action="http://localhost:3000/account/profile" method="POST">
-    <!-- <form action="http://localhost:3000/account/profile" method="GET"> -->
+   <!--  <form action="http://localhost:3000/account/profile" method="POST">
       <input type="text" name="username" value="karan" placeholder="Username" required />
       <input type="password" name="password" value="test" placeholder="Password" required />
       <button type="submit">Login</button>
-    </form>
-
-    
+    </form> -->
   </body>
 </html>

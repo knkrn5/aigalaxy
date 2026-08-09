@@ -20,7 +20,7 @@ export class OauthController {
           httpOnly: true,
           sameSite: OauthController.isProduction ? "none" : "lax",
         });
-        CSRFTokenManager.setCsrfCookie(res);
+        CSRFTokenManager.setCsrfCookie(req, res);
       }
 
       res.status(result.statusCode).json(result.message);

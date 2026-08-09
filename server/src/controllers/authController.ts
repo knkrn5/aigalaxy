@@ -44,7 +44,7 @@ export class AuthController {
         CookieManager.setCookie(res, "sessionId", result.data, {
           maxAge: 10 * 1000 * 60 * 60,
         });
-        CSRFTokenManager.setCsrfCookie(res);
+        CSRFTokenManager.setCsrfCookie(req, res);
       }
 
       return res.status(result.statusCode).json(result.message);
@@ -121,7 +121,7 @@ export class AuthController {
         CookieManager.setCookie(res, "sessionId", result.data, {
           maxAge: 10 * 1000 * 60 * 60,
         });
-        CSRFTokenManager.setCsrfCookie(res);
+        CSRFTokenManager.setCsrfCookie(req, res);
       }
 
       return res.status(result.statusCode).json(result.message);

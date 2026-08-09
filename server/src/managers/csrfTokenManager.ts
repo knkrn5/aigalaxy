@@ -13,7 +13,8 @@ export class CSRFTokenManager {
     return crypto.randomBytes(32).toString("hex");
   }
 
-  static setCsrfCookie(res: Response, token?: string): string {
+  static setCsrfCookie(req: Request, res: Response, token?: string): string {
+    // console.log("session check in csrf from req", req.sessionData.userId)
     const csrfToken = token ?? CSRFTokenManager.generateCsrfToken();
     CookieManager.setCookie(res, CSRFTokenManager.CSRF_COOKIE, csrfToken, {
       httpOnly: false,
