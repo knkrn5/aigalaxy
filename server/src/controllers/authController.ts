@@ -1,9 +1,9 @@
-import mongoose from "mongoose";
 import { AuthService } from "../services/authService.js";
 import type { Request, Response, NextFunction } from "express";
 import { AuthValidator } from "../validators/authValidator.js";
 import { CookieManager } from "../managers/cookieManager.js";
 import { CSRFTokenManager } from "../managers/csrfTokenManager.js";
+import { EnvConfig } from "../configs/envConfigs.js";
 
 export class AuthController {
   private constructor() {}
@@ -42,7 +42,7 @@ export class AuthController {
       if (result.success) {
         res.setHeader("x-auth-type", "auth");
         CookieManager.setCookie(res, "sessionId", result.data, {
-          maxAge: 10 * 1000 * 60 * 60,
+          maxAge: EnvConfig.envs.SESSION_EXPIRATION * 1000,
         });
         CSRFTokenManager.setCsrfCookie(req, res);
       }
@@ -119,7 +119,7 @@ export class AuthController {
       if (result.success) {
         res.setHeader("x-auth-type", "auth");
         CookieManager.setCookie(res, "sessionId", result.data, {
-          maxAge: 10 * 1000 * 60 * 60,
+          maxAge: EnvConfig.envs.SESSION_EXPIRATION * 1000,
         });
         CSRFTokenManager.setCsrfCookie(req, res);
       }

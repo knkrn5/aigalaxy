@@ -10,17 +10,18 @@ import {
   deleteUserAllSessions,
 } from "../managers/userSessionManager.js";
 import { EmailService } from "./emailService.js";
-import { validateUserAccountStatus } from "../utils/userAndRolevalidator.js";
+import { validateUserAccountStatus } from "../utils/userAndRoleValidator.js";
 import { SessionManager } from "../managers/sessionManager.js";
 import { redisClient } from "../clients/redisClient.js";
 import type { RegisterUserData, LoginData } from "../types/index.js";
 import { EnvConfig } from "../configs/envConfigs.js";
+import { randomInt } from "node:crypto";
 
 export class AuthService {
   private constructor() {}
 
   static async sendOtpEmail(email: string, otpFor: string): Promise<ApiResponse> {
-    const otp = Math.floor(100000 + Math.random() * 900000);
+    const otp = randomInt(100000, 1000000);
 
     console.log("opt for testing", otp);
 

@@ -1,7 +1,7 @@
 import { ApiResponse } from "../dtos/apiResponse.js";
 import { deleteUserAllSessions } from "../managers/userSessionManager.js";
 import { userModel } from "../models/userModel.js";
-import { validateRoleAction } from "../utils/userAndRolevalidator.js";
+import { validateRoleAction } from "../utils/userAndRoleValidator.js";
 import { AccountService } from "./accountService.js";
 
 export class AdminService {
