@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const sessionSchema = new mongoose.Schema(
+const guestSessionSchema = new mongoose.Schema(
   {
     userId: {
       type: mongoose.Schema.Types.ObjectId,
@@ -17,6 +17,6 @@ const sessionSchema = new mongoose.Schema(
   },
 );
 
-sessionSchema.index({ createdAt: 1 }, { expireAfterSeconds: 24 * 60 * 60 });
+guestSessionSchema.index({ createdAt: 1 }, { expireAfterSeconds: 24 * 60 * 60 });
 
-export const sessionModel = mongoose.model("Session", sessionSchema);
+export const guestSessionModel = mongoose.model("GuestSession", guestSessionSchema);

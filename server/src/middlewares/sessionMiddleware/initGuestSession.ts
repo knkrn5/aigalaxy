@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 // import { sessionsData } from "./validateSession.js";
 // import { type SessionDatatype } from "./validateSession.js";
-import { sessionModel } from "../../models/sessionModel.js";
+import { guestSessionModel } from "../../models/guestSessionModel.js";
 import { SessionManager, type SessionDatatype } from "../../managers/sessionManager.js";
 import { CSRFTokenManager } from "../../managers/csrfTokenManager.js";
 
@@ -12,7 +12,7 @@ export const initGuestvalidateSessionMiddleware = async (req: Request, res: Resp
 
   try {
     if (!sessionId) {
-      const createSessionData = await sessionModel.create({});
+      const createSessionData = await guestSessionModel.create({});
       const guestSessionData: SessionDatatype = {
         userId: createSessionData.userId.toString(),
         role: "guest",
@@ -20,7 +20,7 @@ export const initGuestvalidateSessionMiddleware = async (req: Request, res: Resp
         exp: createSessionData.exp,
       };
       const newSessionId = crypto.randomUUID();
-      // await sessionModel.create({
+      // await guestSessionModel.create({
       //   userId: guestSessionData.userId,
       // });
 

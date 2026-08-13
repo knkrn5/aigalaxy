@@ -2,7 +2,7 @@ import { ApiResponse } from "../dtos/apiResponse.js";
 import { userModel } from "../models/userModel.js";
 import { debateModel, debateTitleModel } from "../models/debateModel.js";
 import mongoose, { Types } from "mongoose";
-import { sessionModel } from "../models/sessionModel.js";
+import { guestSessionModel } from "../models/guestSessionModel.js";
 import {
   getUserSessions,
   manageUserSessions,
@@ -71,7 +71,7 @@ export class AuthService {
 
     try {
       const [data] = await userModel.create([{ ...restUserData, _id: userId }], { session });
-      await sessionModel.deleteOne({ userId }, { session });
+      await guestSessionModel.deleteOne({ userId }, { session });
 
       await session.commitTransaction();
       await redisClient.del(`otp:${restUserData.email}`);
@@ -138,7 +138,7 @@ export class AuthService {
         try {
           await debateTitleModel.updateMany({ userId: sessionData.userId }, { userId: user.id }, { session });
           await debateModel.updateMany({ userId: sessionData.userId }, { userId: user.id }, { session });
-          await sessionModel.deleteOne({ userId: sessionData.userId }, { session });
+          await guestSessionModel.deleteOne({ userId: sessionData.userId }, { session });
 
           await session.commitTransaction();
         } catch (err) {
