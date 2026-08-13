@@ -73,7 +73,6 @@ export class AuthService {
       await sessionModel.deleteOne({ userId }, { session });
 
       await session.commitTransaction();
-      console.log("register input", restUserData.email, oldSessionId);
       await redisClient.del(`otp:${restUserData.email}`);
 
       const newSessionId = await manageUserSessions(userId.toString(), "user");

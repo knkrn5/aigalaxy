@@ -33,7 +33,7 @@ export const initGuestvalidateSessionMiddleware = async (req: Request, res: Resp
         httpOnly: true,
         sameSite: isProduction ? "none" : "lax",
       });
-      CSRFTokenManager.setCsrfCookie(res);
+      CSRFTokenManager.setCsrfCookie(req, res);
 
       req.signedCookies = req.signedCookies || {};
       req.signedCookies.sessionId = newSessionId;

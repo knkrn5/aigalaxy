@@ -12,6 +12,11 @@ const envSchema = z.object({
     .string()
     .nonempty("MAX_SESSIONS_PER_USER is required")
     .transform((str) => Number.parseInt(str, 10)),
+  SESSION_EXPIRATION: z
+    .string()
+    .nonempty("SESSION_EXPIRATION is required")
+    .transform((str) => Number.parseInt(str, 10))
+    .default(24 * 60 * 60), // 24 hours in seconds
 
   OR_API_KEY: z.string().nonempty("Openrouter_API_KEY is required"),
   NV_API_KEY: z.string().nonempty("Nvidia_API_KEY is required"),

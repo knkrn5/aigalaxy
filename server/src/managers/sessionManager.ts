@@ -1,4 +1,6 @@
 import { redisClient } from "../clients/redisClient.js";
+import { EnvConfig } from "../configs/envConfigs.js";
+import { USER_SESSION_KEY } from "../constants/redisConstants.js";
 
 export interface SessionDatatype {
   userId: string;
@@ -16,17 +18,21 @@ export class SessionManager {
   }
 
   static async createSession(sessionId: string, sessionData: SessionDatatype) {
-    await redisClient.json.set(sessionId, "$", sessionData as unknown as any);
+    await redisClient
+      .multi()
+      .json.set(`${USER_SESSION_KEY}${sessionId}`, "$", sessionData as unknown as any)
+      .expire(`${USER_SESSION_KEY}${sessionId}`, EnvConfig.envs.SESSION_EXPIRATION)
+      .exec();
   }
 
   static async getSession(sessionId: string): Promise<SessionDatatype | null> {
-    if(!sessionId) return null;
-    const sessionData = await redisClient.json.get(sessionId);
+    if (!sessionId) return null;
+    const sessionData = await redisClient.json.get(`${USER_SESSION_KEY}${sessionId}`);
     return sessionData as SessionDatatype | null;
   }
 
   static async deleteSession(sessionId: string) {
-    const isSessionDeleted = await redisClient.del(sessionId);
+    const isSessionDeleted = await redisClient.del(`${USER_SESSION_KEY}${sessionId}`);
     return isSessionDeleted === 1;
   }
 }
