@@ -9,12 +9,14 @@ const sessionSchema = new mongoose.Schema(
     },
     exp: {
       type: Number,
-      default: () => Math.floor(Date.now() / 1000 + 60 * 60),
+      default: () => Math.floor(Date.now() / 1000 + 24 * 60 * 60),
     },
   },
   {
     timestamps: true,
   },
 );
+
+sessionSchema.index({ createdAt: 1 }, { expireAfterSeconds: 24 * 60 * 60 });
 
 export const sessionModel = mongoose.model("Session", sessionSchema);

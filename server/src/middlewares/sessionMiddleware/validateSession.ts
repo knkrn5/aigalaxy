@@ -27,13 +27,13 @@ export const validateSessionMiddleware = async (req: Request, res: Response, nex
       return res.status(401).json("Unauthorized: Session data not found");
     }
 
-    if (sessionData.exp <= Math.floor(Date.now() / 1000)) {
+  /*   if (sessionData.exp <= Math.floor(Date.now() / 1000)) {
       await SessionManager.deleteSession(sessionId);
 
-      res.setHeader("x-auth-type", "not-auth");
+      res.setHeader("x-auth-type", "unauth");
       CookieManager.clearCookie(res, "sessionId");
       return res.status(401).json("Unauthorized: Session expired");
-    }
+    } */
 
     req.sessionId = sessionId;
     req.sessionData = sessionData;
