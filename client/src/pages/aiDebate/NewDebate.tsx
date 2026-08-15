@@ -15,22 +15,19 @@ export default function NewChat() {
       "color: white; background: linear-gradient(90deg, #6366f1, #8b5cf6); font-size: 24px; font-weight: bold; padding: 8px 16px; border-radius: 6px 0 0 6px;",
       "color: white; background: #1e1b4b; font-size: 24px; font-weight: bold; padding: 8px 16px; border-radius: 0 6px 6px 0;",
     );
-
     console.log("%cHold On!", "font-size: 48px; font-weight: bold; color: #5865F2; text-shadow: 1px;");
-
     console.log(
       "%cCopy Pasting anything in here could give attackers access to your Aigalaxy account.",
       "font-size: 20px; color: red; font-weight: bold;",
     );
 
-    const formData = new URLSearchParams();
+    /* const formData = new URLSearchParams();
     formData.append("username", "karan");
-    formData.append("password", "test");
+    formData.append("password", "test"); */
 
     const csrfToken = getCookie("csrfToken")
-
     console.log("csrf token", csrfToken);
-    fetch("http://localhost:3000/account/profile", {
+   /*  fetch("http://localhost:3000/account/profile", {
       method: "POST",
       credentials: "include",
       headers: {
@@ -42,7 +39,7 @@ export default function NewChat() {
     })
       .then((response) => response.json())
       .then((data) => console.log(data))
-      .catch((error) => console.error("Error:", error));
+      .catch((error) => console.error("Error:", error)); */
   }, []);
 
   return (

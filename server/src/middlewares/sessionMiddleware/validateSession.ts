@@ -35,6 +35,14 @@ export const validateSessionMiddleware = async (req: Request, res: Response, nex
       return res.status(401).json("Unauthorized: Session expired");
     } */
 
+    if (sessionData.deviceFp !==  req.deviceFp) {
+      console.log("result of match", sessionData.deviceFp, req.deviceFp);
+
+      res.setHeader("x-auth-type", "unauth");
+      // CookieManager.clearCookie(res, "sessionId");
+      return res.status(403).json("Forbidden: Device fingerprint mismatch");
+    }
+
     req.sessionId = sessionId;
     req.sessionData = sessionData;
     res.setHeader("x-auth-type", sessionData.isGuest ? "guest" : "auth");

@@ -91,7 +91,7 @@ export class AuthService {
     }
   }
 
-    /* public static async userSessionsCheck(userId: string): Promise<ApiResponse> {
+  /* public static async userSessionsCheck(userId: string): Promise<ApiResponse> {
     const sessions = await getUserSessions(userId);
 
     const hasReachedMaxSessions = sessions.length >= EnvConfig.envs.MAX_SESSIONS_PER_USER;
@@ -104,8 +104,7 @@ export class AuthService {
     );
   } */
 
-
-  static async login(LoginCredential: LoginData, oldSessionId: string): Promise<ApiResponse> {
+  static async login(LoginCredential: LoginData, oldSessionId: string, deviceFp: string): Promise<ApiResponse> {
     const user = await userModel.findOne({ email: LoginCredential.email });
 
     if (!user) {
@@ -153,10 +152,9 @@ export class AuthService {
       // return new ApiResponse(401, false, "Already logged in", oldSessionId);
     }
 
-    const newSessionId = await manageUserSessions(user.id, user.role);
+    const newSessionId = await manageUserSessions(user.id, user.role, deviceFp);
     return new ApiResponse(200, true, "login successfull", newSessionId);
   }
-
 
   /* static async logout(sessionId: string, userId: string): Promise<ApiResponse> {
     if (sessionId) {

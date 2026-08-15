@@ -8,7 +8,7 @@ export const getUserSessions = async (userId: string) => {
   return userSessions;
 };
 
-export const manageUserSessions = async (userId: string, userRole: string) => {
+export const manageUserSessions = async (userId: string, userRole: string, deviceFp: string) => {
   const userSessions = await getUserSessions(userId);
   console.log("user sessions", userSessions);
 
@@ -24,6 +24,7 @@ export const manageUserSessions = async (userId: string, userRole: string) => {
     userId: userId,
     role: userRole,
     isGuest: false,
+    deviceFp: deviceFp,
     exp: Math.floor(Date.now() / 1000 + 60 * 60),
   };
   const newSessionId: string = crypto.randomUUID();

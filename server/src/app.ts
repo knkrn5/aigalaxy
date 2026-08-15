@@ -61,7 +61,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser(EnvConfig.envs.TOKEN_SECRET));
 app.use(express.urlencoded({ extended: true }));
 
-app.use((req, res, next) => {
+app.use(deviceidentifierMiddleware, (req, res, next) => {
   const fullUrl = `${req.protocol}://${req.get("host")}${req.originalUrl}`;
   req.fullUrl = fullUrl;
   console.log("Full URL:", fullUrl);

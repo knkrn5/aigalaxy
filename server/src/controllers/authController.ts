@@ -114,8 +114,10 @@ export class AuthController {
     try {
       const { sessionId } = req.signedCookies as { sessionId: string };
       const { email, password } = AuthValidator.loginSchema.parse(req.body);
+      const deviceFp = req.deviceFp;
+      console.log("devicefb from contrller", deviceFp)
 
-      const result = await AuthService.login({ oauth: false, email, password }, sessionId);
+      const result = await AuthService.login({ oauth: false, email, password }, sessionId, deviceFp);
       if (result.success) {
         res.setHeader("x-auth-type", "auth");
         CookieManager.setCookie(res, "sessionId", result.data, {

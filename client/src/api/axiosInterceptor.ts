@@ -2,19 +2,26 @@ import axios from "axios";
 import { store } from "../stores/store";
 import { clearUserInfo, setUserInfo, setAuthType } from "../stores/slices/userSlice";
 import { getCookie } from "../utils/cookieParser";
+import { getDeviceFingerprint } from "../utils/deviceFinterprint";
 
 const SERVER_URL = import.meta.env.VITE_SERVER_URL;
+let fingerprint: string | null = null;
 
 export const globalAxios = axios.create({
   baseURL: SERVER_URL,
   withCredentials: true,
 });
 
-globalAxios.interceptors.request.use((config) => {
-  const deviceId = getCookie("deviceId");
+globalAxios.interceptors.request.use(async (config) => {
+  /* const deviceId = localStorage.getItem("deviceId");
   if (deviceId) {
     config.headers["x-device-id"] = deviceId;
+  } */
+
+  if (!fingerprint) {
+    fingerprint = await getDeviceFingerprint();
   }
+  if (fingerprint) config.headers["x-device-id"] = fingerprint;
   return config;
 });
 
@@ -40,6 +47,9 @@ globalAxios.interceptors.response.use(
         axios
           .get(`${SERVER_URL}/account/profile`, {
             withCredentials: true,
+            headers: {
+              "x-device-id": fingerprint,
+            },
           })
           .then((profileRes) => {
             store.dispatch(
@@ -70,7 +80,7 @@ globalAxios.interceptors.response.use(
     const headers = error.response?.headers;
 
     const deviceId = headers?.["x-device-id"] as string | undefined;
-   if (deviceId) localStorage.setItem("deviceId", deviceId);
+    if (deviceId) localStorage.setItem("deviceId", deviceId);
     console.log("device id error", deviceId);
 
     const isUnauthenticatedUser = headers?.["x-auth-type"] === "unauth";
