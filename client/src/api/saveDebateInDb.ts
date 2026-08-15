@@ -1,4 +1,4 @@
-import { globalAxios } from "./axios";
+import { globalAxios } from "./axiosInterceptor";
 import type { Message } from "../types";
 
 export async function saveDebateTitle(debateId: string, debateTitle: string) {

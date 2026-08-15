@@ -10,11 +10,10 @@ export const globalAxios = axios.create({
   withCredentials: true,
 });
 
-
 globalAxios.interceptors.request.use((config) => {
-  const csrfToken = getCookie("csrfToken");
-  if (csrfToken) {
-    config.headers["x-csrf-token"] = csrfToken;
+  const deviceId = getCookie("deviceId");
+  if (deviceId) {
+    config.headers["x-device-id"] = deviceId;
   }
   return config;
 });
@@ -22,6 +21,10 @@ globalAxios.interceptors.request.use((config) => {
 globalAxios.interceptors.response.use(
   async (response) => {
     const authType = response.headers?.["x-auth-type"] as string | undefined;
+
+    const deviceId = response.headers?.["x-device-id"] as string | undefined;
+    console.log("device id", deviceId);
+
     if (authType) {
       store.dispatch(setAuthType(authType));
     }
@@ -65,6 +68,10 @@ globalAxios.interceptors.response.use(
   (error) => {
     const status = error.response?.status;
     const headers = error.response?.headers;
+
+    const deviceId = headers?.["x-device-id"] as string | undefined;
+   if (deviceId) localStorage.setItem("deviceId", deviceId);
+    console.log("device id error", deviceId);
 
     const isUnauthenticatedUser = headers?.["x-auth-type"] === "unauth";
     if (isUnauthenticatedUser) {

@@ -1,4 +1,4 @@
-import { globalAxios } from "./axios";
+import { globalAxios } from "./axiosInterceptor";
 import { remainingTimeCounter } from "../utils/remainingTimeCalculator";
 import type { SimpleApiResult } from "../types";
 import { errorHandler } from "../utils/errorHandler";

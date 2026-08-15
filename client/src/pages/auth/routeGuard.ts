@@ -1,5 +1,5 @@
 import { redirect } from "react-router";
-import { globalAxios } from "../../api/axios";
+import { globalAxios } from "../../api/axiosInterceptor";
 import { store } from "../../stores/store";
 
 export async function routeGuard(allowedAuthType: string[], redirectTo: string) {

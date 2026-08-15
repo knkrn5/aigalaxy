@@ -1,4 +1,4 @@
-import "../src/api/axios";
+import "./api/axiosInterceptor";
 import { createBrowserRouter, createRoutesFromElements, RouterProvider, Route, Navigate } from "react-router";
 import React, { useState, useEffect, lazy, Suspense } from "react";
 import MainLayout from "./layout/MainLayout";

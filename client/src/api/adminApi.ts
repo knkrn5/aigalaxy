@@ -1,4 +1,4 @@
-import { globalAxios } from "./axios";
+import { globalAxios } from "./axiosInterceptor";
 import { errorHandler } from "../utils/errorHandler";
 
 export async function removeUserAllSessions(userId: string) {

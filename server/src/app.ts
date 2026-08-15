@@ -48,7 +48,7 @@ app.use((req, res, next) => {
     const corsOptions = {
       origin: req.headers.origin,
       methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
-      exposedHeaders: ["x-token-expired", "x-login-success", "x-authenticated", "x-logout-success", "x-auth-type"],
+      exposedHeaders: ["x-token-expired", "x-login-success", "x-authenticated", "x-logout-success", "x-auth-type", "x-device-id"],
       credentials: true,
     };
     cors(corsOptions)(req, res, next);
@@ -79,7 +79,7 @@ app.get("/", async (req, res, next) => {
 });
 
 app.use("/email", emailRouter);
-app.use("/auth", authRouter);
+app.use("/auth", deviceidentifierMiddleware, authRouter);
 app.use("/oauth", oauthRouter);
 app.use("/files", filesRouter);
 app.use("/ai", initGuestvalidateSessionMiddleware, validateSessionMiddleware, aiRouter);

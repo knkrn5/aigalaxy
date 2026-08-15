@@ -3,7 +3,7 @@ import { Outlet } from "react-router";
 import { AuthContext } from "../../contexts/AuthContext";
 import toast, { Toaster } from "react-hot-toast";
 import type { status } from "../../contexts/AuthContext";
-import { globalAxios } from "../../api/axios";
+import { globalAxios } from "../../api/axiosInterceptor";
 
 import { useAppDispatch } from "../../stores/storeHook";
 import { setUserInfo } from "../../stores/slices/userSlice";
