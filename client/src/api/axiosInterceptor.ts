@@ -21,7 +21,7 @@ globalAxios.interceptors.request.use(async (config) => {
   if (!fingerprint) {
     fingerprint = await getDeviceFingerprint();
   }
-  if (fingerprint) config.headers["x-device-id"] = fingerprint;
+  if (fingerprint) config.headers["x-device-fp"] = fingerprint;
   return config;
 });
 
@@ -29,7 +29,7 @@ globalAxios.interceptors.response.use(
   async (response) => {
     const authType = response.headers?.["x-auth-type"] as string | undefined;
 
-    const deviceId = response.headers?.["x-device-id"] as string | undefined;
+    const deviceId = response.headers?.["x-device-fp"] as string | undefined;
     console.log("device id", deviceId);
 
     if (authType) {
@@ -48,7 +48,7 @@ globalAxios.interceptors.response.use(
           .get(`${SERVER_URL}/account/profile`, {
             withCredentials: true,
             headers: {
-              "x-device-id": fingerprint,
+              "x-device-fp": fingerprint,
             },
           })
           .then((profileRes) => {
@@ -78,10 +78,6 @@ globalAxios.interceptors.response.use(
   (error) => {
     const status = error.response?.status;
     const headers = error.response?.headers;
-
-    const deviceId = headers?.["x-device-id"] as string | undefined;
-    if (deviceId) localStorage.setItem("deviceId", deviceId);
-    console.log("device id error", deviceId);
 
     const isUnauthenticatedUser = headers?.["x-auth-type"] === "unauth";
     if (isUnauthenticatedUser) {

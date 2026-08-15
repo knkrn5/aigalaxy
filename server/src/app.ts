@@ -48,7 +48,7 @@ app.use((req, res, next) => {
     const corsOptions = {
       origin: req.headers.origin,
       methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
-      exposedHeaders: ["x-token-expired", "x-login-success", "x-authenticated", "x-logout-success", "x-auth-type", "x-device-id"],
+      exposedHeaders: ["x-token-expired", "x-login-success", "x-authenticated", "x-logout-success", "x-auth-type", "x-device-fp"],
       credentials: true,
     };
     cors(corsOptions)(req, res, next);
