@@ -20,9 +20,10 @@ import { debateRouter } from "./routes/debateRoute.js";
 import { validateSessionMiddleware } from "./middlewares/sessionMiddleware/validateSession.js";
 import { initGuestvalidateSessionMiddleware } from "./middlewares/sessionMiddleware/initGuestSession.js";
 import { adminRouter } from "./routes/adminRoute.js";
-import { validateRoleAccessMiddleware } from "./middlewares/authMiddlewares.js";
 import type { SessionDatatype } from "./managers/sessionManager.js";
-import { limiter } from "./middlewares/rateLimiter.js";
+import { limiter, threelimiter } from "./middlewares/rateLimiter.js";
+import { deviceidentifierMiddleware } from "./middlewares/deviceIdentifier.js";
+
 
 const app = express();
 
@@ -64,6 +65,8 @@ app.use((req, res, next) => {
   const fullUrl = `${req.protocol}://${req.get("host")}${req.originalUrl}`;
   req.fullUrl = fullUrl;
   console.log("Full URL:", fullUrl);
+
+
   next();
 });
 
@@ -76,7 +79,7 @@ app.get("/", async (req, res, next) => {
 });
 
 app.use("/email", emailRouter);
-app.use("/auth", limiter, authRouter);
+app.use("/auth", authRouter);
 app.use("/oauth", oauthRouter);
 app.use("/files", filesRouter);
 app.use("/ai", initGuestvalidateSessionMiddleware, validateSessionMiddleware, aiRouter);

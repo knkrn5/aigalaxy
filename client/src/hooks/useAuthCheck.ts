@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useAppDispatch } from "../stores/storeHook";
 import { clearUserInfo, setUserInfo } from "../stores/slices/userSlice";
-import { globalAxios } from "../api/axios";
+import { globalAxios } from "../api/axiosInterceptor";
 
 export const useAuthCheck = () => {
   // const [isUserAuthenticated, setIsUserAuthenticated] = useState<boolean | null>(null);

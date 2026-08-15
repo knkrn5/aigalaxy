@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { globalAxios } from '../../../api/axios'
+import { globalAxios } from '../../../api/axiosInterceptor'
 import { removeUserAllSessions, adminDeleteUser } from '../../../api/adminApi';
 
 
