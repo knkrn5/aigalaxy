@@ -79,7 +79,7 @@ app.get("/", async (req, res, next) => {
 });
 
 app.use("/email", emailRouter);
-app.use("/auth", deviceidentifierMiddleware, authRouter);
+app.use("/auth", authRouter);
 app.use("/oauth", oauthRouter);
 app.use("/files", filesRouter);
 app.use("/ai", initGuestvalidateSessionMiddleware, validateSessionMiddleware, aiRouter);

@@ -4,6 +4,8 @@ import { readStream } from "./streamReader";
 import { createMessage } from "../../utils/messageBuilder";
 import type { allModels, Message, CurrentMsgState } from "../../types";
 import { saveDebateMsgs } from "../saveDebateInDb";
+import { deviceFp } from "../../utils/deviceFpManager";
+
 
 export type Persona = "proDebater" | "conDebater";
 
@@ -63,6 +65,7 @@ export async function debater({
       method: "POST",
       headers: {
         "Content-Type": "application/json",
+        "x-device-fp": deviceFp ?? "",
       },
       body: JSON.stringify({
         topic: debateTitle,

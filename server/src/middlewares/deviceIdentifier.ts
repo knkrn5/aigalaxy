@@ -12,9 +12,9 @@ export const deviceidentifierMiddleware = (req: Request, res: Response, next: Ne
   if (!deviceFp) {
     const newDeviceID = randomUUID();
     // res.setHeader("x-device-id", newDeviceID);
-    res.cookie("deviceId", newDeviceID, {
-      maxAge: EnvConfig.envs.SESSION_EXPIRATION * 1000,
-    });
+    // res.cookie("deviceId", newDeviceID, {
+    //   maxAge: EnvConfig.envs.SESSION_EXPIRATION * 1000,
+    // });
     return res.status(403).json("Invalid device ID");
   } else {
     req.deviceFp = deviceFp;

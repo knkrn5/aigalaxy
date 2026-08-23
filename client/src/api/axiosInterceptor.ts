@@ -1,11 +1,11 @@
 import axios from "axios";
 import { store } from "../stores/store";
 import { clearUserInfo, setUserInfo, setAuthType } from "../stores/slices/userSlice";
-import { getCookie } from "../utils/cookieParser";
-import { getDeviceFingerprint } from "../utils/deviceFinterprint";
+import { deviceFp } from "../utils/deviceFpManager";
+// import { getDeviceFingerprint } from "../utils/deviceFinterprintGenerator";
 
 const SERVER_URL = import.meta.env.VITE_SERVER_URL;
-let fingerprint: string | null = null;
+// let fingerprint: string = "";
 
 export const globalAxios = axios.create({
   baseURL: SERVER_URL,
@@ -18,10 +18,12 @@ globalAxios.interceptors.request.use(async (config) => {
     config.headers["x-device-id"] = deviceId;
   } */
 
-  if (!fingerprint) {
-    fingerprint = await getDeviceFingerprint();
-  }
-  if (fingerprint) config.headers["x-device-fp"] = fingerprint;
+  // if (!fingerprint) {
+  //   fingerprint = await getDeviceFingerprint();
+  // }
+
+  // const deviceFp = await getDeviceFp();
+  if (deviceFp) config.headers["x-device-fp"] = deviceFp;
   return config;
 });
 
@@ -48,7 +50,7 @@ globalAxios.interceptors.response.use(
           .get(`${SERVER_URL}/account/profile`, {
             withCredentials: true,
             headers: {
-              "x-device-fp": fingerprint,
+              "x-device-fp": deviceFp,
             },
           })
           .then((profileRes) => {

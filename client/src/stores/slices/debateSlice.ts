@@ -17,7 +17,7 @@ const initialState: ModelState = {
   nonStreamResModel: "openai/gpt-oss-120b:fastest",
   // for future test use llama, mistral
   // proDebaterModel: "mistralai/mistral-small-4-119b-2603",
-  proDebaterModel: "openai/gpt-oss-20b:free",
+  proDebaterModel: "google/gemma-4-31B-it:preferred",
   // conDebaterModel: "bytedance/seed-oss-36b-instruct",
   conDebaterModel: "moonshotai/Kimi-K2.5:fastest",
 };

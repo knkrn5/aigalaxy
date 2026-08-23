@@ -165,6 +165,14 @@ export class LlmConfigs {
       },
       multimodal: false,
     },
+    "google/gemma-4-31B-it:preferred": {
+      model: "google/gemma-4-31B-it:preferred",
+      provider: "hf",
+      reasoning: {
+        isSupported: false,
+      },
+      multimodal: false,
+    },
     "Qwen/Qwen2.5-Coder-32B-Instruct": {
       // model: "Qwen/Qwen3-Coder-30B-A3B-Instruct:fastest",
       model: "Qwen/Qwen2.5-Coder-32B-Instruct",
