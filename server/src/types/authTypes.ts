@@ -15,13 +15,4 @@ type OAuthAuth = {
 
 export type LoginData = CredentialAuth | OAuthAuth;
 
-/* export interface RegisterUserData {
-  firstName: string;
-  lastName?: string;
-  email: string;
-  otp: string;
-  password: string;
-  
-} */
-
 export type RegisterUserData = z.infer<typeof AuthValidator.RegisterSchema>;

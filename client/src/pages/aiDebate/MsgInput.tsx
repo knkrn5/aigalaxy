@@ -4,6 +4,7 @@ import SendButton from "../../components/MsgInputComponents/SendButton";
 import { RoundModeSelector } from "../../components/MsgInputComponents/RoundModeSelector";
 import { useAppSelector } from "../../stores/storeHook";
 import { DebaterSelector } from "../../components/MsgInputComponents/DebaterSelector";
+import FileSelector, { type UploadItem } from "../../components/MsgInputComponents/FileSelector";
 
 interface MsgInputProps {
   isProResponding: boolean;
@@ -23,6 +24,7 @@ export function MsgInput({
   debateTitle,
 }: Readonly<MsgInputProps>) {
   const [InputValue, setInputValue] = useState<string>("");
+  const [uploads, setUploads] = useState<UploadItem[]>([]);
   const { roundMode } = useAppSelector((state) => state.debate);
   // const [placeholder, setPlaceholder] = useState("Ask Anything...");
 
@@ -42,7 +44,6 @@ export function MsgInput({
       setInputValue("");
     }
   };
-  
 
   // useEffect(() => {
   //   const placeholderMessages = [
@@ -68,6 +69,8 @@ export function MsgInput({
       textarea.style.height = "auto";
       textarea.style.height = `${textarea.scrollHeight}px`;
     }
+
+    console.log("previous uploads", uploads);
   }, [InputValue]);
 
   return (
@@ -107,6 +110,7 @@ export function MsgInput({
         <div className="flex justify-between">
           {/* Round Mode Selector */}
           <RoundModeSelector />
+          <FileSelector setUploads={setUploads} />
 
           {/* Debater Selector */}
           <DebaterSelector />
@@ -125,6 +129,23 @@ export function MsgInput({
 
       {/* Footer */}
       <MsgInputFooter />
+
+      {uploads.length > 0 && (
+        <div className="flex flex-col gap-2 mt-2">
+          <div className="h-5 bg-red-500" />
+          {uploads.map((item) => (
+            <div key={item.id} className="flex items-center gap-2">
+              <span className="text-sm text-white">{item.serverFileName}</span>
+              {item.isUploading && (
+                <progress value={item.progress} max={100} className="w-full h-2 rounded bg-secondary">
+                  {item.progress}%
+                </progress>
+              )}
+              {item.error && <span className="text-sm text-red-500">{item.error}</span>}
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
