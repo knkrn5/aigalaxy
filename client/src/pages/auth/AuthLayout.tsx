@@ -5,14 +5,9 @@ import toast, { Toaster } from "react-hot-toast";
 import type { status } from "../../contexts/AuthContext";
 import { globalAxios } from "../../api/axiosInterceptor";
 
-import { useAppDispatch } from "../../stores/storeHook";
-import { setUserInfo } from "../../stores/slices/userSlice";
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import GoogleOauth from "./GoogleOauth";
 import DividerComp from "../../components/ui/DividerComp";
-import LoadingLine from "../../components/ui/LoadingLine";
-import PopupBox from "../../components/ui/popups/popupBox";
-import { IoLogOut } from "react-icons/io5";
 
 
 let toastId: string
