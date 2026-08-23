@@ -34,11 +34,12 @@ export class AuthController {
     try {
       const { sessionId } = req.signedCookies as { sessionId: string };
       const userdata = AuthValidator.RegisterSchema.parse(req.body);
+      const deviceFp = req.deviceFp;
       // const userdata = req.body;
 
       console.log("user data", userdata);
 
-      const result = await AuthService.register(userdata, false, sessionId);
+      const result = await AuthService.register(userdata, false, sessionId, deviceFp);
       if (result.success) {
         res.setHeader("x-auth-type", "auth");
         CookieManager.setCookie(res, "sessionId", result.data, {

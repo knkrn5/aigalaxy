@@ -21,7 +21,6 @@ import { validateSessionMiddleware } from "./middlewares/sessionMiddleware/valid
 import { initGuestvalidateSessionMiddleware } from "./middlewares/sessionMiddleware/initGuestSession.js";
 import { adminRouter } from "./routes/adminRoute.js";
 import type { SessionDatatype } from "./managers/sessionManager.js";
-import { limiter, threelimiter } from "./middlewares/rateLimiter.js";
 import { deviceFpValidatorMiddleware } from "./middlewares/deviceFpValidator.js";
 
 
@@ -29,7 +28,6 @@ const app = express();
 
 const PORT: number = parseInt(process.env.PORT ?? "3000", 10);
 
-// console.log(EnvConfig.envs.ALLOWED_DOMAIN)
 
 declare global {
   namespace Express {
