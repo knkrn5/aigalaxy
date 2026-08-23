@@ -53,7 +53,7 @@ export class AuthService {
     return new ApiResponse(401, false, "Invalid OTP", null);
   }
 
-  static async register(userdata: RegisterUserData, isOauth: boolean, oldSessionId: string) {
+  static async register(userdata: RegisterUserData, isOauth: boolean, oldSessionId: string, deviceFp: string): Promise<ApiResponse> {
     const { otp, ...restUserData } = userdata;
 
     if (!isOauth) {
@@ -76,7 +76,7 @@ export class AuthService {
       await session.commitTransaction();
       await redisClient.del(`otp:${restUserData.email}`);
 
-      const newSessionId = await manageUserSessions(userId.toString(), "user");
+      const newSessionId = await manageUserSessions(userId.toString(), "user", deviceFp);
 
       EmailService.sendEmail(restUserData.email, {
         emailType: "welcome",

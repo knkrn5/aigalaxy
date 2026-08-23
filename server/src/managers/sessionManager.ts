@@ -7,6 +7,7 @@ export interface SessionDatatype {
   role: string;
   isGuest: boolean;
   exp: number;
+  deviceFp: string;
 }
 
 export class SessionManager {

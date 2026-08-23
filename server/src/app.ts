@@ -22,7 +22,7 @@ import { initGuestvalidateSessionMiddleware } from "./middlewares/sessionMiddlew
 import { adminRouter } from "./routes/adminRoute.js";
 import type { SessionDatatype } from "./managers/sessionManager.js";
 import { limiter, threelimiter } from "./middlewares/rateLimiter.js";
-import { deviceidentifierMiddleware } from "./middlewares/deviceIdentifier.js";
+import { deviceFpValidatorMiddleware } from "./middlewares/deviceFpValidator.js";
 
 
 const app = express();
@@ -37,6 +37,7 @@ declare global {
       fullUrl: string;
       sessionId: string;
       sessionData: SessionDatatype;
+      deviceFp: string;
     }
   }
 }
@@ -61,7 +62,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser(EnvConfig.envs.TOKEN_SECRET));
 app.use(express.urlencoded({ extended: true }));
 
-app.use(deviceidentifierMiddleware, (req, res, next) => {
+app.use(deviceFpValidatorMiddleware, (req, res, next) => {
   const fullUrl = `${req.protocol}://${req.get("host")}${req.originalUrl}`;
   req.fullUrl = fullUrl;
   console.log("Full URL:", fullUrl);

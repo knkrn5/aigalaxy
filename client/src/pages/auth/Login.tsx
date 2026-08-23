@@ -148,7 +148,7 @@ export default function Login() {
         {/* Submit Button */}
         <button
           type="submit"
-          // disabled={loginStates.isLoginningIn}
+          disabled={loginStates.isLoginningIn}
           className="init-button auth-button"
         >
           {loginStates.isLoginningIn ? (
