@@ -20,7 +20,7 @@ export default defineConfig({
         "default-src 'self' https://accounts.google.com",
         "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://*.google.com https://*.gstatic.com",
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com",
-        "img-src 'self' data: blob: https://accounts.google.com https://*.google.com",
+        "img-src 'self' data: blob: https://accounts.google.com https://*.google.com http://localhost:3000 http://localhost:* ",
         "connect-src 'self' ws: wss: http://localhost:3000 localhost:* https://accounts.google.com",
         "font-src 'self' data: https://fonts.gstatic.com",
         "frame-src https://accounts.google.com",

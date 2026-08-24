@@ -15,6 +15,8 @@ interface MsgInputProps {
   debateTitle: string;
 }
 
+const SERVER_URL = import.meta.env.VITE_SERVER_URL;
+
 export function MsgInput({
   // isFetching,
   isProResponding,
@@ -73,6 +75,16 @@ export function MsgInput({
     console.log("previous uploads", uploads);
   }, [InputValue]);
 
+  const removeImage = (index: number) => {
+    setUploads((prev) => {
+      const target = prev[index];
+      if (target) {
+        URL.revokeObjectURL(target.previewUrl);
+      }
+      return prev.filter((_, i) => i !== index);
+    });
+  };
+
   return (
     <div className="relative w-[95%] md:max-w-200 mx-auto ">
       <div className="grid grid-rows-[auto_auto] gap-2 pt-1 pb-0.5 px-1 rounded-4xl bg-tertiary border border-secondary ">
@@ -82,7 +94,7 @@ export function MsgInput({
             <div className="flex flex-row flex-nowrap gap-2 p-2 w-full min-w-0 overflow-x-auto">
               {uploads.map((item) => (
                 <div key={item.id} className="shrink-0 flex flex-col gap-1 w-16 ">
-                  <img src={item.previewUrl} alt="" className="w-16 h-16 object-cover rounded-md" />
+                  <img src={`${SERVER_URL}/files/${item.serverFileName}`} alt="" className="w-16 h-16 object-cover rounded-md" />
                   {item.isUploading && (
                     <progress value={item.progress} max={100} className="w-full h-2 rounded bg-secondary">
                       {item.progress}%

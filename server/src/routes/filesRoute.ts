@@ -5,6 +5,7 @@ import { FilesController } from '../controllers/filesController.js';
 const router = Router();
 
 // router.post('/rt{/*path}', AIController.rt);
+router.post('/tu', FilesController.tu);
 router.post('/upload', storage.array('file'), FilesController.upload);
 router.get('/:fileName', FilesController.getFiles);
 

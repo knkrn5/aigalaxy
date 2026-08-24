@@ -8,7 +8,7 @@ export async function uploadFile(
   cb: (progressEvent: AxiosProgressEvent) => void,
 ): Promise<SimpleApiResult> {
   try {
-    const res = await globalAxios.post("/files/upload", formData, {
+    const res = await globalAxios.post("/files/tu", formData, {
       onUploadProgress: (progressEvent) => {
         cb(progressEvent);
       },

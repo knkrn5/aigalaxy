@@ -38,25 +38,16 @@ export default function FileSelector({ setUploads }: FileSelectorProps) {
         const formData = new FormData();
         formData.append("file", file);
 
-        try {
-          /* const res = await globalAxios.post("/files/upload", formData, {
-            onUploadProgress: (progressEvent) => {
-              const total = progressEvent.total ?? file.size;
-              const progress = total ? Math.round((progressEvent.loaded / total) * 100) : 0;
-              setUploads((prev) =>
-                prev.map((item) => (item.id === itemId ? { ...item, progress: Math.min(progress, 100) } : item)),
-              );
-            },
-          }); */
 
-          const res = await uploadFile(formData, (progressEvent) => {
-            const total = progressEvent.total ?? file.size;
-            const progress = total ? Math.round((progressEvent.loaded / total) * 100) : 0;
-            setUploads((prev) =>
-              prev.map((item) => (item.id === itemId ? { ...item, progress: Math.min(progress, 100) } : item)),
-            );
-          });
+        const res = await uploadFile(formData, (progressEvent) => {
+          const total = progressEvent.total ?? file.size;
+          const progress = total ? Math.round((progressEvent.loaded / total) * 100) : 0;
+          setUploads((prev) =>
+            prev.map((item) => (item.id === itemId ? { ...item, progress: Math.min(progress, 100) } : item)),
+          );
+        });
 
+        if (res.success) {
           const uploadedName = Array.isArray(res.message) ? res.message[0] : undefined;
 
           console.log("uploaded files", res.message);
@@ -73,14 +64,14 @@ export default function FileSelector({ setUploads }: FileSelectorProps) {
                 : item,
             ),
           );
-        } catch (err) {
+        } else {
           setUploads((prev) =>
             prev.map((item) =>
               item.id === itemId
                 ? {
                     ...item,
                     isUploading: false,
-                    error: axios.isAxiosError(err) ? err.response?.data?.message || err.message : "Upload failed",
+                    error: res.message,
                   }
                 : item,
             ),

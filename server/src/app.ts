@@ -60,7 +60,8 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser(EnvConfig.envs.TOKEN_SECRET));
 app.use(express.urlencoded({ extended: true }));
 
-app.use(deviceFpValidatorMiddleware, (req, res, next) => {
+// app.use(deviceFpValidatorMiddleware);
+app.use((req, res, next) => {
   const fullUrl = `${req.protocol}://${req.get("host")}${req.originalUrl}`;
   req.fullUrl = fullUrl;
   console.log("Full URL:", fullUrl);

@@ -1,8 +1,21 @@
-import type { Request, Response, NextFunction } from 'express-serve-static-core';
+import type { Request, Response, NextFunction } from "express";
 import { FilesService } from '../services/filesService.js';
 
 export class FilesController {
   private constructor() {}
+
+  static async tu(req: Request, res: Response, next: NextFunction) {
+    const files = req.files as Express.Multer.File[];
+    console.log("files 1", req.body)
+    try {
+      const result = FilesService.tu(files);
+      return res.status(result.statusCode).json(result.data);
+    } catch (err) {
+      console.log('error msg', (err as Error).message);
+      next(err);
+    }
+  }
+
 
   static async upload(req: Request, res: Response, next: NextFunction) {
     const files = req.files as Express.Multer.File[];
