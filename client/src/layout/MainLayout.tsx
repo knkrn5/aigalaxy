@@ -53,12 +53,12 @@ export default function MainLayout() {
 
       {/* Main content area with header, content */}
       <div className="relative grid grid-rows-[auto_1fr] h-dvh">
-        <div>
+        <div className="">
           <Header toggleSidebar={toggleSidebar} IsSidebarOpen={IsSidebarOpen} isSmallScreen={isSmallScreen} isUserAuthenticated={isUserAuthenticated} />
         </div>
 
         {/* Middle Content */}
-        <div className="bg-primary overflow-y-auto overflow-x-hidden">
+        <div className="bg-primary overflow-y-auto overflow-x-hidden ">
           <Outlet />
         </div>
       </div>

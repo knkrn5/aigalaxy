@@ -74,9 +74,26 @@ export function MsgInput({
   }, [InputValue]);
 
   return (
-    <div className=" relative w-[95%] md:max-w-200 mx-auto">
-      <div className="grid grid-rows-[auto_auto] gap-2 pt-1 pb-0.5 px-1 rounded-4xl bg-tertiary border border-secondary">
-        <div className="">
+    <div className="relative w-[95%] md:max-w-200 mx-auto ">
+      <div className="grid grid-rows-[auto_auto] gap-2 pt-1 pb-0.5 px-1 rounded-4xl bg-tertiary border border-secondary ">
+        <div className="min-w-0 overflow-hidden">
+          {/* files */}
+          {uploads.length > 0 && (
+            <div className="flex flex-row flex-nowrap gap-2 p-2 w-full min-w-0 overflow-x-auto">
+              {uploads.map((item) => (
+                <div key={item.id} className="shrink-0 flex flex-col gap-1 w-16 ">
+                  <img src={item.previewUrl} alt="" className="w-16 h-16 object-cover rounded-md" />
+                  {item.isUploading && (
+                    <progress value={item.progress} max={100} className="w-full h-2 rounded bg-secondary">
+                      {item.progress}%
+                    </progress>
+                  )}
+                  {item.error && <span className="text-xs text-red-500">{item.error}</span>}
+                </div>
+              ))}
+            </div>
+          )}
+
           {debateTitle && (
             <div
               className={`text-center text-sm text-primary font-extrabold bg-primary p-2 rounded-t-3xl  rounded-b-md `}
@@ -129,23 +146,6 @@ export function MsgInput({
 
       {/* Footer */}
       <MsgInputFooter />
-
-      {uploads.length > 0 && (
-        <div className="flex flex-col gap-2 mt-2">
-          <div className="h-5 bg-red-500" />
-          {uploads.map((item) => (
-            <div key={item.id} className="flex items-center gap-2">
-              <span className="text-sm text-white">{item.serverFileName}</span>
-              {item.isUploading && (
-                <progress value={item.progress} max={100} className="w-full h-2 rounded bg-secondary">
-                  {item.progress}%
-                </progress>
-              )}
-              {item.error && <span className="text-sm text-red-500">{item.error}</span>}
-            </div>
-          ))}
-        </div>
-      )}
     </div>
   );
 }
