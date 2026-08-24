@@ -1,4 +1,5 @@
 import { ApiResponse } from "../dtos/apiResponse.js";
+import { AppError } from "../dtos/appError.js";
 import { FilesManager } from "../managers/filesManager.js";
 import { FilepathManager } from "../utils/filepathManager.js";
 
@@ -23,9 +24,12 @@ export class FilesService {
     if (!files || files.length === 0) {
       return new ApiResponse(404, false, "No files uploaded", null);
     }
-    // console.log('Service Upload Files received:', files);
+    console.log("Service Upload Files received:", files);
 
     const fileNames = files.map((file) => {
+      if (file.size > 1 * 1024 * 1024) {
+        throw new AppError({ statusCode: 413, message: "File size exceeds the limit of 1MB" });
+      }
       return { originalName: file.originalname, fileName: file.filename };
     });
     // console.log('Uploaded files:', fileNames);
@@ -34,8 +38,6 @@ export class FilesService {
   }
 
   static async getFiles(fileName: string): Promise<ApiResponse> {
-    console.log(fileName);
-
     const filePath = FilepathManager.createSourceCodeApath("public", fileName);
     const doesFileExist = await FilesManager.doesFileExists(filePath);
 

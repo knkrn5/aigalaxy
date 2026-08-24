@@ -3,14 +3,15 @@ import { globalAxios } from "../../api/axiosInterceptor";
 import axios from "axios";
 import { FaPlus } from "react-icons/fa6";
 import { uploadFile } from "../../api/fileUploadApi";
+import toast from "react-hot-toast";
 
 export type UploadItem = {
   id: string;
-  previewUrl: string;
+  // previewUrl: string;
   serverFileName?: string;
   progress: number;
   isUploading: boolean;
-  error?: string;
+  // error?: string;
 };
 
 interface FileSelectorProps {
@@ -25,7 +26,7 @@ export default function FileSelector({ setUploads }: FileSelectorProps) {
 
     const freshItems: UploadItem[] = files.map((file, index) => ({
       id: `${file.name}-${file.size}-${file.lastModified}-${Date.now()}-${index}`,
-      previewUrl: URL.createObjectURL(file),
+      // previewUrl: URL.createObjectURL(file),
       progress: 0,
       isUploading: true,
     }));
@@ -37,7 +38,6 @@ export default function FileSelector({ setUploads }: FileSelectorProps) {
         const itemId = freshItems[index].id;
         const formData = new FormData();
         formData.append("file", file);
-
 
         const res = await uploadFile(formData, (progressEvent) => {
           const total = progressEvent.total ?? file.size;
@@ -65,17 +65,8 @@ export default function FileSelector({ setUploads }: FileSelectorProps) {
             ),
           );
         } else {
-          setUploads((prev) =>
-            prev.map((item) =>
-              item.id === itemId
-                ? {
-                    ...item,
-                    isUploading: false,
-                    error: res.message,
-                  }
-                : item,
-            ),
-          );
+          toast.error(res.message);
+          setUploads((prev) => prev.filter((item) => item.id !== itemId));
         }
       }),
     );
@@ -103,7 +94,14 @@ export default function FileSelector({ setUploads }: FileSelectorProps) {
       <button onClick={() => fileInputRef.current?.click()} className="" title="Upload image" type="button">
         <FaPlus className="text-primary" />
       </button>
-      <input type="file" ref={fileInputRef} onChange={handleFileChange} className="hidden" multiple accept="image/*" />
+      <input
+        type="file"
+        ref={fileInputRef}
+        onChange={handleFileChange}
+        className="hidden"
+        multiple
+        accept="image/*,application/pdf"
+      />
     </div>
   );
 }

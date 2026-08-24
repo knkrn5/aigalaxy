@@ -5,6 +5,7 @@ import { RoundModeSelector } from "../../components/MsgInputComponents/RoundMode
 import { useAppSelector } from "../../stores/storeHook";
 import { DebaterSelector } from "../../components/MsgInputComponents/DebaterSelector";
 import FileSelector, { type UploadItem } from "../../components/MsgInputComponents/FileSelector";
+import { RxCross2 } from "react-icons/rx";
 
 interface MsgInputProps {
   isProResponding: boolean;
@@ -77,10 +78,10 @@ export function MsgInput({
 
   const removeImage = (index: number) => {
     setUploads((prev) => {
-      const target = prev[index];
-      if (target) {
+      // const target = prev[index];
+      /*    if (target) {
         URL.revokeObjectURL(target.previewUrl);
-      }
+      } */
       return prev.filter((_, i) => i !== index);
     });
   };
@@ -93,14 +94,39 @@ export function MsgInput({
           {uploads.length > 0 && (
             <div className="flex flex-row flex-nowrap gap-2 p-2 w-full min-w-0 overflow-x-auto">
               {uploads.map((item) => (
-                <div key={item.id} className="shrink-0 flex flex-col gap-1 w-16 ">
-                  <img src={`${SERVER_URL}/files/${item.serverFileName}`} alt="" className="w-16 h-16 object-cover rounded-md" />
+                <div key={item.id} className="relative  shrink-0 flex flex-col gap-1 w-16 ">
+                  <button
+                    type="button"
+                    className="init-button absolute top-2 right-2 bg-red-500 text-white rounded-full w-4 h-4 flex items-center justify-center"
+                    onClick={() => removeImage(uploads.indexOf(item))}
+                  >
+                    <RxCross2 />
+                  </button>
+
+                  <img
+                    src={`${SERVER_URL}/files/${item.serverFileName}`}
+                    alt=""
+                    className="w-16 h-16 object-cover rounded-md"
+                  />
+
+                  {item.serverFileName?.endsWith(".pdf") && (
+                    // <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center bg-black bg-opacity-50 text-white text-xs font-bold rounded-md">
+                    //   PDF
+                    // </div>
+                    <div className="w-16 h-16 overflow-hidden rounded-md">
+                      <embed
+                        src={`${SERVER_URL}/files/${item.serverFileName}`}
+                        type="application/pdf"
+                        className="w-full h-full"
+                      />
+                    </div>
+                  )}
                   {item.isUploading && (
                     <progress value={item.progress} max={100} className="w-full h-2 rounded bg-secondary">
                       {item.progress}%
                     </progress>
                   )}
-                  {item.error && <span className="text-xs text-red-500">{item.error}</span>}
+                  {/* {item.error && <span className="text-xs text-red-500">{item.error}</span>} */}
                 </div>
               ))}
             </div>
