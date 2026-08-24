@@ -20,6 +20,7 @@ export class FilesController {
       console.log(`Received ${cc} bytes`);
     });
     req.on("close", () => console.log("close", req.readableEnded)); // debug
+    console.log("headers", req.headers)
     const raw = Buffer.concat(chunks);
     console.log(raw.slice(0, 500).toString("binary"));
 

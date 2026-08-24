@@ -22,7 +22,7 @@ export class FilesService {
 
   static upload(files: Express.Multer.File[]): ApiResponse {
     if (!files || files.length === 0) {
-      return new ApiResponse(404, false, "No files uploaded", null);
+      // return new ApiResponse(404, false, "No files uploaded", null);
     }
     console.log("Service Upload Files received:", files);
 

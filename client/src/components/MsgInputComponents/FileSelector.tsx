@@ -100,7 +100,7 @@ export default function FileSelector({ setUploads }: FileSelectorProps) {
         onChange={handleFileChange}
         className="hidden"
         multiple
-        accept="image/*,application/pdf"
+        accept="image/*,application/pdf,video/*"
       />
     </div>
   );

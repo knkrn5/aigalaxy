@@ -16,6 +16,10 @@ const storage = multer({
       // })
     },
   }),
+
+  limits: {
+    fileSize: 1 * 1024 * 1024, // 1 MB
+  },
 });
 
 export { storage };
