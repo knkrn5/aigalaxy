@@ -10,19 +10,21 @@ export class FilesController {
 
     let cc = 0;
     const chunks: Buffer[] = [];
-    req.on("data", (c) => {
-      chunks.push(c);
-      cc += c.length;
-      console.log("chunk", c.length);
+    await new Promise<void>((resolve, reject) => {
+      req.on("data", (c) => {
+        chunks.push(c);
+        cc += c.length;
+        console.log("chunk", c.length);
+      });
+      req.on("error", reject);
+      req.on("end", () => {
+        console.log(`Received ${cc}`);
+        resolve();
+      });
     });
-    req.on("error", (e) => console.error(e));
-    req.on("end", () => {
-      console.log(`Received ${cc} bytes`);
-    });
-    req.on("close", () => console.log("close", req.readableEnded)); // debug
-    console.log("headers", req.headers)
+    // console.log("headers", req.headers)
     const raw = Buffer.concat(chunks);
-    console.log(raw.slice(0, 500).toString("binary"));
+    console.log(raw.slice(0, 500).toString("utf-8"));
 
     try {
       const result = FilesService.tu(files);
@@ -37,7 +39,7 @@ export class FilesController {
     const files = req.files as Express.Multer.File[];
     try {
       const result = FilesService.upload(files);
-      return res.status(result.statusCode).json(result.data);
+      return res.status(result.statusCode).json(result.success ? result.data : result.message);
     } catch (err) {
       console.log("error msg", (err as Error).message);
       next(err);

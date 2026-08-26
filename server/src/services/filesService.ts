@@ -22,13 +22,13 @@ export class FilesService {
 
   static upload(files: Express.Multer.File[]): ApiResponse {
     if (!files || files.length === 0) {
-      // return new ApiResponse(404, false, "No files uploaded", null);
+      return new ApiResponse(404, false, "No files uploaded", null);
     }
     console.log("Service Upload Files received:", files);
 
     const fileNames = files.map((file) => {
       if (file.size > 1 * 1024 * 1024) {
-        throw new AppError({ statusCode: 413, message: "File size exceeds the limit of 1MB" });
+        // throw new AppError({ statusCode: 413, message: "File size exceeds the limit of 1MB" });
       }
       return { originalName: file.originalname, fileName: file.filename };
     });

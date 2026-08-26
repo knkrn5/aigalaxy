@@ -3,17 +3,13 @@ import { Outlet } from "react-router";
 import { AuthContext } from "../../contexts/AuthContext";
 import toast, { Toaster } from "react-hot-toast";
 import type { status } from "../../contexts/AuthContext";
-import { globalAxios } from "../../api/axiosInterceptor";
-
-import { GoogleOAuthProvider } from '@react-oauth/google';
+import { GoogleOAuthProvider } from "@react-oauth/google";
 import GoogleOauth from "./GoogleOauth";
 import DividerComp from "../../components/ui/DividerComp";
 
-
-let toastId: string
+let toastId: string;
 
 function authToaster(message: string, status?: status) {
-
   switch (status) {
     case "success":
       toastId = toast.success(message, {
@@ -47,8 +43,6 @@ function authToaster(message: string, status?: status) {
         toasterId: "authToaster",
       });
   }
-
-
 }
 
 export default function AuthLayout() {
@@ -78,8 +72,9 @@ export default function AuthLayout() {
       <AuthContext.Provider value={authContextValue}>
         <div className="p-4 flex flex-col items-center justify-center h-full bg-radial-primary ">
           <div
-            className={`w-full max-w-md p-7 bg-secondary text-primary rounded-3xl shadow-primary ${isVisible ? "opacity-100 scale-100" : "opacity-0 scale-90"
-              } transition-transform duration-500 ease-out`}
+            className={`w-full max-w-md p-7 bg-secondary text-primary rounded-3xl shadow-primary ${
+              isVisible ? "opacity-100 scale-100" : "opacity-0 scale-90"
+            } transition-transform duration-500 ease-out`}
           >
             <Outlet />
 
@@ -95,7 +90,12 @@ export default function AuthLayout() {
               toastOptions={{
                 className: "",
                 style: {
-                  minWidth: "max-content",
+                  // minWidth: "max-content",
+                  width: "fit-content",
+                  maxWidth: "500px",
+                  whiteSpace: "normal",
+                  overflowWrap: "anywhere",
+                  wordBreak: "break-word",
                   animation: "slideInRight 0.5s, fadeOut 0.5s 2.5s",
                 },
                 success: {
@@ -106,7 +106,6 @@ export default function AuthLayout() {
                   style: {
                     backgroundColor: "#50b322",
                     color: "white",
-                    minWidth: "max-content",
                     // whiteSpace: "nowrap",
                     // fontWeight: "bold",
                     border: "1px solid green",
@@ -121,7 +120,6 @@ export default function AuthLayout() {
                   style: {
                     backgroundColor: "red",
                     color: "white",
-                    minWidth: "max-content",
                     border: "1px solid red",
                     boxShadow: "0 0 10px 1px #4f1714",
                   },
