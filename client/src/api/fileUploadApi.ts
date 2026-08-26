@@ -19,3 +19,13 @@ export async function uploadFile(
     return errorHandler(err, "Failed to upload file");
   }
 }
+
+
+export async function deleteFile(fileName: string): Promise<SimpleApiResult> {
+  try {
+    const res = await globalAxios.delete(`/files/${fileName}`);
+    return { success: true, message: res.data };
+  } catch (err) {
+    return errorHandler(err, "Failed to delete file");
+  }
+}

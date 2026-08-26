@@ -3,6 +3,8 @@ import { AppError } from "../dtos/appError.js";
 import { FilesManager } from "../managers/filesManager.js";
 import { FilepathManager } from "../utils/filepathManager.js";
 
+import { rm } from "node:fs/promises";
+
 export class FilesService {
   private constructor() {}
 
@@ -46,5 +48,17 @@ export class FilesService {
     }
 
     return new ApiResponse(200, true, "File retrieved successfully", filePath);
+  }
+
+  static async remFiles(fileName: string): Promise<ApiResponse> {
+    const filePath = FilepathManager.createSourceCodeApath("public", fileName);
+    const doesFileExist = await FilesManager.doesFileExists(filePath);
+
+    if (!doesFileExist) {
+      return new ApiResponse(404, false, "File not found", null);
+    }
+
+    await rm(filePath);
+    return new ApiResponse(200, true, "File deleted successfully", null);
   }
 }

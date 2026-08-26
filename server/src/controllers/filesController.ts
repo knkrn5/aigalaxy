@@ -68,4 +68,18 @@ export class FilesController {
       next(err);
     }
   }
+
+  static async remFiles(req: Request, res: Response, next: NextFunction) {
+    try {
+      const fileName = req.params.fileName as string;
+      console.log("Controller remFiles received:", fileName);
+
+      const result = await FilesService.remFiles(fileName);
+
+      return res.status(result.statusCode).json(result.message);
+    } catch (err) {
+      console.log("error msg", (err as Error).message);
+      next(err);
+    }
+  }
 }

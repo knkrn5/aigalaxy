@@ -6,6 +6,7 @@ import { useAppSelector } from "../../stores/storeHook";
 import { DebaterSelector } from "../../components/MsgInputComponents/DebaterSelector";
 import FileSelector, { type UploadItem } from "../../components/MsgInputComponents/FileSelector";
 import { RxCross2 } from "react-icons/rx";
+import { deleteFile } from "../../api/fileUploadApi";
 
 interface MsgInputProps {
   isProResponding: boolean;
@@ -78,10 +79,7 @@ export function MsgInput({
 
   const removeImage = (index: number) => {
     setUploads((prev) => {
-      // const target = prev[index];
-      /*    if (target) {
-        URL.revokeObjectURL(target.previewUrl);
-      } */
+      deleteFile(prev[index].serverFileName || "");
       return prev.filter((_, i) => i !== index);
     });
   };

@@ -62,4 +62,6 @@ router.get("/down", (req, res) => {
   });
 });
 
+router.delete("/:fileName", FilesController.remFiles);
+
 export { router as filesRouter };
