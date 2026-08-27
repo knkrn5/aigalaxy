@@ -9,7 +9,6 @@ import {
 } from "openai";
 import { AppError } from "../dtos/appError.js";
 import type { fullLlmConfigType } from "../configs/llmConfigs.js";
-import { fi } from "zod/locales";
 
 export type ExtractedFile =
   | {
@@ -192,6 +191,14 @@ export async function* openaiClientLlm(
           fullMsg.content += content;
           yield { type: "content", value: content };
         }
+
+        if (chunk.usage) {
+          console.log("USAGE:", chunk.usage);
+
+          console.log("Input tokens:", chunk.usage.prompt_tokens);
+          console.log("Output tokens:", chunk.usage.completion_tokens);
+          console.log("Total tokens:", chunk.usage.total_tokens);
+        }
       }
 
       console.log("full msg after for loop in client");
@@ -209,6 +216,8 @@ export async function* openaiClientLlm(
       // const completionContent2 = completion.choices[0]?.message?.reasoning ?? "";
       // process.stdout.write(`content: ${completionContent}`);
       // yield `CONTENT: ${completionContent}`;
+
+      console.log(completion.usage);
       yield { type: "fullMsg", value: { reasoning: "", content: completionContent } };
     }
 

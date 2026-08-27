@@ -13,9 +13,7 @@ const storage = multer({
       cb(null, `${id}${ext}`);
 
       let cc = 0;
-      const chunks: Buffer[] = [];
         req.on("data", (c) => {
-          chunks.push(c);
           cc += c.length;
           if (cc > 1 * 1024 * 1024 + 5000) {
             req.destroy();

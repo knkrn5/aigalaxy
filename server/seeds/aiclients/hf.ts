@@ -1,6 +1,5 @@
 import { readFile } from "node:fs/promises";
 import OpenAI from "openai";
-import type { LlmConfigType } from "../../../src/configs/llmConfigs.js";
 
 process.loadEnvFile(".env");
 
@@ -11,7 +10,7 @@ const client = new OpenAI({
 
 const stream = true;
 
-export async function hf1(llmConfig?: LlmConfigType, question?: string, image_b64?: string[]) {
+export async function hf1(question: string, image_b64?: string[]) {
   const content: Array<any> = [];
 
   const contentMsg = {
@@ -32,8 +31,6 @@ export async function hf1(llmConfig?: LlmConfigType, question?: string, image_b6
     }
   }
 
-  console.log("hf model", llmConfig?.model);
-
   try {
     const chatCompletion = await client.chat.completions.create({
       // model: llmConfig.model,
@@ -45,7 +42,7 @@ export async function hf1(llmConfig?: LlmConfigType, question?: string, image_b6
         },
         {
           role: "user",
-          content: "Hii",
+          content,
         },
       ],
       // temperature: 1.0,
@@ -58,19 +55,27 @@ export async function hf1(llmConfig?: LlmConfigType, question?: string, image_b6
       for await (const chunk of chatCompletion) {
         console.log(chunk.choices[0]?.delta);
 
-        if (llmConfig?.reasoning.isSupported) {
-          const reasoning = chunk.choices[0]?.delta?.[llmConfig.reasoning.responseField];
-          // if (reasoning) process.stdout.write(reasoning);
-          // if (reasoning) yield `REASONING: ${reasoning}\n\n`;
-        }
+        const reasoning = chunk.choices[0]?.delta?.reasoning;
+        // if (reasoning) process.stdout.write(reasoning);
+        // if (reasoning) yield `REASONING: ${reasoning}\n\n`;
 
         const content = chunk.choices?.[0]?.delta?.content;
         // if (content) process.stdout.write(content);
         // if (content) yield `CONTENT: ${content}\n\n`;
+
+        // Usage is normally provided on the final chunk
+        if (chunk.usage) {
+          console.log("USAGE:", chunk.usage);
+
+          console.log("Input tokens:", chunk.usage.prompt_tokens);
+          console.log("Output tokens:", chunk.usage.completion_tokens);
+          console.log("Total tokens:", chunk.usage.total_tokens);
+        }
       }
     else {
       const completionContent = chatCompletion.choices[0]?.message?.content ?? "";
       console.log("completion content", completionContent);
+      console.log(chatCompletion.usage);
       // yield `CONTENT: ${completionContent}\n\n`;
     }
   } catch (err: any) {
@@ -79,7 +84,7 @@ export async function hf1(llmConfig?: LlmConfigType, question?: string, image_b6
   }
 }
 
-hf1();
+hf1("who r u");
 
 //  BadRequestError: 400 The requested model 'test' does not exist. // for invalid model
 // APIConnectionError: Connection error // for invalid base url

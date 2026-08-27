@@ -105,7 +105,5 @@ export class AIService {
 
     console.log("ai end msg from server", fullMsg);
 
-    // res.write("anwser")
-    // res.end("ai res ended");
   }
 }
