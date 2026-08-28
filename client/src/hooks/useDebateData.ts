@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { getAllDebates, getMessages } from "../utils/indexedDb";
 
 import type { Message } from "../types";
-import { getDebateTitle, getDebateMsgs } from "../api/saveDebateInDb";
+import { getDebateTitle, getDebateMsgs } from "../api/debateDataInDb";
 import { useAppSelector } from "../stores/storeHook";
 import { useDebateTitlesData } from "./useDebateTilesData";
 import { selectIsUserAuthenticated } from "../stores/slices/userSlice";
@@ -61,7 +61,7 @@ export function useDebateData({ debateId, setMessages, setDebateTitle }: UseDeba
     return () => {
       cancelled = true;
     };
-  }, [debateId, setMessages, isUserAuthenticated]); // No debateTitles here! So it won't fetch messages twice.
+  }, [debateId, setMessages, isUserAuthenticated]);
 
   return { isLoadingFromDb, debateTitles };
 }

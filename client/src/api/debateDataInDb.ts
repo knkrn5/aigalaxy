@@ -10,14 +10,14 @@ export async function saveDebateTitle(debateId: string, debateTitle: string) {
   }
 }
 
-export async function saveDebateMsgs(debateId: string, debateMsg: Message) {
+/* export async function saveDebateMsgs(debateId: string, debateMsg: Message) {
   try {
     const res = await globalAxios.post("/debate/save-msg", { debateId, debateMsg }, { withCredentials: true });
     console.log("Messages saved:", res.data);
   } catch (err) {
     console.log("Error saving messages:", err);
   }
-}
+} */
 
 export async function getDebateTitle(): Promise<any[]> {
   try {

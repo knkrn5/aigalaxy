@@ -3,12 +3,12 @@ import { nonStreamRes } from "../api/nonStreamRes";
 import { addDebate } from "../utils/indexedDb";
 import toast from "react-hot-toast";
 import { useAppSelector } from "../stores/storeHook";
-import { saveDebateTitle } from "../api/saveDebateInDb";
+import { saveDebateTitle } from "../api/debateDataInDb";
 
 export function useDebateTitle(debateId: string) {
   const [debateTitle, setDebateTitle] = useState<string>("");
 
-  const { nonStreamResModel } = useAppSelector((state) => state.debate);
+  const { evaluatorModel } = useAppSelector((state) => state.debate);
 
   const validateAndSetTitle = async (userInput: string): Promise<string | null> => {
     if (debateTitle && debateTitle !== "Untitled") {
@@ -21,7 +21,7 @@ export function useDebateTitle(debateId: string) {
     });
 
     try {
-      const isDebateable = await nonStreamRes(userInput, "isDebatable", nonStreamResModel);
+      const isDebateable = await nonStreamRes(userInput, "isDebatable", evaluatorModel);
 
       if (isDebateable.trim() === "false") {
         toast.error("Topic is not debateable", {
@@ -34,7 +34,7 @@ export function useDebateTitle(debateId: string) {
         id: toastId,
       });
 
-      const title = await nonStreamRes(userInput, "titleGenerator", nonStreamResModel);
+      const title = await nonStreamRes(userInput, "titleGenerator", evaluatorModel);
 
       setDebateTitle(title);
       // await addDebate(debateId, title);

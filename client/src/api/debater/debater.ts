@@ -1,11 +1,10 @@
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import { saveMessages } from "../../utils/indexedDb";
+// import { saveMessages } from "../../utils/indexedDb";
 import { readStream } from "./streamReader";
 import { createMessage } from "../../utils/messageBuilder";
 import type { allModels, Message, CurrentMsgState } from "../../types";
-import { saveDebateMsgs } from "../saveDebateInDb";
+// import { saveDebateMsgs } from "../saveDebateInDb";
 import { deviceFp } from "../../utils/deviceFpManager";
-
 
 export type Persona = "proDebater" | "conDebater";
 
@@ -54,8 +53,6 @@ export async function debater({
     const newMessage = createMessage(role, llm, content);
     baseHistory = [...baseHistory, newMessage];
     setMessages((prev) => [...prev, newMessage]);
-    // await saveMessages(debateId, newMessage);
-    await saveDebateMsgs(debateId, newMessage);
     return baseHistory;
   };
 
@@ -97,14 +94,6 @@ export async function debater({
     // }
 
     function resAccumulator(chunk: { type: "reasoning" | "content"; value: string }) {
-      // if (chunk.type === "reasoning") {
-      //   fullMsg.reasoning += chunk.value;
-      //   setCurrentMsg((prev) => ({ ...prev, ...fullMsg }));
-      // } else if (chunk.type === "content") {
-      //   fullMsg.content += chunk.value;
-      //   setCurrentMsg((prev) => ({ ...prev, ...fullMsg }));
-      // }
-
       fullMsg[chunk.type] += chunk.value;
 
       setCurrentMsg((prev) => ({
@@ -123,11 +112,6 @@ export async function debater({
     });
 
     if (fullMsg.content.trim() && !controller.signal.aborted) {
-      // const newMessage = createMessage(role, llm, { reasoning: fullMsg.reasoning, content: fullMsg.content });
-      // baseHistory = [...baseHistory, newMessage];
-      // setMessages((prev) => [...prev, newMessage]);
-      // await saveMessages(debateId, newMessage);
-      // await saveDebateMsgs(debateId, newMessage);
       await saveAndUpdateMessage(fullMsg);
     }
 
@@ -140,19 +124,9 @@ export async function debater({
       console.log(`Fetch aborted in ${persona} response`);
 
       if (fullMsg.content.trim()) {
-        // const newMessage = createMessage(role, llm, { reasoning: fullMsg.reasoning, content: fullMsg.content });
-        // baseHistory = [...baseHistory, newMessage];
-        // setMessages((prev) => [...prev, newMessage]);
-        // await saveMessages(debateId, newMessage);
-        // await saveDebateMsgs(debateId, newMessage);
         const messages = await saveAndUpdateMessage(fullMsg);
         return messages;
       } else {
-        // const newMessage = createMessage(role, llm, { reasoning: "", content: "Stream Aborted by User" });
-        // baseHistory = [...baseHistory, newMessage];
-        // setMessages((prev) => [...prev, newMessage]);
-        // await saveMessages(debateId, newMessage);
-        // await saveDebateMsgs(debateId, newMessage);
         const messages = await saveAndUpdateMessage({ reasoning: "", content: "Stream Aborted by User" });
         return messages;
       }

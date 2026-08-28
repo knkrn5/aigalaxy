@@ -6,6 +6,8 @@ import type { LlmConfigKeys, fullLlmConfigType } from "../configs/llmConfigs.js"
 import { openaiClientLlm } from "../clients/openaiClient.js";
 import { PersonaConfigs, type PersonaKeys } from "../configs/personaConfigs.js";
 import { createMessage } from "../utils/messageBuilder.js";
+import { DebateService } from "./debateService.js";
+import { AppError } from "../dtos/appError.js";
 
 export class AIService {
   private constructor() {}
@@ -48,23 +50,16 @@ export class AIService {
     userId: string,
     debateId: string,
   ) {
-    // let aires;
-    console.log("user id in service", userId)
-
-    let fullLlmConfig: fullLlmConfigType;
     const role = persona === "proDebater" ? "user" : "assistant";
     const modelConfig = LlmConfigs.getLlmConfig(llm);
     if (!modelConfig) {
-      throw new Error(`Model configuration for ${llm} not found`);
-      // return new ApiResponse(
-      //   404,
-      //   false,
-      //   "Model configuration not found",
-      //   `${llm} configuration not found`,
-      // );
+      throw new AppError({
+        statusCode: 404,
+        message: `Model configuration for ${llm} not found`,
+      });
     }
 
-    fullLlmConfig = {
+    const fullLlmConfig = {
       ...modelConfig,
       ...LlmConfigs.getLlmProviderAuthConfig(modelConfig.provider),
     };
@@ -76,14 +71,9 @@ export class AIService {
 
     let aires = openaiClientLlm(fullLlmConfig, topic, personaPrompt, stream, history, signal, extractedContents);
 
-    const fullMsg = {
-      id: (Date.now() + Math.random()).toString(),
-      role: persona === "proDebater" ? "user" : "assistant",
-      fullMsg: {
-        content: "",
-        reasoning: "",
-      },
-      timestamp: new Date(),
+    let fullMsg = {
+      reasoning: "",
+      content: "",
     };
 
     for await (const chunk of aires) {
@@ -92,7 +82,7 @@ export class AIService {
       if (chunk.type === "fullMsg") {
         // fullMsg.fullMsg.reasoning = chunk.value.reasoning;
         // fullMsg.fullMsg.content = chunk.value.content;
-        fullMsg.fullMsg = chunk.value;
+        fullMsg = chunk.value;
 
         if (stream) continue;
       }
@@ -100,7 +90,13 @@ export class AIService {
       // yield new ApiResponse(200, true, 'AI response chunk', chunk);
     }
 
-    const createdMessage = createMessage(role, llm, fullMsg.fullMsg, fullMsg.id);
+    const createdMessage = createMessage(role, llm, fullMsg);
+    if (persona !== "titleGenerator") {
+      if (!debateId) {
+        throw new AppError({ statusCode: 403, message: "Debate id is required" });
+      }
+      DebateService.saveDebateMsg(userId, debateId, createdMessage);
+    }
     console.log("created ai end msg from server", createdMessage);
   }
 }

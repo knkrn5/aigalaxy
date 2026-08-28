@@ -2,7 +2,7 @@ import { useRef } from "react";
 import type { allModels, Message, CurrentMsgState, RoundModeType } from "../types";
 import toast from "react-hot-toast";
 import { createMessage } from "../utils/messageBuilder";
-import { saveDebateMsgs } from "../api/saveDebateInDb";
+import { saveDebateMsgs } from "../api/debateDataInDb";
 import { debater } from "../api/debater/debater";
 import { useAppDispatch, useAppSelector } from "../stores/storeHook";
 import { setNextPersona } from "../stores/slices/debateSlice";
@@ -139,7 +139,12 @@ export function useDebateRounds({
         }
       }
     } catch (error: unknown) {
-      const err = error instanceof Error ? error.message : "Unexpected error occurred in Debate Rounds";
+      const err =
+        error instanceof Error
+          ? error.message
+          : typeof error === "string"
+            ? error
+            : "Unexpected error occurred in Debate Rounds";
       toast.error(err);
       console.log("error in runDebateRounds", error);
     } finally {

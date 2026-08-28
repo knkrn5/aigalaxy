@@ -3,7 +3,8 @@ import type { Request, Response, NextFunction } from "express";
 import type { FileNamesType } from "../utils/filesParser.js";
 import type { LlmConfigKeys } from "../configs/llmConfigs.js";
 import { ApiResponse } from "../dtos/apiResponse.js";
-import { validateAskAiBody } from "../validators/aiValidator.js";
+import { AiValidator } from "../validators/aiValidator.js";
+
 
 export class AIController {
   private constructor() {}
@@ -46,7 +47,7 @@ export class AIController {
 
   static async askai(req: Request, res: Response, next: NextFunction) {
     try {
-      const { debateId, llm, topic, stream, persona, history, files } = validateAskAiBody(req.body);
+      const { debateId, llm, topic, stream, persona, history, files } = AiValidator.askAiBodySchema.parse(req.body);
       const userId = req.sessionData.userId;
       const abortController = new AbortController();
 

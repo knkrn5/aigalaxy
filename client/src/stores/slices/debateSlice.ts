@@ -5,7 +5,7 @@ export interface ModelState {
   maxRounds: 1 | 2 | 3;
   roundMode: RoundModeType;
   nextPersona: "proDebater" | "conDebater";
-  nonStreamResModel: string;
+  evaluatorModel: string;
   proDebaterModel: allModels;
   conDebaterModel: allModels;
 }
@@ -14,7 +14,7 @@ const initialState: ModelState = {
   maxRounds: 1,
   roundMode: "oneByOne",
   nextPersona: "proDebater",
-  nonStreamResModel: "openai/gpt-oss-120b:fastest",
+  evaluatorModel: "openai/gpt-oss-120b:fastest",
   // for future test use llama, mistral
   // proDebaterModel: "mistralai/mistral-small-4-119b-2603",
   proDebaterModel: "google/gemma-4-31B-it:preferred",
