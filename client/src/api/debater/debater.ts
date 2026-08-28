@@ -44,7 +44,7 @@ export async function debater({
     throw new Error("AbortController not initialized");
   }
 
-  let fullMsg: CurrentMsgState = { reasoning: "", content: "" };
+  const fullMsg: CurrentMsgState = { reasoning: "", content: "" };
   const role = persona === "proDebater" ? "user" : "assistant";
 
   console.log("current persona", persona);
@@ -70,6 +70,7 @@ export async function debater({
       body: JSON.stringify({
         topic: debateTitle,
         llm: llm,
+        debateId,
         history: debateHistory,
         persona,
       }),

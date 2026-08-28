@@ -5,6 +5,7 @@ import type { FileNamesType } from "../utils/filesParser.js";
 import type { LlmConfigKeys, fullLlmConfigType } from "../configs/llmConfigs.js";
 import { openaiClientLlm } from "../clients/openaiClient.js";
 import { PersonaConfigs, type PersonaKeys } from "../configs/personaConfigs.js";
+import { createMessage } from "../utils/messageBuilder.js";
 
 export class AIService {
   private constructor() {}
@@ -44,10 +45,14 @@ export class AIService {
     history: any[],
     files: FileNamesType,
     signal: AbortSignal,
+    userId: string,
+    debateId: string,
   ) {
-    let aires;
+    // let aires;
+    console.log("user id in service", userId)
 
     let fullLlmConfig: fullLlmConfigType;
+    const role = persona === "proDebater" ? "user" : "assistant";
     const modelConfig = LlmConfigs.getLlmConfig(llm);
     if (!modelConfig) {
       throw new Error(`Model configuration for ${llm} not found`);
@@ -66,18 +71,10 @@ export class AIService {
 
     const extractedContents = await Fileparser.extractText(files);
 
-    // throw new Error("error in ask route");
-    /* if (modelConfig?.provider === 'or') aires = orchat1(modelConfig, question, extractedContents);
-      else if (modelConfig?.provider === 'nvidia') aires = nimimg3(modelConfig, question, extractedContents);
-      else if (modelConfig?.provider === 'hf') aires = hf1(modelConfig, question, extractedContents);
-      else {
-        throw new Error('Invalid model provider');
-      } */
-
     const personaPrompt = PersonaConfigs.getPersonaPrompt(persona);
     // console.log("persona prompt", personaPrompt);
 
-    aires = openaiClientLlm(fullLlmConfig, topic, personaPrompt, stream, history, signal, extractedContents);
+    let aires = openaiClientLlm(fullLlmConfig, topic, personaPrompt, stream, history, signal, extractedContents);
 
     const fullMsg = {
       id: (Date.now() + Math.random()).toString(),
@@ -103,7 +100,7 @@ export class AIService {
       // yield new ApiResponse(200, true, 'AI response chunk', chunk);
     }
 
-    console.log("ai end msg from server", fullMsg);
-
+    const createdMessage = createMessage(role, llm, fullMsg.fullMsg, fullMsg.id);
+    console.log("created ai end msg from server", createdMessage);
   }
 }

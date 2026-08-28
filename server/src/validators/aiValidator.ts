@@ -2,6 +2,7 @@ import { z } from "zod";
 import { PersonaList, type PersonaKeys } from "../configs/personaConfigs.js";
 
 const askAiBodySchema = z.object({
+  debateId: z.uuid("debateId is required"),
   llm: z.string().min(1, "llm name is required"),
   topic: z.string().min(1, "question is required"),
   stream: z

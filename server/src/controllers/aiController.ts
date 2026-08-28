@@ -3,7 +3,7 @@ import type { Request, Response, NextFunction } from "express";
 import type { FileNamesType } from "../utils/filesParser.js";
 import type { LlmConfigKeys } from "../configs/llmConfigs.js";
 import { ApiResponse } from "../dtos/apiResponse.js";
-import { validateAskAiBody } from "../validators/validators.js";
+import { validateAskAiBody } from "../validators/aiValidator.js";
 
 export class AIController {
   private constructor() {}
@@ -46,7 +46,8 @@ export class AIController {
 
   static async askai(req: Request, res: Response, next: NextFunction) {
     try {
-      const { llm, topic, stream, persona, history, files } = validateAskAiBody(req.body);
+      const { debateId, llm, topic, stream, persona, history, files } = validateAskAiBody(req.body);
+      const userId = req.sessionData.userId;
       const abortController = new AbortController();
 
       const stopGeneration = () => {
@@ -63,7 +64,17 @@ export class AIController {
       // console.log("Controller History received:", history);
       // console.log("Controller AI Files received:", files);
 
-      const result = AIService.askai(llm, topic, persona, stream, history, files, abortController.signal);
+      const result = AIService.askai(
+        llm,
+        topic,
+        persona,
+        stream,
+        history,
+        files,
+        abortController.signal,
+        userId,
+        debateId,
+      );
 
       // console.log('ares controller', aires);
 

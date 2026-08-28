@@ -201,7 +201,6 @@ export async function* openaiClientLlm(
         }
       }
 
-      console.log("full msg after for loop in client");
       yield { type: "fullMsg", value: fullMsg };
     } else {
       const completion = await openaiClient.chat.completions.create(
@@ -221,7 +220,6 @@ export async function* openaiClientLlm(
       yield { type: "fullMsg", value: { reasoning: "", content: completionContent } };
     }
 
-    console.log("full msg afte if-else in client", fullMsg);
     // yield { type: "fullMsg", value: fullMsg };
   } catch (err: any) {
     // console.log(err);

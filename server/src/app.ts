@@ -23,11 +23,9 @@ import { adminRouter } from "./routes/adminRoute.js";
 import type { SessionDatatype } from "./managers/sessionManager.js";
 import { deviceFpValidatorMiddleware } from "./middlewares/deviceFpValidator.js";
 
-
 const app = express();
 
 const PORT: number = parseInt(process.env.PORT ?? "3000", 10);
-
 
 declare global {
   namespace Express {
@@ -47,7 +45,14 @@ app.use((req, res, next) => {
     const corsOptions = {
       origin: req.headers.origin,
       methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
-      exposedHeaders: ["x-token-expired", "x-login-success", "x-authenticated", "x-logout-success", "x-auth-type", "x-device-fp"],
+      exposedHeaders: [
+        "x-token-expired",
+        "x-login-success",
+        "x-authenticated",
+        "x-logout-success",
+        "x-auth-type",
+        "x-device-fp",
+      ],
       credentials: true,
     };
     cors(corsOptions)(req, res, next);
@@ -60,12 +65,11 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser(EnvConfig.envs.TOKEN_SECRET));
 app.use(express.urlencoded({ extended: true }));
 
-// app.use(deviceFpValidatorMiddleware);
+app.use(deviceFpValidatorMiddleware);
 app.use((req, res, next) => {
   const fullUrl = `${req.protocol}://${req.get("host")}${req.originalUrl}`;
   req.fullUrl = fullUrl;
   console.log("Full URL:", fullUrl);
-
 
   next();
 });
@@ -118,13 +122,13 @@ app.get("/health", (req, res) => {
   res.status(200).send("OK");
 });
 
-app.get("/r", (req, res) => {
+//======================================================
+
+/* app.get("/r", (req, res) => {
   // res.writeHead(301, { Location: '/health' });
   // res.end();
   res.redirect(301, "/health");
-});
-
-//======================================================
+}); */
 
 //nested routing
 app.get("/blog/:blogid/comment/:commentid", (req, res) => {
