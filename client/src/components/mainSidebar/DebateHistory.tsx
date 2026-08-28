@@ -3,7 +3,7 @@ import { IoMdMore } from "react-icons/io";
 import { useDebateTitlesData } from "../../hooks/useDebateTilesData";
 import { CustomPortal } from "./Portal";
 import { useState } from "react";
-import { deleteDebate } from "../../api/saveDebateInDb";
+import { deleteDebate } from "../../api/debateDataInDb";
 
 
 interface ChatHistoryProps {

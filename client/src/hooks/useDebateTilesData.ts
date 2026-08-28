@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { getAllDebates, getMessages } from "../utils/indexedDb";
 
 import type { Message } from "../types";
-import { getDebateTitle, getDebateMsgs } from "../api/saveDebateInDb";
+import { getDebateTitle, getDebateMsgs } from "../api/debateDataInDb";
 import { useAppSelector } from "../stores/storeHook";
 import { useSelector } from "react-redux";
 import { useAiDebateContext } from "../contexts/DebateContext";
