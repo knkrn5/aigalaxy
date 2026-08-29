@@ -7,30 +7,25 @@ import { DebaterSelector } from "../../components/MsgInputComponents/DebaterSele
 import FileSelector, { type UploadItem } from "../../components/MsgInputComponents/FileSelector";
 import { RxCross2 } from "react-icons/rx";
 import { deleteFile } from "../../api/fileUploadApi";
+import { useAiDebateContext } from "../../contexts/DebateContext";
 
 interface MsgInputProps {
-  isProResponding: boolean;
-  isConResponding: boolean;
   handleGetAIResponse: (message: string) => void;
   stopStreaming: () => void;
-  debateId: string;
-  debateTitle: string;
 }
 
 const SERVER_URL = import.meta.env.VITE_SERVER_URL;
 
 export function MsgInput({
-  // isFetching,
-  isProResponding,
-  isConResponding,
   handleGetAIResponse,
   stopStreaming,
-  debateTitle,
 }: Readonly<MsgInputProps>) {
   const [InputValue, setInputValue] = useState<string>("");
   const [uploads, setUploads] = useState<UploadItem[]>([]);
   const { roundMode } = useAppSelector((state) => state.debate);
   // const [placeholder, setPlaceholder] = useState("Ask Anything...");
+
+  const { isProResponding, isConResponding, debateTitle } = useAiDebateContext();
 
   const textAreaRef = useRef<HTMLTextAreaElement | null>(null);
   const hideTextBox = (roundMode !== "withUser" && debateTitle.trim()) || false;

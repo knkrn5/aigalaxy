@@ -6,11 +6,12 @@ export function errorHandler(err: unknown, defaultMsg: string): SimpleApiResult 
     if (err.response) {
       console.error(defaultMsg, err.response.data);
       return { success: false, message: err.response.data };
-    } else {
+    } else if (err instanceof Error) {
       console.error(defaultMsg, err.message);
       return { success: false, message: err.message };
+    } else {
+      console.error(defaultMsg, err);
+      return { success: false, message: defaultMsg };
     }
   }
-  console.error(defaultMsg, err);
-  return { success: false, message: defaultMsg };
 }

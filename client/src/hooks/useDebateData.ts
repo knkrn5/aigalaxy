@@ -1,24 +1,25 @@
 import { useEffect, useState } from "react";
 import { getAllDebates, getMessages } from "../utils/indexedDb";
 
-import type { Message } from "../types";
-import { getDebateTitle, getDebateMsgs } from "../api/debateDataInDb";
+import type { Message, AiDebateContextType } from "../types";
+import { getDebateMsgs } from "../api/debateDataInDb";
 import { useAppSelector } from "../stores/storeHook";
 import { useDebateTitlesData } from "./useDebateTilesData";
 import { selectIsUserAuthenticated } from "../stores/slices/userSlice";
+import { errorHandler } from "../utils/errorHandler";
+import { toast } from "react-hot-toast";
 
 interface UseDebateDataOptions {
   debateId: string | undefined;
-  setMessages: React.Dispatch<React.SetStateAction<Message[]>>;
-  setDebateTitle: React.Dispatch<React.SetStateAction<string>>;
+  setMessages: AiDebateContextType["setMessages"];
+  setDebateTitle: AiDebateContextType["setDebateTitle"];
 }
 
 export function useDebateData({ debateId, setMessages, setDebateTitle }: UseDebateDataOptions) {
   const [isLoadingFromDb, setIsLoadingFromDb] = useState<boolean>(true);
   // const [debateTitles, setDebateTitles] = useState<Array<{ debateId: string; debateTitle: string }>>([]);
 
-    const isUserAuthenticated = useAppSelector(selectIsUserAuthenticated);
-
+  const isUserAuthenticated = useAppSelector(selectIsUserAuthenticated);
 
   const { debateTitles } = useDebateTitlesData();
 
@@ -51,7 +52,8 @@ export function useDebateData({ debateId, setMessages, setDebateTitle }: UseDeba
           setIsLoadingFromDb(false);
         }
       } catch (error) {
-        console.error("Error loading messages from IndexedDB:", error);
+        const errRes = errorHandler(error, "Error loading debate messages from DB");
+        toast.error(errRes.message);
         if (!cancelled) {
           setIsLoadingFromDb(false);
         }

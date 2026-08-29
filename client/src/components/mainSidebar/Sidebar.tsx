@@ -1,10 +1,7 @@
-import { useEffect, useState } from "react";
 import SidebarHeader from "./SidebarHeader";
 import SidebarNavigation from "./SidebarNavigation";
 import DebateHistory from "./DebateHistory";
 import SidebarFooter from "./SidebarFooter";
-import { getDebateTitle } from "../../api/debateDataInDb";
-import { useDebateTitlesData } from "../../hooks/useDebateTilesData";
 
 export default function Sidebar({
   IsSidebarOpen,

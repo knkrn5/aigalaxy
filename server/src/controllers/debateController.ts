@@ -34,6 +34,17 @@ export class DebateController {
     }
   }
 
+  static async getDebateTitle(req: Request, res: Response, next: NextFunction) {
+    try {
+      const { userId } = req.sessionData;
+      const { debateId } = req.params as { debateId: string };
+      const result = await DebateService.getDebateTitle(userId, debateId);
+      res.status(result.statusCode).json(result.data);
+    } catch (err) {
+      next(err);
+    }
+  }
+
   static async getDebateMsgs(req: Request, res: Response, next: NextFunction) {
     try {
       const { userId } = req.sessionData;

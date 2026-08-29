@@ -41,6 +41,16 @@ export class DebateService {
     return new ApiResponse(200, true, "Debate titles retrieved successfully", debateTitles);
   }
 
+  static async getDebateTitle(userId: string, debateId: string) {
+    const debateTitle = await debateTitleModel.findOne({ userId, debateId }, { debateTitle: 1, _id: 0 });
+
+    if (!debateTitle) {
+      return new ApiResponse(404, false, "Debate title not found", null);
+    }
+
+    return new ApiResponse(200, true, "Debate title retrieved successfully", debateTitle.debateTitle);
+  }
+
   static async getDebateMsgs(userId: string, debateId: string) {
     const debate = await debateModel.findOne({ userId, debateId }, { debateMsgs: 1, _id: 0 });
 

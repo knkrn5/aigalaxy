@@ -1,11 +1,11 @@
 import { useRef } from "react";
-import type { allModels, Message, CurrentMsgState, RoundModeType } from "../types";
+import type { allModels, Message, CurrentMsgState, RoundModeType, AiDebateContextType } from "../types";
 import toast from "react-hot-toast";
 import { createMessage } from "../utils/messageBuilder";
-import { saveDebateMsgs } from "../api/debateDataInDb";
 import { debater } from "../api/debater/debater";
 import { useAppDispatch, useAppSelector } from "../stores/storeHook";
 import { setNextPersona } from "../stores/slices/debateSlice";
+import { saveDebateMsgs } from "../api/debateDataInDb";
 
 interface UseDebateRoundsOptions {
   SERVER_URL: string;
@@ -38,11 +38,13 @@ export function useDebateRounds({
 
   const runDebateRounds = async ({
     debateTitle,
+    setDebateTitle,
     initialMessages,
     userInput,
     roundMode,
   }: {
     debateTitle: string;
+    setDebateTitle: AiDebateContextType["setDebateTitle"];
     initialMessages: Message[];
     userInput: string;
     roundMode: RoundModeType;
@@ -76,6 +78,7 @@ export function useDebateRounds({
           llm: currentPersona === "proDebater" ? proDebaterModel : conDebaterModel,
           debateId,
           debateTitle,
+          setDebateTitle,
           debateHistory: latestMessages,
           setMessages,
           persona: currentPersona,
@@ -95,6 +98,7 @@ export function useDebateRounds({
           llm: currentPersona === "proDebater" ? proDebaterModel : conDebaterModel,
           debateId,
           debateTitle,
+          setDebateTitle,
           debateHistory: latestMessages,
           setMessages,
           persona: currentPersona,
@@ -121,6 +125,7 @@ export function useDebateRounds({
           llm: currentPersona === "proDebater" ? proDebaterModel : conDebaterModel,
           debateId,
           debateTitle,
+          setDebateTitle,
           debateHistory: latestMessages,
           setMessages,
           persona: currentPersona,
@@ -159,7 +164,6 @@ export function useDebateRounds({
     console.log("Stopping stream...");
     if (abortControllerRef.current) {
       abortControllerRef.current.abort("User stopped streaming");
-      // Don't set to null here - let runDebateRounds clean it up  // This ensures the abort signal is preserved
     }
     setIsProResponding(false);
     setIsConResponding(false);

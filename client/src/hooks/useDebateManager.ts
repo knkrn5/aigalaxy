@@ -4,6 +4,7 @@ import type { Message, CurrentMsgState } from "../types";
 import { useDebateTitle } from "./useDebateTitle";
 import { useDebateRounds } from "./useDebateRounds";
 import { useAppSelector } from "../stores/storeHook";
+import { useDataFetchBeforeNAfterEveryRes } from "./useDataFetchBeforeNAfterEveryRes";
 
 const SERVER_URL = import.meta.env.VITE_SERVER_URL;
 
@@ -25,7 +26,7 @@ export function useDebateManager(debateId: string) {
   const homeContainerRef = useRef<HTMLDivElement>(null);
 
   const { maxRounds, proDebaterModel, conDebaterModel, roundMode } = useAppSelector((state) => state.debate);
-  const { debateTitle, setDebateTitle, validateAndSetTitle } = useDebateTitle(debateId);
+  const { debateTitle, setDebateTitle, validateDebateTopic } = useDebateTitle(debateId);
   const { runDebateRounds, stopStreaming } = useDebateRounds({
     SERVER_URL,
     proDebaterModel,
@@ -39,17 +40,24 @@ export function useDebateManager(debateId: string) {
     setCurrentConMsg,
   });
 
+  //testing this ==============
+  useDataFetchBeforeNAfterEveryRes({ isProResponding, isConResponding, debateTitle, setDebateTitle, messages, debateId });
+
   const handleGetAIResponse = async (userInput: string) => {
     try {
-      const trimmedInput = userInput.trim();
-      if (roundMode === "withUser" && !trimmedInput) {
+      const trimmedUserInput = userInput.trim();
+      if (roundMode === "withUser" && !trimmedUserInput) {
         return;
       }
 
-      const titleSeed = trimmedInput || debateTitle;
-      const title = await validateAndSetTitle(titleSeed);
-      if (!title?.trim() || title === "Untitled") {
+      // const titleSeed = trimmedInput || debateTitle;
+      const titleSeed = debateTitle || trimmedUserInput;
+      if (!debateTitle) {
+        const isTopicDebatable = await validateDebateTopic(trimmedUserInput);
+        if (!isTopicDebatable) return;
+        /* if (!title?.trim() || title === "Untitled") {
         return;
+      } */
       }
 
       const targetPath = `/ai-debate/${debateId}`;
@@ -57,10 +65,13 @@ export function useDebateManager(debateId: string) {
         navigate(targetPath);
       }
 
+      console.log("sending debatetile", titleSeed);
+
       await runDebateRounds({
-        debateTitle: title,
+        debateTitle: titleSeed,
+        setDebateTitle,
         initialMessages: messages,
-        userInput: trimmedInput,
+        userInput: trimmedUserInput,
         roundMode,
       });
     } catch (error) {
@@ -76,20 +87,14 @@ export function useDebateManager(debateId: string) {
       currentProMsg,
       currentConMsg,
       setMessages,
+      debateTitle,
       setDebateTitle,
       homeContainerRef,
     }),
-    [messages, isProResponding, isConResponding, currentProMsg, currentConMsg, setDebateTitle],
+    [messages, isProResponding, isConResponding, currentProMsg, currentConMsg, debateTitle, setDebateTitle],
   );
 
   return {
-    messages,
-    isProResponding,
-    isConResponding,
-    currentProMsg,
-    currentConMsg,
-    debateTitle,
-    setMessages,
     setDebateTitle,
     handleGetAIResponse,
     stopStreaming,

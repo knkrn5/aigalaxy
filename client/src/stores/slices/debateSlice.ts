@@ -17,9 +17,9 @@ const initialState: ModelState = {
   evaluatorModel: "openai/gpt-oss-120b:fastest",
   // for future test use llama, mistral
   // proDebaterModel: "mistralai/mistral-small-4-119b-2603",
-  proDebaterModel: "google/gemma-4-31B-it:preferred",
+  proDebaterModel: "poolside/laguna-s-2.1:free",
   // conDebaterModel: "bytedance/seed-oss-36b-instruct",
-  conDebaterModel: "moonshotai/Kimi-K2.5:fastest",
+  conDebaterModel: "minimax/minimax-m3:free",
 };
 
 const debateSlice = createSlice({

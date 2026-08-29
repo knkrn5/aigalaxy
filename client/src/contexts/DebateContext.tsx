@@ -1,17 +1,6 @@
 // AiDebateContext.tsx
 import { createContext, useContext } from "react";
-import type { Message, CurrentMsgState } from "../types";
-
-export interface AiDebateContextType {
-  isProResponding: boolean;
-  isConResponding: boolean;
-  currentProMsg: CurrentMsgState;
-  currentConMsg: CurrentMsgState;
-  messages: Message[];
-  setMessages: React.Dispatch<React.SetStateAction<Message[]>>;
-  setDebateTitle: React.Dispatch<React.SetStateAction<string>>;
-  homeContainerRef: React.RefObject<HTMLDivElement | null>;
-}
+import type { AiDebateContextType } from "../types";
 
 export const AiDebateContext = createContext<AiDebateContextType | null>(null);
 

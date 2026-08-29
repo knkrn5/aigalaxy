@@ -2,14 +2,16 @@
 import axios from "axios";
 import type { Models } from "../types";
 import { globalAxios } from "./axiosInterceptor";
+import { errorHandler } from "../utils/errorHandler";
+
 
 type Persona = "isDebatable" | "titleGenerator";
 
-function parseBoolean(booleanStr: string): boolean {
+/* function parseBoolean(booleanStr: string): boolean {
   if (booleanStr === "true") return true;
   if (booleanStr === "false") return false;
   throw new Error("Invalid boolean string");
-}
+} */
 
 export async function nonStreamRes(userInput: string, persona: Persona, llm: string): Promise<string> {
   try {

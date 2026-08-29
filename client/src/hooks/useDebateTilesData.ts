@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { getAllDebates, getMessages } from "../utils/indexedDb";
 
 import type { Message } from "../types";
-import { getDebateTitle, getDebateMsgs } from "../api/debateDataInDb";
+import { getDebateTitles } from "../api/debateDataInDb";
 import { useAppSelector } from "../stores/storeHook";
 import { useSelector } from "react-redux";
 import { useAiDebateContext } from "../contexts/DebateContext";
@@ -31,7 +31,7 @@ export function useDebateTitlesData() {
           // setIsFetchTitles(false);
 
           // const allDebates = await getAllDebates();
-          const debateTilesData = await getDebateTitle();
+          const debateTilesData = await getDebateTitles();
           setDebateTitles(debateTilesData);
         } catch (error) {
           console.error("Error loading debate title from DB:", error);

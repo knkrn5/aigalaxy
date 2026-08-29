@@ -48,26 +48,14 @@ export class AIService {
     files: FileNamesType,
     signal: AbortSignal,
     userId: string,
-    debateId: string,
+    debateId?: string,
   ) {
     const role = persona === "proDebater" ? "user" : "assistant";
-    const modelConfig = LlmConfigs.getLlmConfig(llm);
-    if (!modelConfig) {
-      throw new AppError({
-        statusCode: 404,
-        message: `Model configuration for ${llm} not found`,
-      });
-    }
 
-    const fullLlmConfig = {
-      ...modelConfig,
-      ...LlmConfigs.getLlmProviderAuthConfig(modelConfig.provider),
-    };
-
+    const fullLlmConfig = LlmConfigs.getFullLlmConfig(llm);
     const extractedContents = await Fileparser.extractText(files);
 
     const personaPrompt = PersonaConfigs.getPersonaPrompt(persona);
-    // console.log("persona prompt", personaPrompt);
 
     let aires = openaiClientLlm(fullLlmConfig, topic, personaPrompt, stream, history, signal, extractedContents);
 
@@ -80,9 +68,12 @@ export class AIService {
       // console.log("Answer chunk from service:", chunk);
 
       if (chunk.type === "fullMsg") {
-        // fullMsg.fullMsg.reasoning = chunk.value.reasoning;
-        // fullMsg.fullMsg.content = chunk.value.content;
         fullMsg = chunk.value;
+
+        /*   if (history.length === 0 && persona !== "titleGenerator") {
+          // const titleRes = openaiClientLlm(fullLlmConfig, topic, "titleGenerator", false, [], signal, []);
+          DebateService.saveDebateTitle(userId, debateId, fullMsg.content);
+        } */
 
         if (stream) continue;
       }
@@ -91,11 +82,44 @@ export class AIService {
     }
 
     const createdMessage = createMessage(role, llm, fullMsg);
-    if (persona !== "titleGenerator") {
+    console.log("receive persona in service", persona);
+    /*  if (persona === "titleGenerator") {
+      DebateService.saveDebateTitle(userId, debateId, fullMsg.content);
+    } else if (persona !== "isDebatable") {
       if (!debateId) {
         throw new AppError({ statusCode: 403, message: "Debate id is required" });
       }
       DebateService.saveDebateMsg(userId, debateId, createdMessage);
+      DebateService.saveDebateTitle(userId, debateId, fullMsg.content);
+    } */
+
+    if (persona !== "titleGenerator" && persona !== "isDebatable") {
+      if (!debateId) {
+        throw new AppError({ statusCode: 403, message: "Debate id is required" });
+      }
+      // await DebateService.saveDebateMsg(userId, debateId, createdMessage);
+      DebateService.saveDebateMsg(userId, debateId, createdMessage).catch((error) => {
+        console.error("Error while saving debate msg", error);
+      });
+      if (history.length === 0) {
+        const fullLlmConfig = LlmConfigs.getFullLlmConfig("openai/gpt-oss-120b:fastest");
+        const personaPrompt = PersonaConfigs.getPersonaPrompt("titleGenerator");
+        const titleSignal = new AbortController().signal;
+        const titleRes = openaiClientLlm(fullLlmConfig, topic, personaPrompt, false, history, titleSignal, []);
+
+        for await (const chunk of titleRes) {
+          console.log("title generation chunk from service:", chunk);
+
+          if (chunk.type === "fullMsg") {
+            yield { type: "title", value: chunk.value.content };
+            await DebateService.saveDebateTitle(userId, debateId, chunk.value.content);
+            /*  DebateService.saveDebateTitle(userId, debateId, chunk.value.content).catch((error) => {
+              console.error("Error while saving debate title",error);
+            }); */
+          }
+          // yield new ApiResponse(200, true, 'AI response chunk', chunk);
+        }
+      }
     }
     console.log("created ai end msg from server", createdMessage);
   }

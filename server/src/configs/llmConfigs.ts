@@ -1,3 +1,4 @@
+import { AppError } from "../dtos/appError.js";
 import { EnvConfig } from "./envConfigs.js";
 
 type LlmProviders = "nvidia" | "or" | "hf" | "gh";
@@ -182,14 +183,17 @@ export class LlmConfigs {
       },
       multimodal: false,
     },
-    "google/gemma-3-12b-it:free": {
+    "nvidia/nemotron-3-ultra-550b-a55b:free": {
       // Openrouter highly limited for large data inputs specially imgs
-      model: "google/gemma-3-12b-it:free",
+      model: "nvidia/nemotron-3-ultra-550b-a55b:free",
       provider: "or",
       reasoning: {
-        isSupported: false,
+        isSupported: true,
+        responseField: "reasoning",
+        configKey: "reasoning",
+        configValue: true,
       },
-      multimodal: true,
+      multimodal: false,
     },
     "stepfun/step-3.5-flash:free": {
       model: "stepfun/step-3.5-flash:free",
@@ -200,23 +204,21 @@ export class LlmConfigs {
       },
       multimodal: false,
     },
-    "openai/gpt-oss-20b:free": {
-      model: "openai/gpt-oss-20b:free",
+    "poolside/laguna-s-2.1:free": {
+      model: "poolside/laguna-s-2.1:free",
       provider: "or",
       reasoning: {
-        isSupported: true,
-        responseField: "reasoning",
+        isSupported: false,
       },
       multimodal: false,
     },
-    "arcee-ai/trinity-mini:free": {
-      model: "arcee-ai/trinity-mini:free",
+    "minimax/minimax-m3:free": {
+      model: "minimax/minimax-m3:free",
       provider: "or",
       reasoning: {
-        isSupported: true,
-        responseField: "reasoning",
+        isSupported: false,
       },
-      multimodal: false,
+      multimodal: true,
     },
     "cognitivecomputations/dolphin-mistral-24b-venice-edition:free": {
       //not working
@@ -314,7 +316,7 @@ export class LlmConfigs {
   }
 
   static getLlmConfig(llmName: string): LlmConfigType | false {
-    console.log("llm name", llmName)
+    console.log("llm name", llmName);
     const config = this.llmConfigs[llmName];
     if (!config) {
       return false;
@@ -326,6 +328,23 @@ export class LlmConfigs {
     llmProvider: LlmProviders,
   ): LlmProvidersAuthConfigsType[keyof LlmProvidersAuthConfigsType] {
     return this.llmProvidersAuthConfigs[llmProvider];
+  }
+
+  static getFullLlmConfig(llmName: string): fullLlmConfigType {
+    const modelConfig = this.getLlmConfig(llmName);
+    if (!modelConfig) {
+      throw new AppError({
+        statusCode: 404,
+        message: `Model configuration for ${llmName} not found`,
+      });
+    }
+
+    const providerAuthConfig = this.getLlmProviderAuthConfig(modelConfig.provider);
+
+    return {
+      ...modelConfig,
+      ...providerAuthConfig,
+    };
   }
 }
 

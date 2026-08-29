@@ -2,7 +2,7 @@ import type { Dispatch, RefObject, SetStateAction } from "react";
 // import { saveMessages } from "../../utils/indexedDb";
 import { readStream } from "./streamReader";
 import { createMessage } from "../../utils/messageBuilder";
-import type { allModels, Message, CurrentMsgState } from "../../types";
+import type { allModels, Message, CurrentMsgState, AiDebateContextType } from "../../types";
 // import { saveDebateMsgs } from "../saveDebateInDb";
 import { deviceFp } from "../../utils/deviceFpManager";
 
@@ -14,6 +14,7 @@ interface DebaterProps {
   debateHistory: Message[];
   debateId: string;
   debateTitle: string;
+  setDebateTitle: AiDebateContextType["setDebateTitle"];
   persona: Persona;
   setIsResponding: Dispatch<SetStateAction<boolean>>;
   setCurrentMsg: Dispatch<SetStateAction<CurrentMsgState>>;
@@ -27,6 +28,7 @@ export async function debater({
   debateHistory,
   debateId,
   debateTitle,
+  setDebateTitle,
   persona,
   setIsResponding,
   setCurrentMsg,
@@ -93,7 +95,12 @@ export async function debater({
     //   return baseHistory;
     // }
 
-    function resAccumulator(chunk: { type: "reasoning" | "content"; value: string }) {
+    function resAccumulator(chunk: { type: "reasoning" | "content" | "title"; value: string }) {
+      if (chunk.type === "title") {
+        setDebateTitle(chunk.value);
+        return;
+      }
+
       fullMsg[chunk.type] += chunk.value;
 
       setCurrentMsg((prev) => ({
@@ -103,8 +110,6 @@ export async function debater({
     }
 
     await readStream({
-      // reader,
-      // decoder,
       res: response,
       controller,
       onChunk: resAccumulator,

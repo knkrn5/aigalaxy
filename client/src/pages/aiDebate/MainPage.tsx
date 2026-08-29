@@ -2,7 +2,6 @@ import { MsgInput } from "./MsgInput";
 import { Outlet, useParams } from "react-router";
 import { AiDebateContext } from "../../contexts/DebateContext";
 import { useDebateManager } from "../../hooks/useDebateManager";
-import { useRef } from "react";
 
 export default function AiDebatePage() {
   let { debateId } = useParams<{ debateId: string }>();
@@ -11,9 +10,6 @@ export default function AiDebatePage() {
   }
 
   const {
-    isProResponding,
-    isConResponding,
-    debateTitle,
     handleGetAIResponse,
     stopStreaming,
     contextValue,
@@ -30,12 +26,8 @@ export default function AiDebatePage() {
 
         {/* Msg Input Area */}
         <MsgInput
-          debateId={debateId}
-          isProResponding={isProResponding}
-          isConResponding={isConResponding}
           handleGetAIResponse={handleGetAIResponse}
           stopStreaming={() => stopStreaming()}
-          debateTitle={debateTitle}
         />
       </div>
     </AiDebateContext.Provider>

@@ -10,10 +10,10 @@ export function useDebateTitle(debateId: string) {
 
   const { evaluatorModel } = useAppSelector((state) => state.debate);
 
-  const validateAndSetTitle = async (userInput: string): Promise<string | null> => {
-    if (debateTitle && debateTitle !== "Untitled") {
+  const validateDebateTopic = async (userInput: string): Promise<boolean> => {
+    /* if (debateTitle && debateTitle !== "Untitled") {
       return debateTitle;
-    }
+    } */
 
     const toastId = toast.loading("Validating debate Topic", {
       position: "bottom-center",
@@ -27,19 +27,20 @@ export function useDebateTitle(debateId: string) {
         toast.error("Topic is not debateable", {
           id: toastId,
         });
-        return null;
+        return false;
       }
 
       toast.success("Topic is debateable", {
         id: toastId,
       });
 
-      const title = await nonStreamRes(userInput, "titleGenerator", evaluatorModel);
+      // const title = await nonStreamRes(userInput, "titleGenerator", evaluatorModel);
+      // setDebateTitle(title);
+      // await saveDebateTitle(debateId, title);
+      // return title;
 
-      setDebateTitle(title);
-      // await addDebate(debateId, title);
-      await saveDebateTitle(debateId, title);
-      return title;
+      // setDebateTitle("untitled");
+      return true;
     } catch (error: unknown) {
       const errMsg = error instanceof Error ? error.message : "Unknown error in validating debate title";
 
@@ -48,9 +49,9 @@ export function useDebateTitle(debateId: string) {
         duration: 4000,
       });
 
-      return null;
+      return false;
     }
   };
 
-  return { debateTitle, setDebateTitle, validateAndSetTitle };
+  return { debateTitle, setDebateTitle, validateDebateTopic };
 }

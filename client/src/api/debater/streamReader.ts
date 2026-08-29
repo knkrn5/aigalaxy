@@ -1,17 +1,14 @@
 import type { Dispatch, SetStateAction } from "react";
 
+
 interface StreamReaderOptions {
-  // reader: ReadableStreamDefaultReader<Uint8Array>;
-  // decoder: TextDecoder;
   res: Response;
   controller: AbortController;
-  onChunk: (chunk: { type: "reasoning" | "content"; value: string }) => void;
+  onChunk: (chunk: { type: "reasoning" | "content" | "title"; value: string }) => void;
   // setIsLoading: Dispatch<SetStateAction<boolean>>;
 }
 
 export async function readStream({
-  // reader,
-  // decoder,
   res,
   controller,
   onChunk,

@@ -1,5 +1,6 @@
 import { globalAxios } from "./axiosInterceptor";
-import type { Message } from "../types";
+import type { Message, SimpleApiResult } from "../types";
+import { errorHandler } from "../utils/errorHandler";
 
 export async function saveDebateTitle(debateId: string, debateTitle: string) {
   try {
@@ -10,22 +11,31 @@ export async function saveDebateTitle(debateId: string, debateTitle: string) {
   }
 }
 
-/* export async function saveDebateMsgs(debateId: string, debateMsg: Message) {
+export async function saveDebateMsgs(debateId: string, debateMsg: Message) {
   try {
     const res = await globalAxios.post("/debate/save-msg", { debateId, debateMsg }, { withCredentials: true });
     console.log("Messages saved:", res.data);
   } catch (err) {
     console.log("Error saving messages:", err);
   }
-} */
+}
 
-export async function getDebateTitle(): Promise<any[]> {
+export async function getDebateTitle(debateId: string): Promise<SimpleApiResult> {
+  try {
+    const res = await globalAxios.get(`/debate/title/${debateId}`, { withCredentials: true });
+    console.log("Debate title retrieved:", res.data);
+    return { success: true, message: res.data };
+  } catch (err) {
+    return errorHandler(err, "Error retrieving debate title");
+  }
+}
+
+export async function getDebateTitles(): Promise<any[]> {
   try {
     const res = await globalAxios.get("/debate/titles", { withCredentials: true });
-    console.log("Debate title retrieved:", res.data);
     return res.data;
   } catch (err) {
-    console.log("Error retrieving debate title:", err);
+    console.log("Error retrieving debates titles:", err);
     return [];
   }
 }
