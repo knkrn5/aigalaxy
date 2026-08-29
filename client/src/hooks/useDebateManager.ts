@@ -69,7 +69,6 @@ export function useDebateManager(debateId: string) {
 
       await runDebateRounds({
         debateTitle: titleSeed,
-        setDebateTitle,
         initialMessages: messages,
         userInput: trimmedUserInput,
         roundMode,

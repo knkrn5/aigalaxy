@@ -14,7 +14,6 @@ interface DebaterProps {
   debateHistory: Message[];
   debateId: string;
   debateTitle: string;
-  setDebateTitle: AiDebateContextType["setDebateTitle"];
   persona: Persona;
   setIsResponding: Dispatch<SetStateAction<boolean>>;
   setCurrentMsg: Dispatch<SetStateAction<CurrentMsgState>>;
@@ -28,7 +27,6 @@ export async function debater({
   debateHistory,
   debateId,
   debateTitle,
-  setDebateTitle,
   persona,
   setIsResponding,
   setCurrentMsg,
@@ -95,12 +93,7 @@ export async function debater({
     //   return baseHistory;
     // }
 
-    function resAccumulator(chunk: { type: "reasoning" | "content" | "title"; value: string }) {
-      if (chunk.type === "title") {
-        setDebateTitle(chunk.value);
-        return;
-      }
-
+    function resAccumulator(chunk: { type: "reasoning" | "content"; value: string }) {
       fullMsg[chunk.type] += chunk.value;
 
       setCurrentMsg((prev) => ({

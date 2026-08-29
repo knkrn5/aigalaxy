@@ -35,7 +35,7 @@ export function useDataFetchBeforeNAfterEveryRes({
     };
 
     fetchDebateTitle();
-  }, [isProResponding, isConResponding, setDebateTitle, debateId]);
+  }, [isProResponding, isConResponding, setDebateTitle, debateId, debateTitle]);
 
   return null;
 }

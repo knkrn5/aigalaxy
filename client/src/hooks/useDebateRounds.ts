@@ -38,13 +38,11 @@ export function useDebateRounds({
 
   const runDebateRounds = async ({
     debateTitle,
-    setDebateTitle,
     initialMessages,
     userInput,
     roundMode,
   }: {
     debateTitle: string;
-    setDebateTitle: AiDebateContextType["setDebateTitle"];
     initialMessages: Message[];
     userInput: string;
     roundMode: RoundModeType;
@@ -78,7 +76,6 @@ export function useDebateRounds({
           llm: currentPersona === "proDebater" ? proDebaterModel : conDebaterModel,
           debateId,
           debateTitle,
-          setDebateTitle,
           debateHistory: latestMessages,
           setMessages,
           persona: currentPersona,
@@ -98,7 +95,6 @@ export function useDebateRounds({
           llm: currentPersona === "proDebater" ? proDebaterModel : conDebaterModel,
           debateId,
           debateTitle,
-          setDebateTitle,
           debateHistory: latestMessages,
           setMessages,
           persona: currentPersona,
@@ -125,7 +121,6 @@ export function useDebateRounds({
           llm: currentPersona === "proDebater" ? proDebaterModel : conDebaterModel,
           debateId,
           debateTitle,
-          setDebateTitle,
           debateHistory: latestMessages,
           setMessages,
           persona: currentPersona,

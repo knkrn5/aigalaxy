@@ -4,7 +4,7 @@ import type { Dispatch, SetStateAction } from "react";
 interface StreamReaderOptions {
   res: Response;
   controller: AbortController;
-  onChunk: (chunk: { type: "reasoning" | "content" | "title"; value: string }) => void;
+  onChunk: (chunk: { type: "reasoning" | "content"; value: string }) => void;
   // setIsLoading: Dispatch<SetStateAction<boolean>>;
 }
 

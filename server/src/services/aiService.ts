@@ -111,7 +111,7 @@ export class AIService {
           console.log("title generation chunk from service:", chunk);
 
           if (chunk.type === "fullMsg") {
-            yield { type: "title", value: chunk.value.content };
+            // yield { type: "title", value: chunk.value.content };
             await DebateService.saveDebateTitle(userId, debateId, chunk.value.content);
             /*  DebateService.saveDebateTitle(userId, debateId, chunk.value.content).catch((error) => {
               console.error("Error while saving debate title",error);
