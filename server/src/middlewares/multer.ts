@@ -17,14 +17,13 @@ const storage = multer({
           cc += c.length;
           if (cc > 1 * 1024 * 1024 + 5000) {
             req.destroy();
-            // throw new Error("File size exceeds the limit of 1MB");
           }
         });
     },
   }),
 
   limits: {
-    fileSize: 1 * 1024 * 1024, // 1 MB
+    fileSize: 1 * 1024 * 1024,
   },
 });
 

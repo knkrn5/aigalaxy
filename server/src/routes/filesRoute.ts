@@ -4,12 +4,11 @@ import { FilesController } from "../controllers/filesController.js";
 
 const router = Router();
 
-// router.post('/rt{/*path}', AIController.rt);
 router.post("/tu", FilesController.tu);
 router.post(
   "/upload",
   (req, res, next) => {
-    if (Number.parseInt(req.headers["content-length"] || "0") > 1 * 1024 * 1024 + 5000) {
+    if (Number.parseInt(req.headers["content-length"] || "0") > 1 * 1024 * 1024) {
       res.setHeader("connection", "close");
       return res.status(413).json("file too large");
     }

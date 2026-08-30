@@ -5,7 +5,7 @@ import { DebateValidator } from "../validators/debateValidator.js";
 
 
 export class DebateController {
-  static async saveDebateTitle(req: Request, res: Response, next: NextFunction) {
+  /* static async saveDebateTitle(req: Request, res: Response, next: NextFunction) {
     try {
       const { userId } = req.sessionData;
       const { debateId, userGivenTopic, debateTitle } = DebateValidator.debateTitleSchema.parse(req.body);
@@ -14,7 +14,7 @@ export class DebateController {
     } catch (err) {
       next(err);
     }
-  }
+  } */
 
   static async saveDebateMsg(req: Request, res: Response, next: NextFunction) {
     try {

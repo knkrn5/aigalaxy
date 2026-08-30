@@ -2,7 +2,6 @@ import { ApiResponse } from "../dtos/apiResponse.js";
 import { AppError } from "../dtos/appError.js";
 import { FilesManager } from "../managers/filesManager.js";
 import { FilepathManager } from "../utils/filepathManager.js";
-
 import { rm } from "node:fs/promises";
 
 export class FilesService {
