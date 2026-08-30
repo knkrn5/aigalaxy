@@ -20,27 +20,7 @@ export default function NewChat() {
       "%cCopy Pasting anything in here could give attackers access to your Aigalaxy account.",
       "font-size: 20px; color: red; font-weight: bold;",
     );
-
-    /* const formData = new URLSearchParams();
-    formData.append("username", "karan");
-    formData.append("password", "test"); */
-
-    const csrfToken = getCookie("csrfToken")
-    console.log("csrf token", csrfToken);
-   /*  fetch("http://localhost:3000/account/profile", {
-      method: "POST",
-      credentials: "include",
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-        Authorization: "Bearer YOUR_TOKEN_HERE",
-        "x-csrf-token": csrfToken ?? "",
-      },
-      body: formData,
-    })
-      .then((response) => response.json())
-      .then((data) => console.log(data))
-      .catch((error) => console.error("Error:", error)); */
-  }, []);
+  }, [setMessages, setDebateTitle]);
 
   return (
     <div className="flex items-end justify-center h-1/2">

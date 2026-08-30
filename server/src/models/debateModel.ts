@@ -12,6 +12,10 @@ const debateTitleSchema = new mongoose.Schema(
       required: true,
       unique: true,
     },
+    userGivenTopic: {
+      type: String,
+      required: [true, "User topic input is required"],
+    },
     debateTitle: {
       type: String,
       required: [true, "Debate title is required"],

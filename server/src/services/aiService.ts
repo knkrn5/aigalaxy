@@ -78,7 +78,6 @@ export class AIService {
         if (stream) continue;
       }
       yield chunk;
-      // yield new ApiResponse(200, true, 'AI response chunk', chunk);
     }
 
     const createdMessage = createMessage(role, llm, fullMsg);
@@ -112,12 +111,11 @@ export class AIService {
 
           if (chunk.type === "fullMsg") {
             // yield { type: "title", value: chunk.value.content };
-            await DebateService.saveDebateTitle(userId, debateId, chunk.value.content);
+            await DebateService.saveDebateTitle(userId, debateId, topic, chunk.value.content);
             /*  DebateService.saveDebateTitle(userId, debateId, chunk.value.content).catch((error) => {
               console.error("Error while saving debate title",error);
             }); */
           }
-          // yield new ApiResponse(200, true, 'AI response chunk', chunk);
         }
       }
     }

@@ -19,7 +19,6 @@ export function useDataFetchBeforeNAfterEveryRes({
   debateId,
 }: UseDataFetchOptions) {
   useEffect(() => {
-    console.log("called data fetch before and after every response");
 
     const fetchDebateTitle = async () => {
       if (debateTitle || !debateId) return;

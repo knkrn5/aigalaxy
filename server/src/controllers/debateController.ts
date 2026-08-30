@@ -1,12 +1,15 @@
 import type { Request, Response, NextFunction } from "express";
 import { DebateService } from "../services/debateService.js";
+import { DebateValidator } from "../validators/debateValidator.js";
+
+
 
 export class DebateController {
   static async saveDebateTitle(req: Request, res: Response, next: NextFunction) {
     try {
       const { userId } = req.sessionData;
-      const { debateId, debateTitle } = req.body;
-      const result = await DebateService.saveDebateTitle(userId, debateId, debateTitle);
+      const { debateId, userGivenTopic, debateTitle } = DebateValidator.debateTitleSchema.parse(req.body);
+      const result = await DebateService.saveDebateTitle(userId, debateId, userGivenTopic, debateTitle);
       res.status(result.statusCode).json(result.data);
     } catch (err) {
       next(err);

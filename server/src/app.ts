@@ -124,12 +124,6 @@ app.get("/health", (req, res) => {
 
 //======================================================
 
-/* app.get("/r", (req, res) => {
-  // res.writeHead(301, { Location: '/health' });
-  // res.end();
-  res.redirect(301, "/health");
-}); */
-
 //nested routing
 app.get("/blog/:blogid/comment/:commentid", (req, res) => {
   const { blogid, commentid } = req.params;

@@ -3,10 +3,11 @@ import { ApiResponse } from "../dtos/apiResponse.js";
 import { debateModel, debateTitleModel } from "../models/debateModel.js";
 
 export class DebateService {
-  static async saveDebateTitle(userId: string, debateId: string, debateTitle: string) {
+  static async saveDebateTitle(userId: string, debateId: string, userGivenTopic: string, debateTitle: string) {
     const debateTitleDocument = new debateTitleModel({
       userId: userId,
       debateId: debateId,
+      userGivenTopic: userGivenTopic,
       debateTitle: debateTitle,
     });
 

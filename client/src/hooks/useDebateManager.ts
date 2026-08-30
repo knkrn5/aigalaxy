@@ -41,7 +41,14 @@ export function useDebateManager(debateId: string) {
   });
 
   //testing this ==============
-  useDataFetchBeforeNAfterEveryRes({ isProResponding, isConResponding, debateTitle, setDebateTitle, messages, debateId });
+  useDataFetchBeforeNAfterEveryRes({
+    isProResponding,
+    isConResponding,
+    debateTitle,
+    setDebateTitle,
+    messages,
+    debateId,
+  });
 
   const handleGetAIResponse = async (userInput: string) => {
     try {
@@ -55,17 +62,12 @@ export function useDebateManager(debateId: string) {
       if (!debateTitle) {
         const isTopicDebatable = await validateDebateTopic(trimmedUserInput);
         if (!isTopicDebatable) return;
-        /* if (!title?.trim() || title === "Untitled") {
-        return;
-      } */
       }
 
       const targetPath = `/ai-debate/${debateId}`;
       if (location.pathname !== targetPath) {
         navigate(targetPath);
       }
-
-      console.log("sending debatetile", titleSeed);
 
       await runDebateRounds({
         debateTitle: titleSeed,
