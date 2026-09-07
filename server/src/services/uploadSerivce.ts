@@ -36,11 +36,11 @@ export class UploadService {
       ResponseContentDisposition: `${download ? "attachment" : "inline"}; filename="${objectKey}"`,
     });
 
-    const url = await getSignedUrl(awsClient, command, {
+    const getUrl = await getSignedUrl(awsClient, command, {
       expiresIn: 15 * 60,
     });
 
-    return new ApiResponse(200, true, "GET Presigned URL generated successfully",  url );
+    return new ApiResponse(200, true, "GET Presigned URL generated successfully",  getUrl );
   }
 
   public static async createPutPresignedUrl(
@@ -53,12 +53,12 @@ export class UploadService {
       ContentType: contentType,
     });
 
-    const url = await getSignedUrl(awsClient, command, {
+    const putUrl = await getSignedUrl(awsClient, command, {
       expiresIn: 15 * 60,
       signableHeaders: new Set(["content-type"]),
     });
 
-    return new ApiResponse(200, true, "PUT Presigned URL generated successfully", url);
+    return new ApiResponse(200, true, "PUT Presigned URL generated successfully", putUrl);
   }
 
  /*  public static async createDeletePresignedUrl(objectKey: string) {

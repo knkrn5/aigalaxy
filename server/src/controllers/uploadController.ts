@@ -1,13 +1,14 @@
 import { UploadService } from "../services/uploadSerivce.js";
+import { UploadValidator } from "../validators/uploadValidator.js";
 
 export class UploadController {
   private constructor() {}
 
   public static async getPresignedUrl(req: any, res: any, next: any) {
     try {
-      const { objectKey, download } = req.query;
-      const url = await UploadService.createGetPresignedUrl(objectKey, download === "true");
-      res.status(200).json({ url });
+      const { objectKey, download } = UploadValidator.getPresignUrlSchema.parse(req.query);
+      const result = await UploadService.createGetPresignedUrl(objectKey, download);
+      return res.status(result.statusCode).json(result.data);
     } catch (err) {
       next(err);
     }
@@ -16,8 +17,8 @@ export class UploadController {
   public static async putPresignedUrl(req: any, res: any, next: any) {
     try {
       const { objectKey, contentType } = req.query;
-      const url = await UploadService.createPutPresignedUrl(objectKey, contentType);
-      res.status(200).json({ url });
+      const result = await UploadService.createPutPresignedUrl(objectKey, contentType);
+      return res.status(result.statusCode).json(result.data);
     } catch (err) {
       next(err);
     }
