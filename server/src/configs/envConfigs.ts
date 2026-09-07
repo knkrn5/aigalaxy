@@ -34,6 +34,11 @@ const envSchema = z.object({
   EMAIL_PORT: z.string().nonempty("EMAIL_PORT is required"),
   EMAIL_FROM: z.string().nonempty("EMAIL_FROM is required"),
   EMAIL_PASS: z.string().nonempty("EMAIL_PASS is required"),
+
+  AWS_BUCKET_NAME: z.string().nonempty("AWS_BUCKET_NAME is required"),
+  AWS_ACCESS_KEY: z.string().nonempty("AWS_ACCESS_KEY is required"),
+  AWS_SECRET_KEY: z.string().nonempty("AWS_SECRET_KEY is required"),
+  AWS_REGION: z.string().default("ap-south-1"),
 });
 
 export class EnvConfig {

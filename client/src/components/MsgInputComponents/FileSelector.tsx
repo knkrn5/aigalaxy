@@ -1,6 +1,4 @@
 import React, { useRef, useState, type ChangeEvent } from "react";
-import { globalAxios } from "../../api/axiosInterceptor";
-import axios from "axios";
 import { FaPlus } from "react-icons/fa6";
 import { uploadFile } from "../../api/fileUploadApi";
 import toast from "react-hot-toast";

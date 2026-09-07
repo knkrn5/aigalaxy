@@ -22,6 +22,8 @@ import { initGuestvalidateSessionMiddleware } from "./middlewares/sessionMiddlew
 import { adminRouter } from "./routes/adminRoute.js";
 import type { SessionDatatype } from "./managers/sessionManager.js";
 import { deviceFpValidatorMiddleware } from "./middlewares/deviceFpValidator.js";
+import { uploadRoute } from "./routes/uploadRoute.js";
+
 
 const app = express();
 
@@ -86,6 +88,7 @@ app.use("/email", emailRouter);
 app.use("/auth", authRouter);
 app.use("/oauth", oauthRouter);
 app.use("/files", filesRouter);
+app.use("/upload", uploadRoute);
 app.use("/ai", initGuestvalidateSessionMiddleware, validateSessionMiddleware, aiRouter);
 app.use("/account", validateSessionMiddleware, accountRouter);
 app.use("/debate", validateSessionMiddleware, debateRouter);
