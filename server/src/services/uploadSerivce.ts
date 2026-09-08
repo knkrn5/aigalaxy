@@ -1,10 +1,5 @@
 // import { PutObjectCommand } from "@aws-sdk/client-s3";
-import {
-  GetObjectCommand,
-  PutObjectCommand,
-  DeleteObjectCommand,
-  HeadObjectCommand,
-} from "@aws-sdk/client-s3";
+import { GetObjectCommand, PutObjectCommand, DeleteObjectCommand, HeadObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { awsClient } from "../clients/S3clients.js";
 import { EnvConfig } from "../configs/envConfigs.js";
@@ -19,17 +14,12 @@ interface downloadOptions {
 }
 
 const getBucketKey = (objectKey: string) =>
-  bucketPrefix
-    ? `${bucketPrefix}/${objectKey.replace(/^\/+/, "")}`
-    : objectKey.replace(/^\/+/, "");
+  bucketPrefix ? `${bucketPrefix}/${objectKey.replace(/^\/+/, "")}` : objectKey.replace(/^\/+/, "");
 
 export class UploadService {
   private constructor() {}
 
-  public static async createGetPresignedUrl(
-    objectKey: string,
-    download: boolean,
-  ) {
+  public static async createGetPresignedUrl(objectKey: string, download: boolean) {
     const command = new GetObjectCommand({
       Bucket: bucketName,
       Key: objectKey,
@@ -40,13 +30,10 @@ export class UploadService {
       expiresIn: 15 * 60,
     });
 
-    return new ApiResponse(200, true, "GET Presigned URL generated successfully",  getUrl );
+    return new ApiResponse(200, true, "GET Presigned URL generated successfully", getUrl);
   }
 
-  public static async createPutPresignedUrl(
-    objectKey: string,
-    contentType: string,
-  ) {
+  public static async createPutPresignedUrl(objectKey: string, contentType: string) {
     const command = new PutObjectCommand({
       Bucket: bucketName,
       Key: getBucketKey(objectKey),
@@ -61,7 +48,7 @@ export class UploadService {
     return new ApiResponse(200, true, "PUT Presigned URL generated successfully", putUrl);
   }
 
- /*  public static async createDeletePresignedUrl(objectKey: string) {
+  /*  public static async createDeletePresignedUrl(objectKey: string) {
     const command = new DeleteObjectCommand({
       Bucket: bucketName,
       Key: getBucketKey(objectKey),
@@ -79,7 +66,9 @@ export class UploadService {
       Key: getBucketKey(objectKey),
     });
 
-    return awsClient.send(command);
+    await awsClient.send(command);
+
+    return new ApiResponse(200, true, "Object deleted successfully", null);
   }
 
   public static async getFileMetaData(objectKey: string) {

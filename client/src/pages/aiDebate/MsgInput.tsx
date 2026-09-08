@@ -14,7 +14,6 @@ interface MsgInputProps {
   stopStreaming: () => void;
 }
 
-const SERVER_URL = import.meta.env.VITE_SERVER_URL;
 
 export function MsgInput({
   handleGetAIResponse,
@@ -74,7 +73,7 @@ export function MsgInput({
 
   const removeImage = (index: number) => {
     setUploads((prev) => {
-      deleteFile(prev[index].serverFileName || "");
+      deleteFile(prev[index].id);
       return prev.filter((_, i) => i !== index);
     });
   };

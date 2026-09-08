@@ -23,7 +23,6 @@ export default function FileSelector({ setUploads }: FileSelectorProps) {
     if (!files.length) return;
 
     const toUploadFiles: UploadItem[] = files.map((file, index) => ({
-      // id: `${file.name}-${file.size}-${file.lastModified}-${Date.now()}-${index}`,
       id: `${file.name}-${crypto.randomUUID()}`,
       previewUrl: "",
       progress: 0,

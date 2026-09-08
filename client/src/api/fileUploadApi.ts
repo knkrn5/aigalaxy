@@ -48,7 +48,7 @@ export async function uploadFile(
 
 export async function deleteFile(fileName: string): Promise<SimpleApiResult> {
   try {
-    const res = await globalAxios.delete(`/files/${fileName}`);
+    const res = await globalAxios.delete(`/upload/${fileName}`);
     return { success: true, message: res.data };
   } catch (err) {
     return errorHandler(err, "Failed to delete file");

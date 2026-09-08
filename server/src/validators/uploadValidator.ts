@@ -15,4 +15,8 @@ export class UploadValidator {
     objectKey: z.string().min(1, "objectKey is required"),
     contentType: z.string().min(1, "contentType is required"),
   });
+
+  public static readonly deleteObjectSchema = z.object({
+    objectKey: z.string().min(1, "objectKey is required"),
+  });
 }
