@@ -22,43 +22,44 @@ export default function FileSelector({ setUploads }: FileSelectorProps) {
   const uploadFiles = async (files: File[]) => {
     if (!files.length) return;
 
-    const freshItems: UploadItem[] = files.map((file, index) => ({
-      id: `${file.name}-${file.size}-${file.lastModified}-${Date.now()}-${index}`,
+    const toUploadFiles: UploadItem[] = files.map((file, index) => ({
+      // id: `${file.name}-${file.size}-${file.lastModified}-${Date.now()}-${index}`,
+      id: `${file.name}-${crypto.randomUUID()}`,
       previewUrl: "",
       progress: 0,
       isUploading: true,
     }));
 
-    setUploads((prev) => [...prev, ...freshItems]);
+    setUploads((prev) => [...prev, ...toUploadFiles]);
 
     await Promise.all(
       files.map(async (file, index) => {
-        const itemId = freshItems[index].id;
+        const fileId = toUploadFiles[index].id;
 
         /* const putUrlRes = await getPutSignUrl(file.name, file.type);
         if (!putUrlRes.success) {
-          setUploads((prev) => prev.filter((item) => item.id !== itemId));
+          setUploads((prev) => prev.filter((item) => item.id !== fileId));
           return;
         } */
 
         /*  const formData = new FormData();
         formData.append("file", file); */
 
-        const res = await uploadFile(file, (progressEvent) => {
+        const res = await uploadFile(file, fileId, (progressEvent) => {
           const total = progressEvent.total ?? file.size;
           const progress = total ? Math.round((progressEvent.loaded / total) * 100) : 0;
           setUploads((prev) =>
-            prev.map((item) => (item.id === itemId ? { ...item, progress: Math.min(progress, 100) } : item)),
+            prev.map((item) => (item.id === fileId ? { ...item, progress: Math.min(progress, 100) } : item)),
           );
         });
 
         if (res.success) {
           // const uploadedName = Array.isArray(res.message) ? res.message[0] : undefined;
 
-          const uloadedFileUrlRes = await getGetSignUrl(file.name);
+          const uloadedFileUrlRes = await getGetSignUrl(fileId);
           if (!uloadedFileUrlRes.success) {
             toast.error(uloadedFileUrlRes.message);
-            setUploads((prev) => prev.filter((item) => item.id !== itemId));
+            setUploads((prev) => prev.filter((item) => item.id !== fileId));
             return;
           }
 
@@ -66,7 +67,7 @@ export default function FileSelector({ setUploads }: FileSelectorProps) {
 
           setUploads((prev) =>
             prev.map((item) =>
-              item.id === itemId
+              item.id === fileId
                 ? {
                     ...item,
                     progress: 100,
@@ -78,7 +79,7 @@ export default function FileSelector({ setUploads }: FileSelectorProps) {
           );
         } else {
           toast.error(res.message);
-          setUploads((prev) => prev.filter((item) => item.id !== itemId));
+          setUploads((prev) => prev.filter((item) => item.id !== fileId));
         }
       }),
     );

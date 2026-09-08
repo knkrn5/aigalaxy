@@ -24,10 +24,11 @@ export async function getPutSignUrl(fileName: string, contentType: string): Prom
 
 export async function uploadFile(
   file: File,
+  fileName: string,
   cb: (progressEvent: AxiosProgressEvent) => void,
 ): Promise<SimpleApiResult> {
   try {
-    const putUrlRes = await getPutSignUrl(file.name, file.type);
+    const putUrlRes = await getPutSignUrl(fileName, file.type);
     if (!putUrlRes.success) {
       return { success: false, message: putUrlRes.message };
     }
