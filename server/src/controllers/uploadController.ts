@@ -16,7 +16,7 @@ export class UploadController {
 
   public static async putPresignedUrl(req: any, res: any, next: any) {
     try {
-      const { objectKey, contentType } = req.query;
+      const { objectKey, contentType } = UploadValidator.putPresignUrlSchema.parse(req.query);
       const result = await UploadService.createPutPresignedUrl(objectKey, contentType);
       return res.status(result.statusCode).json(result.data);
     } catch (err) {

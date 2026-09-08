@@ -1,12 +1,12 @@
 import React, { useRef, useState, type ChangeEvent } from "react";
 import { FaPlus } from "react-icons/fa6";
-import { uploadFile } from "../../api/fileUploadApi";
+import { getGetSignUrl, getPutSignUrl, uploadFile } from "../../api/fileUploadApi";
 import toast from "react-hot-toast";
 
 export type UploadItem = {
   id: string;
-  // previewUrl: string;
-  serverFileName?: string;
+  previewUrl: string;
+  // serverFileName?: string;
   progress: number;
   isUploading: boolean;
   // error?: string;
@@ -24,7 +24,7 @@ export default function FileSelector({ setUploads }: FileSelectorProps) {
 
     const freshItems: UploadItem[] = files.map((file, index) => ({
       id: `${file.name}-${file.size}-${file.lastModified}-${Date.now()}-${index}`,
-      // previewUrl: URL.createObjectURL(file),
+      previewUrl: "",
       progress: 0,
       isUploading: true,
     }));
@@ -34,10 +34,17 @@ export default function FileSelector({ setUploads }: FileSelectorProps) {
     await Promise.all(
       files.map(async (file, index) => {
         const itemId = freshItems[index].id;
-        const formData = new FormData();
-        formData.append("file", file);
 
-        const res = await uploadFile(formData, (progressEvent) => {
+        /* const putUrlRes = await getPutSignUrl(file.name, file.type);
+        if (!putUrlRes.success) {
+          setUploads((prev) => prev.filter((item) => item.id !== itemId));
+          return;
+        } */
+
+        /*  const formData = new FormData();
+        formData.append("file", file); */
+
+        const res = await uploadFile(file, (progressEvent) => {
           const total = progressEvent.total ?? file.size;
           const progress = total ? Math.round((progressEvent.loaded / total) * 100) : 0;
           setUploads((prev) =>
@@ -46,9 +53,16 @@ export default function FileSelector({ setUploads }: FileSelectorProps) {
         });
 
         if (res.success) {
-          const uploadedName = Array.isArray(res.message) ? res.message[0] : undefined;
+          // const uploadedName = Array.isArray(res.message) ? res.message[0] : undefined;
 
-          console.log("uploaded files", res.message);
+          const uloadedFileUrlRes = await getGetSignUrl(file.name);
+          if (!uloadedFileUrlRes.success) {
+            toast.error(uloadedFileUrlRes.message);
+            setUploads((prev) => prev.filter((item) => item.id !== itemId));
+            return;
+          }
+
+          console.log("uploaded files", uloadedFileUrlRes.message);
 
           setUploads((prev) =>
             prev.map((item) =>
@@ -57,7 +71,7 @@ export default function FileSelector({ setUploads }: FileSelectorProps) {
                     ...item,
                     progress: 100,
                     isUploading: false,
-                    serverFileName: uploadedName.fileName,
+                    previewUrl: uloadedFileUrlRes.message,
                   }
                 : item,
             ),

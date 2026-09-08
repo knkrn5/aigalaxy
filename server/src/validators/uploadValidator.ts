@@ -10,4 +10,9 @@ export class UploadValidator {
       .optional()
       .transform((val) => val === "true"),
   });
+
+  public static readonly putPresignUrlSchema = z.object({
+    objectKey: z.string().min(1, "objectKey is required"),
+    contentType: z.string().min(1, "contentType is required"),
+  });
 }

@@ -1,14 +1,39 @@
 import { globalAxios } from "./axiosInterceptor";
+import axios from "axios";
 import type { SimpleApiResult } from "../types";
 import { errorHandler } from "../utils/errorHandler";
 import type { AxiosProgressEvent } from "axios";
 
+export async function getGetSignUrl(fileName: string): Promise<SimpleApiResult> {
+  try {
+    const res = await globalAxios.get(`/upload/get-presigned-url?objectKey=${fileName}`);
+    return { success: true, message: res.data };
+  } catch (err) {
+    return errorHandler(err, "Failed to get signed URL");
+  }
+}
+
+export async function getPutSignUrl(fileName: string, contentType: string): Promise<SimpleApiResult> {
+  try {
+    const res = await globalAxios.get(`/upload/put-presigned-url?objectKey=${fileName}&contentType=${contentType}`);
+    return { success: true, message: res.data };
+  } catch (err) {
+    return errorHandler(err, "Failed to get signed URL");
+  }
+}
+
 export async function uploadFile(
-  formData: FormData,
+  file: File,
   cb: (progressEvent: AxiosProgressEvent) => void,
 ): Promise<SimpleApiResult> {
   try {
-    const res = await globalAxios.post("/files/upload", formData, {
+    const putUrlRes = await getPutSignUrl(file.name, file.type);
+    if (!putUrlRes.success) {
+      return { success: false, message: putUrlRes.message };
+    }
+
+    const res = await axios.put(putUrlRes.message, file, {
+      headers: { "Content-Type": file.type },
       onUploadProgress: (progressEvent) => {
         cb(progressEvent);
       },
@@ -19,7 +44,6 @@ export async function uploadFile(
     return errorHandler(err, "Failed to upload file");
   }
 }
-
 
 export async function deleteFile(fileName: string): Promise<SimpleApiResult> {
   try {

@@ -97,23 +97,20 @@ export function MsgInput({
                   </button>
 
                   <img
-                    src={`${SERVER_URL}/files/${item.serverFileName}`}
+                    src={item.previewUrl}
                     alt=""
                     className="w-16 h-16 object-cover rounded-md"
                   />
 
-                  {item.serverFileName?.endsWith(".pdf") && (
-                    // <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center bg-black bg-opacity-50 text-white text-xs font-bold rounded-md">
-                    //   PDF
-                    // </div>
+                  {/* {item.serverFileName?.endsWith(".pdf") && (
                     <div className="w-16 h-16 overflow-hidden rounded-md">
                       <embed
-                        src={`${SERVER_URL}/files/${item.serverFileName}`}
+                        src={item.previewUrl}
                         type="application/pdf"
                         className="w-full h-full"
                       />
                     </div>
-                  )}
+                  )} */}
                   {item.isUploading && (
                     <progress value={item.progress} max={100} className="w-full h-2 rounded bg-secondary">
                       {item.progress}%
