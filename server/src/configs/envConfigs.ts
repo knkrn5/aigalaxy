@@ -1,6 +1,12 @@
 import { z } from "zod";
 
 const envSchema = z.object({
+  PORT: z
+    .string()
+    .regex(/^\d+$/, "PORT must contain only numbers")
+    .transform(Number)
+    .pipe(z.number().int().min(1).max(65535))
+    .default(3000),
   ALLOWED_DOMAIN: z
     .string()
     .nonempty("ALLOWED_DOMAIN is required")
@@ -50,7 +56,6 @@ export class EnvConfig {
     const parseResult = envSchema.safeParse(process.env);
 
     if (!parseResult.success) {
-      console.error("Environment variable validation failed:", parseResult.error.format());
       throw new Error("Invalid environment variables. Please check the logs for details.");
     }
 

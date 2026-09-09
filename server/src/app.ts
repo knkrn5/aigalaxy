@@ -27,7 +27,7 @@ import { uploadRoute } from "./routes/uploadRoute.js";
 
 const app = express();
 
-const PORT: number = parseInt(process.env.PORT ?? "3000", 10);
+const PORT: number = EnvConfig.envs.PORT;
 
 declare global {
   namespace Express {
