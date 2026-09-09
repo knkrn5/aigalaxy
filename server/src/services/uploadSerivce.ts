@@ -33,16 +33,18 @@ export class UploadService {
     return new ApiResponse(200, true, "GET Presigned URL generated successfully", getUrl);
   }
 
-  public static async createPutPresignedUrl(objectKey: string, contentType: string) {
+  public static async createPutPresignedUrl(objectKey: string, contentType: string, contentLength: number) {
     const command = new PutObjectCommand({
       Bucket: bucketName,
       Key: getBucketKey(objectKey),
       ContentType: contentType,
+      ContentLength: contentLength,
     });
+
 
     const putUrl = await getSignedUrl(awsClient, command, {
       expiresIn: 15 * 60,
-      signableHeaders: new Set(["content-type"]),
+      signableHeaders: new Set(["content-type", "content-length"]),
     });
 
     return new ApiResponse(200, true, "PUT Presigned URL generated successfully", putUrl);

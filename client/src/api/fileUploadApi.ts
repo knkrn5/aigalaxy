@@ -6,16 +6,27 @@ import type { AxiosProgressEvent } from "axios";
 
 export async function getGetSignUrl(fileName: string): Promise<SimpleApiResult> {
   try {
-    const res = await globalAxios.get(`/upload/get-presigned-url?objectKey=${fileName}`);
+    const res = await globalAxios.get("/upload/get-presigned-url", {
+      params: {
+        objectKey: fileName,
+      },
+    });
     return { success: true, message: res.data };
   } catch (err) {
     return errorHandler(err, "Failed to get signed URL");
   }
 }
 
-export async function getPutSignUrl(fileName: string, contentType: string): Promise<SimpleApiResult> {
+export async function getPutSignUrl(fileName: string, contentType: string, contentLength: number): Promise<SimpleApiResult> {
   try {
-    const res = await globalAxios.get(`/upload/put-presigned-url?objectKey=${fileName}&contentType=${contentType}`);
+    const res = await globalAxios.get("/upload/put-presigned-url", {
+      params: {
+        objectKey: fileName,
+        contentType,
+        contentLength: contentLength,
+      },
+    });
+
     return { success: true, message: res.data };
   } catch (err) {
     return errorHandler(err, "Failed to get signed URL");
@@ -28,7 +39,7 @@ export async function uploadFile(
   cb: (progressEvent: AxiosProgressEvent) => void,
 ): Promise<SimpleApiResult> {
   try {
-    const putUrlRes = await getPutSignUrl(fileName, file.type);
+    const putUrlRes = await getPutSignUrl(fileName, file.type, file.size);
     if (!putUrlRes.success) {
       return { success: false, message: putUrlRes.message };
     }
