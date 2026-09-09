@@ -10,7 +10,6 @@ export type UploadItem = {
   // serverFileName?: string;
   progress: number;
   isUploading: boolean;
-  // error?: string;
 };
 
 interface FileSelectorProps {
