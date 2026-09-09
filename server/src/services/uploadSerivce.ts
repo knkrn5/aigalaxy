@@ -4,6 +4,7 @@ import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { awsClient } from "../clients/S3clients.js";
 import { EnvConfig } from "../configs/envConfigs.js";
 import { ApiResponse } from "../dtos/apiResponse.js";
+import { AppError } from "../dtos/appError.js";
 
 const bucketName = EnvConfig.envs.AWS_BUCKET_NAME;
 const bucketPrefix = "";
@@ -34,13 +35,16 @@ export class UploadService {
   }
 
   public static async createPutPresignedUrl(objectKey: string, contentType: string, contentLength: number) {
+    if (contentLength > 1 * 1024 * 1024) {
+      throw new AppError({ statusCode: 413, message: "File size exceeds the maximum limit of 1MB" });
+    }
+
     const command = new PutObjectCommand({
       Bucket: bucketName,
       Key: getBucketKey(objectKey),
       ContentType: contentType,
       ContentLength: contentLength,
     });
-
 
     const putUrl = await getSignedUrl(awsClient, command, {
       expiresIn: 15 * 60,

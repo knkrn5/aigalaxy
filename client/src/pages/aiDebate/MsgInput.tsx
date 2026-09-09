@@ -101,7 +101,7 @@ export function MsgInput({
                     className="w-16 h-16 object-cover rounded-md"
                   />
 
-                  {/* {item.serverFileName?.endsWith(".pdf") && (
+                  {item.fileName.endsWith(".pdf") && (
                     <div className="w-16 h-16 overflow-hidden rounded-md">
                       <embed
                         src={item.previewUrl}
@@ -109,7 +109,7 @@ export function MsgInput({
                         className="w-full h-full"
                       />
                     </div>
-                  )} */}
+                  )}
                   {item.isUploading && (
                     <progress value={item.progress} max={100} className="w-full h-2 rounded bg-secondary">
                       {item.progress}%

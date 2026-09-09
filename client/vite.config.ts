@@ -24,7 +24,7 @@ export default defineConfig({
         "connect-src 'self' ws: wss: blob: http://localhost:3000 http://localhost:* https://accounts.google.com https://aidebate.s3.ap-south-1.amazonaws.com",
         "font-src 'self' data: https://fonts.gstatic.com",
         "frame-src 'self' https://accounts.google.com http://localhost:3000 http://localhost:* blob:",
-        "object-src 'self' blob: http://localhost:3000 http://localhost:* data:",
+        "object-src 'self' blob: data: http://localhost:3000 http://localhost:* https://aidebate.s3.ap-south-1.amazonaws.com",
         "worker-src 'self' blob: http://localhost:3000 http://localhost:*",
         "media-src 'self' blob: http://localhost:3000 http://localhost:*",
         "report-uri http://localhost:3000/security/csp",

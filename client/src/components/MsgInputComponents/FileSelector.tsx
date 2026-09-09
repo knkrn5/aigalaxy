@@ -5,6 +5,7 @@ import toast from "react-hot-toast";
 
 export type UploadItem = {
   id: string;
+  fileName: string;
   previewUrl: string;
   // serverFileName?: string;
   progress: number;
@@ -22,8 +23,9 @@ export default function FileSelector({ setUploads }: FileSelectorProps) {
   const uploadFiles = async (files: File[]) => {
     if (!files.length) return;
 
-    const toUploadFiles: UploadItem[] = files.map((file, index) => ({
+    const toUploadFiles: UploadItem[] = files.map((file, i) => ({
       id: `${file.name}-${crypto.randomUUID()}`,
+      fileName: file.name,
       previewUrl: "",
       progress: 0,
       isUploading: true,
@@ -90,7 +92,7 @@ export default function FileSelector({ setUploads }: FileSelectorProps) {
     await uploadFiles(newFiles);
 
     // Allow selecting the same file again.
-    e.target.value = "";
+    // e.target.value = "";
   };
 
   const handlePaste = async (e: React.ClipboardEvent<HTMLInputElement>) => {
