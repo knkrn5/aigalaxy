@@ -37,8 +37,6 @@ export class AuthController {
       const deviceFp = req.deviceFp;
       // const userdata = req.body;
 
-      console.log("user data", userdata);
-
       const result = await AuthService.register(userdata, false, sessionId, deviceFp);
       if (result.success) {
         res.setHeader("x-auth-type", "auth");
@@ -114,9 +112,9 @@ export class AuthController {
   static async login(req: Request, res: Response, next: NextFunction) {
     try {
       const { sessionId } = req.signedCookies as { sessionId: string };
-      const { email, password } = AuthValidator.loginSchema.parse(req.body);
+      const { email, password } = AuthValidator.credentialLoginSchema.parse(req.body);
       const deviceFp = req.deviceFp;
-      console.log("devicefb from contrller", deviceFp)
+      console.log("devicefb from contrller", deviceFp);
 
       const result = await AuthService.login({ oauth: false, email, password }, sessionId, deviceFp);
       if (result.success) {

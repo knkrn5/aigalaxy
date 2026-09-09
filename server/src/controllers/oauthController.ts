@@ -9,7 +9,8 @@ export class OauthController {
     const { sessionId } = req.signedCookies as { sessionId: string };
     try {
       const { idToken } = req.body;
-      const result = await OauthService.GoogleOAuth(idToken, sessionId);
+      const deviceFp = req.deviceFp;
+      const result = await OauthService.GoogleOAuth(idToken, sessionId, deviceFp);
 
       if (result.success) {
         res.setHeader("x-auth-type", "auth");

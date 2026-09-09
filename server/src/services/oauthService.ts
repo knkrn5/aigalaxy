@@ -5,7 +5,7 @@ import { userModel } from "../models/userModel.js";
 import { AuthService } from "./authService.js";
 
 export class OauthService {
-  static async GoogleOAuth(idToken: string, oldSessionId: string): Promise<ApiResponse> {
+  static async GoogleOAuth(idToken: string, oldSessionId: string, deviceFp: string): Promise<ApiResponse> {
     const verifiedAndDecodedToken = await googleOauthClient.verifyIdToken({
       idToken,
       audience: EnvConfig.envs.GOOGLE_OAUTH_CLIENT_ID,
@@ -35,9 +35,8 @@ export class OauthService {
         password: null,
       };
 
-      console.log("userInfo", userInfo);
 
-      const registerResult = await AuthService.register(userInfo, true, oldSessionId);
+      const registerResult = await AuthService.register(userInfo, true, oldSessionId, deviceFp);
       return registerResult;
     } else {
       if (user.oauth?.googleId !== userData.sub) {
@@ -58,8 +57,7 @@ export class OauthService {
         await user.save();
       }
 
-      // const loginResult = await AuthService.login(userData.email, user.password, true, oldSessionId);
-      const loginResult = await AuthService.login({ oauth: true, email: userData.email }, oldSessionId);
+      const loginResult = await AuthService.login({ oauth: true, email: userData.email }, oldSessionId, deviceFp);
       return loginResult;
     }
   }

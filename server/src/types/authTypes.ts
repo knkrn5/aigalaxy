@@ -1,7 +1,7 @@
 import type z from "zod";
 import { AuthValidator } from "../validators/authValidator.js";
 
-type CredentialAuth = {
+/* type CredentialAuth = {
   oauth: false;
   email: string;
   password: string;
@@ -13,6 +13,8 @@ type OAuthAuth = {
   password?: never;
 };
 
-export type LoginData = CredentialAuth | OAuthAuth;
+export type LoginData = CredentialAuth | OAuthAuth; */
+
+export type LoginData = z.infer<typeof AuthValidator.loginSchema>;
 
 export type RegisterUserData = z.infer<typeof AuthValidator.RegisterSchema>;
