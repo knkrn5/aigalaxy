@@ -1,10 +1,12 @@
 import { redisClient } from "../clients/redisClient.js";
 import { EnvConfig } from "../configs/envConfigs.js";
 import { USER_SESSION_KEY } from "../constants/redisConstants.js";
+import  type{ RoleType } from "../types/index.js";
+
 
 export interface SessionDatatype {
   userId: string;
-  role: string;
+  role: RoleType;
   isGuest: boolean;
   exp: number;
   deviceFp: string;

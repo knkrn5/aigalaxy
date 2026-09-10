@@ -1,17 +1,5 @@
 import z from "zod";
 
-const CredentialAuthSchema = z.object({
-  oauth: z.literal(false),
-  email: z.email("Invalid email address"),
-  password: z.string().min(1, "Password is required"),
-});
-
-const OAuthAuthSchema = z.object({
-  oauth: z.literal(true),
-  email: z.email("Invalid email address"),
-  password: z.never().optional(),
-});
-
 export class AuthValidator {
   private constructor() {}
 
@@ -33,7 +21,20 @@ export class AuthValidator {
     password: z.string().min(1, "Password is required"),
   });
 
-  public static readonly credentialLoginSchema = CredentialAuthSchema;
-  public static readonly oauthLoginSchema = OAuthAuthSchema;
-  public static readonly loginSchema = z.discriminatedUnion("oauth", [CredentialAuthSchema, OAuthAuthSchema]);
+  public static readonly credentialLoginSchema = z.object({
+    oauth: z.literal(false),
+    email: z.email("Invalid email address"),
+    password: z.string().min(1, "Password is required"),
+  });
+
+  public static readonly oauthLoginSchema = z.object({
+    oauth: z.literal(true),
+    email: z.email("Invalid email address"),
+    password: z.never().optional(),
+  });
+
+  public static readonly loginSchema = z.discriminatedUnion("oauth", [
+    this.credentialLoginSchema,
+    this.oauthLoginSchema,
+  ]);
 }

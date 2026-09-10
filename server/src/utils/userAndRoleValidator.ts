@@ -1,6 +1,7 @@
 import { ApiResponse } from "../dtos/apiResponse.js";
-import { roleRank, type RoleType } from "../middlewares/authMiddlewares.js";
+import { roleRank } from "../middlewares/authMiddlewares.js";
 import { userModel } from "../models/userModel.js";
+import  type{ RoleType } from "../types/index.js";
 
 export const getUser = async (userId: string): Promise<ApiResponse> => {
   if (!userId) {

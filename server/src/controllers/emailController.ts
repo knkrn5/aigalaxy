@@ -1,6 +1,6 @@
 import type { Request, Response, NextFunction } from "express";
 import { EmailService } from "../services/emailService.js";
-import type { EmailData } from "../services/emailService.js";
+import type { EmailData } from "../configs/emailTemplatesConfigs.js";
 
 export class EmailController {
   private constructor() {}

@@ -3,6 +3,8 @@ import { deleteUserAllSessions } from "../managers/userSessionManager.js";
 import { userModel } from "../models/userModel.js";
 import { validateRoleAction } from "../utils/userAndRoleValidator.js";
 import { AccountService } from "./accountService.js";
+import  type{ RoleType } from "../types/index.js";
+
 
 export class AdminService {
   private constructor() {}
@@ -35,7 +37,7 @@ export class AdminService {
     return new ApiResponse(200, true, "Successfully retrieved logged-in users", usersWithSession);
   }
 
-  static async removeUserSession(currentUserRole: string, userId: string): Promise<ApiResponse> {
+  static async removeUserSession(currentUserRole: RoleType, userId: string): Promise<ApiResponse> {
     const actionResult = await validateRoleAction(currentUserRole, userId);
     if (!actionResult.success) {
       return actionResult;
