@@ -53,14 +53,26 @@ export class AuthService {
     return new ApiResponse(401, false, "Invalid OTP", null);
   }
 
-  static async register(userdata: RegisterUserData, isOauth: boolean, oldSessionId: string, deviceFp: string): Promise<ApiResponse> {
-    const { otp, ...restUserData } = userdata;
+  static async register(userdata: RegisterUserData, oldSessionId: string, deviceFp: string): Promise<ApiResponse> {
+    let userToCreate: {
+      firstName: string;
+      lastName: string | null;
+      email: string;
+      password: string | null;
+      oauth?: { googleId: string | null };
+    };
 
-    if (!isOauth) {
-      const verifyEmailOtpRes = await this.verifyEmailOtp(restUserData.email, otp);
+    if (userdata.oauth) {
+      const { oauth: _oauth, oauths, ...oauthUserData } = userdata;
+      userToCreate = { ...oauthUserData, oauth: oauths };
+    } else {
+      const { oauth: _oauth, otp, ...credentialUserData } = userdata;
+      const verifyEmailOtpRes = await this.verifyEmailOtp(credentialUserData.email, otp);
       if (!verifyEmailOtpRes.success) {
         return verifyEmailOtpRes;
       }
+
+      userToCreate = credentialUserData;
     }
 
     const sessionData = await SessionManager.getSession(oldSessionId);
@@ -70,17 +82,17 @@ export class AuthService {
     session.startTransaction();
 
     try {
-      const [data] = await userModel.create([{ ...restUserData, _id: userId }], { session });
+      const [data] = await userModel.create([{ ...userToCreate, _id: userId }], { session });
       await guestSessionModel.deleteOne({ userId }, { session });
 
       await session.commitTransaction();
-      await redisClient.del(`otp:${restUserData.email}`);
+      await redisClient.del(`otp:${userToCreate.email}`);
 
       const newSessionId = await manageUserSessions(userId.toString(), "user", deviceFp);
 
-      EmailService.sendEmail(restUserData.email, {
+      EmailService.sendEmail(userToCreate.email, {
         emailType: "welcome",
-        firstName: restUserData.firstName,
+        firstName: userToCreate.firstName,
       });
       return new ApiResponse(200, true, "User registered successfully", newSessionId);
     } catch (err) {

@@ -2,6 +2,7 @@ import { googleOauthClient } from "../clients/googleOauthClient.js";
 import { EnvConfig } from "../configs/envConfigs.js";
 import { ApiResponse } from "../dtos/apiResponse.js";
 import { userModel } from "../models/userModel.js";
+import type { RegisterUserData } from "../types/authTypes.js";
 import { AuthService } from "./authService.js";
 
 export class OauthService {
@@ -25,18 +26,19 @@ export class OauthService {
 
     if (!user) {
       const userInfo = {
-        avatar: userData.picture || "",
+        // avatar: userData.picture || "",
+        oauth: true,
         firstName: userData.given_name || "Google User",
         lastName: userData.family_name || "",
         email: userData.email,
-        oauth: {
+        oauths: {
           googleId: userData.sub || null,
         },
         password: null,
-      };
+      } satisfies RegisterUserData;
 
 
-      const registerResult = await AuthService.register(userInfo, true, oldSessionId, deviceFp);
+      const registerResult = await AuthService.register(userInfo, oldSessionId, deviceFp);
       return registerResult;
     } else {
       if (user.oauth?.googleId !== userData.sub) {

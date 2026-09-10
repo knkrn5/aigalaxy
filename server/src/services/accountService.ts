@@ -4,6 +4,12 @@ import { deleteUserAllSessions } from "../managers/userSessionManager.js";
 import { debateModel, debateTitleModel } from "../models/debateModel.js";
 import { userModel } from "../models/userModel.js";
 
+type userDataType = {
+  fristName: string;
+  lastName: string;
+  email: string;
+};
+
 export class AccountService {
   static async getUserProfile(userId: string): Promise<ApiResponse> {
     // if (!userId) {
@@ -18,19 +24,12 @@ export class AccountService {
     return new ApiResponse(200, true, "Account details retrieved successfully", data);
   }
 
-  static async update(userdata): Promise<ApiResponse> {
-    /* const data = await userModel.findOneAndUpdate(
-        { email: userdata.Email },
-        { name: userdata.Name, password: userdata.Password },
-        { returnDocument: 'after' }
-      ); */
-
-    const user = await userModel.findOne({ email: userdata.email });
-
+  static async update(userData: userDataType): Promise<ApiResponse> {
+    const user = await userModel.findOne({ email: userData.email });
     if (!user) return new ApiResponse(404, false, "User not found", null);
 
-    // user.password = userdata.password;
-    user.lastName = userdata.lastName;
+    // it has the shallow-merge gotcha
+    Object.assign(user, userData);
 
     const doc = await user.save();
     return new ApiResponse(200, true, "User updated successfully", doc);

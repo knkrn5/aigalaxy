@@ -13,13 +13,30 @@ export class AuthValidator {
     enteredOtp: z.string().regex(/^\d{6}$/, "OTP must be a 6-digit"),
   });
 
-  public static readonly RegisterSchema = z.object({
+  public static readonly credentialRegisterSchema = z.object({
+    oauth: z.literal(false),
     firstName: z.string().trim().min(1, "First name is required"),
     lastName: z.string().nullable().default(null),
     email: z.email("Invalid email address"),
     otp: z.string().trim().min(1, "OTP is required"),
     password: z.string().min(1, "Password is required"),
   });
+
+  public static readonly oauthRegisterSchema = z.object({
+    oauth: z.literal(true),
+    firstName: z.string().trim().min(1, "First name is required"),
+    lastName: z.string().nullable().default(null),
+    email: z.email("Invalid email address"),
+    oauths: z.object({
+      googleId: z.string().nullable().default(null),
+    }),
+    password: z.string().nullable().default(null),
+  });
+
+  public static readonly registerSchema = z.discriminatedUnion("oauth", [
+    this.credentialRegisterSchema,
+    this.oauthRegisterSchema,
+  ]);
 
   public static readonly credentialLoginSchema = z.object({
     oauth: z.literal(false),

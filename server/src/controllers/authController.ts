@@ -33,11 +33,11 @@ export class AuthController {
   static async register(req: Request, res: Response, next: NextFunction) {
     try {
       const { sessionId } = req.signedCookies as { sessionId: string };
-      const userdata = AuthValidator.RegisterSchema.parse(req.body);
+      const userdata = AuthValidator.registerSchema.parse({ ...req.body, oauth: false });
       const deviceFp = req.deviceFp;
       // const userdata = req.body;
 
-      const result = await AuthService.register(userdata, false, sessionId, deviceFp);
+      const result = await AuthService.register(userdata, sessionId, deviceFp);
       if (result.success) {
         res.setHeader("x-auth-type", "auth");
         CookieManager.setCookie(res, "sessionId", result.data, {
