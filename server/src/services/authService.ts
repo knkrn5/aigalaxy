@@ -156,18 +156,6 @@ export class AuthService {
     return new ApiResponse(200, true, "login successfull", newSessionId);
   }
 
-  /* static async logout(sessionId: string, userId: string): Promise<ApiResponse> {
-    if (sessionId) {
-      deleteUserSession(userId, sessionId);
-      return new ApiResponse(200, true, "Logout successful", null);
-    }
-    return new ApiResponse(400, false, "Invalid session ID", null);
-  }
-
-  static async logoutAll(userId: string): Promise<ApiResponse> {
-    deleteUserAllSessions(userId);
-    return new ApiResponse(200, true, "All sessions logged out successfully", null);
-  } */
 
   static async logout(userId: string, sessionId?: string): Promise<ApiResponse> {
     if (sessionId) {

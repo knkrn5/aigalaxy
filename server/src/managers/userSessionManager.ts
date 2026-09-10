@@ -2,13 +2,15 @@ import { redisClient } from "../clients/redisClient.js";
 import { EnvConfig } from "../configs/envConfigs.js";
 import { USER_SESSIONS_COLLECTION } from "../constants/redisConstants.js";
 import { SessionManager, type SessionDatatype } from "./sessionManager.js";
+import  type{ RoleType } from "../types/index.js";
+
 
 export const getUserSessions = async (userId: string) => {
   const userSessions = await redisClient.lRange(`${USER_SESSIONS_COLLECTION}${userId}`, 0, -1);
   return userSessions;
 };
 
-export const manageUserSessions = async (userId: string, userRole: string, deviceFp: string) => {
+export const manageUserSessions = async (userId: string, userRole: RoleType, deviceFp: string) => {
   const userSessions = await getUserSessions(userId);
   console.log("user sessions", userSessions);
 

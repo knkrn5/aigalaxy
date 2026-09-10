@@ -1,6 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 
 export const roleRank = {
+  guest: 0,
   user: 1,
   manager: 2,
   admin: 3,

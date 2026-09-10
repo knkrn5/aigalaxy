@@ -5,5 +5,4 @@ export type LoginData = z.infer<typeof AuthValidator.loginSchema>;
 
 export type RegisterUserData = z.infer<typeof AuthValidator.RegisterSchema>;
 
-
-export type RoleType = "user" | "manager" | "admin" | "owner";
+export type RoleType =  "guest" | "user" | "manager" | "admin" | "owner";
