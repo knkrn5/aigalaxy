@@ -68,8 +68,7 @@ export function MsgInput({
       textarea.style.height = `${textarea.scrollHeight}px`;
     }
 
-    console.log("previous uploads", uploads);
-  }, [InputValue]);
+  }, []);
 
   const removeImage = (index: number) => {
     setUploads((prev) => {
