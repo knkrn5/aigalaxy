@@ -51,7 +51,9 @@ export class EnvConfig {
   static envs: z.infer<typeof envSchema>;
 
   static {
-    process.loadEnvFile(".env");
+    if (process.env.NODE_ENV !== "prod") {
+      process.loadEnvFile(".env");
+    }
 
     const parseResult = envSchema.safeParse(process.env);
 
