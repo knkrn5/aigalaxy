@@ -1,8 +1,6 @@
 // import axios from "axios";
 import axios from "axios";
-import type { Models } from "../types";
 import { globalAxios } from "./axiosInterceptor";
-import { errorHandler } from "../utils/errorHandler";
 
 
 type Persona = "isDebatable" | "titleGenerator";

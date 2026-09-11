@@ -1,5 +1,4 @@
 import type { Dispatch, RefObject, SetStateAction } from "react";
-import type { Models } from "./debateTypes";
 import type { Message } from "./index";
 
 export interface DebaterProps {

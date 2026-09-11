@@ -1,6 +1,6 @@
-import React, { useRef, useState, type ChangeEvent } from "react";
+import React, { useRef, type ChangeEvent } from "react";
 import { FaPlus } from "react-icons/fa6";
-import { getGetSignUrl, getPutSignUrl, uploadFile } from "../../api/fileUploadApi";
+import { getGetSignUrl, uploadFile } from "../../api/fileUploadApi";
 import toast from "react-hot-toast";
 
 export type UploadItem = {
@@ -22,7 +22,7 @@ export default function FileSelector({ setUploads }: FileSelectorProps) {
   const uploadFiles = async (files: File[]) => {
     if (!files.length) return;
 
-    const toUploadFiles: UploadItem[] = files.map((file, i) => ({
+    const toUploadFiles: UploadItem[] = files.map((file) => ({
       id: `${file.name}-${crypto.randomUUID()}`,
       fileName: file.name,
       previewUrl: "",
@@ -92,14 +92,6 @@ export default function FileSelector({ setUploads }: FileSelectorProps) {
 
     // Allow selecting the same file again.
     // e.target.value = "";
-  };
-
-  const handlePaste = async (e: React.ClipboardEvent<HTMLInputElement>) => {
-    e.preventDefault();
-    const files = e.clipboardData.files;
-    const pastedFiles = Array.from(files || []).filter((file) => file.type.startsWith("image/"));
-
-    await uploadFiles(pastedFiles);
   };
 
   return (

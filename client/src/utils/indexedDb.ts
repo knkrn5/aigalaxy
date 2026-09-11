@@ -2,7 +2,6 @@ import type { Message, Debates } from "../types";
 
 const DB_NAME = "AI DEBATE DB";
 const DB_VERSION = 3;
-const STORE_NAME = "chats";
 
 function openDB(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {

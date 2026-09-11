@@ -16,7 +16,6 @@ export default function DebatePage() {
     currentProMsg,
     currentConMsg,
     setMessages,
-    debateTitle,
     setDebateTitle,
     homeContainerRef,
   } = useAiDebateContext();

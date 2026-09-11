@@ -1,6 +1,4 @@
-import { useEffect, useState } from "react";
-import { useAppDispatch } from "../stores/storeHook";
-import { clearUserInfo, setUserInfo } from "../stores/slices/userSlice";
+import { useEffect } from "react";
 import { globalAxios } from "../api/axiosInterceptor";
 
 export const useAuthCheck = () => {
@@ -29,7 +27,7 @@ export const useAuthCheck = () => {
         //     email: res.data.email || "",
         //   }),
         // );
-      } catch (err) {
+      } catch {
         if (!isMounted) {
           return;
         }

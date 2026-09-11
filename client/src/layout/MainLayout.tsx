@@ -3,7 +3,6 @@ import { Outlet } from "react-router";
 import Header from "../components/header/Header";
 import Sidebar from "../components/mainSidebar/Sidebar";
 import { RiSidebarFoldFill } from "react-icons/ri";
-import { useAuthCheck } from "../hooks/useAuthCheck";
 import { useAppSelector } from "../stores/storeHook";
 import { selectIsUserAuthenticated } from "../stores/slices/userSlice";
 

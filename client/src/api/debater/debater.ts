@@ -2,7 +2,7 @@ import type { Dispatch, RefObject, SetStateAction } from "react";
 // import { saveMessages } from "../../utils/indexedDb";
 import { readStream } from "./streamReader";
 import { createMessage } from "../../utils/messageBuilder";
-import type { allModels, Message, CurrentMsgState, AiDebateContextType } from "../../types";
+import type { allModels, Message, CurrentMsgState } from "../../types";
 // import { saveDebateMsgs } from "../saveDebateInDb";
 import { deviceFp } from "../../utils/deviceFpManager";
 

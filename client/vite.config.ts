@@ -2,7 +2,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-import mkcert from 'vite-plugin-mkcert'
 
 // const apiUrl = import.meta.env.VITE_SERVER_URL;
 

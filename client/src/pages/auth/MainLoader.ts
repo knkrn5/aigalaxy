@@ -1,11 +1,4 @@
-import { redirect } from "react-router";
 import { globalAxios } from "../../api/axiosInterceptor";
-import { useAppSelector } from "../../stores/storeHook";
-import { store } from "../../stores/store";
-import { clearUserInfo } from "../../stores/slices/userSlice";
-import axios from "axios";
-
-const BACKEND_URL = import.meta.env.VITE_SERVER_URL || "";
 
 export async function mainloader() {
   try {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "../../stores/storeHook";
 import { setNextPersona } from "../../stores/slices/debateSlice";
 import { useAiDebateContext } from "../../contexts/DebateContext";

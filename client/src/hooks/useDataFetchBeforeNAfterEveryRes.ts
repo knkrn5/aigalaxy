@@ -1,11 +1,10 @@
-import { useEffect, useState } from "react";
-import { useParams } from "react-router";
+import { useEffect } from "react";
 import type { AiDebateContextType } from "../types";
 import { getDebateTitle } from "../api/debateDataInDb";
 
 type UseDataFetchOptions = Pick<
   AiDebateContextType,
-  "isProResponding" | "isConResponding" | "debateTitle" | "setDebateTitle" | "messages"
+  "isProResponding" | "isConResponding" | "debateTitle" | "setDebateTitle"
 > & {
   debateId: string;
 };
@@ -15,7 +14,6 @@ export function useDataFetchBeforeNAfterEveryRes({
   isConResponding,
   debateTitle,
   setDebateTitle,
-  messages,
   debateId,
 }: UseDataFetchOptions) {
   useEffect(() => {

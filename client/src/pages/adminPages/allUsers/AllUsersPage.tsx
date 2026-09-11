@@ -18,7 +18,7 @@ export default function AllUsersPage() {
             });
     }, []);
 
-    const handleLogoutUser = async (userId: string, sessionId: string) => {
+    const handleLogoutUser = async (userId: string) => {
         const res = await removeUserAllSessions(userId);
         if (res.success) {
             console.log("remove session res", res.message);
@@ -28,7 +28,7 @@ export default function AllUsersPage() {
         }
     };
 
-    const handleSuspendUser = async (userId: string, sessionId: string) => {
+    const handleSuspendUser = async (userId: string) => {
         const res = await adminDeleteUser(userId);
         if (res.success) {
             console.log("delete user res", res.message);
@@ -69,13 +69,13 @@ export default function AllUsersPage() {
 
                         <div className="mt-auto pt-4 border-t">
                             <button
-                                onClick={() => handleLogoutUser(user._id, user.sessionId)}
+                                onClick={() => handleLogoutUser(user._id)}
                                 className="w-full bg-red-50 hover:bg-red-500 text-red-600 hover:text-white px-4 py-2 flex items-center justify-center rounded-lg text-sm font-semibold transition-colors duration-200"
                             >
                                 Logout User
                             </button>
                             <button
-                                onClick={() => handleSuspendUser(user._id, user.sessionId)}
+                                onClick={() => handleSuspendUser(user._id)}
                                 className="w-full bg-red-50 hover:bg-red-500 text-red-600 hover:text-white px-4 py-2 flex items-center justify-center rounded-lg text-sm font-semibold transition-colors duration-200"
                             >
                                 Suspend User

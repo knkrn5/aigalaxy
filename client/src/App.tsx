@@ -1,13 +1,9 @@
 import "./api/axiosInterceptor";
 import { createBrowserRouter, createRoutesFromElements, RouterProvider, Route, Navigate } from "react-router";
-import React, { useState, useEffect, lazy, Suspense } from "react";
+import React, { lazy, Suspense } from "react";
 import MainLayout from "./layout/MainLayout";
 import AiDebatePage from "./pages/aiDebate/MainPage";
 const AboutUs = lazy(() => import("./pages/aboutUs/aboutus"));
-import axios from "axios";
-import Loading from "./components/ui/loading";
-import AppAccessDenied from "./firewall/appAccess/appAccessDenied";
-import AppAccessLogin from "./firewall/appAccess/appAccessLogin";
 import PageNotFound from "./pages/pageNotFound/pageNotFound";
 import DebatePage from "./pages/aiDebate/DebatePage";
 import NewDebate from "./pages/aiDebate/NewDebate";
@@ -28,7 +24,6 @@ import ResetPassword from "./pages/auth/ResetPassword";
 import AdminLayout from "./layout/AdminLayout";
 import { adminRouteGuard } from "./pages/auth/adminRouteGuard";
 import { useAuthCheck } from "./hooks/useAuthCheck";
-import { mainloader } from "./pages/auth/MainLoader";
 import AllUsersPage from "./pages/adminPages/allUsers/AllUsersPage";
 import { PopupProvider } from "./contexts/popupContext";
 

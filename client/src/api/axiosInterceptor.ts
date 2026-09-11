@@ -66,7 +66,6 @@ globalAxios.interceptors.response.use(
   },
 
   (error) => {
-    const status = error.response?.status;
     const headers = error.response?.headers;
 
     const isUnauthenticatedUser = headers?.["x-auth-type"] === "unauth";

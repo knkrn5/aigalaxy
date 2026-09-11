@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import type { allModels, Message, CurrentMsgState, RoundModeType, AiDebateContextType } from "../types";
+import type { allModels, Message, CurrentMsgState, RoundModeType } from "../types";
 import toast from "react-hot-toast";
 import { createMessage } from "../utils/messageBuilder";
 import { debater } from "../api/debater/debater";

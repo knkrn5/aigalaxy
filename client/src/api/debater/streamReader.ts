@@ -1,6 +1,3 @@
-import type { Dispatch, SetStateAction } from "react";
-
-
 interface StreamReaderOptions {
   res: Response;
   controller: AbortController;

@@ -1,11 +1,9 @@
 import { useState } from "react";
 import { nonStreamRes } from "../api/nonStreamRes";
-import { addDebate } from "../utils/indexedDb";
 import toast from "react-hot-toast";
 import { useAppSelector } from "../stores/storeHook";
-import { saveDebateTitle } from "../api/debateDataInDb";
 
-export function useDebateTitle(debateId: string) {
+export function useDebateTitle() {
   const [debateTitle, setDebateTitle] = useState<string>("");
 
   const { evaluatorModel } = useAppSelector((state) => state.debate);

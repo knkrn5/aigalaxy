@@ -1,8 +1,6 @@
 import { NavLink } from "react-router";
 import { FaUserCircle } from "react-icons/fa";
-import { IoSettings } from "react-icons/io5";
 import { IoMdChatboxes } from "react-icons/io";
-import { MdContactSupport } from "react-icons/md";
 
 // interface SidebarNavigationProps {
 //   IsSidebarOpen: boolean;

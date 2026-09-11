@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
-import { getAllDebates, getMessages } from "../utils/indexedDb";
-
-import type { Message, AiDebateContextType } from "../types";
+import type { AiDebateContextType } from "../types";
 import { getDebateMsgs } from "../api/debateDataInDb";
 import { useAppSelector } from "../stores/storeHook";
 import { useDebateTitlesData } from "./useDebateTilesData";

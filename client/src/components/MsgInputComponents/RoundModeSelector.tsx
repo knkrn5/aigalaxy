@@ -3,7 +3,6 @@ import { TiMessageTyping } from "react-icons/ti";
 import { useAppDispatch, useAppSelector } from "../../stores/storeHook";
 import { setRoundMode } from "../../stores/slices/debateSlice";
 import type { RoundModeType } from "../../types";
-import { useEffect } from "react";
 
 const roundModes = [
   { title: "One-by-one", icon: IoChatbubbleSharp, roundMode: "oneByOne" as RoundModeType },

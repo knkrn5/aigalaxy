@@ -1,11 +1,6 @@
 import { useEffect, useState } from "react";
-import { getAllDebates, getMessages } from "../utils/indexedDb";
-
-import type { Message } from "../types";
 import { getDebateTitles } from "../api/debateDataInDb";
 import { useAppSelector } from "../stores/storeHook";
-import { useSelector } from "react-redux";
-import { useAiDebateContext } from "../contexts/DebateContext";
 import { selectIsUserAuthenticated } from "../stores/slices/userSlice";
 
 // interface UseDebateDataOptions {

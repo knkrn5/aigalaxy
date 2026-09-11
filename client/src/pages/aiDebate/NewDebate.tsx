@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { useAiDebateContext } from "../../contexts/DebateContext";
-import { getCookie } from "../../utils/cookieParser";
 
 export default function NewChat() {
   const { setMessages, setDebateTitle } = useAiDebateContext();
