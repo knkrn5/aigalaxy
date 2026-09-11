@@ -26,7 +26,7 @@ export function useDebateManager(debateId: string) {
   const homeContainerRef = useRef<HTMLDivElement>(null);
 
   const { maxRounds, proDebaterModel, conDebaterModel, roundMode } = useAppSelector((state) => state.debate);
-  const { debateTitle, setDebateTitle, validateDebateTopic } = useDebateTitle(debateId);
+  const { debateTitle, setDebateTitle, validateDebateTopic } = useDebateTitle();
   const { runDebateRounds, stopStreaming } = useDebateRounds({
     SERVER_URL,
     proDebaterModel,
@@ -46,7 +46,6 @@ export function useDebateManager(debateId: string) {
     isConResponding,
     debateTitle,
     setDebateTitle,
-    messages,
     debateId,
   });
 

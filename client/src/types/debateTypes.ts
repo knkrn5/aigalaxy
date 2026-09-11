@@ -12,7 +12,7 @@ export interface Message {
 }
 
 
-export type Models =
+/* export type Models =
   | "google/gemma-3n-e4b-it"
   | "google/gemma-4-31b-it"
   | "mistralai/mistral-small-4-119b-2603"
@@ -43,9 +43,9 @@ export type Models =
 type thinkingModels =
   | "openai/gpt-oss-20b:free"
   | "openai/gpt-oss-120b:fastest"
-  | "qwen/qwen3-next-80b-a3b-thinking";
+  | "qwen/qwen3-next-80b-a3b-thinking"; */
 
-export type allModels = Models | thinkingModels;
+export type allModels = string;
 
 
 export type RoundModeType = "oneByOne" | "inRound" | "withUser";
