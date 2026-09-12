@@ -112,7 +112,7 @@ export class AuthController {
   static async login(req: Request, res: Response, next: NextFunction) {
     try {
       const { sessionId } = req.signedCookies as { sessionId: string };
-      const { email, password } = AuthValidator.credentialLoginSchema.parse(req.body);
+      const { email, password } = AuthValidator.credentialLoginSchema.parse({ ...req.body, oauth: false });
       const deviceFp = req.deviceFp;
       console.log("devicefb from contrller", deviceFp);
 
