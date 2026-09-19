@@ -1,5 +1,6 @@
 // // DeviceIdProvider.jsx
 // import { createContext, useContext, useEffect, useState } from "react";
+// import { v4 as uuidv4 } from "uuid";
 
 // const DeviceIdContext = createContext(null);
 
@@ -9,7 +10,7 @@
 //   useEffect(() => {
 //     let id = localStorage.getItem("deviceId");
 //     if (!id) {
-//       id = crypto.randomUUID();
+//       id = uuidv4;
 //       localStorage.setItem("deviceId", id);
 //     }
 //     setDeviceId(id);

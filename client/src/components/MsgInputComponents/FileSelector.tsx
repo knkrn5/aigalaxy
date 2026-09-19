@@ -2,6 +2,7 @@ import React, { useRef, type ChangeEvent } from "react";
 import { FaPlus } from "react-icons/fa6";
 import { getGetSignUrl, uploadFile } from "../../api/fileUploadApi";
 import toast from "react-hot-toast";
+import { v4 as uuidv4 } from "uuid";
 
 export type UploadItem = {
   id: string;
@@ -23,7 +24,7 @@ export default function FileSelector({ setUploads }: FileSelectorProps) {
     if (!files.length) return;
 
     const toUploadFiles: UploadItem[] = files.map((file) => ({
-      id: `${file.name}-${crypto.randomUUID()}`,
+      id: `${file.name}-${uuidv4()}`,
       fileName: file.name,
       previewUrl: "",
       progress: 0,

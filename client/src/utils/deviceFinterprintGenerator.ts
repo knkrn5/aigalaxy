@@ -1,10 +1,11 @@
 import FingerprintJS from "@fingerprintjs/fingerprintjs";
+import { v4 as uuidv4 } from "uuid";
 
 export async function getDeviceFingerprint() {
 
   let deviceId = localStorage.getItem("deviceId");
   if (!deviceId) {
-    deviceId = crypto.randomUUID();
+    deviceId = uuidv4();
     localStorage.setItem("deviceId", deviceId);
   }
   console.log("call device identifier", deviceId);

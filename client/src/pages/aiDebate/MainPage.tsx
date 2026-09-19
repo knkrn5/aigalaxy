@@ -2,11 +2,12 @@ import { MsgInput } from "./MsgInput";
 import { Outlet, useParams } from "react-router";
 import { AiDebateContext } from "../../contexts/DebateContext";
 import { useDebateManager } from "../../hooks/useDebateManager";
+import { v4 as uuidv4 } from "uuid";
 
 export default function AiDebatePage() {
   let { debateId } = useParams<{ debateId: string }>();
   if (!debateId) {
-    debateId = crypto.randomUUID();
+    debateId = uuidv4();
   }
 
   const {
