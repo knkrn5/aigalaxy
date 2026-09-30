@@ -18,14 +18,13 @@ jobs:
         with:
           node-version: 24
 
-      - name: checkout client folder
-        run: cd client
 
-      - name: print working directory
-        run: pwd
-
-      - name: list files in client folder
-        run: ls -a
+      - name: Build client
+        run: |
+            cd client
+            npm ci
+            npm run build
+            ls -a
         
 
     #   - name: Install dependencies
