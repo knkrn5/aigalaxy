@@ -21,9 +21,12 @@ jobs:
       - name: checkout client folder
         run: cd client
 
+      - name: print working directory
+        run: pwd
+
       - name: list files in client folder
         run: ls -a
-        run: pwd
+        
 
     #   - name: Install dependencies
     #     run: npm ci
