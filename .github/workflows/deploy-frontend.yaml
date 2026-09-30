@@ -22,7 +22,8 @@ jobs:
         run: cd client
 
       - name: list files in client folder
-        run: ls -la
+        run: ls -a
+        run: pwd
 
     #   - name: Install dependencies
     #     run: npm ci
