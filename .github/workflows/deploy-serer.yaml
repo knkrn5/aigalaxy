@@ -35,19 +35,12 @@ jobs:
           mkdir -p ~/.ssh
           ssh-keyscan -H "${{ vars.SSH_HOST }}" >> ~/.ssh/known_hosts
 
-      - name: Test SSH authentication
-        run: |
-          sshpass -e ssh \
-            -o PreferredAuthentications=password \
-            -o PubkeyAuthentication=no \
-            "${{ vars.SSH_USER }}@${{ vars.SSH_HOST }}" \
-            "echo SSH authentication successful"
 
       - name: Copy backend
         run: |
-          sshpass -e rsync -az --delete \
+          sshpass -e rsync -az  \
             ./server/dist/ \
-            "${{ vars.SSH_USER }}@${{ vars.SSH_HOST }}:${{ vars.SSH_VM_DIR_PATH }}/"
+            "${{ vars.SSH_USER }}@${{ vars.SSH_HOST }}:${{ vars.SSH_VM_DIR_PATH }}/dist/"
 
       - name: Reload PM2
         run: |
