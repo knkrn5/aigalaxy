@@ -5,50 +5,52 @@ on:
     branches: ['master', 'main']
   workflow_dispatch:
 
-
 jobs:
   deploy-to-server:
     environment: PROD
-    env:
-        SSHPASS: ${{ secrets.SSH_PASSWORD }}
     runs-on: ubuntu-latest
 
+    env:
+      SSHPASS: ${{ secrets.SSH_PASSWORD }}
+
     steps:
-      - name: Check for sshpass binary file
+      - name: Check for sshpass
         run: |
           if ! command -v sshpass &> /dev/null; then
-            echo "sshpass could not be found, installing..."
             sudo apt-get update
             sudo apt-get install -y sshpass
-          else
-            echo "sshpass is already installed."
-            sshpass -V
           fi
 
-      - name: checkout code
+      - name: Checkout code
         uses: actions/checkout@v7
 
-      - name: Install and build dependencies
+      - name: Install and build
         working-directory: ./server
         run: |
-          npm install
+          npm ci
           npm run build
 
       - name: Add server to known_hosts
         run: |
           mkdir -p ~/.ssh
-          ssh-keyscan -H ${{ vars.SSH_HOST }} >> ~/.ssh/known_hosts
+          ssh-keyscan -H "${{ vars.SSH_HOST }}" >> ~/.ssh/known_hosts
 
-      - name: Copy file to server
+      - name: Test SSH authentication
         run: |
-          sshpass -e rsync -az \
+          sshpass -e ssh \
+            -o PreferredAuthentications=password \
+            -o PubkeyAuthentication=no \
+            "${{ vars.SSH_USER }}@${{ vars.SSH_HOST }}" \
+            "echo SSH authentication successful"
+
+      - name: Copy backend
+        run: |
+          sshpass -e rsync -az --delete \
             ./server/dist/ \
-            ${{ vars.SSH_USER }}@${{ vars.SSH_HOST }}:${{ vars.SSH_VM_DIR_PATH }}/
+            "${{ vars.SSH_USER }}@${{ vars.SSH_HOST }}:${{ vars.SSH_VM_DIR_PATH }}/"
 
       - name: Reload PM2
         run: |
-            sshpass -e ssh \
-            ${{ vars.SSH_USER }}@${{ vars.SSH_HOST }} \
+          sshpass -e ssh \
+            "${{ vars.SSH_USER }}@${{ vars.SSH_HOST }}" \
             "/home/azureuser/.local/share/pnpm/bin/pm2 reload aidebate"
-
-  
