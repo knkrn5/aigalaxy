@@ -41,7 +41,7 @@ jobs:
         env:
           SSHPASS: ${{ secrets.SSH_PASS }}
         run: |
-          sshpass -e scp \
+          sshpass -e scp -r \
             ./server/dist \
             ${{ vars.SSH_USER }}@${{ vars.SSH_HOST }}:${{ vars.SSH_VM_DIR_PATH }}/
 
