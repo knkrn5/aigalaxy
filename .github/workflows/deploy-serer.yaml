@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      SSHPASS: ${{ secrets.SSH_PASSWORD }}
+      SSHPASS: ${{ secrets.SSH_PASS }}
 
     steps:
       - name: Check for sshpass
