@@ -1,0 +1,48 @@
+name: deploy server to vm
+
+on:
+  push:
+    branches: ['master', 'main']
+  workflow_dispatch:
+
+
+jobs:
+  deploy-to-server:
+    environment: PROD
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check for sshpass binary file
+        run: |
+          if ! command -v sshpass &> /dev/null; then
+            echo "sshpass could not be found, installing..."
+            sudo apt-get update
+            sudo apt-get install -y sshpass
+          else
+            echo "sshpass is already installed."
+            sshpass -V
+          fi
+
+      - name: checkout code
+        uses: actions/checkout@v7
+
+      - name: Install and build dependencies
+        working-directory: ./server
+        run: |
+          npm install
+          npm run build
+
+      - name: Add server to known_hosts
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keyscan -H ${{ vars.SSH_HOST }} >> ~/.ssh/known_hosts
+
+      - name: Copy file to server
+        env:
+          SSHPASS: ${{ secrets.SSH_PASS }}
+        run: |
+          sshpass -e scp \
+            ./server/dist \
+            ${{ vars.SSH_USER }}@${{ vars.SSH_HOST }}:${{ vars.SSH_VM_DIR_PATH }}/
+
+  
