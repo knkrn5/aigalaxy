@@ -1,4 +1,4 @@
-name: deploy server to vm
+name: deploy backend to server
 
 on:
   push:
@@ -9,6 +9,8 @@ on:
 jobs:
   deploy-to-server:
     environment: PROD
+    env:
+        SSHPASS: ${{ secrets.SSH_PASSWORD }}
     runs-on: ubuntu-latest
 
     steps:
@@ -38,11 +40,15 @@ jobs:
           ssh-keyscan -H ${{ vars.SSH_HOST }} >> ~/.ssh/known_hosts
 
       - name: Copy file to server
-        env:
-          SSHPASS: ${{ secrets.SSH_PASS }}
         run: |
-          sshpass -e scp -r \
-            ./server/dist \
+          sshpass -e rsync -az \
+            ./server/dist/ \
             ${{ vars.SSH_USER }}@${{ vars.SSH_HOST }}:${{ vars.SSH_VM_DIR_PATH }}/
+
+      - name: Reload PM2
+        run: |
+            sshpass -e ssh \
+            ${{ vars.SSH_USER }}@${{ vars.SSH_HOST }} \
+            "/home/azureuser/.local/share/pnpm/bin/pm2 reload aidebate"
 
   
