@@ -40,10 +40,10 @@ jobs:
         run: |
           sshpass -e rsync -az  \
             ./server/dist/ \
-            "${{ vars.SSH_USER }}@${{ vars.SSH_HOST }}:${{ vars.SSH_VM_DIR_PATH }}/dist/"
+            "${{ vars.SSH_USER }}@${{ vars.SSH_HOST }}:${{ vars.VM_HOME_PATH }}/aigalaxy/server/dist/"
 
       - name: Reload PM2
         run: |
           sshpass -e ssh \
             "${{ vars.SSH_USER }}@${{ vars.SSH_HOST }}" \
-            "/home/azureuser/.local/share/pnpm/bin/pm2 reload aidebate"
+            "${{vars.VM_HOME_PATH}}/.local/share/pnpm/bin/pm2 reload aidebate"
