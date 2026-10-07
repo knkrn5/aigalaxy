@@ -29,6 +29,6 @@ jobs:
         with:
           filters: |
             client:
-              - 'clients/**'
+              - 'client/**'
             server:
               - 'server/**'
