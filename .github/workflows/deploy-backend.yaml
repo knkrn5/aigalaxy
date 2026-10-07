@@ -12,7 +12,7 @@ jobs:
   deploy-backend:
     needs: get-changed-files
     if: needs.get-changed-files.outputs.server == 'true'
-    environment: ${{ github.ref_name == 'main' && 'prod' || 'dev' }}
+    environment: ${{ github.ref_name == 'main' && 'PROD' || 'DEV' }}
     runs-on: ubuntu-latest
 
     env:
