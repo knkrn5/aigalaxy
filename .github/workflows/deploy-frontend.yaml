@@ -6,7 +6,12 @@ on:
       - main
 
 jobs:
-  deploy:
+  get-changed-files:
+    uses: ./.github/workflows/detect-changes.yml
+
+  deploy-frontend:
+    needs: get-changed-files
+    if: needs.get-changed-files.outputs.client == 'true'
     runs-on: ubuntu-latest
 
     environment: PROD

@@ -2,25 +2,23 @@ name: deploy backend to server
 
 on:
   push:
-    branches: ['master', 'main']
+    branches: ["main", "dev"]
   workflow_dispatch:
 
 jobs:
-  deploy-to-server:
-    environment: PROD
+  get-changed-files:
+    uses: ./.github/workflows/detect-changes.yml
+
+  deploy-backend:
+    needs: get-changed-files
+    if: needs.get-changed-files.outputs.server == 'true'
+    environment: ${{ github.ref_name == 'main' && 'prod' || 'dev' }}
     runs-on: ubuntu-latest
 
     env:
       SSHPASS: ${{ secrets.SSH_PASS }}
 
     steps:
-      - name: Check for sshpass
-        run: |
-          if ! command -v sshpass &> /dev/null; then
-            sudo apt-get update
-            sudo apt-get install -y sshpass
-          fi
-
       - name: Checkout code
         uses: actions/checkout@v7
 
@@ -34,7 +32,6 @@ jobs:
         run: |
           mkdir -p ~/.ssh
           ssh-keyscan -H "${{ vars.SSH_HOST }}" >> ~/.ssh/known_hosts
-
 
       - name: Copy backend
         run: |
