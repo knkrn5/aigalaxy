@@ -11,7 +11,7 @@ jobs:
 
   deploy-frontend:
     needs: get-changed-files
-    if: needs.get-changed-files.outputs.client == 'true'
+    if:  needs.get-changed-files.outputs.client == 'true'
     runs-on: ubuntu-latest
 
     environment: DEV

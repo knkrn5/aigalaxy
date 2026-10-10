@@ -11,8 +11,10 @@ jobs:
 
   deploy-backend-staging:
     needs: get-changed-files
-    if: ${{ github.ref_name == 'dev' && needs.get-changed-files.outputs.server == 'true' }}
+    if:  needs.get-changed-files.outputs.server == 'true'
     runs-on: ubuntu-latest
+    
+    environment: 'DEV'
 
     steps:
       - name: Checkout
