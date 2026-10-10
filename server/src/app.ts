@@ -78,7 +78,7 @@ app.use((req, res, next) => {
 
 app.get("/", async (req, res, next) => {
   try {
-    res.json("server ok");
+    res.json("server okay");
   } catch (e) {
     next(e);
   }

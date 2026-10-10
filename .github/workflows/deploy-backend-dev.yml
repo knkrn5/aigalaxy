@@ -1,4 +1,4 @@
-name: Deploy to Heroku
+name: deploy backend to server
 
 on:
   push:
@@ -13,7 +13,7 @@ jobs:
     needs: get-changed-files
     if:  needs.get-changed-files.outputs.server == 'true'
     runs-on: ubuntu-latest
-    
+
     environment: 'DEV'
 
     steps:
