@@ -58,6 +58,10 @@ export class EnvConfig {
     const parseResult = envSchema.safeParse(process.env);
 
     if (!parseResult.success) {
+      console.error(
+        "Invalid environment variable fields:",
+        parseResult.error.issues.map((issue) => issue.path.join(".")),
+      );
       throw new Error("Invalid environment variables. Please check the logs for details.");
     }
 
