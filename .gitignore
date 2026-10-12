@@ -18,11 +18,8 @@ __pycache__/
 *.pyd
 
 # Environment variables
-.env
-.env.production
-.env.local
-.env.dev
-.env.test
+.env*
+*.env
 
 # Build directories
 build
