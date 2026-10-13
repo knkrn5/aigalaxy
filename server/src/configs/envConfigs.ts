@@ -51,7 +51,7 @@ export class EnvConfig {
   static envs: z.infer<typeof envSchema>;
 
   static {
-    if (process.env.NODE_ENV === "dev") {
+    if (process.env.NODE_ENV !== "prod" && process.env.NODE_ENV !== "stag") {
       process.loadEnvFile(".env");
     }
 

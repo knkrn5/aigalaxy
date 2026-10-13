@@ -24,7 +24,6 @@ import type { SessionDatatype } from "./managers/sessionManager.js";
 import { deviceFpValidatorMiddleware } from "./middlewares/deviceFpValidator.js";
 import { uploadRoute } from "./routes/uploadRoute.js";
 
-
 const app = express();
 
 const PORT: number = EnvConfig.envs.PORT;
@@ -78,7 +77,12 @@ app.use((req, res, next) => {
 
 app.get("/", async (req, res, next) => {
   try {
-    res.json("server okay");
+    if (EnvConfig.envs.NODE_ENV === "stag") {
+      return res.send("stag server ok");
+    } else if (EnvConfig.envs.NODE_ENV === "prod") {
+      return res.send("prod server ok");
+    }
+    return res.send("server ok");
   } catch (e) {
     next(e);
   }
