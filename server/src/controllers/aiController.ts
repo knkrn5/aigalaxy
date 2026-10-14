@@ -18,7 +18,7 @@ export class AIController {
   //   }
   // }
 
-  static async getAllLlms(req: Request, res: Response, next: NextFunction) {
+  static  getAllLlms(req: Request, res: Response, next: NextFunction) {
     try {
       const result = AIService.getAllLlms();
       res.status(result.statusCode).json(result.data);
@@ -27,7 +27,7 @@ export class AIController {
     }
   }
 
-  static async getLlmConfig(req: Request, res: Response, next: NextFunction) {
+  static  getLlmConfig(req: Request, res: Response, next: NextFunction) {
     const llmName = req.params.llmName as string;
 
     const rawProp = req.query["prop[]"] ?? req.query.prop;

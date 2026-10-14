@@ -54,15 +54,10 @@ export class LlmConfigs {
   };
 
   private static readonly llmConfigs: Record<string, LlmConfigType> = {
-    //Input tokens + Output tokens ≤ Model context limit
-    //other models
-    // qwen/qwen3.5-397b-a17b
-    //Qwen/Qwen3.5-35B-A3B:fastest
-    //Qwen/Qwen3.5-122B-A10B:fastest
-    //deepseek-ai/DeepSeek-R1:fastest
 
-    "google/gemma-3n-e4b-it": {
-      model: "google/gemma-3n-e4b-it",
+
+    "deepseek-ai/deepseek-v4.1-flash": {
+      model: "deepseek-ai/deepseek-v4.1-flash",
       provider: "nvidia",
       reasoning: {
         isSupported: false,
@@ -82,33 +77,14 @@ export class LlmConfigs {
       multimodal: true,
       // contextWindow: 4000,
     },
-    "mistralai/mistral-small-4-119b-2603": {
-      model: "mistralai/mistral-small-4-119b-2603",
-      provider: "nvidia",
-      reasoning: {
-        isSupported: false,
-      },
-      multimodal: true,
-    },
-    "z-ai/glm5": {
-      model: "z-ai/glm5",
+    "nvidia/nemotron-3-ultra-550b-a55b": {
+      model: "nvidia/nemotron-3-ultra-550b-a55b",
       provider: "nvidia",
       reasoning: {
         isSupported: true,
         responseField: "reasoning_content",
         configKey: "chat_template_kwargs",
         configValue: { enable_thinking: true },
-      },
-      multimodal: false,
-    },
-    "deepseek-ai/deepseek-v3.1": {
-      model: "deepseek-ai/deepseek-v3.1",
-      provider: "nvidia",
-      reasoning: {
-        isSupported: true,
-        responseField: "reasoning_content",
-        configKey: "chat_template_kwargs",
-        configValue: { thinking: true },
       },
       multimodal: false,
     },
@@ -119,33 +95,6 @@ export class LlmConfigs {
         isSupported: false,
       },
       multimodal: false,
-    },
-    "meta/llama-4-maverick-17b-128e-instruct": {
-      model: "meta/llama-4-maverick-17b-128e-instruct",
-      provider: "nvidia",
-      reasoning: {
-        isSupported: false,
-      },
-      multimodal: true,
-    },
-    "nvidia/nemotron-nano-12b-v2-vl": {
-      model: "nvidia/nemotron-nano-12b-v2-vl",
-      provider: "nvidia",
-      reasoning: {
-        isSupported: false,
-      },
-      multimodal: true,
-    },
-    "qwen/qwen3.5-122b-a10b": {
-      model: "qwen/qwen3.5-122b-a10b",
-      provider: "nvidia",
-      reasoning: {
-        isSupported: true,
-        responseField: "reasoning_content",
-        configKey: "chat_template_kwargs",
-        configValue: { enable_thinking: true },
-      },
-      multimodal: true,
     },
     "moonshotai/Kimi-K2.5:fastest": {
       model: "moonshotai/Kimi-K2.5:fastest",
@@ -174,27 +123,6 @@ export class LlmConfigs {
       },
       multimodal: false,
     },
-    "Qwen/Qwen2.5-Coder-32B-Instruct": {
-      // model: "Qwen/Qwen3-Coder-30B-A3B-Instruct:fastest",
-      model: "Qwen/Qwen2.5-Coder-32B-Instruct",
-      provider: "nvidia",
-      reasoning: {
-        isSupported: false,
-      },
-      multimodal: false,
-    },
-    "nvidia/nemotron-3-ultra-550b-a55b:free": {
-      // Openrouter highly limited for large data inputs specially imgs
-      model: "nvidia/nemotron-3-ultra-550b-a55b:free",
-      provider: "or",
-      reasoning: {
-        isSupported: true,
-        responseField: "reasoning",
-        configKey: "reasoning",
-        configValue: true,
-      },
-      multimodal: false,
-    },
     "stepfun/step-3.5-flash:free": {
       model: "stepfun/step-3.5-flash:free",
       provider: "or",
@@ -220,41 +148,11 @@ export class LlmConfigs {
       },
       multimodal: true,
     },
-    "cognitivecomputations/dolphin-mistral-24b-venice-edition:free": {
-      //not working
-      model: "cognitivecomputations/dolphin-mistral-24b-venice-edition:free",
-      provider: "or",
-      reasoning: {
-        isSupported: false,
-      },
-      multimodal: false,
-    },
-    "nousresearch/hermes-3-llama-3.1-405b:free": {
-      //not working
-      model: "nousresearch/hermes-3-llama-3.1-405b:free",
-      provider: "or",
-      reasoning: {
-        isSupported: true,
-        responseField: "reasoning",
-      },
-      multimodal: false,
-    },
     "qwen/qwen2.5-coder-32b-instruct": {
       model: "qwen/qwen2.5-coder-32b-instruct",
       provider: "nvidia",
       reasoning: {
         isSupported: false,
-      },
-      multimodal: false,
-    },
-    "qwen/qwen3-coder-480b-a35b-instruct": {
-      model: "qwen/qwen3-coder-480b-a35b-instruct",
-      provider: "nvidia",
-      reasoning: {
-        isSupported: true,
-        responseField: "reasoning_content",
-        configKey: "chat_template_kwargs",
-        configValue: { enable_thinking: true },
       },
       multimodal: false,
     },
@@ -290,24 +188,6 @@ export class LlmConfigs {
         isSupported: false,
       },
       multimodal: true,
-    },
-    "openai/o3": {
-      model: "openai/o3",
-      provider: "gh",
-      reasoning: {
-        isSupported: false,
-      },
-      multimodal: true,
-      // contextWindow: 4000,
-    },
-    "openai/o4-mini": {
-      model: "openai/o4-mini",
-      provider: "gh",
-      reasoning: {
-        isSupported: false,
-      },
-      multimodal: true,
-      // contextWindow: 4000,
     },
   };
 

@@ -19,9 +19,9 @@ export function useDebateTitle() {
     });
 
     try {
-      const isDebateable = await nonStreamRes(userInput, "isDebatable", evaluatorModel);
+      const checkDebateTitleRes = await nonStreamRes(userInput, "checkDebateTitle", evaluatorModel);
 
-      if (isDebateable.trim() === "false") {
+      if (checkDebateTitleRes.trim() === "false") {
         toast.error("Topic is not debateable", {
           id: toastId,
         });
@@ -37,7 +37,7 @@ export function useDebateTitle() {
       // await saveDebateTitle(debateId, title);
       // return title;
 
-      // setDebateTitle("untitled");
+      setDebateTitle(checkDebateTitleRes);
       return true;
     } catch (error: unknown) {
       const errMsg = error instanceof Error ? error.message : "Unknown error in validating debate title";

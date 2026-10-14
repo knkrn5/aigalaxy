@@ -101,22 +101,34 @@ export class AIService {
         console.error("Error while saving debate msg", error);
       });
       if (history.length === 0) {
-        const fullLlmConfig = LlmConfigs.getFullLlmConfig("openai/gpt-oss-120b:fastest");
-        const personaPrompt = PersonaConfigs.getPersonaPrompt("titleGenerator");
-        const titleSignal = new AbortController().signal;
-        const titleRes = openaiClientLlm(fullLlmConfig, topic, personaPrompt, false, history, titleSignal, []);
+        const resolvedDebateId = debateId;
 
-        for await (const chunk of titleRes) {
-          console.log("title generation chunk from service:", chunk);
+        // A title is optional metadata. Do not let its provider or database
+        // failure interrupt the already-started AI response stream.
+        void (async () => {
+          try {
+            const titleLlmConfig = LlmConfigs.getFullLlmConfig("openai/gpt-oss-120b:fastest");
+            const titlePrompt = PersonaConfigs.getPersonaPrompt("titleGenerator");
+            const titleSignal = new AbortController().signal;
+            const titleRes = openaiClientLlm(
+              titleLlmConfig,
+              topic,
+              titlePrompt,
+              false,
+              history,
+              titleSignal,
+              [],
+            );
 
-          if (chunk.type === "fullMsg") {
-            // yield { type: "title", value: chunk.value.content };
-            await DebateService.saveDebateTitle(userId, debateId, topic, chunk.value.content);
-            /*  DebateService.saveDebateTitle(userId, debateId, chunk.value.content).catch((error) => {
-              console.error("Error while saving debate title",error);
-            }); */
+            for await (const chunk of titleRes) {
+              if (chunk.type === "fullMsg") {
+                await DebateService.saveDebateTitle(userId, resolvedDebateId, topic, chunk.value.content);
+              }
+            }
+          } catch (error) {
+            console.error("Title generation failed:", error);
           }
-        }
+        })();
       }
     }
     console.log("created ai end msg from server", createdMessage);

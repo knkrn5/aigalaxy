@@ -3,7 +3,7 @@ import axios from "axios";
 import { globalAxios } from "./axiosInterceptor";
 
 
-type Persona = "isDebatable" | "titleGenerator";
+type Persona = "isDebatable" | "titleGenerator" | "checkDebateTitle";
 
 /* function parseBoolean(booleanStr: string): boolean {
   if (booleanStr === "true") return true;
