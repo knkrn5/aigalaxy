@@ -1,7 +1,6 @@
 import { MongoClient } from "mongodb";
 import { EnvConfig } from "../configs/envConfigs.js";
 
-process.loadEnvFile(".env");
 
 const client = new MongoClient(EnvConfig.envs.MONGO_DB_URL);
 
