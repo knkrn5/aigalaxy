@@ -11,7 +11,7 @@ type Persona = "isDebatable" | "titleGenerator" | "checkDebateTitle";
   throw new Error("Invalid boolean string");
 } */
 
-export async function nonStreamRes(userInput: string, persona: Persona, llm: string): Promise<string> {
+export async function nonStreamRes(userInput: string, persona: Persona, llm: string, debateId: string): Promise<string> {
   try {
     const response = await globalAxios.post("/ai/askai", {
       topic: userInput,
@@ -20,6 +20,7 @@ export async function nonStreamRes(userInput: string, persona: Persona, llm: str
       persona,
       stream: false,
       // files: [],
+      debateId
     });
 
     const data = response.data;

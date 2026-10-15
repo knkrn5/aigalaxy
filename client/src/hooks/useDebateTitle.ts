@@ -2,9 +2,17 @@ import { useState } from "react";
 import { nonStreamRes } from "../api/nonStreamRes";
 import toast from "react-hot-toast";
 import { useAppSelector } from "../stores/storeHook";
+import { v4 as uuidv4 } from "uuid";
+import { useParams } from "react-router";
 
 export function useDebateTitle() {
   const [debateTitle, setDebateTitle] = useState<string>("");
+  // const [debateId, setDebateId] = useState<string | null>(null)
+
+  let { debateId } = useParams<{ debateId: string }>();
+  if (!debateId) {
+    debateId = uuidv4();
+  }
 
   const { evaluatorModel } = useAppSelector((state) => state.debate);
 
@@ -19,7 +27,7 @@ export function useDebateTitle() {
     });
 
     try {
-      const checkDebateTitleRes = await nonStreamRes(userInput, "checkDebateTitle", evaluatorModel);
+      const checkDebateTitleRes = await nonStreamRes(userInput, "checkDebateTitle", evaluatorModel, debateId);
 
       if (checkDebateTitleRes.trim() === "false") {
         toast.error("Topic is not debateable", {
@@ -38,6 +46,7 @@ export function useDebateTitle() {
       // return title;
 
       setDebateTitle(checkDebateTitleRes);
+      // setDebateId(uuidv4());
       return true;
     } catch (error: unknown) {
       const errMsg = error instanceof Error ? error.message : "Unknown error in validating debate title";
@@ -51,5 +60,5 @@ export function useDebateTitle() {
     }
   };
 
-  return { debateTitle, setDebateTitle, validateDebateTopic };
+  return { debateTitle, debateId, setDebateTitle, validateDebateTopic };
 }

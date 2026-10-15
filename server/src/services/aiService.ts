@@ -92,7 +92,19 @@ export class AIService {
       DebateService.saveDebateTitle(userId, debateId, fullMsg.content);
     } */
 
-    if (persona !== "titleGenerator" && persona !== "isDebatable") {
+    if (persona === "checkDebateTitle") {
+      if (!debateId) {
+        throw new AppError({ statusCode: 403, message: "Debate id is required" });
+      }
+
+      if (fullMsg.content !== "false") {
+        DebateService.saveDebateTitle(userId, debateId, topic, fullMsg.content).catch((error) => {
+          console.error("Error while saving debate msg", error);
+        });
+      }
+    }
+
+    if (persona !== "checkDebateTitle") {
       if (!debateId) {
         throw new AppError({ statusCode: 403, message: "Debate id is required" });
       }
@@ -100,7 +112,7 @@ export class AIService {
       DebateService.saveDebateMsg(userId, debateId, createdMessage).catch((error) => {
         console.error("Error while saving debate msg", error);
       });
-      if (history.length === 0) {
+      /*  if (history.length === 0) {
         const resolvedDebateId = debateId;
 
         // A title is optional metadata. Do not let its provider or database
@@ -129,8 +141,7 @@ export class AIService {
             console.error("Title generation failed:", error);
           }
         })();
-      }
+      } */
     }
-    console.log("created ai end msg from server", createdMessage);
   }
 }

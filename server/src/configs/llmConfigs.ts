@@ -36,8 +36,8 @@ export class LlmConfigs {
   private static readonly llmProvidersAuthConfigs: LlmProvidersAuthConfigsType = {
     nvidia: {
       apiKey: EnvConfig.envs.NV_API_KEY,
-      baseUrl: "https://integrate.api.nvidia.com/v1",
-      // baseUrl: "https://nim.api.nvidia.com/v1",
+      // baseUrl: "https://integrate.api.nvidia.com/v1",
+      baseUrl: "https://nim.api.nvidia.com/v1",
     },
     or: {
       apiKey: EnvConfig.envs.OR_API_KEY,
@@ -65,8 +65,8 @@ export class LlmConfigs {
       multimodal: true,
       // contextWindow: 4000,
     },
-    "google/gemma-4-31b-it": {
-      model: "google/gemma-4-31b-it",
+    "TobiasLogic/Qwen2.5-Coder-32B-abliterated": {
+      model: "TobiasLogic/Qwen2.5-Coder-32B-abliterated",
       provider: "nvidia",
       reasoning: {
         isSupported: true,

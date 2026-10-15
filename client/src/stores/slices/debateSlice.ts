@@ -14,12 +14,13 @@ const initialState: ModelState = {
   maxRounds: 1,
   roundMode: "oneByOne",
   nextPersona: "proDebater",
-  evaluatorModel: "nvidia/nemotron-3-ultra-550b-a55b",
+  // evaluatorModel: "nvidia/nemotron-3-ultra-550b-a55b",
+  evaluatorModel: "TobiasLogic/Qwen2.5-Coder-32B-abliterated",
   // for future test use llama, mistral
   // proDebaterModel: "mistralai/mistral-small-4-119b-2603",
   proDebaterModel: "poolside/laguna-s-2.1:free",
   // conDebaterModel: "bytedance/seed-oss-36b-instruct",
-  conDebaterModel: "minimax/minimax-m3:free",
+  conDebaterModel: "TobiasLogic/Qwen2.5-Coder-32B-abliterated",
 };
 
 const debateSlice = createSlice({

@@ -8,7 +8,7 @@ import { useDataFetchBeforeNAfterEveryRes } from "./useDataFetchBeforeNAfterEver
 
 const SERVER_URL = import.meta.env.VITE_SERVER_URL;
 
-export function useDebateManager(debateId: string) {
+export function useDebateManager() {
   const navigate = useNavigate();
   const location = useLocation();
   const [messages, setMessages] = useState<Message[]>([]);
@@ -26,7 +26,7 @@ export function useDebateManager(debateId: string) {
   const homeContainerRef = useRef<HTMLDivElement>(null);
 
   const { maxRounds, proDebaterModel, conDebaterModel, roundMode } = useAppSelector((state) => state.debate);
-  const { debateTitle, setDebateTitle, validateDebateTopic } = useDebateTitle();
+  const { debateTitle, debateId, setDebateTitle, validateDebateTopic } = useDebateTitle();
   const { runDebateRounds, stopStreaming } = useDebateRounds({
     SERVER_URL,
     proDebaterModel,
