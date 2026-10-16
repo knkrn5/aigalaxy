@@ -4,7 +4,7 @@ import type { Message, CurrentMsgState } from "../types";
 import { useDebateTitle } from "./useDebateTitle";
 import { useDebateRounds } from "./useDebateRounds";
 import { useAppSelector } from "../stores/storeHook";
-import { useDataFetchBeforeNAfterEveryRes } from "./useDataFetchBeforeNAfterEveryRes";
+// import { useDataFetchBeforeNAfterEveryRes } from "./useDataFetchBeforeNAfterEveryRes";
 
 const SERVER_URL = import.meta.env.VITE_SERVER_URL;
 
@@ -41,13 +41,13 @@ export function useDebateManager() {
   });
 
   //testing this ==============
-  useDataFetchBeforeNAfterEveryRes({
+  /* useDataFetchBeforeNAfterEveryRes({
     isProResponding,
     isConResponding,
     debateTitle,
     setDebateTitle,
     debateId,
-  });
+  }); */
 
   const handleGetAIResponse = async (userInput: string) => {
     try {

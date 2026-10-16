@@ -140,8 +140,8 @@ export class LlmConfigs {
       },
       multimodal: false,
     },
-    "minimax/minimax-m3:free": {
-      model: "minimax/minimax-m3:free",
+    "nvidia/nemotron-3-super-120b-a12b:free": {
+      model: "nvidia/nemotron-3-super-120b-a12b:free",
       provider: "or",
       reasoning: {
         isSupported: false,

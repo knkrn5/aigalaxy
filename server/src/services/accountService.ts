@@ -67,7 +67,7 @@ export class AccountService {
     const user = await userModel.findByIdAndUpdate(
       userId,
       { accountStatus: "suspended" },
-      { new: true, runValidators: true },
+      { returnDocument: "after", runValidators: true },
     );
 
     if (!user) {

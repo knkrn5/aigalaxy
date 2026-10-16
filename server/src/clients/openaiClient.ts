@@ -35,6 +35,10 @@ type openaiClientReturntype =
         reasoning: string;
         content: string;
       };
+    }
+  | {
+      type: "usage";
+      value: number;
     };
 
 const openaiClientCache = new Map<string, OpenAI>();
@@ -158,6 +162,7 @@ export async function* openaiClientLlm(
         {
           ...completionPayload,
           stream: true,
+          stream_options: { include_usage: true },
         },
         { signal },
       );
@@ -193,11 +198,8 @@ export async function* openaiClientLlm(
         }
 
         if (chunk.usage) {
-          console.log("USAGE:", chunk.usage);
-
-          console.log("Input tokens:", chunk.usage.prompt_tokens);
-          console.log("Output tokens:", chunk.usage.completion_tokens);
-          console.log("Total tokens:", chunk.usage.total_tokens);
+          // console.log("USAGE:", chunk.usage);
+          yield { type: "usage", value: chunk.usage?.total_tokens ?? 0 };
         }
       }
 
@@ -214,10 +216,10 @@ export async function* openaiClientLlm(
       const completionContent = completion.choices[0]?.message?.content ?? "";
       // const completionContent2 = completion.choices[0]?.message?.reasoning ?? "";
       // process.stdout.write(`content: ${completionContent}`);
-      // yield `CONTENT: ${completionContent}`;
 
       console.log(completion.usage);
       yield { type: "fullMsg", value: { reasoning: "", content: completionContent } };
+      yield { type: "usage", value: completion.usage?.total_tokens ?? 0 };
     }
 
     // yield { type: "fullMsg", value: fullMsg };

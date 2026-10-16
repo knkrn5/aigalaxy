@@ -116,7 +116,6 @@ export class AIController {
       }
 
       res.end();
-      console.log("ai end msg from controller");
     } catch (err) {
       next(err);
     }

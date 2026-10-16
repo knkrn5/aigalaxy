@@ -1,8 +1,6 @@
 import type { Request, Response, NextFunction } from "express";
 import { OtherValidators } from "../validators/otherValidators.js";
 
-
-
 const EXCLUDED_PATHS: string[] = ["/" ,"/files/:filename", "/health"];
 
 const pathToRegex = (pattern: string): RegExp => {

@@ -8,6 +8,7 @@ import { PersonaConfigs, type PersonaKeys } from "../configs/personaConfigs.js";
 import { createMessage } from "../utils/messageBuilder.js";
 import { DebateService } from "./debateService.js";
 import { AppError } from "../dtos/appError.js";
+import { UsageService } from "./usageService.js";
 
 export class AIService {
   private constructor() {}
@@ -65,32 +66,25 @@ export class AIService {
     };
 
     for await (const chunk of aires) {
-      // console.log("Answer chunk from service:", chunk);
-
       if (chunk.type === "fullMsg") {
         fullMsg = chunk.value;
 
-        /*   if (history.length === 0 && persona !== "titleGenerator") {
-          // const titleRes = openaiClientLlm(fullLlmConfig, topic, "titleGenerator", false, [], signal, []);
-          DebateService.saveDebateTitle(userId, debateId, fullMsg.content);
-        } */
-
         if (stream) continue;
       }
+
+      if (chunk.type === "usage") {
+        console.log("token usage from service", chunk.value);
+        UsageService.updateUsage(userId, chunk.value).catch((error) => {
+          console.error("Error while updating usage", error);
+        });
+
+        continue;
+      }
+
       yield chunk;
     }
 
     const createdMessage = createMessage(role, llm, fullMsg);
-    console.log("receive persona in service", persona);
-    /*  if (persona === "titleGenerator") {
-      DebateService.saveDebateTitle(userId, debateId, fullMsg.content);
-    } else if (persona !== "isDebatable") {
-      if (!debateId) {
-        throw new AppError({ statusCode: 403, message: "Debate id is required" });
-      }
-      DebateService.saveDebateMsg(userId, debateId, createdMessage);
-      DebateService.saveDebateTitle(userId, debateId, fullMsg.content);
-    } */
 
     if (persona === "checkDebateTitle") {
       if (!debateId) {
@@ -108,40 +102,9 @@ export class AIService {
       if (!debateId) {
         throw new AppError({ statusCode: 403, message: "Debate id is required" });
       }
-      // await DebateService.saveDebateMsg(userId, debateId, createdMessage);
       DebateService.saveDebateMsg(userId, debateId, createdMessage).catch((error) => {
         console.error("Error while saving debate msg", error);
       });
-      /*  if (history.length === 0) {
-        const resolvedDebateId = debateId;
-
-        // A title is optional metadata. Do not let its provider or database
-        // failure interrupt the already-started AI response stream.
-        void (async () => {
-          try {
-            const titleLlmConfig = LlmConfigs.getFullLlmConfig("openai/gpt-oss-120b:fastest");
-            const titlePrompt = PersonaConfigs.getPersonaPrompt("titleGenerator");
-            const titleSignal = new AbortController().signal;
-            const titleRes = openaiClientLlm(
-              titleLlmConfig,
-              topic,
-              titlePrompt,
-              false,
-              history,
-              titleSignal,
-              [],
-            );
-
-            for await (const chunk of titleRes) {
-              if (chunk.type === "fullMsg") {
-                await DebateService.saveDebateTitle(userId, resolvedDebateId, topic, chunk.value.content);
-              }
-            }
-          } catch (error) {
-            console.error("Title generation failed:", error);
-          }
-        })();
-      } */
     }
   }
 }

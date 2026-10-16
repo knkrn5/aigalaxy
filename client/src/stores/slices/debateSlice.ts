@@ -18,7 +18,7 @@ const initialState: ModelState = {
   evaluatorModel: "TobiasLogic/Qwen2.5-Coder-32B-abliterated",
   // for future test use llama, mistral
   // proDebaterModel: "mistralai/mistral-small-4-119b-2603",
-  proDebaterModel: "poolside/laguna-s-2.1:free",
+  proDebaterModel: "nvidia/nemotron-3-super-120b-a12b:free",
   // conDebaterModel: "bytedance/seed-oss-36b-instruct",
   conDebaterModel: "TobiasLogic/Qwen2.5-Coder-32B-abliterated",
 };
