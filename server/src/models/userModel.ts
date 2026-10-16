@@ -1,6 +1,9 @@
 import mongoose from "mongoose";
 import bcrypt from "bcrypt";
 
+const subscriptions = ["free", "basic", "plus", "pro"] as const;
+export type SubscriptionTypes = (typeof subscriptions)[number];
+
 const userSchema = new mongoose.Schema(
   {
     avatar: {
@@ -72,7 +75,7 @@ const userSchema = new mongoose.Schema(
     subscription: [
       {
         type: String,
-        enum: ["free", "basic", "plus", "pro"],
+        enum: subscriptions,
         default: "free",
       },
     ],

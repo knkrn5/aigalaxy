@@ -1,0 +1,41 @@
+import { usageModel } from "../models/usageModel.js";
+import type { SubscriptionTypes } from "../models/userModel.js";
+import type { Request, Response, NextFunction } from "express";
+
+export const checkUsage = async (plan: SubscriptionTypes) => {
+  return (req: Request, res: Response, next: NextFunction) => {
+    const userId = req.sessionData.userId;
+
+    usageModel
+      .findOne({ userId })
+      .then((usage) => {
+        if (!usage) {
+          return res.status(404).json("Usage data not found");
+        }
+
+        const { aiRequestsCount, tokensUsed } = usage;
+
+        // Define your plan limits here
+        const planLimits: Partial<Record<SubscriptionTypes, { maxRequests: number; maxTokens: number }>> = {
+          free: { maxRequests: 10, maxTokens: 1000 },
+          basic: { maxRequests: 100, maxTokens: 10000 },
+        };
+
+        const limits = planLimits[plan];
+
+        if (!limits) {
+          return res.status(400).json("Invalid plan");
+        }
+
+        if (aiRequestsCount >= limits.maxRequests || tokensUsed >= limits.maxTokens) {
+          return res.status(403).json("Usage limit exceeded for your plan");
+        }
+
+        next();
+      })
+      .catch((error) => {
+        console.error("Error checking usage limits:", error);
+        res.status(500).json("Internal server error");
+      });
+  };
+};
