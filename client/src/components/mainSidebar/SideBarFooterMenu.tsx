@@ -48,14 +48,6 @@ export function SideBarFooterMenu({ userRole, setisSidebarFooterMenuOpen }: Read
       allowed: false,
     },
     {
-      icon: IoIosHelpCircle,
-      label: "Help",
-      onClick: () => {
-        console.log("Help clicked");
-      },
-      allowed: false,
-    },
-    {
       icon: MdLogout,
       label: "Logout",
       onClick: () => {
@@ -82,7 +74,15 @@ export function SideBarFooterMenu({ userRole, setisSidebarFooterMenuOpen }: Read
         navigate("/admin");
       },
       allowed: !isUserRoleAllowed(userRole, "grp3")
-    }
+    },
+     {
+      icon: IoIosHelpCircle,
+      label: "Upgrade",
+      onClick: () => {
+        navigate("/upgrade");
+      },
+      allowed: false,
+    },
   ];
 
 
