@@ -27,8 +27,12 @@ export const checkUsage = async (plan: SubscriptionTypes) => {
           return res.status(400).json("Invalid plan");
         }
 
-        if (aiRequestsCount >= limits.maxRequests || tokensUsed >= limits.maxTokens) {
-          return res.status(403).json("Usage limit exceeded for your plan");
+        if (aiRequestsCount >= limits.maxRequests) {
+          return res.status(403).json("You have exceeded the maximum number of AI requests for your plan");
+        }
+
+        if (tokensUsed >= limits.maxTokens) {
+          return res.status(403).json("You have exceeded the maximum number of tokens used for your plan");
         }
 
         next();

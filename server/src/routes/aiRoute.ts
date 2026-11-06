@@ -14,11 +14,5 @@ router.post('/askai', storage.none(), await checkUsage("free"), AIController.ask
 
 // router.route('/ask').get().post().put()
 
-router.param('path', (req, res, next, value) => {
-  console.log('param middleware, path:', value);
-  // console.log(ObjectId.isValid(value));
-  // req.params.path = value.split('/'); // Split the path into an array
-  next();
-});
 
 export { router as aiRouter };
