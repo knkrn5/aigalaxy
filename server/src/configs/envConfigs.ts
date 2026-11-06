@@ -45,6 +45,9 @@ const envSchema = z.object({
   AWS_ACCESS_KEY: z.string().nonempty("AWS_ACCESS_KEY is required"),
   AWS_SECRET_KEY: z.string().nonempty("AWS_SECRET_KEY is required"),
   AWS_REGION: z.string().default("ap-south-1"),
+
+  RP_KEY_ID: z.string().nonempty("RP_KEY_ID is required"),
+  RP_KEY_SECRET: z.string().nonempty("RP_KEY_SECRET is required"),
 });
 
 export class EnvConfig {
