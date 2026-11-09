@@ -14,7 +14,6 @@ const planSchema: Schema = new Schema(
   },
   {
     timestamps: true,
-    strict: "throw",
   },
 );
 

@@ -35,7 +35,7 @@ export const paymentHandler = async (subscriptionId: string) => {
         amount: 100,
         test: "key",
       }, */
-      handler: async (response) => {
+     /*  handler: async (response) => {
         console.log("Payment success:", response);
 
         const verificationResponse = await fetch(`http://localhost:3000/complete-order/${response.razorpay_order_id}`, {
@@ -52,7 +52,7 @@ export const paymentHandler = async (subscriptionId: string) => {
         console.log("Payment verification result:", verificationResult);
 
         alert(JSON.stringify(verificationResult, null, 2));
-      },
+      }, */
       modal: {
         ondismiss: () => {
           console.log("payment cancelled");

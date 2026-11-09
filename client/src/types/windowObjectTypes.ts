@@ -47,7 +47,7 @@ declare global {
   }
 
   interface Window {
-    google: any;
+    // google: any;
     Razorpay: RazorpayConstructor;
   }
 }
