@@ -2,18 +2,18 @@ import React, { useState } from 'react'
 
 const tiers = [
   {
-    tier: 'starter',
-    name: 'Starter',
-    monthlyId: 'starter_monthly',
-    yearlyId: 'starter_yearly',
+    tier: 'basic',
+    name: 'basic',
+    monthlyId: 'basic_monthly',
+    yearlyId: 'basic_yearly',
     monthlyAmount: 19900,
     yearlyAmount: 214920
   },
   {
-    tier: 'pro',
-    name: 'Pro',
-    monthlyId: 'pro_monthly',
-    yearlyId: 'pro_yearly',
+    tier: 'plus',
+    name: 'Plus',
+    monthlyId: 'plus_monthly',
+    yearlyId: 'plus_yearly',
     monthlyAmount: 49900,
     yearlyAmount: 538920
   }
