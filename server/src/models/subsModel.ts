@@ -10,8 +10,8 @@ const subsSchema = new mongoose.Schema(
     planId: { type: String, required: true },
     subscriptionId: { type: String, required: true },
     status: { type: String, required: true },
-    currentPeriodStart: { type: Date, required: true },
-    currentPeriodEnd: { type: Date, required: true },
+    currentPeriodStart: { type: Date, default: null },
+    currentPeriodEnd: { type: Date, default: null },
   },
   { timestamps: true },
 );

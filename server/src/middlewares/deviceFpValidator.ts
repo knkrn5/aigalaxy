@@ -1,7 +1,6 @@
 import type { Request, Response, NextFunction } from "express";
-import { OtherValidators } from "../validators/otherValidators.js";
 
-const EXCLUDED_PATHS: string[] = ["/" ,"/files/:filename", "/health"];
+const EXCLUDED_PATHS: string[] = ["/", "/files/:filename", "/health", "/webhook/verify-payment"];
 
 const pathToRegex = (pattern: string): RegExp => {
   const regexStr = pattern
@@ -12,7 +11,6 @@ const pathToRegex = (pattern: string): RegExp => {
 };
 
 const excludedPathRegexes = EXCLUDED_PATHS.map(pathToRegex);
-
 const isExcludedPath = (path: string): boolean => excludedPathRegexes.some((regex) => regex.test(path));
 
 export const deviceFpValidatorMiddleware = (req: Request, res: Response, next: NextFunction) => {
@@ -20,10 +18,10 @@ export const deviceFpValidatorMiddleware = (req: Request, res: Response, next: N
     return next();
   }
 
-  const deviceFp = OtherValidators.deviceFingerprintSchema.parse(req.headers["x-device-fp"]);
+  const deviceFp = req.headers["x-device-fp"];
 
-  if (!deviceFp) {
-    return res.status(403).json("Device ID is required");
+  if (!deviceFp || typeof deviceFp !== "string") {
+    return res.status(403).json(" Illegal Access Denied");
   } else {
     req.deviceFp = deviceFp;
   }
