@@ -1,7 +1,8 @@
 import { redisClient } from "../clients/redisClient.js";
 import { EnvConfig } from "../configs/envConfigs.js";
 import { USER_SESSION_KEY } from "../constants/redisConstants.js";
-import  type{ RoleType } from "../types/index.js";
+import type { RoleType } from "../types/index.js";
+import type { SubscriptionTypes } from "../models/userModel.js";
 
 
 export interface SessionDatatype {
@@ -10,10 +11,11 @@ export interface SessionDatatype {
   isGuest: boolean;
   exp: number;
   deviceFp: string;
+  plan: SubscriptionTypes;
 }
 
 export class SessionManager {
-  private constructor() {}
+  private constructor() { }
 
   static async doesSessionExist(sessionId: string): Promise<boolean> {
     const doesSessionExist = await redisClient.exists(sessionId);

@@ -19,6 +19,7 @@ export const initGuestvalidateSessionMiddleware = async (req: Request, res: Resp
         isGuest: true,
         exp: createSessionData.exp,
         deviceFp: req.deviceFp,
+        plan: "free",
       };
       const newSessionId = crypto.randomUUID();
       // await guestSessionModel.create({

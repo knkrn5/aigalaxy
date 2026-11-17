@@ -49,6 +49,7 @@ globalAxios.interceptors.response.use(
                 email: profileRes.data.email || "",
                 userRole: profileRes.data.role || "",
                 authType: "auth",
+                plan: profileRes.data.plan || "",
               }),
             );
           })

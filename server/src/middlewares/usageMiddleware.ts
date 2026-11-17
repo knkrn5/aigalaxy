@@ -1,46 +1,40 @@
+import { planLimits } from "../configs/plansConfigs.js";
 import { usageModel } from "../models/usageModel.js";
 import type { SubscriptionTypes } from "../models/userModel.js";
 import type { Request, Response, NextFunction } from "express";
 
-const planLimits: Partial<Record<SubscriptionTypes, { maxRequests: number; maxTokens: number }>> = {
-  // guest: { maxRequests: 10, maxTokens: 1000 },
-  free: { maxRequests: 10, maxTokens: 5000 },
-  basic: { maxRequests: 100, maxTokens: 10000 },
-};
 
-export const checkUsage = async (plan: SubscriptionTypes) => {
-  return (req: Request, res: Response, next: NextFunction) => {
-    const userId = req.sessionData.userId;
+export const checkUsage = async () => {
+  return async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const userId = req.sessionData.userId;
+      const plan = req.sessionData.plan;
 
-    usageModel
-      .findOne({ userId })
-      .then((usage) => {
-        if (!usage) {
-          // return res.status(404).json("Usage data not found");
-          return next();
-        }
+      const usage = await usageModel.findOne({ userId });
+      if (!usage) {
+        return next();
+      }
 
-        const { aiRequestsCount, tokensUsed } = usage;
+      const { aiRequestsCount, tokensUsed } = usage;
 
-        const limits = planLimits[plan];
+      const limits = planLimits[plan];
+      console.log("received plan", plan, limits);
+      if (!limits) {
+        return res.status(400).json("Invalid plan type");
+      }
 
-        if (!limits) {
-          return res.status(400).json("Invalid plan");
-        }
+      if (aiRequestsCount >= limits.maxRequests) {
+        return res.status(403).json("You have exceeded the maximum number of AI requests for your plan");
+      }
 
-        if (aiRequestsCount >= limits.maxRequests) {
-          return res.status(403).json("You have exceeded the maximum number of AI requests for your plan");
-        }
+      if (tokensUsed >= limits.maxTokens) {
+        return res.status(403).json("You have exceeded the maximum number of tokens used for your plan");
+      }
 
-        if (tokensUsed >= limits.maxTokens) {
-          return res.status(403).json("You have exceeded the maximum number of tokens used for your plan");
-        }
-
-        next();
-      })
-      .catch((error) => {
-        console.error("Error checking usage limits:", error);
-        res.status(500).json("Internal server error");
-      });
+      next();
+    } catch (err) {
+      console.error("Error checking usage limits:", err);
+      res.status(500).json("Internal server error");
+    };
   };
 };

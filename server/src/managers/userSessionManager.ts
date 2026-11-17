@@ -2,15 +2,15 @@ import { redisClient } from "../clients/redisClient.js";
 import { EnvConfig } from "../configs/envConfigs.js";
 import { USER_SESSIONS_COLLECTION } from "../constants/redisConstants.js";
 import { SessionManager, type SessionDatatype } from "./sessionManager.js";
-import  type{ RoleType } from "../types/index.js";
-
+import type { RoleType } from "../types/index.js";
+import type { SubscriptionTypes } from "../models/userModel.js";
 
 export const getUserSessions = async (userId: string) => {
   const userSessions = await redisClient.lRange(`${USER_SESSIONS_COLLECTION}${userId}`, 0, -1);
   return userSessions;
 };
 
-export const manageUserSessions = async (userId: string, userRole: RoleType, deviceFp: string) => {
+export const manageUserSessions = async (userId: string, userRole: RoleType, deviceFp: string, plan: SubscriptionTypes) => {
   const userSessions = await getUserSessions(userId);
   console.log("user sessions", userSessions);
 
@@ -28,6 +28,7 @@ export const manageUserSessions = async (userId: string, userRole: RoleType, dev
     isGuest: false,
     deviceFp: deviceFp,
     exp: Math.floor(Date.now() / 1000 + 60 * 60),
+    plan: plan,
   };
   const newSessionId: string = crypto.randomUUID();
 

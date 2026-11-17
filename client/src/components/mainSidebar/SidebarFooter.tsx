@@ -34,7 +34,7 @@ export default function SidebarFooter({ IsSidebarOpen, isUserAuthenticated, user
         >
           <div className="whitespace-nowrap">
             <p className="text-sm font-extrabold">{user.firstName || "Guest"}</p>
-            <p className="text-xs font-Oswald text-gray-500">{user.email || "No email"}</p>
+            <p className="text-xs font-Oswald text-gray-500">{user.plan || "guest"}</p>
           </div>
           <span className="px-1 text-sm font-bold border-2 border-blue-400 dark:border-blue-950 rounded-2xl bg-blue-500 text-white">
             V0.1

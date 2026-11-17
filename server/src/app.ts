@@ -26,6 +26,7 @@ import { uploadRoute } from "./routes/uploadRoute.js";
 import { paymentGatewayRouter } from "./routes/paymentGatewayRoute.js";
 import { webhooksRouter } from "./routes/webhooksRoute.js";
 import { usageRouter } from "./routes/usageRoute.js";
+import type { SubscriptionTypes } from "../src/models/userModel.js"
 
 const app = express();
 

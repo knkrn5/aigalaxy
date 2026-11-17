@@ -9,6 +9,7 @@ interface UserProfileProps {
   email: string;
   userRole: string;
   authType: string;
+  plan: string;
 }
 
 const initialState: UserProfileProps = {
@@ -17,6 +18,7 @@ const initialState: UserProfileProps = {
   email: "",
   userRole: "",
   authType: "pending",
+  plan: ""
 };
 
 const userSlice = createSlice({
@@ -28,6 +30,7 @@ const userSlice = createSlice({
       state.lastName = action.payload.lastName;
       state.email = action.payload.email;
       state.userRole = action.payload.userRole;
+      state.plan = action.payload.plan;
     },
     setAuthType: (state, action: PayloadAction<string>) => {
       state.authType = action.payload;
@@ -38,6 +41,7 @@ const userSlice = createSlice({
       state.email = "";
       state.userRole = "";
       state.authType = "unauth";
+      state.plan = "";
     },
   },
 });

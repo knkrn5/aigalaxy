@@ -18,7 +18,7 @@ import { EnvConfig } from "../configs/envConfigs.js";
 import { randomInt } from "node:crypto";
 
 export class AuthService {
-  private constructor() {}
+  private constructor() { }
 
   static async sendOtpEmail(email: string, otpFor: string): Promise<ApiResponse> {
     const otp = randomInt(100000, 1000000);
@@ -83,12 +83,16 @@ export class AuthService {
 
     try {
       const [data] = await userModel.create([{ ...userToCreate, _id: userId }], { session });
+      if (!data) {
+        throw new Error("User creation did not return a user document");
+      }
       await guestSessionModel.deleteOne({ userId }, { session });
 
       await session.commitTransaction();
       await redisClient.del(`otp:${userToCreate.email}`);
 
-      const newSessionId = await manageUserSessions(userId.toString(), "user", deviceFp);
+
+      const newSessionId = await manageUserSessions(data._id.toString(), data.role, deviceFp, data.plan);
 
       EmailService.sendEmail(userToCreate.email, {
         emailType: "welcome",
@@ -164,7 +168,7 @@ export class AuthService {
       // return new ApiResponse(401, false, "Already logged in", oldSessionId);
     }
 
-    const newSessionId = await manageUserSessions(user.id, user.role, deviceFp);
+    const newSessionId = await manageUserSessions(user.id, user.role, deviceFp, user.plan);
     return new ApiResponse(200, true, "login successfull", newSessionId);
   }
 
