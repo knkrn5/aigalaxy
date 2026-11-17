@@ -14,7 +14,7 @@ export class RazorpayController {
       const result = await RazorpayService.createSub(userId, planName);
       console.log("exitng sub res ojb", result);
 
-      res.status(result.statusCode).json(result.data);
+      res.status(result.statusCode).json(result.success ? result.data : result.message);
     } catch (err) {
       console.error("Error creating subscription:", err);
       next(err);
@@ -26,9 +26,7 @@ export class RazorpayController {
     try {
       const reqBody = req.body as SubscriptionWhTypes;
       const result = await RazorpayService.verifyPayment(reqBody)
-
-
-      return res.send(result);
+      res.status(result.statusCode).json(result.success ? result.data : result.message);
     } catch (err) {
       next(err)
     }

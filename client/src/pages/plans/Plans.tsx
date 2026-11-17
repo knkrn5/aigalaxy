@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { paymentHandler } from "../../utils/razorpayUi";
 import { createSub } from "../../api/paymentApi";
+import toast from "react-hot-toast";
 
 
 const tiers = [
@@ -34,17 +35,12 @@ const monthlyEquivalent = (yearlyAmountPaise: number) => {
 };
 
 async function createSuscribtion(planName: string) {
-  try {
-    const res = await createSub(planName)
-    if (res.success) {
-      await paymentHandler((res.message))
-    } else {
-      console.log("error in opening rp popup", res.message)
-    }
-    console.log("data from the create subscription", res)
-  } catch (err) {
-    console.log("failed to createSubscribtion", err)
-
+  const res = await createSub(planName)
+  if (res.success) {
+    await paymentHandler((res.message))
+  } else {
+    console.log("failed to create subscription", res.message);
+    toast.error(res.message);
   }
 }
 

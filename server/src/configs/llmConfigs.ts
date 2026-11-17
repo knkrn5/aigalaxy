@@ -5,17 +5,17 @@ type LlmProviders = "nvidia" | "or" | "hf" | "gh";
 
 type ReasoningConfig =
   | {
-      isSupported: true;
-      responseField: "reasoning_content" | "reasoning";
-      configKey?: string;
-      configValue?: any;
-    }
+    isSupported: true;
+    responseField: "reasoning_content" | "reasoning";
+    configKey?: string;
+    configValue?: any;
+  }
   | {
-      isSupported: false;
-      responseField?: never;
-      configKey?: string;
-      configValue?: any;
-    };
+    isSupported: false;
+    responseField?: never;
+    configKey?: string;
+    configValue?: any;
+  };
 
 export type LlmConfigType = {
   model: string;
@@ -31,7 +31,7 @@ export type LlmProvidersAuthConfigsType = Record<LlmProviders, { apiKey: string;
 export type fullLlmConfigType = LlmConfigType & LlmProvidersAuthConfigsType[keyof LlmProvidersAuthConfigsType];
 
 export class LlmConfigs {
-  private constructor() {}
+  private constructor() { }
 
   private static readonly llmProvidersAuthConfigs: LlmProvidersAuthConfigsType = {
     nvidia: {
@@ -65,8 +65,8 @@ export class LlmConfigs {
       multimodal: true,
       // contextWindow: 4000,
     },
-    "TobiasLogic/Qwen2.5-Coder-32B-abliterated": {
-      model: "TobiasLogic/Qwen2.5-Coder-32B-abliterated",
+    "mistralai/mistral-large-4-1t-a52b": {
+      model: "mistralai/mistral-large-4-1t-a52b",
       provider: "nvidia",
       reasoning: {
         isSupported: true,
@@ -123,8 +123,8 @@ export class LlmConfigs {
       },
       multimodal: false,
     },
-    "stepfun/step-3.5-flash:free": {
-      model: "stepfun/step-3.5-flash:free",
+    "nvidia/nemotron-3.5-lightning:free": {
+      model: "nvidia/nemotron-3.5-lightning:free",
       provider: "or",
       reasoning: {
         isSupported: true,
@@ -132,16 +132,16 @@ export class LlmConfigs {
       },
       multimodal: false,
     },
-    "poolside/laguna-s-2.1:free": {
-      model: "poolside/laguna-s-2.1:free",
+    "nvidia/nemotron-3-ultra-550b-a55b:free": {
+      model: "nvidia/nemotron-3-ultra-550b-a55b:free",
       provider: "or",
       reasoning: {
         isSupported: false,
       },
       multimodal: false,
     },
-    "nvidia/nemotron-3-super-120b-a12b:free": {
-      model: "nvidia/nemotron-3-super-120b-a12b:free",
+    "nvidia/nemotron-3.5-super-vl:free": {
+      model: "nvidia/nemotron-3.5-super-vl:free",
       provider: "or",
       reasoning: {
         isSupported: false,

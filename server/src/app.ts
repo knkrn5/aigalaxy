@@ -25,6 +25,7 @@ import { deviceFpValidatorMiddleware } from "./middlewares/deviceFpValidator.js"
 import { uploadRoute } from "./routes/uploadRoute.js";
 import { paymentGatewayRouter } from "./routes/paymentGatewayRoute.js";
 import { webhooksRouter } from "./routes/webhooksRoute.js";
+import { usageRouter } from "./routes/usageRoute.js";
 
 const app = express();
 
@@ -102,6 +103,7 @@ app.use("/admin", validateSessionMiddleware, adminRouter);
 app.use("/security", securityRouter);
 app.use("/pg", validateSessionMiddleware, paymentGatewayRouter);
 app.use("/webhook", webhooksRouter);
+app.use("/usage", validateSessionMiddleware, usageRouter);
 
 app.use(async (err: unknown, req: Request, res: Response, next: NextFunction) => {
   console.error("error middleware", err);

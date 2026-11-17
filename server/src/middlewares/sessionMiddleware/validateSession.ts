@@ -27,16 +27,15 @@ export const validateSessionMiddleware = async (req: Request, res: Response, nex
       return res.status(401).json("Unauthorized: Session data not found");
     }
 
-  /*   if (sessionData.exp <= Math.floor(Date.now() / 1000)) {
-      await SessionManager.deleteSession(sessionId);
+    /*   if (sessionData.exp <= Math.floor(Date.now() / 1000)) {
+        await SessionManager.deleteSession(sessionId);
+  
+        res.setHeader("x-auth-type", "unauth");
+        CookieManager.clearCookie(res, "sessionId");
+        return res.status(401).json("Unauthorized: Session expired");
+      } */
 
-      res.setHeader("x-auth-type", "unauth");
-      CookieManager.clearCookie(res, "sessionId");
-      return res.status(401).json("Unauthorized: Session expired");
-    } */
-
-    if (sessionData.deviceFp !==  req.deviceFp) {
-      console.log("result of match", sessionData.deviceFp, req.deviceFp);
+    if (sessionData.deviceFp !== req.deviceFp) {
 
       res.setHeader("x-auth-type", "unauth");
       // CookieManager.clearCookie(res, "sessionId");

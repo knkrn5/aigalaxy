@@ -19,5 +19,8 @@ export type SubscriptionWhTypes = RazorpayWebhook<{
     customer_id: string | null;
     start_at: number | null;
     end_at: number | null;
+    current_start: number;
+    current_end: number;
+
   }>;
 }>;
