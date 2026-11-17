@@ -2,8 +2,13 @@ import { razorpayClient } from "../clients/razorpayClient.js";
 import { ApiResponse } from "../dtos/apiResponse.js";
 import { planModel } from "../models/plansModel.js";
 import { subsModel } from "../models/subsModel.js";
+import { userModel, type SubscriptionTypes } from "../models/userModel.js";
 import type { SubscriptionWhTypes } from "../types/index.js";
 
+// const subscriptionPlans = ["free", "basic", "plus", "pro"] as const;
+// function isSubscriptionPlan(plan: string | undefined): plan is SubscriptionTypes {
+//   return plan !== undefined && subscriptionPlans.includes(plan as SubscriptionTypes);
+// }
 
 export class RazorpayService {
   private constructor() { }
@@ -55,29 +60,23 @@ export class RazorpayService {
   public static async verifyPayment(reqBody: SubscriptionWhTypes) {
     const subData = reqBody.payload.subscription.entity;
     console.log("verifypayment called")
-    console.dir(reqBody, { depth: null });
+    // console.dir(reqBody, { depth: null });
 
     const subId = subData.id;
     const sub = await subsModel.findOne({ subscriptionId: subId });
 
     if (!sub) {
-      return new ApiResponse(404, false, "subscribtion not found", null);
+      console.warn(`Subscription ${subId} was not found; webhook event ignored`);
+      return new ApiResponse(200, true, "Subscription not found; event ignored", null);
     }
 
-    // if (reqBody.event === "subscription.activated") {
-    //   await subsModel.updateOne(
-    //     { subscriptionId: subId },
-    //     {
-    //       $set: {
-    //         status: subData.status,
-    //         BillingCyclePeriodStart: subData.start_at ? new Date(subData.start_at * 1000) : null,
-    //         BillingCyclePeriodEnd: subData.end_at ? new Date(subData.end_at * 1000) : null,
-    //         subPeriodStart: subData.current_start ? new Date(subData.current_start * 1000) : null,
-    //         subPeriodEnd: subData.current_end ? new Date(subData.current_end * 1000) : null,
-    //       },
-    //     },
-    //   );
-    // }
+    const plan = sub.planId.split("_")[0]?.trim().toLowerCase() as SubscriptionTypes;
+    const user = await userModel.findById(sub.userId);
+    if (!user) {
+      console.warn(`Subscription ${subId} references a deleted user: ${sub.userId}`);
+      return new ApiResponse(200, true, "Subscription updated; linked user no longer exists", null);
+    }
+
 
     switch (reqBody.event) {
       case "subscription.charged":
@@ -93,6 +92,16 @@ export class RazorpayService {
             },
           },
         );
+
+        // if (!isSubscriptionPlan(plan)) {
+        //   console.error(`Unsupported subscription plan \"${sub.planId}\" for ${subId}`);
+        //   return new ApiResponse(200, true, "Subscription updated; unsupported plan was not applied", null);
+        // }
+
+
+        user.plan = plan;
+        user.subscriptionId = subId;
+        await user.save();
         return new ApiResponse(200, true, `${reqBody.event}  Successfully`, null);
 
       case "subscription.paused":
@@ -105,7 +114,7 @@ export class RazorpayService {
         return new ApiResponse(200, true, `${reqBody.event}  Successfully`, null);
     }
 
-    console.log("received sub id", subId);
-    return new ApiResponse(401, false, "Unkown Event", null);
+    console.info(`Ignoring unhandled Razorpay event \"${reqBody.event}\" for ${subId}`);
+    return new ApiResponse(200, true, "Unhandled event ignored", null);
   }
 }

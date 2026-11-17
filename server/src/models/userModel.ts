@@ -72,13 +72,15 @@ const userSchema = new mongoose.Schema(
       enum: ["active", "deleted", "suspended", "deactivated"],
       default: "active",
     },
-    subscription: [
-      {
-        type: String,
-        enum: subscriptions,
-        default: "free",
-      },
-    ],
+    plan: {
+      type: String,
+      enum: subscriptions,
+      default: "free",
+    },
+    subscriptionId: {
+      type: String,
+      default: null,
+    },
   },
   {
     timestamps: true,

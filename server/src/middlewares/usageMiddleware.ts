@@ -3,6 +3,7 @@ import type { SubscriptionTypes } from "../models/userModel.js";
 import type { Request, Response, NextFunction } from "express";
 
 const planLimits: Partial<Record<SubscriptionTypes, { maxRequests: number; maxTokens: number }>> = {
+  // guest: { maxRequests: 10, maxTokens: 1000 },
   free: { maxRequests: 10, maxTokens: 5000 },
   basic: { maxRequests: 100, maxTokens: 10000 },
 };
@@ -16,7 +17,7 @@ export const checkUsage = async (plan: SubscriptionTypes) => {
       .then((usage) => {
         if (!usage) {
           // return res.status(404).json("Usage data not found");
-          return next()
+          return next();
         }
 
         const { aiRequestsCount, tokensUsed } = usage;
