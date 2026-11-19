@@ -1,7 +1,6 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { RootState } from "../store";
 
-// type UserType = "pending" | "auth" | "unauth" | "guest";
 
 interface UserProfileProps {
   firstName: string;
