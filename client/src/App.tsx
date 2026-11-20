@@ -4,6 +4,7 @@ import React, { lazy, Suspense } from "react";
 import MainLayout from "./layout/MainLayout";
 import AiDebatePage from "./pages/aiDebate/MainPage";
 const AboutUs = lazy(() => import("./pages/aboutUs/aboutus"));
+const Profile = lazy(() => import("./pages/profile/Profile"));
 import Plans from "./pages/plans/Plans";
 import PageNotFound from "./pages/pageNotFound/pageNotFound";
 import DebatePage from "./pages/aiDebate/DebatePage";
@@ -48,6 +49,8 @@ const router = createBrowserRouter(
         </Route>
 
 <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
+
+      <Route path="profile" loader={() => routeGuard(["auth"], "/login")} element={<LazyRoute Component={Profile} />} />
 
       <Route path="upgrade" element={<Plans />} />
 

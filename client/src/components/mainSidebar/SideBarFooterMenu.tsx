@@ -35,7 +35,8 @@ export function SideBarFooterMenu({ userRole, setisSidebarFooterMenuOpen }: Read
       icon: FaUser,
       label: "Profile",
       onClick: () => {
-        console.log("Profile clicked");
+        navigate("/profile");
+        setisSidebarFooterMenuOpen(false);
       },
       allowed: false,
     },
