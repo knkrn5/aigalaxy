@@ -8,12 +8,22 @@ const usageSchema = new mongoose.Schema(
       required: true,
       unique: true,
     },
-    aiRequestsCount: {
+    requestUsed: {
+      type: Number,
+      // required: true,
+      default: 0,
+    },
+    tokensUsed: {
+      type: Number,
+      // required: true,
+      default: 0,
+    },
+    maxRequests: {
       type: Number,
       required: true,
       default: 0,
     },
-    tokensUsed: {
+    maxTokens: {
       type: Number,
       required: true,
       default: 0,

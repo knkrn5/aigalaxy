@@ -21,14 +21,15 @@ export default function SidebarNavigation({ IsSidebarOpen }: Readonly<SidebarNav
       icon: FaUserCircle,
     },
     {
+      name: "Pricing",
+      path: "/upgrade",
+      icon: FaUserCircle,
+    },
+
+    {
       name: "Contact Us",
       path: "/contact-us",
       icon: MdContactSupport,
-    },
-    {
-      name: "Settings",
-      path: "/settings",
-      icon: IoSettings,
     },
   ];
 
@@ -42,8 +43,7 @@ export default function SidebarNavigation({ IsSidebarOpen }: Readonly<SidebarNav
           to={item.path}
           title={item.name}
           className={({ isActive }) =>
-            `flex items-center gap-4 px-1 py-2 hover-bg-primary border-b border-primary rounded-xl overflow-hidden transition-transform duration-300 ${
-              isActive && "bg-tertiary"
+            `flex items-center gap-4 px-1 py-2 hover-bg-primary border-b border-primary rounded-xl overflow-hidden transition-transform duration-300 ${isActive && "bg-tertiary"
             }`
           }
           style={{ animationDelay: `${index * 0.1}s` }}
@@ -52,9 +52,8 @@ export default function SidebarNavigation({ IsSidebarOpen }: Readonly<SidebarNav
             <item.icon size={24} />
           </span>
           <div
-            className={`font-serif font-bold whitespace-nowrap transition-opacity duration-300 ${
-              IsSidebarOpen ? "opacity-100" : "opacity-0"
-            }`}
+            className={`font-serif font-bold whitespace-nowrap transition-opacity duration-300 ${IsSidebarOpen ? "opacity-100" : "opacity-0"
+              }`}
           >
             {item.name}
           </div>

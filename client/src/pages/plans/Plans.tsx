@@ -1,18 +1,29 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { paymentHandler } from "../../utils/razorpayUi";
 import { createSub } from "../../api/paymentApi";
 import toast from "react-hot-toast";
-
+import { useAppSelector } from "../../stores/storeHook";
 
 const tiers = [
+  {
+    tier: "free",
+    name: "Free",
+    monthlyId: "free",
+    yearlyId: "free",
+    monthlyAmount: 0,
+    yearlyAmount: 0,
+    isFree: true,
+    limits: ["10 AI requests", "5,000 tokens"],
+  },
   {
     tier: "basic",
     name: "basic",
     monthlyId: "basic_monthly",
     yearlyId: "basic_yearly",
-    monthlyAmount: 199,
-    // yearlyAmount: 214920,
-    yearlyAmount: (199 * 12),
+    monthlyAmount: 19900,
+    yearlyAmount: 214920,
+    isFree: false,
+    limits: ["50 AI requests", "10,000 tokens"],
   },
   {
     tier: "plus",
@@ -21,6 +32,8 @@ const tiers = [
     yearlyId: "plus_yearly",
     monthlyAmount: 49900,
     yearlyAmount: 538920,
+    isFree: false,
+    limits: ["100 AI requests", "20,000 tokens"],
   },
 ];
 
@@ -48,74 +61,89 @@ export default function Plans() {
   const [billingPeriod, setBillingPeriod] = useState<"monthly" | "yearly">("monthly");
   const isYearly = billingPeriod === "yearly";
   const [isPaymentProcessing, setIsPaymentProcessing] = useState<boolean>(false)
+  const { plan } = useAppSelector((state) => state.user);
+
+  console.log("user plan from upgrade", plan);
 
   return (
-    <section className="h-full overflow-y-auto bg-linear-primary py-8 px-4">
-      <div className="max-w-5xl mx-auto text-center">
-        <h1 className="text-4xl font-Bitcount-Grid-Double font-bold text-primary">Choose Your Plan</h1>
-        <p className="mt-3 text-secondary">Pick a plan that fits your needs. Cancel anytime.</p>
+    <section className="h-full min-h-0 overflow-y-auto bg-primary px-5 py-3 sm:px-8 sm:py-4 lg:px-16 lg:py-5">
+      <div className="mx-auto w-full max-w-5xl border-3 border-primary bg-secondary px-6 py-7 text-center text-primary shadow-primary sm:px-10 sm:py-8">
+        <h1 className="mt-2 font-Archivo-Black text-4xl leading-none tracking-tighter uppercase sm:text-6xl">Choose Your Plan</h1>
 
         {/* Billing period toggle */}
-        <div className="mt-8 inline-flex items-center rounded-full bg-tertiary p-1 shadow-primary">
+        <div className="mt-6 inline-flex items-center border-2 border-primary bg-tertiary p-1 shadow-primary">
           <button
             onClick={() => setBillingPeriod("monthly")}
-            className={`cursor-pointer rounded-full px-6 py-2 text-sm font-medium transition-transform duration-300 ${!isYearly ? "bg-secondary text-primary shadow-primary" : "text-secondary hover-text-primary"
+            className={`cursor-pointer px-5 py-2 font-Oswald text-sm font-bold tracking-wide transition-colors duration-150 ${!isYearly ? "bg-primary-inverted text-[var(--bg-primary)]" : "text-secondary hover-bg-secondary hover-text-primary"
               }`}
           >
             Monthly
           </button>
           <button
             onClick={() => setBillingPeriod("yearly")}
-            className={`cursor-pointer rounded-full px-6 py-2 text-sm font-medium transition-transform duration-300 ${isYearly ? "bg-secondary text-primary shadow-primary" : "text-secondary hover-text-primary"
+            className={`cursor-pointer px-5 py-2 font-Oswald text-sm font-bold tracking-wide transition-colors duration-150 ${isYearly ? "bg-primary-inverted text-[var(--bg-primary)]" : "text-secondary hover-bg-secondary hover-text-primary"
               }`}
           >
             Yearly
-            <span className="ml-1.5 text-xs font-bold text-blue-500">-{YEARLY_DISCOUNT_PERCENT}%</span>
+            <span className="ml-1.5 text-xs font-Archivo-Black">-{YEARLY_DISCOUNT_PERCENT}%</span>
           </button>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 max-w-3xl mx-auto">
+        <div className="mx-auto mt-8 grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {tiers.map((plan) => {
-            const isPro = plan.tier === "pro";
+            const isFeatured = plan.tier === "plus";
 
             return (
               <div
                 key={plan.tier}
-                className={`relative flex flex-col rounded-2xl p-8 text-left shadow-primary border transition-transform duration-300 hover:-translate-y-1 ${isPro
-                  ? "bg-tertiary text-primary border-primary ring-2 ring-primary"
-                  : "bg-secondary text-primary border-secondary"
+                className={`relative flex min-h-75 flex-col border-3 p-6 text-left shadow-primary transition-transform duration-150 hover:-translate-y-1 ${isFeatured
+                  ? "border-primary bg-tertiary text-primary"
+                  : "border-primary bg-secondary text-primary"
                   }`}
               >
-                {isPro && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary text-primary px-4 py-1 text-xs font-semibold shadow-primary">
+                {isFeatured && (
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 border-2 border-primary bg-primary-inverted px-3 py-1 font-Oswald text-xs font-bold tracking-wide text-[var(--bg-primary)]">
                     Most Popular
                   </span>
                 )}
 
                 <div className="flex items-center justify-between">
-                  <h3 className={`text-lg font-semibold ${isPro ? "font-Archivo-Black" : ""}`}>{plan.name}</h3>
+                  <h3 className="font-Archivo-Black text-2xl uppercase">{plan.name}</h3>
                   <span
-                    className={`rounded-full px-3 py-1 text-xs font-medium capitalize ${isPro ? "bg-secondary text-secondary" : "bg-tertiary text-secondary"
+                    className={`border border-primary px-2 py-1 font-Oswald text-xs font-bold tracking-wide capitalize ${isFeatured ? "bg-secondary text-secondary" : "bg-tertiary text-secondary"
                       }`}
                   >
-                    {billingPeriod}
+                    {plan.isFree ? "free" : billingPeriod}
                   </span>
                 </div>
 
-                <div className="mt-6">
-                  <span className="text-4xl font-extrabold tracking-tight">
+                <div className="mt-7 border-y-2 border-primary py-5">
+                  <span className="font-Archivo-Black text-4xl tracking-tighter sm:text-5xl">
                     ₹{formatPrice(isYearly ? plan.yearlyAmount : plan.monthlyAmount)}
                   </span>
-                  <p className="mt-1 text-sm text-secondary">per {isYearly ? "year" : "month"}</p>
-                  {isYearly && (
-                    <p className="mt-1 text-xs text-secondary">≈ ₹{monthlyEquivalent(plan.yearlyAmount)}/month</p>
+                  <p className="mt-1 font-Oswald text-sm font-bold tracking-wide text-secondary">
+                    {plan.isFree ? "Free forever" : `per ${isYearly ? "year" : "month"}`}
+                  </p>
+                  {isYearly && !plan.isFree && (
+                    <p className="mt-1 font-Bitcount-Grid-Double text-xs font-bold text-secondary">≈ ₹{monthlyEquivalent(plan.yearlyAmount)}/month</p>
                   )}
                 </div>
 
-                <div className="mt-auto pt-8">
+                <ul className="mt-5 space-y-2 font-Oswald text-sm font-bold tracking-wide text-secondary">
+                  {plan.limits.map((limit) => (
+                    <li key={limit} className="flex items-center gap-2">
+                      <span aria-hidden="true" className="text-primary">✓</span>
+                      {limit}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-auto pt-6">
                   <button
-                    disabled={isPaymentProcessing}
+                    disabled={plan.isFree || isPaymentProcessing}
                     onClick={async () => {
+                      if (plan.isFree) return;
+
                       setIsPaymentProcessing(true);
 
                       try {
@@ -124,12 +152,12 @@ export default function Plans() {
                         setIsPaymentProcessing(false);
                       }
                     }}
-                    className={`init-button w-full rounded-xl py-3 px-4 font-bold transition-transform duration-300 disabled:cursor-not-allowed disabled:opacity-60 ${isPro
-                      ? "bg-blue-600 hover:bg-blue-700 text-white"
-                      : "bg-primary text-primary hover-bg-primary border border-secondary"
+                    className={`init-button w-full border-2 border-primary px-4 py-3 font-Archivo-Black text-sm tracking-wide uppercase shadow-primary transition-[transform,box-shadow,background-color] duration-150 hover:translate-x-0.5 hover:translate-y-0.5  ${isFeatured
+                      ? "bg-primary-inverted text-[var(--bg-primary)] hover-bg-secondary hover-text-primary"
+                      : "bg-tertiary text-primary hover-bg-primary"
                       }`}
                   >
-                    Get Started
+                    {plan.isFree ? "Free Plan" : "Get Started"}
                   </button>
                 </div>
               </div>
@@ -137,6 +165,9 @@ export default function Plans() {
           })}
         </div>
       </div>
+      <p className="mx-auto mt-4 w-full max-w-5xl text-center font-Oswald text-xs font-bold tracking-wide text-secondary">
+        Guest users: 5 AI requests and 2,000 tokens
+      </p>
     </section>
   );
 }

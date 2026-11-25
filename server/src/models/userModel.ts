@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 import bcrypt from "bcrypt";
 
-const subscriptions = ["guest", "free", "basic", "plus", "pro"] as const;
+const subscriptions = ["guest", "free", "basic", "plus"] as const;
 export type SubscriptionTypes = (typeof subscriptions)[number];
 
 const userSchema = new mongoose.Schema(

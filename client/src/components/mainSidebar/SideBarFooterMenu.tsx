@@ -1,6 +1,6 @@
 import { MdLogout, MdAdminPanelSettings } from "react-icons/md";
 import { IoLogOut } from "react-icons/io5";
-import { FaUser } from "react-icons/fa";
+import { FaUser, FaUserCircle } from "react-icons/fa";
 import { IoIosHelpCircle, IoMdSettings } from "react-icons/io";
 import { ButtonsList } from "../ButtonsList";
 import { logoutUser, handleLogoutAll } from "../../api/authApi";
@@ -45,6 +45,7 @@ export function SideBarFooterMenu({ userRole, setisSidebarFooterMenuOpen }: Read
       label: "Settings",
       onClick: () => {
         console.log("Settings clicked");
+        setisSidebarFooterMenuOpen(false);
       },
       allowed: false,
     },
@@ -69,20 +70,22 @@ export function SideBarFooterMenu({ userRole, setisSidebarFooterMenuOpen }: Read
 
     },
     {
-      icon: MdAdminPanelSettings,
-      label: "Admin Panel",
-      onClick: () => {
-        navigate("/admin");
-      },
-      allowed: !isUserRoleAllowed(userRole, "grp3")
-    },
-     {
       icon: IoIosHelpCircle,
       label: "Upgrade",
       onClick: () => {
         navigate("/upgrade");
+        setisSidebarFooterMenuOpen(false);
       },
       allowed: false,
+    },
+    {
+      icon: MdAdminPanelSettings,
+      label: "Admin Panel",
+      onClick: () => {
+        navigate("/admin");
+        setisSidebarFooterMenuOpen(false);
+      },
+      allowed: !isUserRoleAllowed(userRole, "grp3")
     },
   ];
 

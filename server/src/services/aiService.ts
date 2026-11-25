@@ -3,15 +3,15 @@ import { ApiResponse } from "../dtos/apiResponse.js";
 import { Fileparser } from "../utils/filesParser.js";
 import type { FileNamesType } from "../utils/filesParser.js";
 import type { LlmConfigKeys, fullLlmConfigType } from "../configs/llmConfigs.js";
-import { openaiClientLlm } from "../clients/openaiClient.js";
-import { PersonaConfigs, type PersonaKeys } from "../configs/personaConfigs.js";
+import { openaiClientLlm } from "../clients/openaiClient.js"; import { PersonaConfigs, type PersonaKeys } from "../configs/personaConfigs.js";
 import { createMessage } from "../utils/messageBuilder.js";
 import { DebateService } from "./debateService.js";
 import { AppError } from "../dtos/appError.js";
 import { UsageService } from "./usageService.js";
+import { UsageManager } from "../managers/usageManager.js";
 
 export class AIService {
-  private constructor() {}
+  private constructor() { }
 
   // static init(): ApiResponse {
   //   const debateId = crypto.randomUUID();
@@ -74,7 +74,7 @@ export class AIService {
 
       if (chunk.type === "usage") {
         console.log("token usage from service", chunk.value);
-        UsageService.updateUsage(userId, chunk.value).catch((error) => {
+        UsageManager.updateUsage(userId, chunk.value).catch((error) => {
           console.error("Error while updating usage", error);
         });
 

@@ -1,4 +1,4 @@
-import { planLimits } from "../configs/plansConfigs.js";
+import { plansLimit } from "../configs/plansConfigs.js";
 import { usageModel } from "../models/usageModel.js";
 import type { SubscriptionTypes } from "../models/userModel.js";
 import type { Request, Response, NextFunction } from "express";
@@ -12,22 +12,23 @@ export const checkUsage = async () => {
 
       const usage = await usageModel.findOne({ userId });
       if (!usage) {
-        return next();
+        return res.status(401).json("usage data not found");
+        // return next();
       }
 
-      const { aiRequestsCount, tokensUsed } = usage;
+      const { requestUsed, tokensUsed, maxRequests, maxTokens } = usage;
 
-      const limits = planLimits[plan];
-      console.log("received plan", plan, limits);
-      if (!limits) {
-        return res.status(400).json("Invalid plan type");
-      }
+      // const limits = plansLimit[plan];
+      // console.log("received plan", plan, limits);
+      // if (!limits) {
+      //   return res.status(400).json("Invalid plan type");
+      // }
 
-      if (aiRequestsCount >= limits.maxRequests) {
+      if (requestUsed >= maxRequests) {
         return res.status(403).json("You have exceeded the maximum number of AI requests for your plan");
       }
 
-      if (tokensUsed >= limits.maxTokens) {
+      if (tokensUsed >= maxTokens) {
         return res.status(403).json("You have exceeded the maximum number of tokens used for your plan");
       }
 
