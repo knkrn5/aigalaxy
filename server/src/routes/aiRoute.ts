@@ -7,7 +7,7 @@ const router = Router();
 
 router.get('/models', AIController.getAllLlms);
 router.get('/model/:llmName', AIController.getLlmConfig);
-router.post('/askai', storage.none(), await checkUsage("free"), AIController.askai);
+router.post('/askai', storage.none(), await checkUsage(), AIController.askai);
 
 // router.post('/rt{/*path}', AIController.rt);
 // router.post('/:path', AIController.upload);
