@@ -8,8 +8,6 @@ export class UsageManager {
   private constructor() { }
 
 
-  // public static async checkUsage() { }
-
   public static async upsertUserUsage(
     userId: string | Types.ObjectId,
     planName: SubscriptionTypes,
