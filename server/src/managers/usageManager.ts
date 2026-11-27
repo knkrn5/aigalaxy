@@ -1,7 +1,8 @@
 import { plansLimit } from "../configs/plansConfigs.js";
 import { ApiResponse } from "../dtos/apiResponse.js";
 import { usageModel } from "../models/usageModel.js";
-import type { SubscriptionTypes } from "../models/userModel.js"
+import type { SubscriptionTypes } from "../models/userModel.js";
+import type { ClientSession, Types } from "mongoose";
 
 export class UsageManager {
   private constructor() { }
@@ -9,20 +10,26 @@ export class UsageManager {
 
   // public static async checkUsage() { }
 
-  public static async initUserUsage(userId: string, planName: SubscriptionTypes) {
-    const guestPlanLimit = plansLimit[planName];
-    if (!guestPlanLimit) {
+  public static async upsertUserUsage(
+    userId: string | Types.ObjectId,
+    planName: SubscriptionTypes,
+    session: ClientSession,
+  ) {
+    const planLimit = plansLimit[planName];
+    if (!planLimit) {
       throw new Error("Guest plan limits are not configured");
     }
 
-    await usageModel.create(
-      [
-        {
-          userId: userId,
-          maxRequests: guestPlanLimit.maxRequests,
-          maxTokens: guestPlanLimit.maxTokens,
+    await usageModel.findOneAndUpdate(
+      { userId },
+      {
+        $setOnInsert: {
+          userId,
+          maxRequests: planLimit.maxRequests,
+          maxTokens: planLimit.maxTokens,
         },
-      ],
+      },
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true, session },
     );
 
     return new ApiResponse(200, true, "Usage model created successfully", null);

@@ -74,14 +74,15 @@ export default function Plans() {
         <div className="mt-6 inline-flex items-center border-2 border-primary bg-tertiary p-1 shadow-primary">
           <button
             onClick={() => setBillingPeriod("monthly")}
-            className={`cursor-pointer px-5 py-2 font-Oswald text-sm font-bold tracking-wide transition-colors duration-150 ${!isYearly ? "bg-primary-inverted text-[var(--bg-primary)]" : "text-secondary hover-bg-secondary hover-text-primary"
+            className={`cursor-pointer px-5 py-2 font-Oswald text-sm font-bold tracking-wide transition-transform duration-150 ${!isYearly ? "bg-primary-inverted text-[var(--bg-primary)]" : "text-secondary hover-bg-secondary hover-text-primary"
+
               }`}
           >
             Monthly
           </button>
           <button
             onClick={() => setBillingPeriod("yearly")}
-            className={`cursor-pointer px-5 py-2 font-Oswald text-sm font-bold tracking-wide transition-colors duration-150 ${isYearly ? "bg-primary-inverted text-[var(--bg-primary)]" : "text-secondary hover-bg-secondary hover-text-primary"
+            className={`cursor-pointer px-5 py-2 font-Oswald text-sm font-bold tracking-wide transition-transform duration-150 ${isYearly ? "bg-primary-inverted text-[var(--bg-primary)]" : "text-secondary hover-bg-secondary hover-text-primary"
               }`}
           >
             Yearly
@@ -152,7 +153,7 @@ export default function Plans() {
                         setIsPaymentProcessing(false);
                       }
                     }}
-                    className={`init-button w-full border-2 border-primary px-4 py-3 font-Archivo-Black text-sm tracking-wide uppercase shadow-primary transition-[transform,box-shadow,background-color] duration-150 hover:translate-x-0.5 hover:translate-y-0.5  ${isFeatured
+                    className={`init-button w-full border-2 border-primary px-4 py-3 font-Archivo-Black text-sm tracking-wide uppercase shadow-primary transition-[transform,box-shadow] duration-150 hover:translate-x-0.5 hover:translate-y-0.5  ${isFeatured
                       ? "bg-primary-inverted text-[var(--bg-primary)] hover-bg-secondary hover-text-primary"
                       : "bg-tertiary text-primary hover-bg-primary"
                       }`}

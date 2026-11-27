@@ -16,6 +16,7 @@ import { redisClient } from "../clients/redisClient.js";
 import type { RegisterUserData, LoginData } from "../types/index.js";
 import { EnvConfig } from "../configs/envConfigs.js";
 import { randomInt } from "node:crypto";
+import { UsageManager } from "../managers/usageManager.js";
 
 export class AuthService {
   private constructor() { }
@@ -87,6 +88,7 @@ export class AuthService {
         throw new Error("User creation did not return a user document");
       }
       await guestSessionModel.deleteOne({ userId }, { session });
+      await UsageManager.upsertUserUsage(userId, "free", session);
 
       await session.commitTransaction();
       await redisClient.del(`otp:${userToCreate.email}`);
