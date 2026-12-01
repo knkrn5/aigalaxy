@@ -33,6 +33,14 @@ globalAxios.interceptors.response.use(
     const { email } = store.getState().user;
 
     if (isAuthenticatedUser) {
+      // axios.get(`${SERVER_URL}/usage`)
+      //   .then((usageRes) => {
+      //     console.log("usage data", usageRes.data)
+      //   })
+      //   .catch((err) => {
+      //     console.error("Failed to fetch usage data", err);
+      //   });
+
       if (!email) {
         axios
           .get(`${SERVER_URL}/account/profile`, {

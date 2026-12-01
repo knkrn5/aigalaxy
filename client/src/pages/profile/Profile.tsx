@@ -2,6 +2,8 @@ import { FaRegUser, FaUserShield } from "react-icons/fa";
 import { HiOutlineMail } from "react-icons/hi";
 import { MdOutlineWorkspacePremium } from "react-icons/md";
 import { useAppSelector } from "../../stores/storeHook";
+import { getUsage } from "../../api/usageApi";
+import { useEffect } from "react";
 
 const displayValue = (value: string) => value || "Not available";
 
@@ -15,6 +17,7 @@ export default function Profile() {
     { label: "Role", value: displayValue(userRole), icon: FaUserShield },
     { label: "Plan", value: displayValue(plan), icon: MdOutlineWorkspacePremium },
   ];
+
 
   return (
     <main className="flex h-full min-h-0 items-center justify-center bg-primary px-5 py-3 sm:px-8 sm:py-4 lg:px-16 lg:py-5">

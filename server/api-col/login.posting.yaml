@@ -1,0 +1,15 @@
+name: login
+method: POST
+url: http://localhost:3000/auth/login
+body:
+  content: |-
+    {
+      "email": "k@k.com",
+      "password": "1!qQazaz"
+    }
+  content_type: application/json
+headers:
+- name: x-device-fp
+  value: f0e6e7e55fa3f7299bd7c0c0885f827e
+- name: content-type
+  value: application/json

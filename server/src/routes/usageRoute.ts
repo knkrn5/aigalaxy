@@ -4,6 +4,6 @@ import { UsageController } from "../controllers/usageController.js";
 
 const router = Router();
 
-router.get("/usage", UsageController.getUsage);
+router.get("/", UsageController.getUsage);
 
 export { router as usageRouter };

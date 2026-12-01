@@ -28,7 +28,7 @@ import { adminRouteGuard } from "./pages/auth/adminRouteGuard";
 import { useAuthCheck } from "./hooks/useAuthCheck";
 import AllUsersPage from "./pages/adminPages/allUsers/AllUsersPage";
 import { PopupProvider } from "./contexts/popupContext";
-
+import Usage from "./pages/usage/Usage";
 
 
 //lazy loading routes
@@ -48,13 +48,14 @@ const router = createBrowserRouter(
           <Route path="ai-debate/:debateId" loader={() => routeGuard(["guest", "auth"], "/login")} element={<DebatePage />} />
         </Route>
 
-<Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
+        <Route path="about-us" element={<LazyRoute Component={AboutUs} />} />
 
-      <Route path="profile" loader={() => routeGuard(["auth"], "/login")} element={<LazyRoute Component={Profile} />} />
+        <Route path="profile" loader={() => routeGuard(["auth"], "/login")} element={<LazyRoute Component={Profile} />} />
 
-      <Route path="upgrade" element={<Plans />} />
+        <Route path="upgrade" element={<Plans />} />
+        <Route path="usage" element={<Usage />} />
 
-      <Route element={<AuthLayout />} loader={() => routeGuard(["guest", "unauth"], "/")} HydrateFallback={BrandLoadingPage}>
+        <Route element={<AuthLayout />} loader={() => routeGuard(["guest", "unauth"], "/")} HydrateFallback={BrandLoadingPage}>
           <Route path="register" element={<Register />} />
           <Route path="signup" element={<Navigate to="/register" replace />} />
 

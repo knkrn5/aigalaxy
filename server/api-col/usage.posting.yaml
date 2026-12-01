@@ -1,0 +1,5 @@
+name: usage
+url: http://localhost:3000/usage
+headers:
+- name: x-device-fp
+  value: f0e6e7e55fa3f7299bd7c0c0885f827e

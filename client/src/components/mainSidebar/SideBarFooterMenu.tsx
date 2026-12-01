@@ -42,9 +42,10 @@ export function SideBarFooterMenu({ userRole, setisSidebarFooterMenuOpen }: Read
     },
     {
       icon: IoMdSettings,
-      label: "Settings",
+      label: "Usage",
       onClick: () => {
-        console.log("Settings clicked");
+        console.log("Usage");
+        navigate("/usage");
         setisSidebarFooterMenuOpen(false);
       },
       allowed: false,

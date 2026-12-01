@@ -7,7 +7,7 @@ export class UsageService {
   public static async getUsage(userId: string): Promise<ApiResponse> {
     const usage = await usageModel
       .findOne({ userId })
-      .select("requestUsed tokensUsed");
+      .select("requestUsed tokensUsed maxRequests maxTokens -_id");
     if (!usage) {
       return new ApiResponse(404, false, "usage not found", null);
 
