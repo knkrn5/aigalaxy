@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { FiMessageSquare, FiRefreshCw, FiZap } from "react-icons/fi";
+import { FiMessageSquare, FiZap } from "react-icons/fi";
+import toast from "react-hot-toast";
 import { getUsage } from "../../api/usageApi";
 
 type UsageStats = {
@@ -72,18 +73,15 @@ function UsageBar({ label, used, maximum, icon: Icon }: Readonly<UsageBarProps>)
 export default function Usage() {
   const [usage, setUsage] = useState<UsageStats | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
 
   const fetchUsage = useCallback(async () => {
     setIsLoading(true);
-    setError(null);
 
     const result = await getUsage();
     if (result.success && isUsageStats(result.message)) {
       setUsage(result.message);
     } else {
-      setUsage(null);
-      setError(typeof result.message === "string" ? result.message : "Unable to load usage data.");
+      toast.error(typeof result.message === "string" ? result.message : "Unable to load usage data.");
     }
 
     setIsLoading(false);
@@ -116,17 +114,6 @@ export default function Usage() {
             {["requests", "tokens"].map((item) => (
               <div key={item} className="h-52 animate-pulse border-2 border-primary bg-tertiary" />
             ))}
-          </div>
-        )}
-
-        {!isLoading && error && (
-          <div className="border-2 border-primary bg-tertiary p-6 text-center shadow-primary">
-            <p className="font-Archivo-Black text-xl uppercase">Usage unavailable</p>
-            <p className="mt-2 font-Oswald text-lg text-secondary">{error}</p>
-            <button type="button" onClick={() => void fetchUsage()} className="mt-5 inline-flex items-center gap-2 border-2 border-primary bg-secondary px-5 py-2 font-Archivo-Black text-sm uppercase shadow-primary transition duration-150 hover:translate-x-0.5 hover:translate-y-0.5 hover-bg-primary">
-              <FiRefreshCw aria-hidden="true" />
-              Try again
-            </button>
           </div>
         )}
 

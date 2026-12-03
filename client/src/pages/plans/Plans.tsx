@@ -61,9 +61,8 @@ export default function Plans() {
   const [billingPeriod, setBillingPeriod] = useState<"monthly" | "yearly">("monthly");
   const isYearly = billingPeriod === "yearly";
   const [isPaymentProcessing, setIsPaymentProcessing] = useState<boolean>(false)
-  const { plan } = useAppSelector((state) => state.user);
+  const { plan: currentPlan, authType } = useAppSelector((state) => state.user);
 
-  console.log("user plan from upgrade", plan);
 
   return (
     <section className="h-full min-h-0 overflow-y-auto bg-primary px-5 py-3 sm:px-8 sm:py-4 lg:px-16 lg:py-5">
@@ -93,6 +92,7 @@ export default function Plans() {
         <div className="mx-auto mt-8 grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {tiers.map((plan) => {
             const isFeatured = plan.tier === "plus";
+            const isCurrentPlan = currentPlan === plan.name;
 
             return (
               <div
@@ -141,8 +141,13 @@ export default function Plans() {
 
                 <div className="mt-auto pt-6">
                   <button
-                    disabled={plan.isFree || isPaymentProcessing}
+                    disabled={isCurrentPlan || plan.isFree || isPaymentProcessing}
                     onClick={async () => {
+                      if (authType !== "auth") {
+                        toast.error("You need to be logged in to subscribe to a plan.");
+                        return;
+                      }
+
                       if (plan.isFree) return;
 
                       setIsPaymentProcessing(true);
@@ -158,7 +163,7 @@ export default function Plans() {
                       : "bg-tertiary text-primary hover-bg-primary"
                       }`}
                   >
-                    {plan.isFree ? "Free Plan" : "Get Started"}
+                    {isCurrentPlan ? "Current Plan" : plan.isFree ? "Free Plan" : "Get Started"}
                   </button>
                 </div>
               </div>

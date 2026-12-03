@@ -3,35 +3,45 @@ import { FaUserCircle } from "react-icons/fa";
 import { IoSettings } from "react-icons/io5";
 import { IoMdChatboxes } from "react-icons/io";
 import { MdContactSupport } from "react-icons/md";
+import { useAppSelector } from "../../stores/storeHook";
 
 interface SidebarNavigationProps {
   IsSidebarOpen: boolean;
 }
 
-export default function SidebarNavigation({ IsSidebarOpen }: Readonly<SidebarNavigationProps>) {
-  const navigationItems = [
-    {
-      name: "New Debate",
-      path: "/",
-      icon: IoMdChatboxes,
-    },
-    {
-      name: "About Us",
-      path: "/about-us",
-      icon: FaUserCircle,
-    },
-    {
-      name: "Pricing",
-      path: "/upgrade",
-      icon: FaUserCircle,
-    },
+const navigationItems = [
+  {
+    name: "New Debate",
+    path: "/",
+    icon: IoMdChatboxes,
+    hide: false,
+  },
+  {
+    name: "About Us",
+    path: "/about-us",
+    icon: FaUserCircle,
+    hide: true,
+  },
+  {
+    name: "Pricing",
+    path: "/upgrade",
+    icon: FaUserCircle,
+    hide: true,
+  },
 
-    {
-      name: "Contact Us",
-      path: "/contact-us",
-      icon: MdContactSupport,
-    },
-  ];
+  {
+    name: "Contact Us",
+    path: "/contact-us",
+    icon: MdContactSupport,
+    hide: false,
+  },
+];
+
+
+
+export default function SidebarNavigation({ IsSidebarOpen }: Readonly<SidebarNavigationProps>) {
+
+  const { authType } = useAppSelector((state) => state.user);
 
   return (
     <nav className="p-1 mb-5 shrink-0">
@@ -44,7 +54,7 @@ export default function SidebarNavigation({ IsSidebarOpen }: Readonly<SidebarNav
           title={item.name}
           className={({ isActive }) =>
             `flex items-center gap-4 px-1 py-2 hover-bg-primary border-b border-primary rounded-xl overflow-hidden transition-transform duration-300 ${isActive && "bg-tertiary"
-            }`
+            } ${item.hide && authType === "auth" ? "hidden" : ""}`
           }
           style={{ animationDelay: `${index * 0.1}s` }}
         >
