@@ -1,8 +1,9 @@
 import { useNavigate, useParams } from "react-router";
 import { IoMdMore } from "react-icons/io";
+import { MdOutlineDelete } from "react-icons/md";
 import { useDebateTitlesData } from "../../hooks/useDebateTilesData";
 import { CustomPortal } from "./Portal";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { deleteDebate } from "../../api/debateDataInDb";
 
 
@@ -37,6 +38,35 @@ export default function DebateHistory({ IsSidebarOpen }: Readonly<ChatHistoryPro
     console.log(rect);
   };
 
+  useEffect(() => {
+    if (!selectedDebateId) return;
+
+    const closeMenu = () => {
+      setSelectedDebateId(null);
+      setPos(null);
+    };
+
+    const handlePointerDown = (event: MouseEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      if (!target.closest("[data-debate-menu], [data-debate-menu-trigger]")) {
+        closeMenu();
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeMenu();
+    };
+
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedDebateId]);
+
   if (!IsSidebarOpen) return null;
 
   return (
@@ -64,6 +94,7 @@ export default function DebateHistory({ IsSidebarOpen }: Readonly<ChatHistoryPro
           </button>
           <div
             title="more"
+            data-debate-menu-trigger
             className={`relative shrink-0 p-1 rounded-full cursor-pointer group-hover:block hover-bg-secondary ${
               debateId === item.debateId ? "block" : "hidden"
             }`}
@@ -75,7 +106,10 @@ export default function DebateHistory({ IsSidebarOpen }: Readonly<ChatHistoryPro
               <CustomPortal position={pos}>
                 <button
                   type="button"
-                  className="absolute left-full z-10 top-0 bg-red-500 rounded-md px-2 py-1 text-sm hover:bg-red-600 text-white"
+                  title="Delete chat"
+                  aria-label={`Delete ${item.debateTitle}`}
+                  data-debate-menu
+                  className="flex items-center gap-2 rounded-lg border-2 border-red-700 bg-red-500 px-3 py-2 font-Oswald text-sm font-bold tracking-wide text-white uppercase shadow-[3px_3px_0_rgb(127_29_29)] transition-[transform,box-shadow,background-color] duration-150 hover:translate-x-0.5 hover:translate-y-0.5 hover:bg-red-600 hover:shadow-[1px_1px_0_rgb(127_29_29)] focus-visible:translate-x-0.5 focus-visible:translate-y-0.5 focus-visible:bg-red-600 focus-visible:shadow-[1px_1px_0_rgb(127_29_29)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-red-500"
                   onClick={(e) => {
                     e.stopPropagation();
                     console.log("Delete debate with ID:", item.debateId);
@@ -84,7 +118,8 @@ export default function DebateHistory({ IsSidebarOpen }: Readonly<ChatHistoryPro
                     setPos(null);
                   }}
                 >
-                  delete
+                  <MdOutlineDelete size={18} aria-hidden="true" />
+                  Delete
                 </button>
               </CustomPortal>
             )}

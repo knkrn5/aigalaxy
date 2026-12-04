@@ -1,6 +1,7 @@
 import MessageBubble from "./MessageBubble";
 import StreamingResponse from "./StreamingResponse";
 import TypingIndicator from "./TypingIndicator";
+import ChatSkeleton from "./ChatSkeleton";
 import { useParams } from "react-router";
 import { useAiDebateContext } from "../../contexts/DebateContext";
 import { useDebateData } from "../../hooks/useDebateData";
@@ -34,8 +35,7 @@ export default function DebatePage() {
     threshold: 0,
   });
 
-  // Chat Skeleton Loading
-  if (isLoadingFromDb) return <div className="text-center text-primary  h-full"> Loading previous chats...</div>;
+  if (isLoadingFromDb) return <ChatSkeleton />;
 
   return (
     // {/* Chat Messages Area */}
