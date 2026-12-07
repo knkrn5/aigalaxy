@@ -18,8 +18,8 @@ if (!email || !password) {
   process.exitCode = 1;
 } else {
   try {
-    await import("../clients/mongooseClient.js");
-    const { userModel } = await import("../models/userModel.js");
+    await import("../src/clients/mongooseClient.js");
+    const { userModel } = await import("../src/models/userModel.js");
     const existingUser = await userModel.findOne({ email });
 
     if (existingUser) {

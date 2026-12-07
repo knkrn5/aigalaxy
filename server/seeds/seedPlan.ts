@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
-import "../clients/mongooseClient.js";
-import { planModel } from "../models/plansModel.js";
+import "../src/clients/mongooseClient.js";
+import { planModel } from "../src/models/plansModel.js";
 
 const plans = [
   {

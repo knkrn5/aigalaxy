@@ -1,6 +1,6 @@
 import { NotFoundError, AuthenticationError, APIConnectionError, BadRequestError, OpenAI } from 'openai';
-import type { LlmConfigType } from '../../../src/configs/llmConfigs.js';
-import { AppError } from '../../../src/dtos/appError.js';
+import type { LlmConfigType } from '../../src/configs/llmConfigs.js';
+import { AppError } from '../../src/dtos/appError.js';
 
 process.loadEnvFile('.env')
 

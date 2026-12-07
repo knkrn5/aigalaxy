@@ -1,5 +1,5 @@
 import OpenAI from 'openai';
-import type { LlmConfigType } from '../../../src/configs/llmConfigs.js';
+import type { LlmConfigType } from '../../src/configs/llmConfigs.js';
 
 const openai = new OpenAI({
   apiKey: process.env.OPEN_ROUTER,
