@@ -46,8 +46,20 @@ declare global {
     new (options: RazorpayCheckoutOptions): RazorpayCheckout;
   }
 
+  interface GoogleAccountsId {
+    initialize(config: Record<string, unknown>): void;
+    renderButton(parent: HTMLElement, options: Record<string, unknown>): void;
+    disableAutoSelect(): void;
+    cancel(): void;
+  }
+
   interface Window {
-    // google: any;
+    // Injected at runtime by the Google Identity Services script (accounts.google.com/gsi/client).
+    google?: {
+      accounts?: {
+        id?: GoogleAccountsId;
+      };
+    };
     Razorpay: RazorpayConstructor;
   }
 }
