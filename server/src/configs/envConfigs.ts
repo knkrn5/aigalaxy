@@ -48,6 +48,7 @@ const envSchema = z.object({
 
   RP_KEY_ID: z.string().nonempty("RP_KEY_ID is required"),
   RP_KEY_SECRET: z.string().nonempty("RP_KEY_SECRET is required"),
+  RP_WP_SECRET: z.string().nonempty("RP_WP_SECRET is required"),
 });
 
 export class EnvConfig {

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { paymentHandler } from "../../utils/razorpayUi";
+import { paymentHandler, type PaymentPrefill } from "../../utils/razorpayUi";
 import { createSub } from "../../api/paymentApi";
 import toast from "react-hot-toast";
 import { useAppSelector } from "../../stores/storeHook";
@@ -47,10 +47,10 @@ const monthlyEquivalent = (yearlyAmountPaise: number) => {
   return Math.round(yearlyAmountPaise / 100 / 12).toLocaleString("en-IN");
 };
 
-async function createSuscribtion(planName: string) {
+async function createSuscribtion(planName: string, prefill: PaymentPrefill) {
   const res = await createSub(planName)
   if (res.success) {
-    await paymentHandler((res.message))
+    await paymentHandler((res.message), prefill)
   } else {
     console.log("failed to create subscription", res.message);
     toast.error(res.message);
@@ -61,7 +61,7 @@ export default function Plans() {
   const [billingPeriod, setBillingPeriod] = useState<"monthly" | "yearly">("monthly");
   const isYearly = billingPeriod === "yearly";
   const [isPaymentProcessing, setIsPaymentProcessing] = useState<boolean>(false)
-  const { plan: currentPlan, authType } = useAppSelector((state) => state.user);
+  const { plan: currentPlan, authType, firstName, lastName, email } = useAppSelector((state) => state.user);
 
 
   return (
@@ -153,7 +153,10 @@ export default function Plans() {
                       setIsPaymentProcessing(true);
 
                       try {
-                        await createSuscribtion(isYearly ? plan.yearlyId : plan.monthlyId);
+                        await createSuscribtion(isYearly ? plan.yearlyId : plan.monthlyId, {
+                          name: [firstName, lastName].filter(Boolean).join(" "),
+                          email,
+                        });
                       } finally {
                         setIsPaymentProcessing(false);
                       }

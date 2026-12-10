@@ -27,12 +27,12 @@ export function DebaterSelector() {
         title={`Reply as ${nextPersona}`}
         // disabled={messages.length === 0}
         onClick={handleTogle}
-        className={`init-button relative w-14 h-6 rounded-full transition-colors duration-300 ${
-          nextPersona === "proDebater" ? "bg-green-500" : "bg-gray-300"
+        className={`init-button relative w-14 h-6 rounded-full border border-secondary transition-colors duration-300 ${
+          nextPersona === "proDebater" ? "bg-primary-inverted" : "bg-tertiary"
         }`}
       >
         <div
-          className={`absolute top-1 w-4 h-4 rounded-full bg-white shadow-lg shadow-gray-900 transition-transform duration-300 ${
+          className={`absolute top-1 w-4 h-4 rounded-full bg-primary shadow-primary transition-transform duration-300 ${
             nextPersona === "proDebater" ? "translate-x-9" : "translate-x-1"
           }`}
         />

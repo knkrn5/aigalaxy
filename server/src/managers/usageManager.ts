@@ -21,8 +21,7 @@ export class UsageManager {
     await usageModel.findOneAndUpdate(
       { userId },
       {
-        $setOnInsert: {
-          userId,
+        $set: {
           maxRequests: planLimit.maxRequests,
           maxTokens: planLimit.maxTokens,
         },

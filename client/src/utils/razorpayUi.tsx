@@ -13,19 +13,28 @@ function loadScript(src: string): Promise<void> {
   });
 }
 
-export const paymentHandler = async (subscriptionId: string) => {
+export interface PaymentPrefill {
+  name?: string;
+  email?: string;
+  contact?: string;
+}
+
+export const paymentHandler = async (
+  subscriptionId: string,
+  prefill: PaymentPrefill = {},
+) => {
   try {
     await loadScript("https://checkout.razorpay.com/v1/checkout.js");
 
     const checkout = new window.Razorpay({
-      key: "rzp_test_TonjKCtk3qcRek",
+      key: import.meta.env.VITE_RAZORPAY_KEY_ID,
       subscription_id: subscriptionId,
       name: "AI Debate",
       description: "Example payment",
       prefill: {
-        name: "karan",
-        email: "k@k.com",
-        // contact: "9999999999",
+        ...(prefill.name && { name: prefill.name }),
+        ...(prefill.email && { email: prefill.email }),
+        ...(prefill.contact && { contact: prefill.contact }),
       },
       /*  theme: {
         color: "#3399cc",
