@@ -15,7 +15,6 @@ export class RazorpayService {
 
 
     const existingSub = await subsModel.findOne({ userId, planId: planName });
-
     if (existingSub) {
       // if (existingSub.status === "active") {
       //   return new ApiResponse(400, false, "you already have a active subscribtion", null);

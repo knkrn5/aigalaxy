@@ -20,7 +20,7 @@ const isUsageStats = (value: unknown): value is UsageStats => {
 };
 
 const formatNumber = (value: number) => new Intl.NumberFormat("en-IN").format(value);
-const usagePercent = (used: number, maximum: number) => maximum > 0 ? Math.min(Math.round((used / maximum) * 100), 100) : 0;
+const usagePercent = (used: number, maximum: number) => (maximum > 0 ? Math.round((used / maximum) * 100) : 0);
 
 type UsageBarProps = {
   label: string;
@@ -31,21 +31,25 @@ type UsageBarProps = {
 
 function UsageBar({ label, used, maximum, icon: Icon }: Readonly<UsageBarProps>) {
   const percent = usagePercent(used, maximum);
+  const barWidth = Math.min(percent, 100);
   const remaining = Math.max(maximum - used, 0);
+  const overage = Math.max(used - maximum, 0);
 
   return (
-    <article className="border-2 border-primary bg-tertiary p-5 shadow-primary sm:p-6">
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center border-2 border-primary bg-secondary text-xl shadow-primary">
+    <article className="min-w-0 overflow-hidden border-2 border-primary bg-tertiary p-4 shadow-primary sm:p-5">
+      <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="flex size-9 shrink-0 items-center justify-center border-2 border-primary bg-secondary text-lg shadow-primary sm:size-10 sm:text-xl">
             <Icon aria-hidden="true" />
           </span>
-          <div>
-            <h2 className="font-Archivo-Black text-lg uppercase sm:text-xl">{label}</h2>
-            <p className="font-Oswald text-sm font-bold tracking-wide text-secondary">{formatNumber(remaining)} remaining</p>
+          <div className="min-w-0">
+            <h2 className="font-Archivo-Black text-base uppercase sm:text-lg">{label}</h2>
+            <p className="font-Oswald text-sm font-bold tracking-wide text-secondary break-words">
+              {overage > 0 ? `${formatNumber(overage)} over limit` : `${formatNumber(remaining)} remaining`}
+            </p>
           </div>
         </div>
-        <span className="font-Archivo-Black text-2xl leading-none sm:text-3xl">{percent}%</span>
+        <span className="ml-auto shrink-0 font-Archivo-Black text-xl leading-none sm:text-2xl">{formatNumber(percent)}%</span>
       </div>
 
       <div
@@ -55,14 +59,14 @@ function UsageBar({ label, used, maximum, icon: Icon }: Readonly<UsageBarProps>)
         aria-valuemin={0}
         aria-valuemax={maximum}
         aria-valuenow={Math.min(used, maximum)}
-        aria-valuetext={`${formatNumber(used)} of ${formatNumber(maximum)} ${label.toLowerCase()} used`}
+        aria-valuetext={`${formatNumber(used)} of ${formatNumber(maximum)} ${label.toLowerCase()} used (${formatNumber(percent)}%)`}
       >
-        <div className="h-full bg-primary-inverted transition-[width] duration-500" style={{ width: `${percent}%` }} />
+        <div className="h-full bg-primary-inverted transition-[width] duration-500" style={{ width: `${barWidth}%` }} />
       </div>
 
-      <div className="mt-3 flex items-baseline justify-between gap-3">
+      <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <p className="font-Bitcount-Grid-Double text-sm font-bold text-secondary">USED</p>
-        <p className="font-Archivo-Black text-base sm:text-lg">
+        <p className="ml-auto font-Archivo-Black text-base sm:text-lg">
           {formatNumber(used)} <span className="font-Oswald text-sm text-secondary">/ {formatNumber(maximum)}</span>
         </p>
       </div>
@@ -92,8 +96,8 @@ export default function Usage() {
   }, [fetchUsage]);
 
   return (
-    <main className="flex h-full min-h-0 items-center justify-center bg-primary px-5 py-3 sm:px-8 sm:py-4 lg:px-16 lg:py-5">
-      <section className="relative w-full max-w-4xl overflow-hidden border-3 border-primary bg-secondary px-7 py-7 text-primary shadow-primary sm:px-10 sm:py-8" aria-labelledby="usage-title">
+    <main className="flex min-h-full items-center justify-center bg-primary px-4 py-4 sm:px-6 lg:px-10 lg:py-5">
+      <section className="relative w-full max-w-4xl overflow-hidden border-3 border-primary bg-secondary px-5 py-6 text-primary shadow-primary sm:px-8 sm:py-8" aria-labelledby="usage-title">
         <div className="absolute right-5 top-5 size-4.5 border-3 border-primary bg-tertiary" aria-hidden="true" />
         <div className="absolute bottom-5 left-5 size-4.5 border-3 border-primary bg-tertiary" aria-hidden="true" />
 
@@ -110,7 +114,7 @@ export default function Usage() {
         </div>
 
         {isLoading && (
-          <div className="grid gap-4 sm:grid-cols-2" aria-label="Loading usage data">
+          <div className="grid gap-4 md:grid-cols-2" aria-label="Loading usage data">
             {["requests", "tokens"].map((item) => (
               <div key={item} className="h-52 animate-pulse border-2 border-primary bg-tertiary" />
             ))}
@@ -118,7 +122,7 @@ export default function Usage() {
         )}
 
         {!isLoading && usage && (
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 md:grid-cols-2">
             <UsageBar label="Requests" used={usage.requestUsed} maximum={usage.maxRequests} icon={FiMessageSquare} />
             <UsageBar label="Tokens" used={usage.tokensUsed} maximum={usage.maxTokens} icon={FiZap} />
           </div>
