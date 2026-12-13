@@ -2,6 +2,7 @@ import { razorpayClient } from "../clients/razorpayClient.js";
 import { ApiResponse } from "../dtos/apiResponse.js";
 import { planModel } from "../models/plansModel.js";
 import { subsModel } from "../models/subsModel.js";
+import { UsageManager } from "../managers/usageManager.js";
 import { userModel, type SubscriptionTypes } from "../models/userModel.js";
 import type { SubscriptionWhTypes } from "../types/index.js";
 
@@ -19,9 +20,9 @@ export class RazorpayService {
     const existingSub = await subsModel.findOne({ userId, planId: planName });
 
     if (existingSub) {
-      // if (existingSub.status === "active") {
-      //   return new ApiResponse(400, false, "you already have a subscribtion", null);
-      // }
+      if (existingSub.status === "active") {
+        return new ApiResponse(400, false, "you already have a active subscribtion", null);
+      }
 
       return new ApiResponse(200, true, "returning existing sub", existingSub.subscriptionId);
     }
@@ -71,15 +72,20 @@ export class RazorpayService {
     }
 
     const plan = sub.planId.split("_")[0]?.trim().toLowerCase() as SubscriptionTypes;
-    const user = await userModel.findById(sub.userId);
-    if (!user) {
-      console.warn(`Subscription ${subId} references a deleted user: ${sub.userId}`);
-      return new ApiResponse(200, true, "Subscription updated; linked user no longer exists", null);
-    }
+    // const user = await userModel.findById(sub.userId);
+    // if (!user) {
+    //   console.warn(`Subscription ${subId} references a deleted user: ${sub.userId}`);
+    //   return new ApiResponse(200, true, "Subscription updated; linked user no longer exists", null);
+    // }
 
 
     switch (reqBody.event) {
-      case "subscription.charged":
+      case "subscription.charged": {
+        // Reset quota only on a new billing cycle: a duplicate/retry webhook for the
+        // same cycle has the same current_start as the stored subPeriodStart.
+        const newPeriodStart = subData.current_start ? new Date(subData.current_start * 1000) : null;
+        const isNewCycle = !sub.subPeriodStart || sub.subPeriodStart.getTime() !== newPeriodStart?.getTime();
+
         await subsModel.updateOne(
           { subscriptionId: subId },
           {
@@ -99,10 +105,17 @@ export class RazorpayService {
         // }
 
 
-        user.plan = plan;
-        user.subscriptionId = subId;
-        await user.save();
+        // user.plan = plan;
+        // user.subscriptionId = subId;
+        // await user.save();
+
+        if (isNewCycle) {
+          await UsageManager.resetUserUsage(sub.userId, plan);
+        } else {
+          console.info(`Duplicate subscription.charged for cycle starting ${newPeriodStart?.toISOString()}; quota not reset`);
+        }
         return new ApiResponse(200, true, `${reqBody.event}  Successfully`, null);
+      }
 
       case "subscription.paused":
       case "subscription.resumed":

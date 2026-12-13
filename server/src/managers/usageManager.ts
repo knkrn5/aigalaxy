@@ -34,6 +34,30 @@ export class UsageManager {
   }
 
 
+  public static async resetUserUsage(userId: string | Types.ObjectId, planName: SubscriptionTypes) {
+    const planLimit = plansLimit[planName];
+    if (!planLimit) {
+      console.warn(`No limits configured for plan "${planName}"; resetting usage counters only`);
+    }
+
+    await usageModel.findOneAndUpdate(
+      { userId },
+      {
+        $set: {
+          requestUsed: 0,
+          tokensUsed: 0,
+          ...(planLimit
+            ? { maxRequests: planLimit.maxRequests, maxTokens: planLimit.maxTokens }
+            : {}),
+        },
+      },
+      { upsert: true, returnDocument: "after", setDefaultsOnInsert: true },
+    );
+
+    return new ApiResponse(200, true, "Usage reset successfully", null);
+  }
+
+
   public static async updateUsage(userId: string, totalToken: number) {
     await usageModel.findOneAndUpdate(
       { userId: userId },

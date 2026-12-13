@@ -18,11 +18,6 @@ const userSchema = new mongoose.Schema(
       trim: true,
     },
     lastName: { type: String, trim: true },
-    // age: {
-    //   type: Number,
-    //   required: true,
-    //   min: [1, 'Age must be at least 1']
-    // },
     email: {
       type: String,
       required: true,
