@@ -153,7 +153,7 @@ export function MsgInput({
         <div className="flex justify-between">
           {/* Round Mode Selector */}
           <RoundModeSelector />
-          <FileSelector setUploads={setUploads} />
+          {/* <FileSelector setUploads={setUploads} /> */}
 
           {/* Debater Selector */}
           <DebaterSelector />
