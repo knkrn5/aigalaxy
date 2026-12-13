@@ -1,15 +1,12 @@
+import Razorpay from "razorpay";
 import { razorpayClient } from "../clients/razorpayClient.js";
+import { EnvConfig } from "../configs/envConfigs.js";
 import { ApiResponse } from "../dtos/apiResponse.js";
 import { planModel } from "../models/plansModel.js";
 import { subsModel } from "../models/subsModel.js";
 import { UsageManager } from "../managers/usageManager.js";
 import { userModel, type SubscriptionTypes } from "../models/userModel.js";
 import type { SubscriptionWhTypes } from "../types/index.js";
-
-// const subscriptionPlans = ["free", "basic", "plus", "pro"] as const;
-// function isSubscriptionPlan(plan: string | undefined): plan is SubscriptionTypes {
-//   return plan !== undefined && subscriptionPlans.includes(plan as SubscriptionTypes);
-// }
 
 export class RazorpayService {
   private constructor() { }
@@ -20,11 +17,17 @@ export class RazorpayService {
     const existingSub = await subsModel.findOne({ userId, planId: planName });
 
     if (existingSub) {
-      if (existingSub.status === "active") {
+      // if (existingSub.status === "active") {
+      //   return new ApiResponse(400, false, "you already have a active subscribtion", null);
+      // }
+
+      const user = await userModel.findById(existingSub.userId);
+      if (!user) {
+        return new ApiResponse(200, true, "linked user no longer exists", null);
+      }
+      if (user.plan !== "free") {
         return new ApiResponse(400, false, "you already have a active subscribtion", null);
       }
-
-      return new ApiResponse(200, true, "returning existing sub", existingSub.subscriptionId);
     }
 
     const plan = await planModel.findOne({ planName });
@@ -58,7 +61,25 @@ export class RazorpayService {
     return new ApiResponse(200, true, "Subscription created successfully", sub.id);
   }
 
-  public static async verifyPayment(reqBody: SubscriptionWhTypes) {
+  public static async verifyPayment(
+    reqBody: SubscriptionWhTypes,
+    rawBody?: string,
+    signature?: string,
+  ) {
+    if (!rawBody || !signature) {
+      return new ApiResponse(400, false, "Missing webhook payload or signature", null);
+    }
+
+    const isValidSignature = Razorpay.validateWebhookSignature(
+      rawBody,
+      signature,
+      EnvConfig.envs.RP_WP_SECRET,
+    );
+
+    if (!isValidSignature) {
+      return new ApiResponse(401, false, "Invalid webhook signature", null);
+    }
+
     const subData = reqBody.payload.subscription.entity;
     console.log("verifypayment called")
     // console.dir(reqBody, { depth: null });
@@ -72,11 +93,11 @@ export class RazorpayService {
     }
 
     const plan = sub.planId.split("_")[0]?.trim().toLowerCase() as SubscriptionTypes;
-    // const user = await userModel.findById(sub.userId);
-    // if (!user) {
-    //   console.warn(`Subscription ${subId} references a deleted user: ${sub.userId}`);
-    //   return new ApiResponse(200, true, "Subscription updated; linked user no longer exists", null);
-    // }
+    const user = await userModel.findById(sub.userId);
+    if (!user) {
+      console.warn(`Subscription ${subId} references a deleted user: ${sub.userId}`);
+      return new ApiResponse(200, true, "linked user no longer exists", null);
+    }
 
 
     switch (reqBody.event) {
@@ -99,15 +120,10 @@ export class RazorpayService {
           },
         );
 
-        // if (!isSubscriptionPlan(plan)) {
-        //   console.error(`Unsupported subscription plan \"${sub.planId}\" for ${subId}`);
-        //   return new ApiResponse(200, true, "Subscription updated; unsupported plan was not applied", null);
-        // }
 
-
-        // user.plan = plan;
-        // user.subscriptionId = subId;
-        // await user.save();
+        user.plan = plan;
+        user.subscriptionId = subId;
+        await user.save();
 
         if (isNewCycle) {
           await UsageManager.resetUserUsage(sub.userId, plan);
@@ -127,7 +143,6 @@ export class RazorpayService {
         return new ApiResponse(200, true, `${reqBody.event}  Successfully`, null);
     }
 
-    console.info(`Ignoring unhandled Razorpay event \"${reqBody.event}\" for ${subId}`);
     return new ApiResponse(200, true, "Unhandled event ignored", null);
   }
 }

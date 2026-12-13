@@ -4,7 +4,7 @@ import SendButton from "../../components/MsgInputComponents/SendButton";
 import { RoundModeSelector } from "../../components/MsgInputComponents/RoundModeSelector";
 import { useAppSelector } from "../../stores/storeHook";
 import { DebaterSelector } from "../../components/MsgInputComponents/DebaterSelector";
-import FileSelector, { type UploadItem } from "../../components/MsgInputComponents/FileSelector";
+import { type UploadItem } from "../../components/MsgInputComponents/FileSelector";
 import { RxCross2 } from "react-icons/rx";
 import { deleteFile } from "../../api/fileUploadApi";
 import { useAiDebateContext } from "../../contexts/DebateContext";

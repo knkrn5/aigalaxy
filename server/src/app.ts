@@ -39,6 +39,7 @@ declare global {
       sessionId: string;
       sessionData: SessionDatatype;
       deviceFp: string;
+      rawBody?: string;
     }
   }
 }
@@ -65,7 +66,15 @@ app.use((req, res, next) => {
     next();
   }
 });
-app.use(express.json({ limit: "2mb", type: ["application/json", "application/csp-report"] }));
+app.use(
+  express.json({
+    limit: "2mb",
+    type: ["application/json", "application/csp-report"],
+    verify: (req, _res, buf) => {
+      (req as Request).rawBody = buf.toString("utf8");
+    },
+  }),
+);
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser(EnvConfig.envs.TOKEN_SECRET));
 app.use(express.urlencoded({ extended: true }));

@@ -25,7 +25,9 @@ export class RazorpayController {
   public static async verifyPayment(req: Request, res: Response, next: NextFunction) {
     try {
       const reqBody = req.body as SubscriptionWhTypes;
-      const result = await RazorpayService.verifyPayment(reqBody)
+      const signatureHeader = req.headers["x-razorpay-signature"];
+      const signature = Array.isArray(signatureHeader) ? signatureHeader[0] : signatureHeader;
+      const result = await RazorpayService.verifyPayment(reqBody, req.rawBody, signature);
       res.status(result.statusCode).json(result.success ? result.data : result.message);
     } catch (err) {
       next(err)
