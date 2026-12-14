@@ -42,6 +42,7 @@ export const validateSessionMiddleware = async (req: Request, res: Response, nex
       return res.status(403).json("Forbidden: Device fingerprint mismatch");
     }
 
+    await SessionManager.refreshSession(sessionId, 12 * 60 * 60);
     req.sessionId = sessionId;
     req.sessionData = sessionData;
     res.setHeader("x-auth-type", sessionData.isGuest ? "guest" : "auth");

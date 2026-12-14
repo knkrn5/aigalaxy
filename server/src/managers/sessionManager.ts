@@ -36,6 +36,41 @@ export class SessionManager {
     return sessionData as SessionDatatype | null;
   }
 
+  static async updateSession(
+    sessionId: string,
+    updates: Partial<SessionDatatype>,
+    // refreshTtl = false
+  ): Promise<boolean> {
+    const key = `${USER_SESSION_KEY}${sessionId}`;
+    const entries = Object.entries(updates).filter(([, v]) => v !==
+      undefined);
+    if (entries.length === 0) return false;
+
+    const tx = redisClient.multi();
+    for (const [field, value] of entries) {
+      tx.json.set(key, `$.${field}`, value as any, {
+        condition: "XX"
+      });
+    }
+    // if (refreshTtl) {
+    //   tx.expire(key, EnvConfig.envs.SESSION_EXPIRATION);
+    // }
+
+    const results = (await tx.exec()) as unknown as Array<string | number | null>;
+    return results.slice(0, entries.length).every((res) => res === "OK");
+  }
+
+  static async refreshSession(sessionId: string, refreshThreshold?: number): Promise<boolean> {
+    const key = `${USER_SESSION_KEY}${sessionId}`;
+
+    if (refreshThreshold !== undefined) {
+      const ttl = await redisClient.ttl(key);
+      if (ttl < 0 || ttl >= refreshThreshold) return false;
+    }
+
+    return (await redisClient.expire(key, EnvConfig.envs.SESSION_EXPIRATION)) === 1;
+  }
+
   static async deleteSession(sessionId: string) {
     const isSessionDeleted = await redisClient.del(`${USER_SESSION_KEY}${sessionId}`);
     return isSessionDeleted === 1;
