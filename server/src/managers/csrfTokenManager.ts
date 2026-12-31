@@ -1,10 +1,9 @@
 import crypto from "node:crypto";
 import type { Request, Response } from "express";
-import { FilesManager } from "../managers/filesManager.js";
 import { CookieManager } from "../managers/cookieManager.js";
 
 export class CSRFTokenManager {
-  private constructor() {}
+  private constructor() { }
 
   static readonly CSRF_COOKIE = "csrfToken";
   static readonly CSRF_HEADER = "x-csrf-token";
@@ -14,7 +13,6 @@ export class CSRFTokenManager {
   }
 
   static setCsrfCookie(req: Request, res: Response, token?: string): string {
-    // console.log("session check in csrf from req", req.sessionData.userId)
     const csrfToken = token ?? CSRFTokenManager.generateCsrfToken();
     CookieManager.setCookie(res, CSRFTokenManager.CSRF_COOKIE, csrfToken, {
       httpOnly: false,

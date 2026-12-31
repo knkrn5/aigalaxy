@@ -11,7 +11,6 @@ import { accountRouter } from "./routes/accountRoute.js";
 import { emailRouter } from "./routes/emailRoute.js";
 import { oauthRouter } from "./routes/oauthRouter.js";
 
-import { filesRouter } from "./routes/filesRoute.js";
 import { securityRouter } from "./routes/securityRoute.js";
 import "./clients/mongooseClient.js";
 import "./clients/redisClient.js";
@@ -104,7 +103,6 @@ app.get("/", async (req, res, next) => {
 app.use("/email", emailRouter);
 app.use("/auth", authRouter);
 app.use("/oauth", oauthRouter);
-app.use("/files", filesRouter);
 app.use("/upload", uploadRoute);
 app.use("/ai", initGuestvalidateSessionMiddleware, validateSessionMiddleware, aiRouter);
 app.use("/account", validateSessionMiddleware, accountRouter);
