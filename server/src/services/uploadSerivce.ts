@@ -6,7 +6,7 @@ import { EnvConfig } from "../configs/envConfigs.js";
 import { ApiResponse } from "../dtos/apiResponse.js";
 import { AppError } from "../dtos/appError.js";
 
-const bucketName = EnvConfig.envs.AWS_BUCKET_NAME;
+const bucketName = EnvConfig.envs.S3_BUCKET_NAME;
 const bucketPrefix = "";
 
 interface downloadOptions {

@@ -6,7 +6,7 @@ export const awsClient = new S3Client({
   region: EnvConfig.envs.AWS_REGION,
   requestChecksumCalculation: "WHEN_REQUIRED",
   credentials: {
-    accessKeyId: EnvConfig.envs.AWS_ACCESS_KEY,
-    secretAccessKey: EnvConfig.envs.AWS_SECRET_KEY,
+    accessKeyId: EnvConfig.envs.S3_ACCESS_KEY,
+    secretAccessKey: EnvConfig.envs.S3_SECRET_KEY,
   },
 });

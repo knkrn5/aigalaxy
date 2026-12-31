@@ -41,9 +41,9 @@ const envSchema = z.object({
   EMAIL_FROM: z.string().nonempty("EMAIL_FROM is required"),
   EMAIL_PASS: z.string().nonempty("EMAIL_PASS is required"),
 
-  AWS_BUCKET_NAME: z.string().nonempty("AWS_BUCKET_NAME is required"),
-  AWS_ACCESS_KEY: z.string().nonempty("AWS_ACCESS_KEY is required"),
-  AWS_SECRET_KEY: z.string().nonempty("AWS_SECRET_KEY is required"),
+  S3_BUCKET_NAME: z.string().nonempty("S3_BUCKET_NAME is required"),
+  S3_ACCESS_KEY: z.string().nonempty("S3_ACCESS_KEY is required"),
+  S3_SECRET_KEY: z.string().nonempty("S3_SECRET_KEY is required"),
   AWS_REGION: z.string().default("ap-south-1"),
 
   RP_KEY_ID: z.string().nonempty("RP_KEY_ID is required"),
