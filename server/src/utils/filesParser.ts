@@ -1,4 +1,4 @@
-import { PDFParse } from "pdf-parse";
+import { extractText, getDocumentProxy } from "unpdf";
 import mammoth from "mammoth";
 import fs from "node:fs/promises";
 import { FilepathManager } from "./filepathManager.js";
@@ -61,13 +61,16 @@ export class Fileparser {
       }
 
       if (ext === ".pdf") {
-        const parser = new PDFParse({ data: buffer });
-        const result = await parser.getText();
-        await parser.destroy();
-        return {
-          type: "text",
-          text: ` ${fileNames.originalName} content: ${result.text}`,
-        };
+        const pdf = await getDocumentProxy(new Uint8Array(buffer));
+        try {
+          const { text } = await extractText(pdf, { mergePages: true });
+          return {
+            type: "text",
+            text: ` ${fileNames.originalName} content: ${text}`,
+          };
+        } finally {
+          await pdf.loadingTask.destroy();
+        }
       }
 
       if (ext === ".docx") {
